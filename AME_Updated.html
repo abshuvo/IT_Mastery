@@ -78974,34 +78974,1288 @@ echo "10" + "20";             // Output: 30     (numeric addition)
         <!-- ==================== প্রশ্নব্যাংক ১৬ ==================== -->
         <h3 class="sec" id="qb16">প্রশ্নব্যাংক ১৬: Advanced Data Structures ও Algorithm Analysis (ধারা ১৬.১৬)</h3>
 
+<div class="concept-box">
+  <div class="cb-title">📘 কনসেপ্ট ফাউন্ডেশন — Advanced DSA (Heap, Graph MST, Paradigms ও Written Coding) একদম গোড়া থেকে!</div>
+  <p>Petrobangla AP (BUET) এবং Bank AP/AD ICT/SO IT লিখিত পরীক্ষায় এই অধ্যায় থেকে সরাসরি ছবি আঁকা, ট্রেস ও কোডিং আসে! মাত্র ৪টি মূল আইডিয়া আগে পরিষ্কার করে নিন:</p>
+  <ol class="steps">
+    <li><strong>Binary Heap কী? (২টি শর্ত!):</strong> ① এটি অবশ্যই একটি <strong>Complete Binary Tree</strong> (সব লেভেল বাম থেকে ডানে টানা ভরা, কোনো ফাঁকা নেই—তাই পয়েন্টার ছাড়াই সোজা Array-তে রাখা যায়!)। ② <strong>Min-Heap</strong>-এ প্রতি বাবা (Parent) ≤ সন্তান (তাই <strong>Root-এ সবচেয়ে ছোট</strong>); <strong>Max-Heap</strong>-এ প্রতি বাবা ≥ সন্তান (তাই <strong>Root-এ সবচেয়ে বড়</strong>)!</li>
+    <li><strong>Minimum Spanning Tree (MST — Prim বনাম Kruskal):</strong> <code>V</code>টি শহরকে সর্বনিম্ন তার/খরচে সংযুক্ত করা (সাইকেল ছাড়া ঠিক <strong><code>V − 1</code>টি এজ</strong>!)। <strong>Prim</strong> = এক শহর থেকে শুরু করে সবচেয়ে সস্তা পাশের শহর জোড়া লাগাতে লাগাতে গাছ বড় করা; <strong>Kruskal</strong> = পুরো ম্যাপের সব রাস্তা দাম অনুযায়ী ছোট→বড় সাজিয়ে সাইকেল না হলে একে একে নেওয়া (Disjoint Set / Union-Find)!</li>
+    <li><strong>৪টি অ্যালগরিদম প্যারাডাইম ১ লাইনে:</strong> <strong>Divide &amp; Conquer</strong> = আলাদা সাব-প্রবলেম (Merge/Quick Sort); <strong>Dynamic Programming (DP)</strong> = ওভারল্যাপিং সাব-প্রবলেম টেবিলে সেভ রাখা (0/1 Knapsack, Floyd-Warshall); <strong>Greedy</strong> = প্রতি ধাপে তাৎক্ষণিক সেরাটা বেছে নেওয়া (Dijkstra, Prim, Kruskal, Fractional Knapsack); <strong>Backtracking</strong> = চেষ্টা করো, আটকালে পিছিয়ে অন্য পথ দেখো (N-Queens, Sudoku)!</li>
+    <li><strong>লিখিত C/Java কোডিংয়ে ফুল মার্কস পাওয়ার নিয়ম:</strong> হেডার ফাইল/Scanner, এজ-কেস গার্ড (যেমন <code>n &lt;= 0</code>, ডুপ্লিকেট এড়ানো, <code>long long</code> overflow সুরক্ষা), পরিষ্কার ইন্ডেন্টেশন এবং শেষে ১ লাইনে Time/Space Complexity লিখে দেওয়া!</li>
+  </ol>
+</div>
+
         <h4 class="sub" id="qb16-1">১৬.১ Heap ও Priority Queue</h4>
-        <div class="q"><b>1.</b> Construction of a Min-Heap (and Max-Heap): given values 12, 29, 33, 56, 66, 99, 100, and 344 — show the step-by-step construction.</div>
-        <div class="q"><b>2.</b> Delete the root element from your constructed Min-Heap and show the step-by-step heapify process.</div>
-        <div class="q"><b>3.</b> Why is a Heap Tree the most preferred data structure to implement a Priority Queue compared to an Array, Linked List or Stack? Compare their time complexities.</div>
-        <div class="q"><b>4.</b> If a complete binary heap is stored in a 1-indexed array, state the formulas for the parent, left child and right child indices of node i.</div>
+
+<!-- ===== Q16.1-1 ===== -->
+<article class="qa" id="qb16-1-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>Construction of a Min-Heap (and Max-Heap): given values <code>12, 29, 33, 56, 66, 99, 100, 344</code> — show the step-by-step construction. <em>[2025 BB AD ICT (DU)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Heap বানানো = লাইনের শেষে নতুন লোক বসানো (Complete Binary Tree বাম→ডান), তারপর বাবার সাথে তুলনা করে <strong>উপরে উঠিয়ে দেওয়া (Bubble-Up / Sift-Up)</strong>! দেখুন, প্রদত্ত সংখ্যাগুলো আগে থেকেই ছোট→বড় সাজানো—তাই <strong>Min-Heap</strong>-এ একটিও Swap লাগবে না! কিন্তু <strong>Max-Heap</strong>-এ প্রতিবার বড় সংখ্যা এলেই বাবার সাথে অদলবদল হয়ে একদম রুট (<code>344</code>)-এ উঠে যাবে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Insert at Last Leaf → Bubble-Up (Min: Child &lt; Parent Swap | Max: Child &gt; Parent Swap)</code> | <code>Top-Down = O(n log n) vs Floyd Bottom-Up = O(n)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Complete Binary Tree (Left-to-Right)</span>
+      <span class="kw">Min-Heap (Parent ≤ Children)</span>
+      <span class="kw">Max-Heap (Parent ≥ Children)</span>
+      <span class="kw">Bubble-Up (Sift-Up) Per Insertion</span>
+      <span class="kw">Floyd Bottom-Up Build-Heap O(n)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Min-Heap ও Max-Heap ধাপে ধাপে নির্মাণ + MCQ ফ্যাক্টস)</span>
+    <p>২০২৫ BB AD (ICT) পরীক্ষায় ঠিক এই ৮টি সংখ্যা (<code>12, 29, 33, 56, 66, 99, 100, 344</code>) দিয়ে Min-Heap বানাতে বলেছিল! নিচে দুটোই (Min-Heap + Max-Heap) একদম হাতে ধরে দেখালাম:</p>
+    <ol class="steps">
+      <li><strong>১. Min-Heap নির্মাণ (নিয়ম: প্রতি <code>Parent ≤ Child</code>):</strong>
+        <ul>
+          <li>ধাপ ১: <code>12</code> → রুট (<code>[12]</code>)</li>
+          <li>ধাপ ২: <code>29</code> → <code>12</code>-এর বাম সন্তান (`12 ≤ 29`, ঠিক আছে!) → <code>[12, 29]</code></li>
+          <li>ধাপ ৩: <code>33</code> → <code>12</code>-এর ডান সন্তান (`12 ≤ 33`, ঠিক আছে!) → <code>[12, 29, 33]</code></li>
+          <li>ধাপ ৪: <code>56</code> → <code>29</code>-এর বাম সন্তান (`29 ≤ 56`, ঠিক!) → <code>[12, 29, 33, 56]</code></li>
+          <li>ধাপ ৫: <code>66</code> → <code>29</code>-এর ডান সন্তান (`29 ≤ 66`, ঠিক!) → <code>[12, 29, 33, 56, 66]</code></li>
+          <li>ধাপ ৬: <code>99</code> → <code>33</code>-এর বাম সন্তান (`33 ≤ 99`, ঠিক!) → <code>[12, 29, 33, 56, 66, 99]</code></li>
+          <li>ধাপ ৭: <code>100</code> → <code>33</code>-এর ডান সন্তান (`33 ≤ 100`, ঠিক!) → <code>[12, 29, 33, 56, 66, 99, 100]</code></li>
+          <li>ধাপ ৮: <code>344</code> → <code>56</code>-এর বাম সন্তান (`56 ≤ 344`, ঠিক!) → <strong>ফাইনাল Min-Heap: <code>[12, 29, 33, 56, 66, 99, 100, 344]</code></strong> (একটিও Swap লাগেনি!)।</li>
+        </ul>
+      </li>
+      <li><strong>২. Max-Heap নির্মাণ (Top-Down Insertion — নিয়ম: প্রতি <code>Parent ≥ Child</code>, ছোট বাবা পেলেই Swap!):</strong>
+        <ul>
+          <li><code>Insert 12</code> → <code>[12]</code></li>
+          <li><code>Insert 29</code> (`29&gt;12` swap) → <code>[29, 12]</code></li>
+          <li><code>Insert 33</code> (`33&gt;29` swap) → <code>[33, 12, 29]</code></li>
+          <li><code>Insert 56</code> (বামে `12`-এর সন্তান → `56&gt;12` → `56&gt;33` swap!) → <code>[56, 33, 29, 12]</code></li>
+          <li><code>Insert 66</code> (`33`-এর ডানে → `66&gt;33` → `66&gt;56` swap!) → <code>[66, 56, 29, 12, 33]</code></li>
+          <li><code>Insert 99</code> (`29`-এর বামে → `99&gt;29` → `99&gt;66` swap!) → <code>[99, 56, 66, 12, 33, 29]</code></li>
+          <li><code>Insert 100</code> (`66`-এর ডানে → `100&gt;66` → `100&gt;99` swap!) → <code>[100, 56, 99, 12, 33, 29, 66]</code></li>
+          <li><code>Insert 344</code> (`12`-এর বামে → `344&gt;12` → `344&gt;56` → `344&gt;100` swap!) → <strong>ফাইনাল Max-Heap: <code>[344, 100, 99, 56, 33, 29, 66, 12]</code></strong>!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>যেকোনো Ascending Sorted Array নিজেই অলরেডি একটি বৈধ Min-Heap</strong> (এবং Descending Sorted Array নিজেই একটি বৈধ Max-Heap)! ② একে একে <code>n</code>টি আইটেম Insert করে Heap বানাতে সময় লাগে <strong><code>O(n log n)</code></strong>; কিন্তু <strong>Floyd's Bottom-Up Build-Heap</strong> (শেষ non-leaf নোড <code>⌊n/2⌋</code> থেকে <code>1</code> পর্যন্ত Sift-Down) মাত্র <strong><code>O(n)</code></strong> সময়ে Heap বানিয়ে ফেলে! ③ Binary Heap-এর উচ্চতা সবসময় <strong><code>⌊log<sub>2</sub> n⌋</code></strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Min-Heap Construction for <code>[12, 29, 33, 56, 66, 99, 100, 344]</code></h6>
+    <p>Insert each key sequentially in level-order (left-to-right) maintaining a <strong>Complete Binary Tree</strong>, then restore the Min-Heap invariant (<code>parent ≤ child</code>) via <em>Bubble-Up (Sift-Up)</em>. Since the input is strictly ascending, every newly attached child is already greater than its parent (0 swaps required):</p>
+    <pre class="diagram">  Final Min-Heap Tree:                          Array (1-indexed):
+              (12)                              Idx:  1   2   3   4   5   6    7    8
+             /    \                             Val: [12, 29, 33, 56, 66, 99, 100, 344]
+          (29)    (33)
+         /   \    /   \
+      (56)  (66)(99) (100)
+      /
+   (344)</pre>
+
+    <h6>2. Max-Heap Construction (Top-Down Sequential Insertion — <code>O(n log n)</code>)</h6>
+    <pre class="diagram">  Insert 12  -&gt; [12]
+  Insert 29  -&gt; [29, 12]                        (swap 29&lt;-&gt;12)
+  Insert 33  -&gt; [33, 12, 29]                    (swap 33&lt;-&gt;29)
+  Insert 56  -&gt; [56, 33, 29, 12]                (56 bubbles past 12, 33)
+  Insert 66  -&gt; [66, 56, 29, 12, 33]            (66 bubbles past 33, 56)
+  Insert 99  -&gt; [99, 56, 66, 12, 33, 29]        (99 bubbles past 29, 66)
+  Insert 100 -&gt; [100, 56, 99, 12, 33, 29, 66]   (100 bubbles past 66, 99)
+  Insert 344 -&gt; [344, 100, 99, 56, 33, 29, 66, 12]  (344 bubbles past 12, 56, 100)
+
+  Final Max-Heap Tree (Insertion):              (Note: Floyd O(n) Bottom-Up yields:
+              (344)                              [344, 66, 100, 56, 12, 99, 33, 29]
+             /     \                             — both are valid Max-Heaps!)
+         (100)     (99)
+         /   \     /  \
+       (56) (33) (29) (66)
+       /
+     (12)</pre>
+  </div>
+</article>
+
+<!-- ===== Q16.1-2 ===== -->
+<article class="qa" id="qb16-1-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Delete the root element from your constructed Min-Heap (<code>[12, 29, 33, 56, 66, 99, 100, 344]</code>) and show the step-by-step Heapify-Down process.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> হিপ থেকে রুট (<code>12</code>) ডিলিট করার ৩ ধাপের জাদু! ① রুট <code>12</code> সরিয়ে নাও, ② সবার শেষের পাতা <strong><code>344</code></strong>-কে এনে রুটে বসাও (Complete Tree ঠিক রাখতে!), ③ এবার <code>344</code>-কে তার <strong>দুই সন্তানের মধ্যে সবচেয়ে ছোটটির</strong> সাথে অদলবদল করে নিচে নামাতে থাকো (<strong>Heapify-Down / Sift-Down</strong>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Remove Root (12) → Move Last Leaf (344) to Root → Swap with SMALLER Child until Leaf/Valid → O(log n)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Extract-Min (Delete Root = 12)</span>
+      <span class="kw">Replace Root with Last Element (344)</span>
+      <span class="kw">Heapify-Down / Sift-Down</span>
+      <span class="kw">Swap with Smaller Child (29, then 56)</span>
+      <span class="kw">Time Complexity O(log n)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় রুট ডিলিট + ধাপে ধাপে Heapify ট্রেস + MCQ)</span>
+    <p>Heap থেকে সবসময়ই <strong>শুধুমাত্র Root</strong> ডিলিট করা হয় (Min-Heap-এ সবচেয়ে ছোটটি, Max-Heap-এ সবচেয়ে বড়টি)।</p>
+    <ol class="steps">
+      <li><strong>ধাপ ১ (রুট সরানো ও শেষ পাতা উপরে আনা):</strong> রুট <code>12</code> ডিলিট (Extract) করুন। সম্পূর্ণ গাছের আকৃতি ঠিক রাখতে সবার শেষের পাতা <strong><code>344</code></strong>-কে কেটে এনে রুটে বসান → অস্থায়ী অ্যারে: <code>[<strong>344</strong>, 29, 33, 56, 66, 99, 100]</code>।</li>
+      <li><strong>ধাপ ২ (প্রথম Heapify-Down):</strong> রুট <code>344</code>-এর দুই সন্তান <code>29</code> ও <code>33</code>। এদের মধ্যে সবচেয়ে ছোট হলো <strong><code>29</code></strong>! যেহেতু <code>344 &gt; 29</code>, তাই <code>344 ↔ 29</code> Swap করুন → <code>[29, <strong>344</strong>, 33, 56, 66, 99, 100]</code>।</li>
+      <li><strong>ধাপ ৩ (দ্বিতীয় Heapify-Down):</strong> এখন <code>344</code>-এর (ইনডেক্স ২) দুই সন্তান হলো <code>56</code> ও <code>66</code>। এদের মধ্যে ছোট হলো <strong><code>56</code></strong>! যেহেতু <code>344 &gt; 56</code>, তাই <code>344 ↔ 56</code> Swap করুন → <strong><code>[29, 56, 33, 344, 66, 99, 100]</code></strong>।</li>
+      <li><strong>ধাপ ৪ (শেষ!):</strong> এখন <code>344</code> একটি Leaf নোড (কোনো সন্তান নেই) → Min-Heap-এর সব শর্ত পূরণ হয়েছে! নতুন রুট হলো <strong><code>29</code></strong>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Min-Heap-এ রুট ডিলিট করার সময় <strong>ছোট সন্তান</strong> (Smaller Child)-এর সাথে Swap করতে হয়; Max-Heap-এ <strong>বড় সন্তান</strong> (Larger Child)-এর সাথে! ② Extract-Min / Delete-Root-এর Time Complexity = <strong><code>O(log n)</code></strong> (সর্বোচ্চ গাছের উচ্চতা <code>h</code> বার Swap)। ③ <strong>Heap Sort</strong>-এ <code>n</code> বার ঠিক এই Delete-Root চালিয়েই <strong><code>O(n log n)</code></strong> সময়ে ও <strong><code>O(1)</code> In-Place</strong> স্পেসে অ্যারে সর্ট করা হয়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Step-by-Step Root Deletion (Extract-Min) &amp; Sift-Down Trace</h6>
+    <pre class="diagram">  Initial Min-Heap:  [12, 29, 33, 56, 66, 99, 100, 344]   (Deleted Root = 12)
+
+  Step 1 (Move last leaf 344 to root, shrink size to 7):
+              (344)                        Array: [344, 29, 33, 56, 66, 99, 100]
+             /     \
+          (29)     (33)
+         /   \     /  \
+       (56) (66) (99)(100)
+
+  Step 2 (Compare 344 with children 29 &amp; 33 -&gt; min child = 29 -&gt; Swap 344 &lt;-&gt; 29):
+              (29)                         Array: [29, 344, 33, 56, 66, 99, 100]
+             /    \
+         (344)    (33)
+         /   \    /  \
+       (56) (66)(99)(100)
+
+  Step 3 (Compare 344 with children 56 &amp; 66 -&gt; min child = 56 -&gt; Swap 344 &lt;-&gt; 56):
+              (29)                         Final Array: [29, 56, 33, 344, 66, 99, 100]
+             /    \
+          (56)    (33)
+         /   \    /  \
+      (344) (66)(99)(100)   &lt;-- 344 is now a leaf; Min-Heap property fully restored!</pre>
+    <p><strong>Complexity:</strong> Replacing root takes <code>O(1)</code> and Sift-Down traverses at most the tree height <code>⌊log<sub>2</sub> n⌋</code> → Total Time = <strong><code>O(log n)</code></strong>, Space = <strong><code>O(1)</code></strong> iterative.</p>
+  </div>
+</article>
+
+<!-- ===== Q16.1-3 ===== -->
+<article class="qa" id="qb16-1-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Why is a Heap Tree the most preferred data structure to implement a Priority Queue compared to an Array, Linked List, or Stack? Compare their time complexities. <em>[2025 BB AD ICT (DU)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> হাসপাতালের Emergency Ward (Priority Queue)—সবচেয়ে মুমূর্ষু রোগী আগে ঢুকবে! Unsorted Array-তে ঢোকানো সহজ (`O(1)`) কিন্তু সবচেয়ে জরুরি রোগী খুঁজতে পুরো ওয়ার্ড ঘুরতে হয় (`O(n)`)! Sorted Array-তে রোগী নেওয়া সহজ (`O(1)`) কিন্তু নতুন রোগী ঢোকাতে সবাইকে সরাতে হয় (`O(n)`)! একমাত্র <strong>Binary Heap</strong> দুটোই ব্যালেন্স করে: <strong>Insert = <code>O(log n)</code></strong>, <strong>Extract-Max/Min = <code>O(log n)</code></strong>, আর <strong>Peek = <code>O(1)</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Binary Heap = O(1) Peek + O(log n) Insert + O(log n) Extract + Compact Array Cache-Friendly!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Balanced O(log n) Insert &amp; Extract</span>
+      <span class="kw">O(1) Peek Highest Priority</span>
+      <span class="kw">No O(n) Linear Bottleneck</span>
+      <span class="kw">Contiguous Array (Zero Pointer Overhead)</span>
+      <span class="kw">Dijkstra, OS Scheduling, Huffman Coding</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় তুলনা + কেন Heap সেরা + MCQ ফ্যাক্টস)</span>
+    <p>২০২৫ BB AD (ICT) পরীক্ষায় ঠিক এটিই ২ বার MCQ-তে এসেছিল: <em>"Which data structure is preferred / best way to implement a Priority Queue?"</em> — উত্তর: <strong>Heap Tree (Binary Heap)</strong>!</p>
+    <ol class="steps">
+      <li><strong>১. অন্যগুলোর সমস্যা কী?</strong>
+        <ul>
+          <li><strong>Stack:</strong> শুধু LIFO (সবার শেষে আসা আইটেম আগে বের হয়)—Priority-র কোনো ধারণাই নেই (সর্বোচ্চ প্রায়োরিটি খুঁজতে <code>O(n)</code>)।</li>
+          <li><strong>Unsorted Array / Linked List:</strong> Insert করা <code>O(1)</code> হলেও, প্রতিবার Highest Priority বের করতে পুরো লিস্ট স্ক্যান করতে হয় → <strong><code>O(n)</code></strong>! (১০ লক্ষ আইটেমে অত্যন্ত ধীর!)</li>
+          <li><strong>Sorted Array / Sorted Linked List:</strong> Highest Priority বের করা <code>O(1)</code> হলেও, নতুন আইটেম সঠিক জায়গায় Insert করতে <strong><code>O(n)</code></strong> সময় লাগে!</li>
+        </ul>
+      </li>
+      <li><strong>২. Binary Heap কেন সেরা?</strong>
+        <ul>
+          <li><strong>সুষম (Balanced) পারফরম্যান্স:</strong> Insert = <strong><code>O(log n)</code></strong>, Extract-Max/Min = <strong><code>O(log n)</code></strong>, এবং Peek (সর্বোচ্চ প্রায়োরিটি দেখা) = <strong><code>O(1)</code></strong>! কোনো অপারেশনেই <code>O(n)</code> ধীরগতি নেই!</li>
+          <li><strong>মেমোরি ও Cache-Friendly:</strong> Complete Binary Tree হওয়ায় এটি সরাসরি সাধারণ Array-তে বসে (পয়েন্টার মেমোরি নষ্ট হয় না, Linked List বা Balanced BST-এর চেয়ে বাস্তবে অনেক দ্রুত!)।</li>
+          <li><strong>বাস্তব ব্যবহার:</strong> OS Priority CPU Scheduling, Dijkstra's Shortest Path, Prim's MST, Huffman Coding!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Priority Queue বাস্তবায়নের সেরা ডেটা স্ট্রাকচার = <strong>Binary Heap</strong>! ② <code>n</code>টি আইটেম দিয়ে Heap তৈরি (Build-Heap) = <strong><code>O(n)</code></strong>! ③ <strong>Fibonacci Heap</strong>-এ Insert ও Decrease-Key হয় <strong>Amortized <code>O(1)</code></strong> (যদিও বাস্তবে বড় কনস্ট্যান্ট ফ্যাক্টরের জন্য Binary Heap বেশি ব্যবহৃত হয়!)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Complexity Comparison for Implementing a Priority Queue</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Data Structure</th><th>Insert (Enqueue)</th><th>Extract Max/Min</th><th>Peek Max/Min</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Unsorted Array / Linked List</strong></td><td><code>O(1)</code></td><td><strong><code>O(n)</code></strong></td><td><code>O(n)</code></td><td>Too slow for frequent extractions.</td></tr>
+          <tr><td><strong>Sorted Array / Linked List</strong></td><td><strong><code>O(n)</code></strong></td><td><code>O(1)</code></td><td><code>O(1)</code></td><td>Too slow for frequent insertions.</td></tr>
+          <tr><td><strong>Stack</strong></td><td><code>O(1)</code></td><td><strong><code>O(n)</code></strong></td><td><code>O(n)</code></td><td>Strictly LIFO — unsuitable for priorities.</td></tr>
+          <tr><td><strong>Binary Heap (Preferred ★)</strong></td><td><strong><code>O(log n)</code></strong></td><td><strong><code>O(log n)</code></strong></td><td><strong><code>O(1)</code></strong></td><td><strong>Optimal balanced trade-off + array cache locality!</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Why Binary Heap Wins:</strong> It eliminates the <code>O(n)</code> bottleneck on both insertion and extraction, gives instant <code>O(1)</code> top-priority lookup, supports <code>O(n)</code> batch construction (Floyd's algorithm), and stores nodes in a compact contiguous array with zero pointer overhead—making it standard in Java's <code>PriorityQueue</code>, C++'s <code>std::priority_queue</code>, OS schedulers, and Dijkstra's algorithm.</p>
+  </div>
+</article>
+
+<!-- ===== Q16.1-4 ===== -->
+<article class="qa" id="qb16-1-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>If a complete binary heap is stored in a 1-indexed array, state the formulas for the Parent, Left Child, and Right Child indices of node <code>i</code> (plus 0-indexed variant).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১-ইনডেক্স অ্যারেতে রুট বসে <strong><code>i = 1</code></strong>-এ! তার বাম সন্তান <strong>দ্বিগুণ (<code>2i = 2</code>)</strong>, ডান সন্তান <strong>দ্বিগুণ + ১ (<code>2i + 1 = 3</code>)</strong>, আর যেকোনো সন্তানের বাবা হলো <strong>অর্ধেক (<code>⌊i / 2⌋</code>)</strong>! ১ সেকেন্ডে মুখস্থ!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>1-Indexed: Parent = ⌊i/2⌋ · Left = 2i · Right = 2i + 1</code> | <code>0-Indexed: Parent = ⌊(i-1)/2⌋ · Left = 2i + 1 · Right = 2i + 2</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">1-Indexed: Parent = floor(i / 2)</span>
+      <span class="kw">Left Child = 2i</span>
+      <span class="kw">Right Child = 2i + 1</span>
+      <span class="kw">0-Indexed Variant (2i+1, 2i+2)</span>
+      <span class="kw">Leaves Start at floor(n/2) + 1</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ১-ইনডেক্স ও ০-ইনডেক্স সূত্র + উদাহরণ + MCQ)</span>
+    <p>Binary Heap একটি Complete Binary Tree বলে কোনো Left/Right পয়েন্টার ছাড়াই শুধু গণিত দিয়ে অ্যারের ইনডেক্স থেকেই বাবা ও সন্তান পাওয়া যায়:</p>
+    <ol class="steps">
+      <li><strong>১. 1-Indexed Array (<code>A[1..n]</code> — রুট = <code>A[1]</code>):</strong>
+        <ul>
+          <li><strong>Parent of <code>i</code>:</strong> <strong><code>⌊i / 2⌋</code></strong> (শুধু <code>i &gt; 1</code>-এর জন্য)</li>
+          <li><strong>Left Child of <code>i</code>:</strong> <strong><code>2i</code></strong> (যদি <code>2i ≤ n</code> হয়)</li>
+          <li><strong>Right Child of <code>i</code>:</strong> <strong><code>2i + 1</code></strong> (যদি <code>2i + 1 ≤ n</code> হয়)</li>
+          <li><em>উদাহরণ:</em> <code>i = 3</code> হলে → Parent = <code>⌊3/2⌋ = 1</code>, Left Child = <code>2×3 = 6</code>, Right Child = <code>2×3+1 = 7</code>!</li>
+        </ul>
+      </li>
+      <li><strong>২. 0-Indexed Array (<code>A[0..n−1]</code> — C/C++/Java/Python কোডে যা ব্যবহৃত হয়):</strong>
+        <ul>
+          <li><strong>Parent:</strong> <code>⌊(i − 1) / 2⌋</code> &nbsp;|&nbsp; <strong>Left Child:</strong> <code>2i + 1</code> &nbsp;|&nbsp; <strong>Right Child:</strong> <code>2i + 2</code>।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① 1-indexed Heap-এ শেষ Non-Leaf (Internal) নোডের ইনডেক্স কত? → <strong><code>⌊n / 2⌋</code></strong>! ② আর সব <strong>Leaf (পাতা)</strong> নোড থাকে ইনডেক্স <strong><code>⌊n / 2⌋ + 1</code> থেকে <code>n</code></strong> পর্যন্ত (অর্থাৎ মোট <code>⌈n / 2⌉</code>টি পাতা)! ③ তাই <strong>Min-Heap-এ সর্বোচ্চ (Maximum)</strong> এলিমেন্টটি সবসময়ই এই Leaf অংশের (শেষ অর্ধেকের) মধ্যে কোথাও লুকিয়ে থাকে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Heap Array Index Formulas (1-Indexed vs. 0-Indexed)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Relationship of Node <code>i</code></th><th>1-Indexed Array (<code>A[1..n]</code>)</th><th>0-Indexed Array (<code>A[0..n−1]</code>)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Root Index</strong></td><td><code>1</code></td><td><code>0</code></td></tr>
+          <tr><td><strong>Parent(<code>i</code>)</strong></td><td><strong><code>⌊i / 2⌋</code></strong> (for <code>i &gt; 1</code>)</td><td><code>⌊(i − 1) / 2⌋</code> (for <code>i &gt; 0</code>)</td></tr>
+          <tr><td><strong>LeftChild(<code>i</code>)</strong></td><td><strong><code>2i</code></strong> (exists if <code>≤ n</code>)</td><td><code>2i + 1</code> (exists if <code>&lt; n</code>)</td></tr>
+          <tr><td><strong>RightChild(<code>i</code>)</strong></td><td><strong><code>2i + 1</code></strong> (exists if <code>≤ n</code>)</td><td><code>2i + 2</code> (exists if <code>&lt; n</code>)</td></tr>
+          <tr><td><strong>Leaf Nodes Range</strong></td><td><code>⌊n / 2⌋ + 1</code> to <code>n</code></td><td><code>⌊n / 2⌋</code> to <code>n − 1</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
 
         <h4 class="sub" id="qb16-2">১৬.২ Tree Math ও Graph Representations</h4>
-        <div class="q"><b>1.</b> In a complete k-ary tree, every internal node has exactly k children. Show that the number of leaves in such a tree with n internal nodes is n(k − 1) + 1. Calculate the number of leaves when k = 3 and n = 10.</div>
-        <div class="q"><b>2.</b> Given an adjacency list representation for a complete binary tree on 7 vertices (numbered 1 to 7 as in a binary heap), give an equivalent 7×7 adjacency matrix representation.</div>
-        <div class="q"><b>3.</b> Compare Adjacency Matrix and Adjacency List representations of a graph in terms of memory space and edge-lookup complexity.</div>
-        <div class="q"><b>4.</b> Trace Prim’s and Kruskal’s algorithms on a weighted graph to find the Minimum Spanning Tree (MST).</div>
-        <div class="q"><b>5.</b> Find the sequence of popped data after the stack operations: <code>push(1), push(2), pop, push(1), push(2), pop, pop, pop, push(2), pop</code>.</div>
-        <div class="q"><b>6.</b> Which data structure allows insertion and deletion of elements from both ends (Deque)? State three real applications of the Stack data structure (managing function calls, stock span problem, arithmetic expression evaluation).</div>
+
+<!-- ===== Q16.2-1 ===== -->
+<article class="qa" id="qb16-2-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>In a complete (full) <code>k</code>-ary tree, every internal node has exactly <code>k</code> children. Prove that the number of leaves <code>L</code> with <code>n</code> internal nodes is <code>L = n(k − 1) + 1</code>. Calculate <code>L</code> when <code>k = 3</code> and <code>n = 10</code>. <em>[2023 BB AP (BIBM)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> মাত্র ২ লাইনের জাদু প্রমাণ! ① মোট নোড <code>N = n + L</code> (ভেতরের নোড + পাতা)। ② প্রতিটি ভেতরের নোডের ঠিক <code>k</code>টি সন্তান আছে, আর রুট ছাড়া বাকি সবাই কারো না কারো সন্তান → তাই <strong><code>N = k·n + 1</code></strong>! দুটোকে সমান বসালেই: <code>n + L = kn + 1 ⇒ <strong>L = n(k − 1) + 1</strong></code>! (আর <code>k=3, n=10</code> ⇒ <code>10(2) + 1 = <strong>21</strong></code>!)</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Two Ways to Count Nodes: n + L = kn + 1  ⇒  L = n(k − 1) + 1!</code> (Binary Tree <code>k=2</code> ⇒ <code>L = n + 1</code>!)</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Total Nodes N = n + L</span>
+      <span class="kw">Edge/Child Count N = k·n + 1</span>
+      <span class="kw">L = n(k − 1) + 1</span>
+      <span class="kw">Special Case Binary Tree (k=2 → L = n + 1)</span>
+      <span class="kw">For k=3, n=10 → L = 21 Leaves</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ২ লাইনের প্রমাণ + অঙ্ক + MCQ ট্র্যাপ)</span>
+    <p>২০২৩ BB AP MCQ-তে এটি সরাসরি এসেছিল! পুরো প্রমাণটা মাত্র ৩টি সহজ সমীকরণ:</p>
+    <ol class="steps">
+      <li><strong>১. প্রমাণ:</strong> ধরি গাছটিতে Internal Node = <code>n</code>টি, Leaf Node (পাতা) = <code>L</code>টি, এবং মোট নোড = <code>N</code>টি।
+        <ul>
+          <li><strong>উপায় ১ (ধরন যোগ করে):</strong> প্রতিটি নোড হয় Internal নয়তো Leaf → <code>N = n + L</code> ... (সমীকরণ ১)</li>
+          <li><strong>উপায় ২ (সন্তান গুনে):</strong> প্রতিটি Internal নোডের ঠিক <code>k</code>টি করে সন্তান আছে → মোট সন্তান সংখ্যা = <code>k × n</code>। শুধু Root-ই কারো সন্তান নয়! তাই <code>N = (মোট সন্তান) + Root = k·n + 1</code> ... (সমীকরণ ২)</li>
+          <li><strong>সমীকরণ ১ ও ২ সমান করে পাই:</strong>
+            <br><code>n + L = k·n + 1</code>
+            <br><code>⇒ L = k·n − n + 1</code>
+            <br><strong><code>⇒ L = n(k − 1) + 1</code> (প্রমাণিত!)</strong></li>
+        </ul>
+      </li>
+      <li><strong>২. মান নির্ণয় (<code>k = 3, n = 10</code>):</strong>
+        <br><code>L = 10 × (3 − 1) + 1 = 10 × 2 + 1 = <strong>21টি Leaf Node</strong></code>! (এবং মোট নোড = <code>10 + 21 = 31</code>টি।)</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Full Binary Tree (<code>k = 2</code>)</strong> হলে সূত্রটি কী হয়? → <strong><code>L = n + 1</code></strong> (অর্থাৎ পাতার সংখ্যা সবসময় Internal নোডের চেয়ে ১ বেশি!)। ② যেকোনো <code>N</code> নোডের Tree-তে মোট Edge (ডাল) সংখ্যা সবসময় = <strong><code>N − 1</code></strong>! ③ উল্টো প্রশ্ন: যদি <code>L</code>টি পাতা দেওয়া থাকে, তবে Internal নোড <code>n = (L − 1) / (k − 1)</code>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Proof of <code>L = n(k − 1) + 1</code></h6>
+    <pre class="diagram">  Let:  n = number of internal nodes,  L = number of leaf nodes,  N = total nodes.
+
+  (1) Partitioning all nodes into internal and leaf nodes:
+        N = n + L
+
+  (2) Counting nodes via incoming edges (every internal node has exactly k children;
+      every node except the single root is a child of exactly one internal node):
+        N = k·n + 1
+
+  Equating (1) and (2):
+        n + L = k·n + 1
+            L = k·n − n + 1
+            L = n(k − 1) + 1    [Q.E.D.]</pre>
+    <h6>2. Numerical Calculation (<code>k = 3, n = 10</code>)</h6>
+    <p><code>L = 10 × (3 − 1) + 1 = 10 × 2 + 1 = <strong>21 leaves</strong></code> (Total nodes <code>N = 10 + 21 = 31</code>; Total edges <code>E = 30</code>).</p>
+  </div>
+</article>
+
+<!-- ===== Q16.2-2 ===== -->
+<article class="qa" id="qb16-2-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Given an adjacency list representation for a complete binary tree on 7 vertices (numbered <code>1</code> to <code>7</code> as in a binary heap), construct the equivalent <code>7×7</code> Adjacency Matrix representation. <em>[2023 BB AP (BIBM)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ৭ নোডের হিপ গাছ আঁকো: <code>1</code>-এর সন্তান <code>2, 3</code>; <code>2</code>-এর সন্তান <code>4, 5</code>; <code>3</code>-এর সন্তান <code>6, 7</code>! মোট ৬টি এজ (<code>(1,2),(1,3),(2,4),(2,5),(3,6),(3,7)</code>)। এবার ৭×৭ টেবিলে যে দুটো নোডের মাঝে এজ আছে শুধু সেখানে <strong><code>1</code></strong> বসাও, বাকি সব <strong><code>0</code></strong>! (Undirected গাছ হলে ম্যাট্রিক্স হবে <strong>Symmetric</strong>: মোট <code>2×6 = 12</code>টি `1`!)</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>7-Node Complete Binary Tree = 6 Edges → Undirected Matrix = Symmetric (12 ones, 37 zeros) | Directed (Parent→Child) = 6 ones!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Binary Heap Numbering (1..7)</span>
+      <span class="kw">6 Tree Edges (V − 1 = 6)</span>
+      <span class="kw">Symmetric 7×7 Adjacency Matrix</span>
+      <span class="kw">Zero Main Diagonal (No Self-Loops)</span>
+      <span class="kw">Undirected vs Directed Tree Note</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় গাছ → Adjacency List → ৭×৭ ম্যাট্রিক্স + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. ৭টি ভার্টেক্সের Binary Heap গাছ ও তার Adjacency List:</strong>
+        <ul>
+          <li><code>1</code> ↔ <code>{2, 3}</code> &nbsp;|&nbsp; <code>2</code> ↔ <code>{1, 4, 5}</code> &nbsp;|&nbsp; <code>3</code> ↔ <code>{1, 6, 7}</code></li>
+          <li><code>4</code> ↔ <code>{2}</code> &nbsp;|&nbsp; <code>5</code> ↔ <code>{2}</code> &nbsp;|&nbsp; <code>6</code> ↔ <code>{3}</code> &nbsp;|&nbsp; <code>7</code> ↔ <code>{3}</code></li>
+        </ul>
+      </li>
+      <li><strong>২. ৭×৭ Adjacency Matrix বানানোর সহজ নিয়ম:</strong>
+        <ul>
+          <li>যদি ভার্টেক্স <code>u</code> এবং <code>v</code>-এর মধ্যে সরাসরি এজ (Edge) থাকে, তবে <code>M[u][v] = 1</code> এবং <code>M[v][u] = 1</code> বসান; নইলে <code>0</code>!</li>
+          <li><strong>নিখুঁত চেক করার ট্রিক:</strong> ① কর্ণ (Diagonal <code>M[i][i]</code>) সবসময় <strong><code>0</code></strong> (কোনো Self-loop নেই)। ② যেহেতু Undirected Tree-তে ৬টি এজ আছে, তাই পুরো ম্যাট্রিক্সে ঠিক <strong><code>6 × 2 = 12</code>টি <code>1</code></strong> থাকবে এবং ম্যাট্রিক্সটি হবে হুবহু <strong>Symmetric (<code>M = M<sup>T</sup></code>)</strong>!</li>
+          <li><em>(নোট: পরীক্ষায় যদি প্রশ্নে Directed Tree [শুধু Parent → Child] বোঝায়, তবে নিচের ত্রিভুজের ৬টি <code>1</code> মুছে শুধু উপরের ত্রিভুজের ৬টি <code>1</code> রাখবেন: <code>M[1][2]=M[1][3]=M[2][4]=M[2][5]=M[3][6]=M[3][7]=1</code>!)</em></li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Undirected গ্রাফের Adjacency Matrix সবসময় <strong>Symmetric</strong> (<code>A[i][j] == A[j][i]</code>)! ② Undirected গ্রাফে একটি Row-এর সব <code>1</code>-এর যোগফল = ওই ভার্টেক্সের <strong>Degree</strong>! ③ Directed গ্রাফে: <strong>Row-এর যোগফল = Out-degree</strong> এবং <strong>Column-এর যোগফল = In-degree</strong> (2022 ANA JBL!)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Tree Structure &amp; Adjacency List (Vertices 1 to 7)</h6>
+    <pre class="diagram">          (1)           Undirected Adjacency List:
+         /   \          1: [2, 3]       4: [2]
+       (2)   (3)        2: [1, 4, 5]    5: [2]
+       / \   / \        3: [1, 6, 7]    6: [3]
+     (4)(5) (6)(7)                      7: [3]</pre>
+    <h6>2. Equivalent <code>7×7</code> Adjacency Matrix (Undirected Tree)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>V</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td>0</td><td><strong>1</strong></td><td><strong>1</strong></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td><strong>2</strong></td><td><strong>1</strong></td><td>0</td><td>0</td><td><strong>1</strong></td><td><strong>1</strong></td><td>0</td><td>0</td></tr>
+          <tr><td><strong>3</strong></td><td><strong>1</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>1</strong></td><td><strong>1</strong></td></tr>
+          <tr><td><strong>4</strong></td><td>0</td><td><strong>1</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td><strong>5</strong></td><td>0</td><td><strong>1</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td><strong>6</strong></td><td>0</td><td>0</td><td><strong>1</strong></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td><strong>7</strong></td><td>0</td><td>0</td><td><strong>1</strong></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>(Note: For a directed rooted tree [parent → child only], retain only the 6 upper-triangular <code>1</code>s: <code>(1,2), (1,3), (2,4), (2,5), (3,6), (3,7)</code> and set the lower-triangular entries to <code>0</code>.)</em></p>
+  </div>
+</article>
+
+<!-- ===== Q16.2-3 ===== -->
+<article class="qa" id="qb16-2-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Compare Adjacency Matrix and Adjacency List representations of a graph in terms of memory space, edge-lookup, and neighbor iteration (and when each is preferred). <em>[2023 Officer IT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Adjacency Matrix</strong> = বিশাল <code>V×V</code> এক্সেল শিট—যেকোনো দুজনের মাঝে রাস্তা আছে কি না তা <strong>১ সেকেন্ডে (<code>O(1)</code>)</strong> দেখা যায়, কিন্তু <code>V = 100,000</code> হলে ১০ বিলিয়ন খালি `0` ঘর রাখতে গিয়ে RAM ফেটে যাবে (<code>O(V²)</code>)! আর <strong>Adjacency List</strong> = শুধু আসল বন্ধুদের লিস্ট—মেমোরি সুপার কম (<strong><code>O(V + E)</code></strong>), Sparse গ্রাফে (Facebook/Road Map) ১০০% সেরা!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Matrix = O(V²) Space · O(1) Edge Check (Dense Graph!)</code> vs <code>List = O(V+E) Space · O(deg(u)) Neighbors (Sparse Graph!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Space: O(V²) vs O(V + E)</span>
+      <span class="kw">Edge Lookup: O(1) vs O(deg(u))</span>
+      <span class="kw">BFS/DFS: O(V²) vs O(V + E)</span>
+      <span class="kw">Dense Graph vs Sparse Graph</span>
+      <span class="kw">Adding/Removing Vertex Cost</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় তুলনা + কখন কোনটা সেরা + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. কখন Adjacency Matrix (<code>V×V</code> 2D অ্যারে) বেশি দক্ষ?</strong>
+        <ul>
+          <li>যখন বারবার জানতে হয় <em>"u থেকে v-এ সরাসরি কোনো এজ আছে কি না?"</em> → সরাসরি <code>M[u][v]</code> চেক করতে সময় লাগে মাত্র <strong><code>O(1)</code></strong>!</li>
+          <li>এজ Add বা Remove করতেও লাগে <strong><code>O(1)</code></strong>!</li>
+          <li><strong>Dense Graph</strong> (যেখানে প্রায় সব নোডের সাথেই সব নোডের এজ আছে, <code>E ≈ V²</code>) এবং Floyd-Warshall-এর জন্য সেরা।</li>
+        </ul>
+      </li>
+      <li><strong>২. কখন Adjacency List (প্রতি নোডের Linked List/Vector) বেশি দক্ষ?</strong>
+        <ul>
+          <li><strong>Sparse Graph</strong> (বাস্তব জগতের ৯৫% গ্রাফ—রাস্তার ম্যাপ, সোশ্যাল নেটওয়ার্ক, ইন্টারনেট রাউটার, যেখানে <code>E ≪ V²</code>): মেমোরি লাগে মাত্র <strong><code>O(V + E)</code></strong>!</li>
+          <li>একটি নোডের সব প্রতিবেশী (Neighbors) ঘুরতে লাগে মাত্র <strong><code>O(deg(u))</code></strong> (Matrix-এ পুরো <code>V</code>টি কলাম ঘুরতে <code>O(V)</code> লাগে!)। তাই <strong>BFS, DFS ও Dijkstra</strong> Adjacency List-এ চলে <code>O(V + E)</code> সময়ে (Matrix-এ স্লো হয়ে <code>O(V²)</code> হয়ে যায়!)।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>Check if edge (u,v) exists</code> → Matrix = <strong><code>O(1)</code></strong>, List = <code>O(deg(u))</code> (worst <code>O(V)</code>)। ② <code>Space Complexity</code> → Matrix = <strong><code>O(V²)</code></strong>, List = <strong><code>O(V + E)</code></strong> (Directed-এ <code>|V| + |E|</code>, Undirected-এ <code>|V| + 2|E|</code>)। ③ <code>Iterate all neighbors / Run BFS &amp; DFS</code> → List = <strong><code>O(V + E)</code></strong> (জয়ী!), Matrix = <code>O(V²)</code>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Comparison: Adjacency Matrix vs. Adjacency List</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Operation / Metric</th><th>Adjacency Matrix</th><th>Adjacency List</th><th>Winner</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Memory Space</strong></td><td><code>O(V²)</code></td><td><strong><code>O(V + E)</code></strong></td><td>List (Sparse graphs)</td></tr>
+          <tr><td><strong>Check if Edge <code>(u, v)</code> Exists</strong></td><td><strong><code>O(1)</code></strong></td><td><code>O(deg(u))</code></td><td><strong>Matrix</strong></td></tr>
+          <tr><td><strong>Insert Edge <code>(u, v)</code></strong></td><td><code>O(1)</code></td><td><code>O(1)</code> (prepend)</td><td>Tie</td></tr>
+          <tr><td><strong>Delete Edge <code>(u, v)</code></strong></td><td><strong><code>O(1)</code></strong></td><td><code>O(deg(u))</code></td><td><strong>Matrix</strong></td></tr>
+          <tr><td><strong>Find All Neighbors of <code>u</code></strong></td><td><code>O(V)</code></td><td><strong><code>O(deg(u))</code></strong></td><td><strong>List</strong></td></tr>
+          <tr><td><strong>BFS / DFS Traversal</strong></td><td><code>O(V²)</code></td><td><strong><code>O(V + E)</code></strong></td><td><strong>List</strong></td></tr>
+          <tr><td><strong>Add a New Vertex</strong></td><td><code>O(V²)</code> (resize matrix)</td><td><strong><code>O(1)</code></strong></td><td><strong>List</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q16.2-4 ===== -->
+<article class="qa" id="qb16-2-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>Trace Prim’s and Kruskal’s algorithms on a weighted undirected graph to find the Minimum Spanning Tree (MST), and compare both algorithms. <em>[2021 Officer IT, 2022 ANE]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ৫টি ব্যাংকের শাখায় সবচেয়ে কম খরচে ফাইবার অপটিক ক্যাবল বসানো (MST = <code>V−1 = 4</code>টি ক্যাবল, কোনো লুপ/সাইকেল নেই!)। <strong>Prim (Vertex-Grower)</strong> = শাখা <code>A</code> থেকে শুরু করে প্রতিবার সংযুক্ত গ্রুপ থেকে <strong>সবচেয়ে সস্তা নতুন শাখা</strong> জোড়া দাও! <strong>Kruskal (Edge-Picker)</strong> = সব ক্যাবল খরচ অনুযায়ী <strong>ছোট→বড় সাজিয়ে</strong> সাইকেল না হলে একে একে নিয়ে নাও!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Both = Greedy · V−1 Edges</code> | <code>Prim = Grow 1 Tree (Min-Heap, Dense Best)</code> | <code>Kruskal = Sort Edges + Union-Find (Sparse Best)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Spanning Tree (V Vertices, V − 1 Edges, Acyclic)</span>
+      <span class="kw">Greedy Choice &amp; Cut Property</span>
+      <span class="kw">Prim’s Min-Heap O(E log V)</span>
+      <span class="kw">Kruskal’s Sort + Disjoint Set O(E log E)</span>
+      <span class="kw">Total MST Weight = 16</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Prim ও Kruskal দুটোরই ধাপে ধাপে ট্রেস + MCQ ফ্যাক্টস)</span>
+    <p><strong>উদাহরণ গ্রাফ (৫টি ভার্টেক্স <code>A, B, C, D, E</code>, ৭টি এজ):</strong> <code>A–B(2)</code>, <code>B–C(3)</code>, <code>B–E(5)</code>, <code>A–D(6)</code>, <code>C–E(7)</code>, <code>B–D(8)</code>, <code>D–E(9)</code>। যেহেতু <code>V = 5</code>, তাই MST-তে ঠিক <strong><code>5 − 1 = 4</code>টি এজ</strong> থাকবে!</p>
+    <ol class="steps">
+      <li><strong>১. Prim's Algorithm ট্রেস (শুরু ভার্টেক্স <code>A</code> থেকে):</strong>
+        <ul>
+          <li>শুরুতে <code>Visited = {A}</code>। <code>A</code> থেকে বের হওয়া এজ: <code>A–B(2)</code>, <code>A–D(6)</code> → সবচেয়ে সস্তা <strong><code>A–B (2)</code></strong> নাও! → <code>Visited = {A, B}</code>।</li>
+          <li><code>{A, B}</code> থেকে বাইরের এজ: <code>B–C(3)</code>, <code>B–E(5)</code>, <code>A–D(6)</code>, <code>B–D(8)</code> → সবচেয়ে সস্তা <strong><code>B–C (3)</code></strong> নাও! → <code>Visited = {A, B, C}</code>।</li>
+          <li><code>{A, B, C}</code> থেকে বাইরের এজ: <code>B–E(5)</code>, <code>A–D(6)</code>, <code>C–E(7)</code>, <code>B–D(8)</code> → সবচেয়ে সস্তা <strong><code>B–E (5)</code></strong> নাও! → <code>Visited = {A, B, C, E}</code>।</li>
+          <li><code>{A, B, C, E}</code> থেকে বাকি <code>D</code>-তে যাওয়ার এজ: <code>A–D(6)</code>, <code>B–D(8)</code>, <code>D–E(9)</code> → সবচেয়ে সস্তা <strong><code>A–D (6)</code></strong> নাও! → সব ৫ নোড কভার্ড!</li>
+          <li><strong>মোট MST ওজন = <code>2 + 3 + 5 + 6 = 16</code>!</strong></li>
+        </ul>
+      </li>
+      <li><strong>২. Kruskal's Algorithm ট্রেস (সব এজ ছোট→বড় সাজিয়ে সাইকেল চেক):</strong>
+        <ul>
+          <li>সাজানো এজ: <code>A–B(2), B–C(3), B–E(5), A–D(6), C–E(7), B–D(8), D–E(9)</code>।</li>
+          <li>① <code>A–B(2)</code> → সাইকেল হয় না → <strong>নাও!</strong> (১/৪)</li>
+          <li>② <code>B–C(3)</code> → সাইকেল হয় না → <strong>নাও!</strong> (২/৪)</li>
+          <li>③ <code>B–E(5)</code> → সাইকেল হয় না → <strong>নাও!</strong> (৩/৪)</li>
+          <li>④ <code>A–D(6)</code> → সাইকেল হয় না → <strong>নাও!</strong> (৪/৪ — <code>V−1</code>টি এজ পূর্ণ, থামো!)</li>
+          <li><em>(যদি <code>C–E(7)</code> চেক করতাম: <code>B–C–E–B</code> সাইকেল বানায় → বাদ!)</em></li>
+          <li><strong>মোট MST ওজন = <code>2 + 3 + 5 + 6 = 16</code>!</strong> (একই ইউনিক MST!)</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Prim ও Kruskal দুটোই কোন প্যারাডাইমের অ্যালগরিদম? → <strong>Greedy Algorithm!</strong> ② <strong>Kruskal</strong> সাইকেল ধরতে কোন ডেটা স্ট্রাকচার ব্যবহার করে? → <strong>Disjoint Set Union (DSU / Union-Find with Path Compression)</strong>! ③ Prim ও Kruskal কি <strong>Negative Edge Weight</strong> থাকলে কাজ করে? → <strong>হ্যাঁ!</strong> (Dijkstra করে না, কিন্তু MST-তে নেগেটিভ ওজন থাকলেও Prim/Kruskal একদম ঠিক কাজ করে!) ④ <strong>Sparse Graph</strong>-এ <strong>Kruskal</strong> (<code>O(E log E)</code>) ভালো; <strong>Dense Graph</strong>-এ <strong>Prim</strong> (<code>O(V²)</code> বা <code>O(E log V)</code>) ভালো!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Sample Weighted Graph &amp; Resulting MST (Total Weight = 16)</h6>
+    <pre class="diagram">      Input Graph (V=5, E=7):               Resulting Unique MST (4 Edges, Weight = 16):
+          2       3                             2       3
+      (A)---(B)---(C)                       (A)---(B)---(C)
+       |    / \    |                         |      \
+      6|  8/  5\  7|                        6|      5\
+       |  /     \  |                         |        \
+      (D)-------(E)                         (D)       (E)
+            9</pre>
+    <h6>2. Side-by-Side Execution Trace &amp; Comparison</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Step</th><th>Prim’s Algorithm (Start at <code>A</code>)</th><th>Kruskal’s Algorithm (Sorted Edges)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Pick min cut edge from <code>{A}</code> → <strong><code>A–B (2)</code></strong></td><td>Pick <strong><code>A–B (2)</code></strong> — No cycle → Accept</td></tr>
+          <tr><td>2</td><td>Pick min cut edge from <code>{A,B}</code> → <strong><code>B–C (3)</code></strong></td><td>Pick <strong><code>B–C (3)</code></strong> — No cycle → Accept</td></tr>
+          <tr><td>3</td><td>Pick min cut edge from <code>{A,B,C}</code> → <strong><code>B–E (5)</code></strong></td><td>Pick <strong><code>B–E (5)</code></strong> — No cycle → Accept</td></tr>
+          <tr><td>4</td><td>Pick min cut edge from <code>{A,B,C,E}</code> → <strong><code>A–D (6)</code></strong></td><td>Pick <strong><code>A–D (6)</code></strong> — No cycle → Accept (Done: <code>V−1=4</code> edges!)</td></tr>
+          <tr><td><strong>Summary</strong></td><td><strong>Time:</strong> <code>O(E log V)</code> (Min-Heap) / <code>O(V²)</code> (Dense)<br><strong>Grows:</strong> Always one connected tree.</td><td><strong>Time:</strong> <code>O(E log E)</code> (Sort + Union-Find)<br><strong>Grows:</strong> Forest of components merged together.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q16.2-5 ===== -->
+<article class="qa" id="qb16-2-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>Find the sequence of popped data after the stack operations: <code>push(1), push(2), pop, push(1), push(2), pop, pop, pop, push(2), pop</code>. <em>[2016 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> স্ট্যাক = <strong>LIFO (যে শেষে ঢুকবে, সে আগে বের হবে!)</strong>। কাগজে ১ লাইনে বাম→ডানে বক্স আঁকো আর শেষ সংখ্যাটা কাটতে থাকো: <code>[1,2]→pop(<strong>2</strong>)</code> → <code>[1,1,2]→pop(<strong>2</strong>)→pop(<strong>1</strong>)→pop(<strong>1</strong>)</code> → <code>[2]→pop(<strong>2</strong>)</code> ⇒ ফাইনাল সিকোয়েন্স: <strong><code>2 2 1 1 2</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>10 Ops = 5 Pushes + 5 Pops → Popped Output: 2 2 1 1 2 (Stack Ends Empty!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">LIFO (Last-In, First-Out)</span>
+      <span class="kw">Push Inserts at Top</span>
+      <span class="kw">Pop Removes from Top</span>
+      <span class="kw">Popped Sequence: 2 2 1 1 2</span>
+      <span class="kw">O(1) Per Stack Operation</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ১০ ধাপের টেবিল ট্রেস + MCQ)</span>
+    <p><strong>সঠিক আউটপুট সিকোয়েন্স:</strong> <strong><code>2 2 1 1 2</code></strong> (২০১৬ BB AP MCQ অপশন (a)!)</p>
+    <ol class="steps">
+      <li><code>push(1)</code> → Stack: <code>[1]</code></li>
+      <li><code>push(2)</code> → Stack: <code>[1, 2]</code></li>
+      <li><code>pop</code> → টপ থেকে বের হলো <strong><code>2</code></strong> → Stack: <code>[1]</code></li>
+      <li><code>push(1)</code> → Stack: <code>[1, 1]</code></li>
+      <li><code>push(2)</code> → Stack: <code>[1, 1, 2]</code></li>
+      <li><code>pop</code> → টপ থেকে বের হলো <strong><code>2</code></strong> → Stack: <code>[1, 1]</code></li>
+      <li><code>pop</code> → টপ থেকে বের হলো <strong><code>1</code></strong> → Stack: <code>[1]</code></li>
+      <li><code>pop</code> → টপ থেকে বের হলো <strong><code>1</code></strong> → Stack: <code>[]</code> (খালি!)</li>
+      <li><code>push(2)</code> → Stack: <code>[2]</code></li>
+      <li><code>pop</code> → টপ থেকে বের হলো <strong><code>2</code></strong> → Stack: <code>[]</code> (খালি!)</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① খালি স্ট্যাকে <code>pop()</code> করলে হয় <strong>Stack Underflow</strong>; ভর্তি স্ট্যাকে <code>push()</code> করলে হয় <strong>Stack Overflow</strong>। ② স্ট্যাকের ২টি মূল অপারেশনের নাম <strong><code>push</code> ও <code>pop</code></strong> (প্রতিটি <code>O(1)</code> সময় নেয়!)। ③ স্ট্যাক হলো <strong>Linear Data Structure</strong> (Graph/Tree হলো Non-Linear)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Step-by-Step Stack Trace (Top at Right)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Step</th><th>Operation</th><th>Stack State (Bottom → Top)</th><th>Popped Value</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>push(1)</code></td><td><code>[1]</code></td><td>—</td></tr>
+          <tr><td>2</td><td><code>push(2)</code></td><td><code>[1, 2]</code></td><td>—</td></tr>
+          <tr><td>3</td><td><code>pop</code></td><td><code>[1]</code></td><td><strong><code>2</code></strong></td></tr>
+          <tr><td>4</td><td><code>push(1)</code></td><td><code>[1, 1]</code></td><td>—</td></tr>
+          <tr><td>5</td><td><code>push(2)</code></td><td><code>[1, 1, 2]</code></td><td>—</td></tr>
+          <tr><td>6</td><td><code>pop</code></td><td><code>[1, 1]</code></td><td><strong><code>2</code></strong></td></tr>
+          <tr><td>7</td><td><code>pop</code></td><td><code>[1]</code></td><td><strong><code>1</code></strong></td></tr>
+          <tr><td>8</td><td><code>pop</code></td><td><code>[]</code></td><td><strong><code>1</code></strong></td></tr>
+          <tr><td>9</td><td><code>push(2)</code></td><td><code>[2]</code></td><td>—</td></tr>
+          <tr><td>10</td><td><code>pop</code></td><td><code>[]</code></td><td><strong><code>2</code></strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Final Popped Sequence:</strong> <strong><code>2 2 1 1 2</code></strong> (Final stack state: Empty).</p>
+  </div>
+</article>
+
+<!-- ===== Q16.2-6 ===== -->
+<article class="qa" id="qb16-2-q6">
+  <div class="qa-head">
+    <span class="qn-badge">৬</span>
+    <h5>Which data structure allows insertion and deletion from both ends (Deque)? State real-world applications of the Stack data structure. <em>[2023 BB AP, 2025 BB AD ICT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Deque (Double-Ended Queue)</strong> হলো দু'মুখ খোলা টানেল—সামনে (Front) এবং পেছনে (Rear) <strong>উভয় প্রান্ত থেকেই</strong> <code>O(1)</code> সময়ে ঢোকানো ও বের করা যায় (তাই একটা Deque দিয়েই Stack ও Queue দুটোই বানানো যায়!)। আর <strong>Stack</strong>-এর সুপারহিট কাজ: <strong>Function Call Stack, Undo/Redo, Browser Back, Expression Evaluation, Balanced Parentheses, Stock Span, DFS!</strong></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Deque = Double-Ended Queue (Both Ends O(1))</code> | <code>Stack Uses = Call Stack · Expression · Parentheses · Undo · Stock Span · DFS</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Deque (Double-Ended Queue)</span>
+      <span class="kw">Input-Restricted &amp; Output-Restricted Deque</span>
+      <span class="kw">Function Call Stack &amp; Recursion</span>
+      <span class="kw">Arithmetic Expression Evaluation (Postfix)</span>
+      <span class="kw">Stock Span &amp; Undo/Redo</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Deque ও Stack-এর ব্যবহার + MCQ ট্র্যাপ)</span>
+    <ol class="steps">
+      <li><strong>১. উভয় প্রান্ত থেকে Insertion ও Deletion কোন ডেটা স্ট্রাকচারে সম্ভব? (2023 BB AP MCQ!):</strong>
+        <ul>
+          <li>উত্তর: <strong>Deque (Double-Ended Queue — উচ্চারণ "ডেক")</strong>!</li>
+          <li>এতে ৪টি <code>O(1)</code> অপারেশন থাকে: <code>insertFront()</code>, <code>insertRear()</code>, <code>deleteFront()</code>, <code>deleteRear()</code> (বাস্তবায়ন করা হয় Circular Array বা Doubly Linked List দিয়ে)।</li>
+          <li><strong>২টি ধরন:</strong> <em>Input-Restricted Deque</em> (ইনসার্ট শুধু ১ প্রান্তে, ডিলিট ২ প্রান্তে) এবং <em>Output-Restricted Deque</em> (ডিলিট শুধু ১ প্রান্তে, ইনসার্ট ২ প্রান্তে)।</li>
+          <li><strong>ব্যবহার:</strong> Sliding Window Maximum (<code>O(n)</code>), Work-Stealing Thread Schedulers, Palindrome Checker!</li>
+        </ul>
+      </li>
+      <li><strong>২. Stack-এর বাস্তব ব্যবহার (2025 BB AD ICT MCQ — "All of the above"!):</strong>
+        <ul>
+          <li><strong>১. Managing Function Calls &amp; Recursion:</strong> প্রতিটি ফাংশন কলের Return Address ও Local Variables CPU-এর <strong>Call Stack</strong>-এ জমা থাকে।</li>
+          <li><strong>২. Arithmetic Expression Conversion &amp; Evaluation:</strong> Infix → Postfix/Prefix রূপান্তর ও Postfix হিসাব, এবং Balanced Parentheses (<code>{[()]}</code>) যাচাই!</li>
+          <li><strong>৩. Stock Span Problem &amp; Next Greater Element:</strong> শেয়ার বাজারে টানা কয়দিন দাম আজকের চেয়ে কম/সমান ছিল তা Monotonic Stack দিয়ে মাত্র <code>O(n)</code>-এ বের হয়!</li>
+          <li><strong>৪. Undo/Redo ও Browser History:</strong> MS Word/Photoshop-এ <code>Ctrl+Z</code>, ব্রাউজারের Back বাটন, এবং গ্রাফের <strong>DFS / Backtracking</strong>!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Deque</strong> (ডেটা স্ট্রাকচার: Double-Ended Queue) বনাম <strong>Dequeue</strong> (Queue থেকে আইটেম বের করার অপারেশন) — বানানের পার্থক্য খেয়াল রাখবেন! ② Deque দিয়ে কি Stack এবং Queue দুটোই বানানো যায়? → <strong>হ্যাঁ!</strong> ③ Java-তে <code>Stack</code> ক্লাসের চেয়ে আধুনিক ও দ্রুতগতির বিকল্প হলো <strong><code>ArrayDeque</code></strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Deque (Double-Ended Queue)</h6>
+    <p>A <strong>Deque (Double-Ended Queue)</strong> is a generalized linear data structure permitting <strong><code>O(1)</code> insertion and deletion at both the Front and Rear ends</strong> (typically implemented via a Circular Array or Doubly Linked List). Variants include <em>Input-Restricted Deque</em> and <em>Output-Restricted Deque</em>. Because it supports all ends, a Deque can seamlessly emulate both a Stack and a Queue, and is essential for Sliding Window algorithms and OS work-stealing schedulers.</p>
+    <h6>2. Major Real-World Applications of Stack (LIFO)</h6>
+    <ol class="steps">
+      <li><strong>Function Call Management &amp; Recursion:</strong> Stores activation records (return addresses, local variables, saved registers) on the runtime Call Stack.</li>
+      <li><strong>Arithmetic Expression Conversion &amp; Evaluation:</strong> Converts Infix to Postfix/Prefix, evaluates RPN expressions, and checks Balanced Parentheses in compilers.</li>
+      <li><strong>Stock Span &amp; Monotonic Stack Problems:</strong> Computes consecutive prior days with stock price <code>≤</code> today's price in optimal <code>O(n)</code> time.</li>
+      <li><strong>Undo/Redo, Browser History &amp; DFS:</strong> Powers editor undo stacks, web browser back-navigation, and Depth-First Search / Backtracking algorithms.</li>
+    </ol>
+  </div>
+</article>
+
 
         <h4 class="sub" id="qb16-3">১৬.৩ Algorithm Paradigms ও Complexity Tracing</h4>
-        <div class="q"><b>1.</b> Classify the following into Dynamic Programming, Greedy, Divide &amp; Conquer, or Backtracking: (a) 0/1 Knapsack problem, (b) All-pairs shortest path (Floyd–Warshall), (c) Merge sort, (d) Dijkstra’s shortest path, (e) N-Queens problem.</div>
-        <div class="q"><b>2.</b> Find the time and space complexity of the pseudo-code: <code>for(i=0; i&lt;n; i++) for(j=0; j&lt;n; j++) for(k=0; k&lt;n; k++) count++;</code> What changes if the innermost loop runs as <code>k = k * 2</code>?</div>
-        <div class="q"><b>3.</b> What is the worst-case time complexity of inserting n elements into an initially empty linked list, if the list must be maintained in sorted order at every insertion? Explain why it is Θ(n²).</div>
-        <div class="q"><b>4.</b> What are the required conditions for Binary Search, and what is the primary advantage of Linear Search over Binary Search?</div>
-        <div class="q"><b>5.</b> Why is the access time of a compiler Symbol Table logarithmic O(log n) when implemented by a Search Tree, and O(1) average when implemented by a Hash Table?</div>
-        <div class="q"><b>6.</b> Briefly explain P, NP, NP-Hard and NP-Complete complexity classes.</div>
-        <div class="q"><b>7.</b> Consider a hash table of size 13 with integer keys and hash function h(k) = k mod 13. Insert, in order, the keys 10, 3, 6, 16, 17, 19 using Linear Probing to resolve collisions — show all the work.</div>
+
+<!-- ===== Q16.3-1 ===== -->
+<article class="qa" id="qb16-3-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>Classify the following into Dynamic Programming, Greedy, Divide &amp; Conquer, or Backtracking: (a) 0/1 Knapsack, (b) All-Pairs Shortest Path (Floyd–Warshall), (c) Merge Sort, (d) Dijkstra’s Shortest Path, (e) N-Queens Problem. <em>[2023 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ৫টির ক্লাসিফিকেশন ১ পলকে: <strong>(a) 0/1 Knapsack = DP</strong> (কারণ জিনিস ভাঙা যায় না — Fractional হলে হতো Greedy!), <strong>(b) Floyd-Warshall = DP</strong> (`O(V³)`), <strong>(c) Merge Sort = Divide &amp; Conquer</strong>, <strong>(d) Dijkstra = Greedy</strong>, <strong>(e) N-Queens = Backtracking</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>DP = 0/1 Knapsack, Floyd-Warshall, LCS, Matrix Chain</code> | <code>Greedy = Fractional Knapsack, Dijkstra, Prim, Kruskal, Huffman</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">DP (Optimal Substructure + Overlapping)</span>
+      <span class="kw">Greedy (Locally Optimal Choice)</span>
+      <span class="kw">Divide &amp; Conquer (Disjoint Subproblems)</span>
+      <span class="kw">Backtracking (State-Space Search + Pruning)</span>
+      <span class="kw">0/1 Knapsack (DP) vs Fractional (Greedy)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৫টির শ্রেণিবিভাগ + কেন + MCQ ট্র্যাপ)</span>
+    <ol class="steps">
+      <li><strong>(a) 0/1 Knapsack Problem → Dynamic Programming (DP):</strong> এখানে প্রতিটি জিনিস হয় পুরোটা নেবেন (`1`) নয়তো একদমই নেবেন না (`0`)—ভেঙে নেওয়া যায় না! Greedy (দাম/ওজন অনুপাত) এখানে ভুল উত্তর দেয়; তাই Overlapping Subproblems টেবিলে সেভ রেখে <strong>DP (<code>O(n·W)</code>)</strong> চালাতে হয়। *(আর জিনিস ভেঙে নেওয়া গেলে—<strong>Fractional Knapsack</strong>—সেটি হলো <strong>Greedy!</strong>)*</li>
+      <li><strong>(b) All-Pairs Shortest Path (Floyd–Warshall) → Dynamic Programming (DP):</strong> ২০২৩ BB AP MCQ! প্রতিটি মধ্যবর্তী নোড <code>k</code> ধরে <code>dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])</code> টেবিল আপডেট করে — সময় <strong><code>O(V³)</code></strong>।</li>
+      <li><strong>(c) Merge Sort → Divide &amp; Conquer:</strong> অ্যারে দুটি <em>আলাদা (Independent / Non-overlapping)</em> অর্ধেকে ভাগ করে রিকার্সিভলি সাজিয়ে Merge করে — <code>O(n log n)</code>।</li>
+      <li><strong>(d) Dijkstra’s Shortest Path → Greedy Algorithm:</strong> প্রতি ধাপে অদেখা নোডগুলোর মধ্যে তাৎক্ষণিকভাবে সবচেয়ে কম দূরত্বের নোডটি বেছে (Greedy Choice) ফাইনাল করে দেয়!</li>
+      <li><strong>(e) N-Queens Problem → Backtracking:</strong> দাবা বোর্ডে এক এক করে রানি বসায়—কোথাও মারামারি (Conflict) হলেই সাথে সাথে পেছনে ফিরে (Backtrack) পরের বৈধ ঘর চেষ্টা করে!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>0/1 Knapsack = DP</strong>, কিন্তু <strong>Fractional Knapsack = Greedy</strong>! ② <strong>Divide &amp; Conquer</strong>-এর সাব-প্রবলেমগুলো <strong>Independent</strong> (Merge/Quick Sort, Binary Search); <strong>DP</strong>-র সাব-প্রবলেমগুলো <strong>Overlapping</strong> (Fibonacci, LCS, Floyd-Warshall, Bellman-Ford, 0/1 Knapsack)! ③ <strong>Bellman-Ford</strong> কি Greedy? → <strong>না!</strong> Bellman-Ford হলো <strong>Dynamic Programming</strong> (2022 ADA SBL!)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Paradigm Classification &amp; Justification</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Problem / Algorithm</th><th>Paradigm</th><th>Complexity</th><th>Core Justification</th></tr></thead>
+        <tbody>
+          <tr><td><strong>(a) 0/1 Knapsack</strong></td><td><strong>Dynamic Programming</strong></td><td><code>O(n·W)</code></td><td>Items are indivisible; exhibits <em>Optimal Substructure</em> + <em>Overlapping Subproblems</em> (Greedy fails).</td></tr>
+          <tr><td><strong>(b) Floyd–Warshall (APSP)</strong></td><td><strong>Dynamic Programming</strong></td><td><code>O(V³)</code></td><td>Builds shortest paths incrementally using intermediate vertices <code>1..k</code> in a DP matrix.</td></tr>
+          <tr><td><strong>(c) Merge Sort</strong></td><td><strong>Divide &amp; Conquer</strong></td><td><code>O(n log n)</code></td><td>Splits input into two <em>disjoint</em> halves, sorts independently, and merges linearly.</td></tr>
+          <tr><td><strong>(d) Dijkstra’s Algorithm</strong></td><td><strong>Greedy</strong></td><td><code>O((V+E) log V)</code></td><td>Repeatedly commits the locally closest unvisited vertex (optimal for weights <code>≥ 0</code>).</td></tr>
+          <tr><td><strong>(e) N-Queens Problem</strong></td><td><strong>Backtracking</strong></td><td><code>O(N!)</code></td><td>Incrementally builds valid placements and prunes/backtracks upon row/diagonal conflict.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q16.3-2 ===== -->
+<article class="qa" id="qb16-3-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Find the Time and Space Complexity of: <code>for(i=0; i&lt;n; i++) for(j=0; j&lt;n; j++) for(k=0; k&lt;n; k++) count++;</code> What changes if the innermost loop runs as <code>for(k=1; k&lt;n; k=k*2)</code>? <em>[2016 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Nested Loop মানেই <strong>গুণ!</strong> ① তিনটা লুপই `+1` করে `n` বার ঘুরলে: <code>n × n × n = <strong>O(n³)</strong></code>! ② আর ভেতরের লুপ <strong>দ্বিগুণ (`k = k * 2`)</strong> হয়ে বাড়লে (`1, 2, 4, 8... n`), সেটি মাত্র <strong><code>log₂ n</code></strong> বার ঘোরে → তাই মোট সময় = <code>n × n × log n = <strong>O(n² log n)</strong></code>! আর বাড়তি কোনো অ্যারে নেই → Space সবসময়ই <strong><code>O(1)</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Additive Step (+1) = n | Multiplicative Step (*2 or /2) = log₂ n | Nested Loops = Multiply!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Nested Loop Multiplication Rule</span>
+      <span class="kw">Original Time Complexity O(n³)</span>
+      <span class="kw">Multiplicative Step k = k*2 → O(log n)</span>
+      <span class="kw">Modified Time Complexity O(n² log n)</span>
+      <span class="kw">Constant Space Complexity O(1)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় গাণিতিক ডেরিভেশন + Infinite Loop সতর্কতা + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. মূল কোডের Complexity (২০১৬ BB AP!):</strong>
+        <ul>
+          <li>বাইরের লুপ <code>i</code> চলে <code>n</code> বার। তার প্রতিটি ধাপে মাঝের লুপ <code>j</code> চলে <code>n</code> বার। তার প্রতিটি ধাপে ভেতরের লুপ <code>k</code> চলে <code>n</code> বার।</li>
+          <li>মোট <code>count++</code> চলে = <code>n × n × n = n³</code> বার → <strong>Time Complexity = <code>O(n³)</code></strong>।</li>
+          <li>ভেরিয়েবল মাত্র ৪টি (<code>i, j, k, count</code> — ইনপুট <code>n</code> যত বড়ই হোক মেমোরি স্থির!) → <strong>Space Complexity = <code>O(1)</code></strong>।</li>
+        </ul>
+      </li>
+      <li><strong>২. ভেতরের লুপ <code>k = k * 2</code> হলে কী পরিবর্তন হবে?</strong>
+        <ul>
+          <li><strong>সতর্কতা (প্রো ক্যাচ!):</strong> <code>k</code> যদি <strong><code>0</code></strong> থেকে শুরু হয় (`k=0; k=k*2`), তবে <code>0 * 2 = 0</code> হয়ে <strong>Infinite Loop</strong> হবে! তাই গুণিতক লুপ অবশ্যই <strong><code>k = 1</code></strong> থেকে শুরু করতে হয়!</li>
+          <li><code>k = 1</code> থেকে শুরু করলে মানগুলো হয়: <code>1, 2, 4, 8, 16, ..., 2<sup>m</sup> &lt; n</code>। অর্থাৎ <code>2<sup>m</sup> ≈ n ⇒ m = log<sub>2</sub> n</code> বার!</li>
+          <li>অতএব মোট কাজ = <code>n × n × log<sub>2</sub> n</code> → নতুন <strong>Time Complexity = <code>O(n² log n)</code></strong> (আগের <code>O(n³)</code> থেকে বহুগুণ ফাস্ট!), এবং <strong>Space Complexity এখনো <code>O(1)</code></strong>!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① দুটি লুপ আলাদা (Sequential, একটার পর একটা) হলে <strong>যোগ হয়</strong>: <code>O(n) + O(n) = O(n)</code>; কিন্তু একটার ভেতর আরেকটা (Nested) হলে <strong>গুণ হয়</strong>: <code>O(n) × O(n) = O(n²)</code>! ② লুপ যদি <code>i = 1</code> থেকে <code>i &lt; n/2</code> চলে (2022 SBL/BDBL), ধ্রুবক <code>1/2</code> বাদ গিয়ে হয় <code>O(n)</code>! ③ <code>k = k * 3</code> হলেও বেস কনস্ট্যান্ট বদলায় না — Complexity সেই <strong><code>O(log n)</code></strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Original Triple-Nested Loop</h6>
+    <ul>
+      <li>Outer loop (<code>i</code>): <code>n</code> iterations; Middle loop (<code>j</code>): <code>n</code> iterations; Inner loop (<code>k</code>): <code>n</code> iterations; <code>count++</code>: <code>O(1)</code>.</li>
+      <li><strong>Time Complexity:</strong> <code>n × n × n × O(1) = <strong>O(n³)</strong></code> (exact: <code>Θ(n³)</code>).</li>
+      <li><strong>Space Complexity:</strong> Only four scalar integer variables (<code>i, j, k, count</code>) → <strong><code>O(1)</code></strong>.</li>
+    </ul>
+    <h6>2. Modified Innermost Loop (<code>k = k * 2</code>)</h6>
+    <ul>
+      <li><em>Edge-case note:</em> Starting at <code>k = 0</code> causes an infinite loop since <code>0 * 2 = 0</code>; assuming proper initialization <code>k = 1</code>, <code>k</code> takes values <code>2⁰, 2¹, 2², ..., 2ᵐ &lt; n</code>, running <code>⌈log<sub>2</sub> n⌉</code> times.</li>
+      <li><strong>New Time Complexity:</strong> <code>n × n × O(log n) = <strong>O(n² log n)</strong></code>.</li>
+      <li><strong>New Space Complexity:</strong> Unchanged at <strong><code>O(1)</code></strong>.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q16.3-3 ===== -->
+<article class="qa" id="qb16-3-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>What is the worst-case time complexity of inserting <code>n</code> elements into an initially empty Linked List while keeping it sorted after every insertion? Prove why it is <code>Θ(n²)</code>. <em>[2025 BB AD ICT (DU)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ধরুন সংখ্যাগুলো ছোট→বড় ক্রমে (<code>1, 2, 3, ..., n</code>) আসছে! ১ম সংখ্যা রাখতে `0` ধাপ, ২য়টা রাখতে `1` ধাপ, ৩য়টা রাখতে `2` ধাপ ... <code>n</code>-তমটা একদম শেষে বসাতে <strong><code>n − 1</code></strong> ধাপ হাঁটতে হবে! মোট ধাপ = <strong><code>0 + 1 + 2 + ... + (n − 1) = n(n − 1)/2 = Θ(n²)</code></strong>! (ঠিক Insertion Sort-এর সমান!)</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Sorted Linked List × n Inserts (Ascending Input) = Σ(i−1) = n(n−1)/2 = Θ(n²)!</code> (No Binary Search in Linked List!)</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Sequential Traversal (No Random Access)</span>
+      <span class="kw">Worst Case: Strictly Ascending Input</span>
+      <span class="kw">Arithmetic Series 0 + 1 + ... + (n−1)</span>
+      <span class="kw">Closed Form n(n − 1) / 2</span>
+      <span class="kw">Tight Complexity Θ(n²)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় গাণিতিক প্রমাণ + কেন Binary Search কাজ করে না + MCQ)</span>
+    <p><strong>উত্তর:</strong> <strong><code>Θ(n²)</code></strong> (২০২৫ BB AD ICT MCQ!)।</p>
+    <ol class="steps">
+      <li><strong>১. কেন Worst Case ঘটে?</strong> Linked List-এ মাঝখানের কোনো নোডে সরাসরি (<code>O(1)</code>) যাওয়া যায় না—তাই Binary Search চালানো অসম্ভব! প্রতিটি নতুন সংখ্যা বসানোর জায়গা খুঁজতে <strong>Head থেকে একে একে হাঁটতে হয়</strong>। যদি ইনপুট সংখ্যাগুলো <strong>ছোট থেকে বড় ক্রমে (যেমন <code>10, 20, 30, ..., n</code>)</strong> আসে, তবে প্রতিটি নতুন সংখ্যাকে একদম লিস্টের <strong>শেষ প্রান্তে</strong> গিয়ে বসাতে হবে!</li>
+      <li><strong>২. মোট তুলনার (Comparisons) হিসাব:</strong>
+        <ul>
+          <li>১ম আইটেম (লিস্ট খালি): <code>0</code> তুলনা</li>
+          <li>২য় আইটেম (লিস্টে ১টি): <code>1</code> তুলনা</li>
+          <li>৩য় আইটেম (লিস্টে ২টি): <code>2</code> তুলনা</li>
+          <li>... <code>n</code>-তম আইটেম (লিস্টে <code>n−1</code>টি): <code>n − 1</code> তুলনা</li>
+          <li><strong>মোট কাজ</strong> = <code>0 + 1 + 2 + ... + (n − 1) = n(n − 1) / 2 = (n² − n) / 2</code> = <strong><code>Θ(n²)</code></strong>!</li>
+        </ul>
+      </li>
+      <li><strong>৩. Best Case কখন হয়?</strong> যদি সংখ্যাগুলো উল্টো ক্রমে (<strong>বড় থেকে ছোট</strong>, যেমন <code>50, 40, 30, 20, 10</code>) আসে, তবে প্রতিবারই নতুন সংখ্যাটি Head-এর সামনে মাত্র <code>O(1)</code>-এ বসে যাবে → মোট সময় তখন <code>Θ(n)</code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Sorted Linked List-এ <code>n</code>টি ইনসার্ট: Worst Case = <strong><code>Θ(n²)</code></strong> (Ascending ইনপুট), Best Case = <strong><code>Θ(n)</code></strong> (Descending ইনপুট)! ② যদি সব <code>n</code>টি সংখ্যা একসাথে আগে Unsorted লিস্টে রেখে (<code>O(n)</code>) তারপর <strong>Merge Sort</strong> চালানো হতো, তবে মোট সময় হতো মাত্র <strong><code>O(n log n)</code></strong>! ③ আর সবসময় Sorted রাখতে <code>O(n log n)</code> চাইলে <strong>Balanced BST (AVL / Red-Black Tree)</strong> ব্যবহার করতে হয়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Proof of <code>Θ(n²)</code> Worst-Case Time Complexity</h6>
+    <p>A singly linked list lacks <code>O(1)</code> random access, so locating the insertion position for each incoming key requires linear traversal from <code>head</code>. The worst case occurs when the <code>n</code> keys arrive in <strong>strictly ascending order</strong> (each new element is greater than all previously inserted elements and must traverse to the very end of the list):</p>
+    <pre class="diagram">  Insert 1st element:   0 comparisons
+  Insert 2nd element:   1 comparison
+  Insert 3rd element:   2 comparisons
+  ...
+  Insert n-th element: (n − 1) comparisons
+
+  Total Work T(n) = 0 + 1 + 2 + ... + (n − 1)
+                  = n(n − 1) / 2
+                  = (1/2)n² − (1/2)n  =  Θ(n²)</pre>
+    <p><em>(Contrast: Inserting into a self-balancing BST [AVL/Red-Black] maintains sorted order in <code>Θ(n log n)</code> total time.)</em></p>
+  </div>
+</article>
+
+<!-- ===== Q16.3-4 ===== -->
+<article class="qa" id="qb16-3-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>What are the required conditions for Binary Search, and what is the primary advantage of Linear Search over Binary Search? <em>[2023 BB AP, 2025 BB AD ICT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Binary Search হলো হাই-স্পিড ট্রেন—কিন্তু চলার জন্য ২টি কঠিন শর্ত লাগে: <strong>① লাইন সোজা (Sorted Array)</strong> হতে হবে, <strong>② মাঝখানে সরাসরি লাফ দেওয়ার সুবিধা (Random Access <code>O(1)</code>)</strong> থাকতে হবে! আর <strong>Linear Search</strong> হলো পায়ে হাঁটা—যেকোনো <strong>Unsorted (এলোমেলো) অ্যারে বা Linked List</strong>-এ কোনো প্রস্তুতি ছাড়াই সরাসরি কাজ করে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Binary Search Needs = (1) Sorted + (2) Random Access</code> | <code>Linear Search Superpower = Works on UNSORTED Data &amp; Linked Lists!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Sorted Order Prerequisite</span>
+      <span class="kw">Direct / Random Access to Midpoint</span>
+      <span class="kw">Linear Search Works on Unsorted Data</span>
+      <span class="kw">Works on Linked Lists &amp; Streams</span>
+      <span class="kw">No O(n log n) Pre-Sorting Cost</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ২টি শর্ত + Linear-এর প্রধান সুবিধা + MCQ ট্র্যাপ)</span>
+    <ol class="steps">
+      <li><strong>১. Binary Search-এর ২টি আবশ্যিক শর্ত (2023 BB AP MCQ!):</strong>
+        <ul>
+          <li><strong>শর্ত ১:</strong> ডেটা অবশ্যই <strong>Sorted (ছোট→বড় বা বড়→ছোট সাজানো)</strong> হতে হবে।</li>
+          <li><strong>শর্ত ২:</strong> যেকোনো সাব-লিস্টের মাঝখানের এলিমেন্টে <strong>Direct / Random Access (<code>O(1)</code>)</strong> থাকতে হবে (যেমন Array — Linked List-এ নয়!)।</li>
+          <li><em>(অতিরিক্ত অপশন ট্র্যাপ 2023 AP:</em> লিস্টে ইনসার্ট/ডিলিট করার মেকানিজম থাকা Binary Search-এর <strong>শর্ত নয়!</strong> এবং শুধু সংখ্যাই নয়, সাজানো স্ট্রিং/অক্ষরেও Binary Search চলে!)</li>
+        </ul>
+      </li>
+      <li><strong>২. Binary Search-এর তুলনায় Linear Search-এর প্রধান সুবিধা কী? (2025 BB AD ICT MCQ!):</strong>
+        <ul>
+          <li><strong>মূল সুবিধা:</strong> ডেটা সাজানো (Sorted) হোক বা <strong>এলোমেলো (Unsorted)</strong>—যেকোনো অবস্থাতেই Linear Search সরাসরি চালানো যায়!</li>
+          <li>এছাড়া একবারমাত্র সার্চ করার জন্য আনসর্টেড অ্যারে আগে সর্ট করতে গেলে <code>O(n log n)</code> খরচ হয়ে যেত—তার চেয়ে সরাসরি Linear Search মাত্র <strong><code>O(n)</code></strong>-এ কাজ সেরে ফেলে এবং এটি <strong>Linked List ও ডেটা স্ট্রিমেও</strong> অনায়াসে চলে!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Unsorted অ্যারেতে মাত্র ১ বার সার্চ করতে হলে কোনটি দ্রুততর? → <strong>Linear Search <code>O(n)</code></strong> (কারণ Sort + Binary Search লাগবে <code>O(n log n)</code>!)। ② Sorted অ্যারেতে অনেকবার সার্চ করতে হলে কোনটি দ্রুততর? → <strong>Binary Search <code>O(log n)</code></strong>! ③ Linear Search-এর Best Case = <strong><code>O(1)</code></strong> (প্রথম ঘরেই মিললে), Worst/Avg = <strong><code>O(n)</code></strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Required Conditions for Binary Search</h6>
+    <ol class="steps">
+      <li><strong>Sorted Order:</strong> Elements must be monotonically sorted (ascending or descending) by a comparable key.</li>
+      <li><strong>Direct (Random) Access:</strong> The underlying container must allow <code>O(1)</code> access to the middle index of any subarray (arrays/vectors—not linked lists). <em>(Note: Insert/delete mechanisms are NOT required.)</em></li>
+    </ol>
+    <h6>2. Primary Advantage of Linear Search over Binary Search</h6>
+    <p><strong>Works on Unsorted Data:</strong> Linear Search can be applied directly regardless of whether the collection is sorted or unsorted—avoiding the <code>O(n log n)</code> sorting overhead for single/infrequent lookups—and operates seamlessly on sequential structures such as <strong>Linked Lists</strong> and live data streams.</p>
+  </div>
+</article>
+
+<!-- ===== Q16.3-5 ===== -->
+<article class="qa" id="qb16-3-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>Why is the access time of a compiler Symbol Table logarithmic <code>O(log n)</code> when implemented by a Search Tree, and <code>O(1)</code> average when implemented by a Hash Table? <em>[2023 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Symbol Table</strong> হলো কম্পাইলারের <strong>রেজিস্টার খাতা</strong> (সব ভেরিয়েবলের নাম, টাইপ, স্কোপ ও ঠিকানা লেখা থাকে!)। <strong>Balanced Search Tree</strong>-তে প্রতিটি তুলনায় অর্ধেক গাছ বাদ পড়ে যায় → উচ্চতা <strong><code>O(log n)</code></strong>! আর <strong>Hash Table</strong>-এ ভেরিয়েবলের নামটাকে হ্যাশ ফাংশনে ফেললেই সরাসরি অ্যারের ঘরে জাম্প করে → <strong><code>O(1)</code> Average!</strong></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Symbol Table Lookup: Linear List O(n) · Balanced Search Tree O(log n) · Hash Table O(1) Avg!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Compiler Symbol Table (Identifiers/Types/Scope)</span>
+      <span class="kw">Balanced BST Height = O(log n)</span>
+      <span class="kw">Halving Search Space Per Comparison</span>
+      <span class="kw">Hash Function Direct Addressing O(1)</span>
+      <span class="kw">Worst-Case Collision O(n)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Symbol Table + Tree বনাম Hash + MCQ)</span>
+    <p>২০২৩ BB AP MCQ-তে এসেছিল: <em>"Access time of the symbol table will be logarithmic if it is implemented by?"</em> — উত্তর: <strong>(b) Search tree (Balanced BST)</strong>!</p>
+    <ol class="steps">
+      <li><strong>১. Symbol Table কী?</strong> কম্পাইলারের এমন একটি ডেটা স্ট্রাকচার যেখানে প্রোগ্রামের প্রতিটি ভেরিয়েবল/ফাংশনের নাম (Identifier), ডেটা টাইপ, স্কোপ ও মেমোরি ঠিকানা জমা থাকে। কম্পাইলার প্রতি লাইনে হাজার বার এতে Lookup করে!</li>
+      <li><strong>২. Search Tree (AVL / Red-Black Tree)-এ কেন <code>O(log n)</code>?</strong> Balanced Binary Search Tree-তে প্রতিটি নোডে তুলনা করার সাথে সাথেই বাম অথবা ডান <strong>অর্ধেক সাব-ট্রি বাদ পড়ে যায়!</strong> তাই <code>n</code>টি ভেরিয়েবলের মধ্যে যেকোনো একটি খুঁজতে সর্বোচ্চ গাছের উচ্চতা <code>h = O(log<sub>2</sub> n)</code> ধাপ লাগে (পাশাপাশি সব নাম Alphabetical Order-এ সাজানোও থাকে!)।</li>
+      <li><strong>৩. Hash Table-এ কেন <code>O(1)</code> Average?</strong> Hash Table কোনো তুলনা-ট্রি না ঘুরে সরাসরি <code>index = hash("totalBalance") % m</code> হিসাব করে ১ লাফেই (Direct Array Indexing) নির্দিষ্ট বাকেটে চলে যায় → গড় সময় <strong><code>O(1)</code></strong> (লোড ফ্যাক্টর কম রাখলে)! তাই বাস্তব কম্পাইলারগুলোতে (GCC, Clang) সাধারণত Hash Table-ই বেশি ব্যবহৃত হয়।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Symbol Table-এর ৪টি স্ট্যান্ডার্ড ইমপ্লিমেন্টেশন ও Lookup সময়: <strong>Linear/Unsorted List = <code>O(n)</code></strong>, <strong>Self-Organizing List = <code>O(n)</code></strong>, <strong>Balanced Search Tree = <code>O(log n)</code></strong>, <strong>Hash Table = <code>O(1)</code> avg</strong>! ② Symbol Table কম্পাইলারের <strong>সব ধাপেই</strong> (Lexical, Syntax, Semantic, Code Gen) ব্যবহৃত হয়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Symbol Table Data Structure Complexity Comparison</h6>
+    <p>A compiler's <strong>Symbol Table</strong> maps every identifier (variable, function, class) to its attributes (type, scope, memory offset). Its lookup speed depends directly on the underlying structure:</p>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Implementation</th><th>Avg Lookup</th><th>Worst Lookup</th><th>Why?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Linear / Self-Organizing List</strong></td><td><code>O(n)</code></td><td><code>O(n)</code></td><td>Must scan entries sequentially.</td></tr>
+          <tr><td><strong>Balanced Search Tree (AVL/RB)</strong></td><td><strong><code>O(log n)</code></strong></td><td><strong><code>O(log n)</code></strong></td><td>Each comparison eliminates half the remaining subtrees; tree height is bounded by <code>O(log<sub>2</sub> n)</code>.</td></tr>
+          <tr><td><strong>Hash Table</strong></td><td><strong><code>O(1)</code></strong></td><td><code>O(n)</code></td><td>Hash function computes bucket index directly in constant time (assuming uniform hashing &amp; bounded load factor <code>α</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q16.3-6 ===== -->
+<article class="qa" id="qb16-3-q6">
+  <div class="qa-head">
+    <span class="qn-badge">৬</span>
+    <h5>Briefly explain P, NP, NP-Hard, and NP-Complete complexity classes (with Venn diagram and classic examples).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> সুডোকু (Sudoku) পাজল! <strong>P</strong> = যেগুলো সহজে (Polynomial সময়ে) <strong>সমাধান করা যায়</strong> (যেমন Sorting, Shortest Path)। <strong>NP</strong> = সমাধান করা কঠিন হলেও কেউ উত্তর দিলে সহজে (Polynomial সময়ে) <strong>চেক (Verify) করা যায়</strong> (যেমন Sudoku!)। <strong>NP-Hard</strong> = NP-র সব সমস্যার চেয়ে <strong>অন্তত সমান কঠিন</strong> (NP-র বাইরেও থাকতে পারে, যেমন Halting Problem!)। আর <strong>NP-Complete = NP ∩ NP-Hard</strong> (NP-র ভেতরের সবচেয়ে কঠিন বসগুলো — যেমন SAT, TSP, 0/1 Knapsack!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>P = Fast Solve | NP = Fast Verify | NP-Hard = At Least As Hard As All NP | NP-Complete = NP ∩ NP-Hard!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">P (Polynomial-Time Solvable)</span>
+      <span class="kw">NP (Polynomial-Time Verifiable)</span>
+      <span class="kw">Polynomial-Time Reduction (≤_p)</span>
+      <span class="kw">NP-Hard vs NP-Complete (NP ∩ NP-Hard)</span>
+      <span class="kw">Cook–Levin Theorem (SAT) &amp; P vs NP</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় P, NP, NP-Hard ও NP-Complete + উদাহরণ + MCQ)</span>
+    <p><em>(অনেকেই ভুল করে মনে করেন NP মানে "Non-Polynomial"—<strong>একদম ভুল!!</strong> <strong>NP</strong>-এর সঠিক পূর্ণরূপ হলো <strong>Nondeterministic Polynomial Time</strong>!)</em></p>
+    <ol class="steps">
+      <li><strong>১. P (Polynomial Time):</strong> যেসব Decision সমস্যা সাধারণ Deterministic কম্পিউটারে Polynomial সময়ে (<code>O(n<sup>k</sup>)</code> — যেমন <code>O(n)</code>, <code>O(n log n)</code>, <code>O(n²)</code>) <strong>দ্রুত সমাধান (Solve)</strong> করা যায়। উদাহরণ: Binary Search, Merge Sort, Dijkstra, MST!</li>
+      <li><strong>২. NP (Nondeterministic Polynomial Time):</strong> যেসব সমস্যার সমাধান খুঁজে পাওয়া কঠিন হতে পারে, কিন্তু কেউ একটি সম্ভাব্য উত্তর (Certificate) এনে দিলে সেটি সঠিক কি না তা Polynomial সময়ে <strong>যাচাই (Verify)</strong> করা যায়! মনে রাখুন: <strong><code>P ⊆ NP</code></strong> (সব P সমস্যা অটোমেটিক NP!)। উদাহরণ: Sudoku, Integer Factorization, Graph Coloring।</li>
+      <li><strong>৩. NP-Hard:</strong> এমন সমস্যা <code>H</code> যা NP-র <strong>প্রতিটি সমস্যার চেয়ে অন্তত সমান কঠিন</strong> (অর্থাৎ NP-র যেকোনো সমস্যাকে Polynomial সময়ে <code>H</code>-এ রূপান্তর/Reduce করা যায়)। মজার ব্যাপার: NP-Hard সমস্যা NP-র ভেতরে নাও থাকতে পারে (এমনকি Undecidable-ও হতে পারে—যেমন <strong>Halting Problem</strong>)!</li>
+      <li><strong>৪. NP-Complete (NPC = <code>NP ∩ NP-Hard</code>):</strong> যে সমস্যা একইসাথে <strong>(ক) NP-র সদস্য</strong> (দ্রুত Verify করা যায়) এবং <strong>(খ) NP-Hard</strong> (সবচেয়ে কঠিন)! এদের মধ্যে যেকোনো <strong>একটিরও</strong> Polynomial সমাধান আবিষ্কার হলে পুরো <code>P = NP</code> প্রমাণ হয়ে যাবে! উদাহরণ: <strong>Boolean SAT (প্রথম প্রমাণিত — Cook–Levin Theorem)</strong>, <strong>Traveling Salesman Decision (TSP)</strong>, <strong>0/1 Knapsack Decision</strong>, <strong>Hamiltonian Cycle</strong>, <strong>Clique</strong>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>NP</strong>-এর পূর্ণরূপ = <strong>Nondeterministic Polynomial Time</strong> (কখনোই "Not Polynomial" নয়!)। ② <strong>NP-Complete = <code>NP ∩ NP-Hard</code></strong>। ③ পৃথিবীর সর্বপ্রথম প্রমাণিত NP-Complete সমস্যা কোনটি? → <strong>SAT (Boolean Satisfiability Problem — Stephen Cook, 1971)</strong>! ④ <strong>Halting Problem</strong> হলো <strong>NP-Hard</strong> (কিন্তু NP-Complete নয়, কারণ এটি Undecidable/NP-তে নেই!)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Complexity Hierarchy Diagram (Assuming <code>P ≠ NP</code>)</h6>
+    <pre class="diagram">                 +----------------------------------+
+                 |             NP-Hard              |   &lt;-- e.g., Halting Problem (Undecidable)
+                 |       +------------------+       |
+                 |       |   NP-Complete    |       |   &lt;-- SAT, 3-SAT, TSP(dec), Clique, 0/1 Knapsack
+                 +-------+------------------+-------+
+                         |        NP        |           &lt;-- Verifiable in O(n^k) (e.g., Factoring)
+                         |    +--------+    |
+                         |    |   P    |    |           &lt;-- Solvable in O(n^k) (Sort, Dijkstra, MST)
+                         |    +--------+    |
+                         +------------------+</pre>
+    <ul>
+      <li><strong>Class P:</strong> Decision problems <em>solvable</em> by a deterministic Turing machine in polynomial time <code>O(n<sup>k</sup>)</code> (tractable problems: Sorting, Shortest Path, MST).</li>
+      <li><strong>Class NP (Nondeterministic Polynomial):</strong> Decision problems whose candidate solutions can be <em>verified</em> in polynomial time (<code>P ⊆ NP</code>).</li>
+      <li><strong>Class NP-Hard:</strong> Problems <code>H</code> to which <em>every</em> problem in NP is polynomial-time reducible (<code>∀ L ∈ NP, L ≤<sub>p</sub> H</code>). Need not belong to NP (e.g., Halting Problem, TSP optimization).</li>
+      <li><strong>Class NP-Complete:</strong> The hardest problems inside NP: <code>L ∈ NP</code> AND <code>L ∈ NP-Hard</code> (e.g., Boolean SAT [Cook–Levin Theorem], Hamiltonian Cycle, 3-Coloring, 0/1 Knapsack decision). Solving any single NP-Complete problem in polynomial time would prove <strong><code>P = NP</code></strong>.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q16.3-7 ===== -->
+<article class="qa" id="qb16-3-q7">
+  <div class="qa-head">
+    <span class="qn-badge">৭</span>
+    <h5>Hash Table of size <code>13</code> with <code>h(k) = k mod 13</code>: insert keys <code>10, 3, 6, 16, 17, 19</code> in order using Linear Probing — show every probe, collision count, load factor, and final table. <em>[2023 BB AP (BIBM)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ভাগশেষ (<code>k % 13</code>) বের করো, ঘর খালি থাকলে বসো, ভর্তি থাকলে ঠিক পাশের ঘরে (`+1`) সরে যাও! <code>10→[10]</code>, <code>3→[3]</code>, <code>6→[6]</code>, <code>16%13=3(ভর্তি!)→[4]</code>, <code>17%13=4(ভর্তি!)→[5]</code>, <code>19%13=6(ভর্তি!)→[7]</code>! মোট <strong>৩টি Collision</strong>, <strong>৯টি Probe</strong>, Load Factor <code>α = 6/13 ≈ 0.46</code>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Linear Probing = (k mod 13 + i) mod 13</code> | <code>Final Occupied Slots: [3:3, 4:16, 5:17, 6:6, 7:19, 10:10]</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">h(k, i) = (k mod 13 + i) mod 13</span>
+      <span class="kw">3 Collisions (Keys 16, 17, 19)</span>
+      <span class="kw">9 Total Probes (Avg 1.5/key)</span>
+      <span class="kw">Primary Clustering (Slots 3–7)</span>
+      <span class="kw">Load Factor α = 6 / 13 ≈ 0.46</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় প্রতিটি কী-এর ধাপে ধাপে হিসাব + ক্লাস্টারিং বিশ্লেষণ)</span>
+    <p>টেবিল সাইজ <code>m = 13</code> (ইনডেক্স <code>0</code> থেকে <code>12</code>), Linear Probing সূত্র: <strong><code>h(k, i) = (k mod 13 + i) mod 13</code></strong> (যেখানে <code>i = 0, 1, 2, ...</code>):</p>
+    <ol class="steps">
+      <li><strong>Key <code>10</code>:</strong> <code>10 % 13 = 10</code> → ঘর `10` খালি (১ প্রোব, ০ কলিশন) → <strong>Slot 10 = 10</strong>।</li>
+      <li><strong>Key <code>3</code>:</strong> <code>3 % 13 = 3</code> → ঘর `3` খালি (১ প্রোব, ০ কলিশন) → <strong>Slot 3 = 3</strong>।</li>
+      <li><strong>Key <code>6</code>:</strong> <code>6 % 13 = 6</code> → ঘর `6` খালি (১ প্রোব, ০ কলিশন) → <strong>Slot 6 = 6</strong>।</li>
+      <li><strong>Key <code>16</code>:</strong> <code>16 % 13 = 3</code> → ঘর `3` ভর্তি (`3` বসে আছে — <strong>Collision #1!</strong>) → <code>i=1</code>: <code>(3+1)%13 = 4</code> খালি (২ প্রোব) → <strong>Slot 4 = 16</strong>।</li>
+      <li><strong>Key <code>17</code>:</strong> <code>17 % 13 = 4</code> → ঘর `4` ভর্তি (`16` বসে আছে — <strong>Collision #2!</strong>) → <code>i=1</code>: <code>(4+1)%13 = 5</code> খালি (২ প্রোব) → <strong>Slot 5 = 17</strong>।</li>
+      <li><strong>Key <code>19</code>:</strong> <code>19 % 13 = 6</code> → ঘর `6` ভর্তি (`6` বসে আছে — <strong>Collision #3!</strong>) → <code>i=1</code>: <code>(6+1)%13 = 7</code> খালি (২ প্রোব) → <strong>Slot 7 = 19</strong>।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① এখানে মোট <strong>Collision = ৩টি</strong> (`16, 17, 19`), মোট <strong>Probe = ১+১+১+২+২+২ = ৯টি</strong> (গড় = <code>1.5</code> প্রোব/কী), এবং <strong>Load Factor <code>α = 6/13 ≈ 0.462</code></strong>! ② দেখুন, Slot <code>3, 4, 5, 6, 7</code> টানা ভরে গেছে — একেই বলে <strong>Primary Clustering</strong>! (এরপর যদি <code>29</code> আসে যার <code>29%13=3</code>, তাকে `3→4→5→6→7→8` মোট ৬ ধাপ হাঁটতে হবে!) ③ Linear Probing-এ ডিলিট করার সময় ঘর খালি (`NULL`) করা যায় না—বিশেষ <strong>Tombstone (<code>DELETED</code>)</strong> মার্কার বসাতে হয় যাতে পরের সার্চ চেইন ভেঙে না যায়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Complete Linear Probing Insertion Trace (<code>m = 13</code>, <code>h(k, i) = (k mod 13 + i) mod 13</code>)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Insert Key</th><th><code>k mod 13</code></th><th>Probing Steps</th><th>Collisions</th><th>Probes</th><th>Placed At</th></tr></thead>
+        <tbody>
+          <tr><td><strong>10</strong></td><td>10</td><td>Slot 10 empty</td><td>0</td><td>1</td><td><strong>Index 10</strong></td></tr>
+          <tr><td><strong>3</strong></td><td>3</td><td>Slot 3 empty</td><td>0</td><td>1</td><td><strong>Index 3</strong></td></tr>
+          <tr><td><strong>6</strong></td><td>6</td><td>Slot 6 empty</td><td>0</td><td>1</td><td><strong>Index 6</strong></td></tr>
+          <tr><td><strong>16</strong></td><td>3</td><td>Slot 3 occupied (3) → Slot 4 empty</td><td>1</td><td>2</td><td><strong>Index 4</strong></td></tr>
+          <tr><td><strong>17</strong></td><td>4</td><td>Slot 4 occupied (16) → Slot 5 empty</td><td>1</td><td>2</td><td><strong>Index 5</strong></td></tr>
+          <tr><td><strong>19</strong></td><td>6</td><td>Slot 6 occupied (6) → Slot 7 empty</td><td>1</td><td>2</td><td><strong>Index 7</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre class="diagram">  Final Hash Table (Size 13):
+  Index: |  0 |  1 |  2 |  3 |  4 |  5 |  6 |  7 |  8 |  9 | 10 | 11 | 12 |
+  Value: |  - |  - |  - |  3 | 16 | 17 |  6 | 19 |  - |  - | 10 |  - |  - |
+
+  Metrics: Total Collisions = 3 | Total Probes = 9 (Avg 1.5) | Load Factor α = 6/13 ≈ 0.46
+  Observation: Slots [3..7] form a contiguous block illustrating Primary Clustering.</pre>
+  </div>
+</article>
 
         <h4 class="sub" id="qb16-4">১৬.৪ C/Java Coding Problems (BB Written Standard)</h4>
-        <div class="q"><b>1.</b> Write a C program or pseudo-code to find the similar (common) elements of two arrays and print the similar elements and their count.</div>
-        <div class="q"><b>2.</b> Write a C program to compute the Greatest Common Divisor (GCD) and Least Common Multiple (LCM) of two given integers A and B.</div>
-        <div class="q"><b>3.</b> Write a C program to find the maximum and second maximum price among 20 items entered by the user.</div>
-        <div class="q"><b>4.</b> Write a Java program that reads a radius and height from the user and calculates the surface area and volume of a cylinder.</div>
+
+<!-- ===== Q16.4-1 ===== -->
+<article class="qa" id="qb16-4-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>Write a C program (or pseudo-code) to find the similar (common) elements of two arrays and print the unique similar elements along with their count. <em>[2025 BB AD ICT (DU)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> দুটি শপিং লিস্ট <code>A</code> ও <code>B</code>-এর কমন আইটেম বের করা! <code>A</code>-এর প্রতিটি আইটেম ধরে <code>B</code>-তে খুঁজো—মিললে প্রিন্ট করো ও <code>count++</code> বাড়াও! <strong>প্রো ট্রিক (ডুপ্লিকেট ঠেকানো!):</strong> যদি <code>A = {2, 2, 5}</code> হয়, তবে একই <code>2</code> যেন দু'বার প্রিন্ট না হয় সেজন্য আগে চেক করো <code>A[i]</code> কি আগেই দেখা হয়ে গেছে কি না (<code>alreadySeen</code>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>1. Skip duplicate in A → 2. Search in B → 3. If found: print &amp; count++, break!</code> | <code>Simple: O(n·m) | Hash/Sort: O(n+m)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Nested Loop Intersection O(n·m)</span>
+      <span class="kw">Duplicate Suppression Guard</span>
+      <span class="kw">Inner Loop break Optimization</span>
+      <span class="kw">Common Element Counter</span>
+      <span class="kw">Optimal O(n + m) HashSet Approach</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কোড লজিক + ডুপ্লিকেট ট্র্যাপ + ড্রাই-রান)</span>
+    <p>২০২৫ BB AD (ICT) লিখিত পরীক্ষার সরাসরি প্রশ্ন! ধরুন <code>A = {2, 5, 2, 8, 10}</code> আর <code>B = {8, 2, 15, 2}</code>:</p>
+    <ol class="steps">
+      <li><strong>১. সাধারণ ভুল (যার জন্য নম্বর কাটা যায়!):</strong> শুধু দুটি লুপ চালিয়ে <code>if (A[i] == B[j]) printf(...)</code> লিখলে <code>2</code> মোট <strong>৪ বার প্রিন্ট</strong> হয়ে যাবে!</li>
+      <li><strong>২. নিখুঁত সমাধানের ২টি ছোট গার্ড:</strong>
+        <ul>
+          <li><strong>গার্ড ১ (<code>A</code>-তে ডুপ্লিকেট বাদ):</strong> <code>A[i]</code> নিয়ে কাজ করার আগে <code>0</code> থেকে <code>i−1</code> পর্যন্ত দেখে নাও <code>A[i]</code> আগেই প্রসেস হয়ে গেছে কি না—হয়ে থাকলে <code>continue</code>!</li>
+          <li><strong>গার্ড ২ (<code>B</code>-তে মিললেই <code>break</code>):</strong> <code>B</code>-তে একবার <code>A[i] == B[j]</code> মিললেই প্রিন্ট করে <code>count++</code> বাড়াও এবং সাথে সাথে <strong><code>break;</code></strong> করে বেরিয়ে আসো (যাতে <code>B</code>-এর দ্বিতীয় <code>2</code> আবার না গোনে)!</li>
+        </ul>
+      </li>
+      <li><strong>৩. ফলাফল:</strong> কমন এলিমেন্ট = <strong><code>2, 8</code></strong> এবং সংখ্যা = <strong><code>2</code></strong>! (বড় অ্যারে হলে <code>HashSet</code> দিয়ে <code>O(n + m)</code> বা Sort + Two-Pointers দিয়ে <code>O(n log n + m log m)</code>-এ করা যায়!)</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① দুটি অ্যারের Intersection বের করার সময়: Nested Loop = <strong><code>O(n × m)</code></strong>, Sort + Two Pointers = <strong><code>O(n log n + m log m)</code></strong>, Hash Set = <strong><code>O(n + m)</code></strong> average! ② <code>break</code> স্টেটমেন্ট শুধু সবচেয়ে ভেতরের (innermost) লুপ থেকে বের করে, বাইরের লুপ থেকে নয়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Clean C Program (Handles Duplicates Safely — Compiler Verified)</h6>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdbool.h&gt;
+
+int main(void) {
+    int a[] = {2, 5, 2, 8, 10};
+    int b[] = {8, 2, 15, 2, 10};
+    int n = 5, m = 5, count = 0;
+
+    printf("Similar (common) elements: ");
+    for (int i = 0; i &lt; n; i++) {
+        // Guard 1: Skip if a[i] was already checked earlier in array a
+        bool seen = false;
+        for (int k = 0; k &lt; i; k++) {
+            if (a[k] == a[i]) { seen = true; break; }
+        }
+        if (seen) continue;
+
+        // Guard 2: Search a[i] in array b; break on first match
+        for (int j = 0; j &lt; m; j++) {
+            if (a[i] == b[j]) {
+                printf("%d ", a[i]);
+                count++;
+                break;
+            }
+        }
+    }
+    printf("\nTotal similar elements: %d\n", count);
+    return 0;
+}
+/* Output:
+   Similar (common) elements: 2 8 10
+   Total similar elements: 3
+   Complexity: Time O(n*(n + m)), Space O(1). (With HashSet: Time O(n + m), Space O(min(n,m)).) */</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q16.4-2 ===== -->
+<article class="qa" id="qb16-4-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Write a C program to compute the Greatest Common Divisor (GCD) and Least Common Multiple (LCM) of two given integers <code>A</code> and <code>B</code>. <em>[2023 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Euclidean Algorithm</strong> = ৩ লাইনের জাদু! যতক্ষণ <code>b != 0</code>, ততক্ষণ <code>(a, b)</code>-কে বানাও <strong><code>(b, a % b)</code></strong>! শেষে যে <code>a</code> বেঁচে থাকে সেটাই <strong>GCD (গ.সা.গু)</strong>! আর <strong>LCM (ল.সা.গু)</strong> = <strong><code>(a / gcd) * b</code></strong> (আগে ভাগ করে তারপর গুণ করলে <code>int</code> Overflow হয় না!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>GCD(a, b) = GCD(b, a % b) until b == 0 [O(log min(a,b))]</code> | <code>LCM = (a / GCD) * b!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Euclidean Algorithm (a % b)</span>
+      <span class="kw">Time Complexity O(log min(a, b))</span>
+      <span class="kw">Identity: GCD(a,b) × LCM(a,b) = |a × b|</span>
+      <span class="kw">Overflow-Safe (a / gcd) * b</span>
+      <span class="kw">Zero &amp; Negative Input Guard</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Euclidean ড্রাই-রান + Overflow ট্রিক + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. হাতে-কলমে ড্রাই-রান (<code>A = 48, B = 18</code>):</strong>
+        <ul>
+          <li>ধাপ ১: <code>48 % 18 = 12</code> → নতুন <code>(a, b) = (18, 12)</code></li>
+          <li>ধাপ ২: <code>18 % 12 = 6</code> → নতুন <code>(a, b) = (12, 6)</code></li>
+          <li>ধাপ ৩: <code>12 % 6 = 0</code> → নতুন <code>(a, b) = (6, 0)</code> → <code>b == 0</code>, লুপ শেষ!</li>
+          <li><strong>GCD = <code>6</code>!</strong></li>
+          <li><strong>LCM = <code>(48 / 6) × 18 = 8 × 18 = 144</code>!</strong></li>
+        </ul>
+      </li>
+      <li><strong>২. কেন <code>(a / gcd) * b</code> লেখা ভালো (<code>(a * b) / gcd</code>-এর চেয়ে)?</strong> যদি <code>a = 100000</code> ও <code>b = 100000</code> হয়, তবে <code>a * b = 10<sup>10</sup></code> যা 32-bit <code>int</code>-এ ধরে না (<strong>Overflow!</strong>)। কিন্তু আগে <code>a / gcd</code> করলে সংখ্যাটি ছোট হয়ে যায়, তাই Overflow এড়ানো যায় (এবং <code>long long</code> নিলে আরও নিরাপদ!)।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Euclidean GCD-এর Time Complexity = <strong><code>O(log(min(a, b)))</code></strong> (সবচেয়ে বেশি ধাপ লাগে পরপর দুটি <strong>Fibonacci সংখ্যা</strong> হলে — Lamé's Theorem!)। ② <code>GCD(a, 0) = |a|</code>, আর <code>LCM(a, 0) = 0</code>! ③ দুটি সংখ্যার <code>GCD == 1</code> হলে তাদের বলে <strong>Coprime / Relatively Prime</strong> (যেমন RSA-তে <code>gcd(e, φ(n)) = 1</code>!)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Clean C Program Using Euclidean Algorithm (Compiler Verified)</h6>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+// Iterative Euclidean GCD — Time: O(log min(a, b)), Space: O(1)
+long long computeGCD(long long a, long long b) {
+    a = llabs(a);
+    b = llabs(b);
+    while (b != 0) {
+        long long rem = a % b;
+        a = b;
+        b = rem;
+    }
+    return a;
+}
+
+// Overflow-safe LCM using identity: LCM(a, b) = (|a| / GCD(a, b)) * |b|
+long long computeLCM(long long a, long long b) {
+    if (a == 0 || b == 0) return 0;
+    return (llabs(a) / computeGCD(a, b)) * llabs(b);
+}
+
+int main(void) {
+    long long A = 48, B = 18;
+    // In exam interactive version: scanf("%lld %lld", &amp;A, &amp;B);
+    long long gcd = computeGCD(A, B);
+    long long lcm = computeLCM(A, B);
+    printf("GCD(%lld, %lld) = %lld\n", A, B, gcd);
+    printf("LCM(%lld, %lld) = %lld\n", A, B, lcm);
+    return 0;
+}
+/* Output: GCD(48, 18) = 6 | LCM(48, 18) = 144 */</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q16.4-3 ===== -->
+<article class="qa" id="qb16-4-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Write a C program to find the Maximum and Second Maximum price among 20 items entered by the user (in a single <code>O(n)</code> pass). <em>[2019 BB DU AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> অলিম্পিকে Gold (<code>max1</code>) আর Silver (<code>max2</code>) মেডেল! প্রতি নতুন দাম <code>p</code> এলে ২টি প্রশ্ন: ① <strong><code>p &gt; max1</code></strong> হলে পুরোনো গোল্ড হয়ে যাবে নতুন সিলভার (<code>max2 = max1</code>), আর <code>p</code> হবে নতুন গোল্ড (<code>max1 = p</code>)! ② নইলে যদি <strong><code>p &gt; max2 &amp;&amp; p != max1</code></strong> হয় তবে <code>p</code> হবে নতুন সিলভার (<code>max2 = p</code>)! মাত্র <strong>১ পাস (<code>O(n)</code>)</strong> ও <strong><code>O(1)</code> স্পেস</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Init max1 = max2 = -DBL_MAX → If p &gt; max1 { max2=max1; max1=p; } else if p &gt; max2 &amp;&amp; p != max1 { max2=p; }</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Single-Pass O(n) Scan</span>
+      <span class="kw">Constant Auxiliary Space O(1)</span>
+      <span class="kw">Demote max1 to max2 on New Peak</span>
+      <span class="kw">Distinct Second Max Guard (p != max1)</span>
+      <span class="kw">No Negative-Init Bug (Use -DBL_MAX)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় লজিক + ২টি গোপন এজ-কেস + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. কেন সর্ট (<code>O(n log n)</code>) না করে ১ পাসে (<code>O(n)</code>) করবেন?</strong> ২০টি বা ২ কোটি আইটেমের শুধু ১ম ও ২য় সর্বোচ্চ বের করতে পুরো অ্যারে সাজানো অপচয়! মাত্র ২টি ভেরিয়েবল (<code>max1</code>, <code>max2</code>) রেখে <strong>একবার লুপ ঘুরিয়েই <code>O(n)</code> সময় ও <code>O(1)</code> স্পেসে</strong> বের করা যায়!</li>
+      <li><strong>২. ২টি এজ-কেস সামলালেই BUET/DU-তে ১০/১০:</strong>
+        <ul>
+          <li><strong>এজ-কেস ১ (ডুপ্লিকেট সর্বোচ্চ মান):</strong> ধরুন দামগুলো <code>{500, 500, 300}</code>। দ্বিতীয় <code>500</code> এলে যদি <code>p != max1</code> শর্ত না থাকে, তবে <code>max2</code>-ও <code>500</code> হয়ে যাবে (অথচ সত্যিকারের দ্বিতীয় সর্বোচ্চ হলো <code>300</code>!)। তাই <code>else if (p &gt; max2 &amp;&amp; p != max1)</code> লেখা জরুরি!</li>
+          <li><strong>এজ-কেস ২ (সবগুলো দাম সমান):</strong> ২০টি আইটেমই যদি <code>100</code> টাকা হয়, তবে কোনো distinct 2nd max নেই—তাই <code>hasSecond</code> ফ্ল্যাগ রেখে সুন্দর মেসেজ প্রিন্ট করে দিন!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>n</code>টি সংখ্যা থেকে শুধু <code>Max</code> বের করতে ন্যূনতম <strong><code>n − 1</code></strong>টি তুলনা লাগে। ② <code>Max</code> ও <code>Min</code> একসাথে বের করতে পেয়ার-কম্পারিজন পদ্ধতিতে লাগে মাত্র <strong><code>⌈3n/2⌉ − 2</code></strong>টি তুলনা! ③ শূন্য (<code>0</code>) দিয়ে <code>max1</code> ইনিশিয়ালাইজ করলে সব সংখ্যা নেগেটিভ হলে ভুল উত্তর আসে — তাই <code>&lt;float.h&gt;</code>-এর <code>-DBL_MAX</code> বা <code>&lt;limits.h&gt;</code>-এর <code>INT_MIN</code> ব্যবহার করবেন!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Single-Pass C Program for Max &amp; Second Max of 20 Items (Compiler Verified)</h6>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;float.h&gt;
+#include &lt;stdbool.h&gt;
+
+int main(void) {
+    const int N = 20;
+    double price, max1 = -DBL_MAX, max2 = -DBL_MAX;
+    bool hasSecond = false;
+
+    printf("Enter prices of %d items:\n", N);
+    for (int i = 0; i &lt; N; i++) {
+        if (scanf("%lf", &amp;price) != 1) return 1;
+
+        if (price &gt; max1) {
+            if (i &gt; 0) { max2 = max1; hasSecond = true; }
+            max1 = price;
+        } else if (price &lt; max1 &amp;&amp; (!hasSecond || price &gt; max2)) {
+            max2 = price;
+            hasSecond = true;
+        }
+    }
+
+    printf("Maximum Price        : %.2f\n", max1);
+    if (hasSecond)
+        printf("Second Maximum Price : %.2f\n", max2);
+    else
+        printf("Second Maximum Price : None (all items have equal price)\n");
+    return 0;
+}
+/* Complexity: Time O(n), Space O(1) — works for any N items without storing an array. */</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q16.4-4 ===== -->
+<article class="qa" id="qb16-4-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>Write a Java program that reads the radius (<code>r</code>) and height (<code>h</code>) from the user and calculates the Total Surface Area, Curved Surface Area, and Volume of a Cylinder.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১টি কোকাকোলার ক্যান (Cylinder)! ① <strong>আয়তন (Volume)</strong> = নিচের বৃত্তের ক্ষেত্রফল × উচ্চতা = <strong><code>π r² h</code></strong>! ② <strong>পাশের বক্রতল (Lateral/Curved Surface)</strong> = পরিধি × উচ্চতা = <strong><code>2 π r h</code></strong>! ③ <strong>মোট পৃষ্ঠতল (Total Surface Area)</strong> = পাশের তল + উপর-নিচ ২টি ঢাকনা = <strong><code>2πrh + 2πr² = 2πr(r + h)</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Volume = π r² h</code> | <code>CSA = 2 π r h</code> | <code>TSA = 2 π r (r + h)</code> | <code>Java: Scanner + Math.PI</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">java.util.Scanner Input</span>
+      <span class="kw">Math.PI Precision Constant</span>
+      <span class="kw">Total Surface Area = 2πr(r + h)</span>
+      <span class="kw">Volume = πr²h</span>
+      <span class="kw">Input Validation (r &gt; 0, h &gt; 0)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৩টি সূত্র + Java কোড গাইড + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. সিলিন্ডারের ৩টি সূত্র (ভুল করা যাবে না!):</strong>
+        <ul>
+          <li><strong>Curved / Lateral Surface Area (বক্রতলের ক্ষেত্রফল):</strong> <code>2 × π × r × h</code></li>
+          <li><strong>Total Surface Area (সমগ্র তলের ক্ষেত্রফল):</strong> <code>2 × π × r × (r + h)</code> (বক্রতল + ২টি বৃত্তাকার মুখ <code>2πr²</code>!)</li>
+          <li><strong>Volume (আয়তন):</strong> <code>π × r² × h</code></li>
+        </ul>
+      </li>
+      <li><strong>২. উদাহরণ যাচাই (<code>r = 3, h = 5</code>):</strong>
+        <ul>
+          <li>Curved Surface Area = <code>2 × 3.14159 × 3 × 5 = <strong>94.25</strong></code></li>
+          <li>Total Surface Area = <code>2 × 3.14159 × 3 × (3 + 5) = <strong>150.80</strong></code></li>
+          <li>Volume = <code>3.14159 × 9 × 5 = <strong>141.37</strong></code></li>
+        </ul>
+      </li>
+      <li><strong>৩. Java-তে লেখার স্মার্ট টিপস:</strong> ইউজার ইনপুটের জন্য <code>java.util.Scanner</code>, নিখুঁত <code>π</code>-এর জন্য <code>Math.PI</code>, এবং নেগেটিভ ইনপুট ঠেকাতে <code>if (r &lt;= 0 || h &lt;= 0)</code> চেক ও শেষে <code>sc.close()</code> বা <code>try-with-resources</code> দিন!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>Scanner</code> কোন প্যাকেজে থাকে? → <strong><code>java.util.Scanner</code></strong> (কিন্তু <code>Math</code> থাকে <code>java.lang.Math</code>-এ, তাই আলাদা <code>import</code> লাগে না!)। ② সিলিন্ডারের ব্যাসার্ধ <code>r</code> দ্বিগুণ করলে আয়তন (Volume) কত গুণ হয়? → <strong>৪ গুণ (<code>r²</code>)</strong>! ③ <code>System.out.printf("%.2f", val)</code> দশমিকের পর ঠিক ২ ঘর প্রিন্ট করে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Complete Java Program (Compiler Verified)</h6>
+    <pre><code>import java.util.Scanner;
+
+public class CylinderCalculator {
+    public static double curvedSurfaceArea(double r, double h) {
+        return 2.0 * Math.PI * r * h;
+    }
+    public static double totalSurfaceArea(double r, double h) {
+        return 2.0 * Math.PI * r * (r + h);
+    }
+    public static double volume(double r, double h) {
+        return Math.PI * r * r * h;
+    }
+
+    public static void main(String[] args) {
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.print("Enter radius (r): ");
+            double r = sc.nextDouble();
+            System.out.print("Enter height (h): ");
+            double h = sc.nextDouble();
+
+            if (r &lt;= 0 || h &lt;= 0) {
+                System.out.println("Error: Radius and height must be positive numbers.");
+                return;
+            }
+            System.out.printf("Curved Surface Area : %.2f%n", curvedSurfaceArea(r, h));
+            System.out.printf("Total Surface Area  : %.2f%n", totalSurfaceArea(r, h));
+            System.out.printf("Volume              : %.2f%n", volume(r, h));
+        }
+    }
+}
+/* Sample Run (r = 3, h = 5):
+   Curved Surface Area : 94.25
+   Total Surface Area  : 150.80
+   Volume              : 141.37 */</code></pre>
+  </div>
+</article>
 
 
         <!-- ==================== প্রশ্নব্যাংক ১৭ ==================== -->
@@ -79152,7 +80406,7 @@ echo "10" + "20";             // Output: 30     (numeric addition)
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb13')">qb13 · Hybrid Math</button></td><td>✅ 17/17</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SE/UML (+2 Gap)</button></td><td>🟡 2/27</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb15')">qb15 · Code Tracing</button></td><td>✅ 22/22</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td></tr>
-              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb16')">qb16 · Adv DSA &amp; Coding</button></td><td>⏳ 0/21</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb16')">qb16 · Adv DSA &amp; Coding</button></td><td>✅ 21/21</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb17')">qb17 · Electronics/Comm</button></td><td>⏳ 0/17</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td><td class="pm-dot-hi">🔴 Must (DU!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb18')">qb18 · Calculus/Discrete</button></td><td>⏳ 0/23</td><td class="pm-dot-hi">🔴 Must (BUET!)</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must (DU!)</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-lo">⚪ Light</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb19')">qb19 · TOC/DFA/2026 Tech</button></td><td>⏳ 0/19</td><td class="pm-dot-hi">🔴 Must (19.1 DFA!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-lo">⚪ Light</td></tr>
@@ -79181,7 +80435,7 @@ echo "10" + "20";             // Output: 30     (numeric addition)
               <button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 · OOP, Sorting, BST, Postfix</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb11-gap')">★ 2-Stack Queue &amp; Flowchart</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb15')">qb15 · C/C++/Java Output Tracing</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb16')">qb16 · Heap, Tree Recon, DP/Greedy</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb16')">qb16 · Heap, Tree Recon, DP/Greedy</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb7-2')">qb7.2 · Complex SQL Queries</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb7-3')">qb7.3 · 3NF/BCNF Normalization</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb7-4')">qb7.4 · ACID, Schedule &amp; Locks</button>
@@ -79248,7 +80502,7 @@ echo "10" + "20";             // Output: 30     (numeric addition)
               <button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 · OOP, BankAccount/OD, Algo</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb11-gap')">★ 2-Stack Queue &amp; Flowchart</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb15')">qb15 · C/Java/Python Tracing</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb16')">qb16 · Heap, Hashing, DP, Coding</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb16')">qb16 · Heap, Hashing, DP, Coding</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb7')">qb7 · ER, SQL, Normalization, ACID</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SDLC/Agile, UML, Testing</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb14-gap')">★ Git Commit vs Push</button>
