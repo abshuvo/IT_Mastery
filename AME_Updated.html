@@ -88438,28 +88438,939 @@ public class CylinderCalculator {
         <!-- ==================== প্রশ্নব্যাংক ১৭ ==================== -->
         <h3 class="sec" id="qb17">প্রশ্নব্যাংক ১৭: Solid-State Electronics, Analog Circuits ও Communication Math (ধারা ১৬.১৭)</h3>
 
+<div class="concept-box">
+  <div class="cb-title">📘 কনসেপ্ট ফাউন্ডেশন ১ — Diode, Zener, Rectifier, BJT, JFET ও CMOS গেট এক নজরে!</div>
+  <p><strong>Bangladesh Bank AD (ICT) [DU 2025]</strong> এবং <strong>AME / AE (IT) [BUET]</strong> পরীক্ষায় ইলেকট্রনিক্সের প্রশ্নগুলো মাত্র ৫টি সোনালি সূত্র মনে রাখলেই ১০০% ফুল মার্কস তোলা যায়:</p>
+  <ol class="steps">
+    <li><strong>Diode &amp; Zener গোল্ডেন মান:</strong> Silicon (Si) Cut-in Voltage = <strong><code>0.7 V</code></strong>, Germanium (Ge) = <strong><code>0.3 V</code></strong>! সাধারণ ডায়োড চলে Forward Bias-এ, কিন্তু <strong>Zener Diode</strong> ভোল্টেজ রেগুলেটর হিসেবে চলে <strong>Reverse Breakdown Region</strong>-এ!</li>
+    <li><strong>Rectifier ম্যাক্স দক্ষতা ও রিপল:</strong> Half-Wave: <code>η = 40.6%</code>, <code>Ripple = 1.21</code>, <code>f_out = f</code>; Full-Wave / Bridge: <strong><code>η = 81.2%</code></strong>, <strong><code>Ripple = 0.482</code></strong>, <strong><code>f_out = 2f</code></strong>!</li>
+    <li><strong>BJT ৩ অঞ্চল (EB ও CB জংশন):</strong> <strong>Cutoff</strong> (Reverse, Reverse) = Open Switch; <strong>Saturation</strong> (Forward, Forward) = Closed Switch; <strong>Active</strong> (Forward, Reverse) = Linear Amplifier (<code>I_C = β I_B</code>)!</li>
+    <li><strong>BJT বনাম JFET:</strong> BJT = <strong>Current-Controlled</strong>, Bipolar (e⁻ + holes), Low <code>Z_in</code>; JFET = <strong>Voltage-Controlled</strong> (<code>V_GS</code>), Unipolar, অতি-উচ্চ <code>Z_in</code>!</li>
+    <li><strong>CMOS গোল্ডেন রুল:</strong> সব CMOS গেটই প্রকৃতিগতভাবে <strong>Inverting</strong> (NAND, NOR, NOT)! তাই <strong>AND = CMOS NAND + NOT (6 MOSFETs)</strong> এবং <strong>OR = CMOS NOR + NOT (6 MOSFETs)</strong>!</li>
+  </ol>
+</div>
+
         <h4 class="sub" id="qb17-1">১৭.১ Semiconductor Diode ও Zener Diode</h4>
-        <div class="q"><b>1.</b> Explain the V-I characteristics of a p-n junction diode under forward and reverse bias.</div>
-        <div class="q"><b>2.</b> Why is a Zener diode called a bidirectional conducting device? In which operating region (reverse breakdown region) does it work as a voltage regulator?</div>
-        <div class="q"><b>3.</b> Draw a Zener diode voltage regulator circuit and explain how it maintains a constant DC output voltage across a variable load.</div>
-        <div class="q"><b>4.</b> What is the work of a Rectifier? Compare Half-Wave, Center-Tapped Full-Wave and Bridge Rectifiers.</div>
+
+<!-- ===== Q17.1-1 ===== -->
+<article class="qa" id="qb17-1-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>Explain the V-I characteristics of a p-n junction diode under forward and reverse bias.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> একমুখী পানির ভালভ! <strong>Forward Bias</strong> (<code>P → +, N → −</code>): Depletion layer পাতলা হয়; <strong>Knee/Cut-in Voltage (<code>Si = 0.7V, Ge = 0.3V</code>)</strong> পেরোলেই কারেন্ট <em>সূচকীয়ভাবে (Exponentially)</em> হু হু করে বাড়ে! <strong>Reverse Bias</strong> (<code>P → −, N → +</code>): Depletion layer চওড়া হয়; শুধু ক্ষুদ্র <strong>Reverse Leakage Current (<code>μA/nA</code>)</strong> চলে, আর <strong>Breakdown Voltage (<code>V_BR</code>)</strong> ছাড়ালে হঠাৎ বিশাল কারেন্ট বয়ে ডায়োড পুড়ে যেতে পারে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Forward (P+, N−): Thin Depletion → Knee 0.7V(Si)/0.3V(Ge) → Exponential Rise · Reverse (P−, N+): Wide Depletion → Tiny Leakage → Breakdown!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Forward Bias &amp; Depletion Width Narrowing</span>
+      <span class="kw">Cut-In / Knee Voltage (0.7V Si, 0.3V Ge)</span>
+      <span class="kw">Shockley Diode Equation I = I_s(e^(V/ηV_T) − 1)</span>
+      <span class="kw">Reverse Saturation / Leakage Current</span>
+      <span class="kw">Reverse Breakdown (Avalanche / Zener)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় p-n Junction ডায়োডের Forward ও Reverse Bias V-I গ্রাফ + MCQ)</span>
+    <p>একটি <strong>p-n Junction Diode</strong> কারেন্টকে মূলত একদিকেই (Anode P → Cathode N) প্রবাহিত হতে দেয়। এর V-I বৈশিষ্ট্য লেখচিত্রের দুটি প্রধান অঞ্চল:</p>
+    <ol class="steps">
+      <li><strong>১. Forward Bias (সম্মুখী বায়াস: P-প্রান্তে ব্যাটারির <code>+</code>, N-প্রান্তে <code>−</code>):</strong>
+        <ul>
+          <li>বাইরের ভোল্টেজ অভ্যন্তরীণ বিভব প্রাচীর (Potential Barrier) কমিয়ে <strong>Depletion Region সরু</strong> করে ফেলে।</li>
+          <li><strong>Knee / Cut-in Voltage</strong> (সিলিকন <strong><code>Si = 0.7 V</code></strong>, জার্মেনিয়াম <strong><code>Ge = 0.3 V</code></strong>)-এর নিচে কারেন্ট প্রায় শূন্য থাকে।</li>
+          <li>ভোল্টেজ <code>0.7 V</code> ছাড়ানোমাত্রই Majority Carriers (holes ও electrons) সহজে জংশন পার হয়ে কারেন্ট <strong>সূচকীয়ভাবে (Exponentially, mA পরিসরে)</strong> বৃদ্ধি পায় (Shockley সূত্র: <code>I = I_s(e^(V / ηV_T) − 1)</code>)!</li>
+        </ul>
+      </li>
+      <li><strong>২. Reverse Bias (বিমুখী বায়াস: P-প্রান্তে <code>−</code>, N-প্রান্তে <code>+</code>):</strong>
+        <ul>
+          <li>Majority carriers জংশন থেকে দূরে সরে যাওয়ায় <strong>Depletion Region অনেক চওড়া</strong> হয়ে বাধা (Resistance) বিশাল হয়ে যায়।</li>
+          <li>ফলে কেবল তাপীয়ভাবে সৃষ্ট Minority Carriers-এর কারণে অতি ক্ষুদ্র, প্রায় ধ্রুব <strong>Reverse Saturation / Leakage Current</strong> (Si-তে nA, Ge-তে μA) প্রবাহিত হয়।</li>
+          <li>রিভার্স ভোল্টেজ বাড়াতে বাড়াতে <strong>Breakdown Voltage (<code>V_BR</code>)</strong> ছাড়ালে কোভ্যালেন্ট বন্ড ভেঙে (Avalanche/Zener Breakdown) হঠাৎ প্রচণ্ড রিভার্স কারেন্ট বয় — সাধারণ ডায়োডে সিরিজ রেজিস্টর না থাকলে এটি পুড়ে নষ্ট হয়ে যায়!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Silicon ডায়োডের Cut-in / Barrier Potential = <strong><code>0.7 V</code></strong>, Germanium = <strong><code>0.3 V</code></strong>! ② রুম টেম্পারেচারে (300 K) Thermal Voltage <code>V_T = kT/q ≈ 25.85 mV ≈ 26 mV</code>! ③ তাপমাত্রা বাড়লে Si ডায়োডের Barrier Voltage প্রায় <strong><code>−2 mV/°C</code></strong> হারে কমে এবং Reverse Leakage Current প্রতি <code>10°C</code> বৃদ্ধিতে প্রায় <strong>দ্বিগুণ</strong> হয়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>V-I Characteristic Curve of a p-n Junction Diode</h6>
+    <pre class="diagram">                         +I_F (mA)  Forward Bias
+                             ▲            /
+                             │           /  Exponential rise
+                             │          /   (Shockley Eq.)
+                             │        _/
+    Reverse Breakdown  ──────┼───────┘──────────► +V_F
+       -V_BR  ◄───────V_R    │ 0   0.3V(Ge) 0.7V(Si)  Knee Voltage
+          │  Tiny Leakage I_s│
+          │    (μA / nA)     │
+          ▼                  ▼ -I_R (Reverse Bias)</pre>
+    <ul>
+      <li><strong>Forward Bias (<code>V_F &gt; 0</code>):</strong> Connecting P to positive and N to negative narrows the depletion layer. Below the knee voltage (<strong>0.7 V for Si</strong>, <strong>0.3 V for Ge</strong>), current is negligible; above it, majority-carrier diffusion causes exponential current growth governed by <code>I = I_s [exp(V / ηV_T) − 1]</code>.</li>
+      <li><strong>Reverse Bias (<code>V_R &lt; 0</code>):</strong> Connecting P to negative and N to positive widens the depletion layer, blocking majority carriers. Only a tiny temperature-dependent minority-carrier <strong>reverse leakage current (<code>I_s</code>)</strong> flows until the <strong>Reverse Breakdown Voltage (<code>V_BR</code>)</strong> is reached, where current rises sharply due to Avalanche/Zener breakdown.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q17.1-2 ===== -->
+<article class="qa" id="qb17-1-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Why is a Zener diode called a bidirectional conducting device? In which operating region (reverse breakdown region) does it work as a voltage regulator?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> সাধারণ ডায়োড রিভার্সে ব্রেকডাউনে পুড়ে যায় (একমুখী); কিন্তু <strong>Zener Diode</strong> প্রচণ্ড ডোপিং (Heavily Doped) করে এমনভাবে বানানো যে এটি <strong>দুটো দিকেই নিরাপদে কারেন্ট চালায় (Bidirectional!)</strong>: ① <strong>Forward Bias</strong>-এ সাধারণ ডায়োডের মতো (<code>0.7V</code>); ② <strong>Reverse Breakdown Region</strong>-এ (<code>V_Z</code>-এ পৌঁছানোর পর) নষ্ট না হয়েই স্থির ভোল্টেজ <code>V_Z</code> ধরে রেখে নিরাপদে রিভার্স কারেন্ট চালায় — আর এই <strong>Reverse Breakdown Region</strong>-ই এর <strong>Voltage Regulator</strong> অঞ্চল!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Zener = Heavily Doped → Conducts Forward (0.7V) AND Reverse Breakdown (V_Z) safely → Regulates in REVERSE BREAKDOWN!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Heavily Doped p-n Junction</span>
+      <span class="kw">Bidirectional Safe Conduction</span>
+      <span class="kw">Reverse Breakdown Region (Voltage Regulation)</span>
+      <span class="kw">Constant Zener Voltage (V_Z)</span>
+      <span class="kw">Zener (&lt;5V) vs Avalanche (&gt;6V) Breakdown</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (Zener Diode কেন Bidirectional + কোন অঞ্চলে রেগুলেটর হিসেবে কাজ করে + MCQ)</span>
+    <ol class="steps">
+      <li><strong>Zener Diode-কে কেন Bidirectional Conducting Device বলা হয়?</strong><br>
+        সাধারণ p-n ডায়োড কেবল Forward Bias-এ কারেন্ট চালায় এবং Reverse Breakdown-এ পুড়ে নষ্ট হয়। বিপরীতে, Zener Diode অত্যন্ত ভারী ডোপিং (Heavy Doping) দিয়ে বিশেষভাবে তৈরি করা হয় যাতে এটি <strong>উভয় দিকেই নিরাপদে ও অক্ষতভাবে কারেন্ট পরিবহন করতে পারে</strong>:
+        <ul>
+          <li><strong>Forward দিক:</strong> সাধারণ Si ডায়োডের মতোই <code>~0.7 V</code>-এর ওপরে কারেন্ট চালায়।</li>
+          <li><strong>Reverse দিক:</strong> রিভার্স ভোল্টেজ এর নির্দিষ্ট <strong>Zener Breakdown Voltage (<code>V_Z</code>)</strong>-এ পৌঁছালে জংশন নষ্ট না হয়েই প্রচুর রিভার্স কারেন্ট (<code>I_Zmin</code> থেকে <code>I_Zmax</code>) নিরাপদে পরিবহন করে!</li>
+        </ul>
+      </li>
+      <li><strong>কোন অঞ্চলে Voltage Regulator হিসেবে কাজ করে?</strong><br>
+        <strong>Reverse Breakdown Region (বিমুখী ব্রেকডাউন অঞ্চল)</strong>! কারণ এই অঞ্চলে Zener-এর মধ্য দিয়ে কারেন্ট অনেক কম-বেশি হলেও এর দুই প্রান্তের ভোল্টেজ প্রায় সম্পূর্ণ <strong>স্থির (<code>V_out ≈ V_Z</code>)</strong> থাকে (খাড়া উল্লম্ব V-I রেখা — খুব কম Dynamic Resistance <code>r_z</code>)!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Zener Breakdown</strong> ঘটে <strong><code>&lt; 5V</code></strong> (খুব চিকন depletion layer-এ শক্তিশালী ইলেকট্রিক ফিল্ড → Quantum Tunneling; Negative Temp Coefficient); আর <strong>Avalanche Breakdown</strong> ঘটে <strong><code>&gt; 6V</code></strong> (ইলেকট্রনের ধাক্কা/Impact Ionization; Positive Temp Coefficient)! ② <strong><code>~5.6 V</code></strong> Zener ডায়োডে দুটো প্রভাব কাটাকাটি হয়ে প্রায় <strong>Zero Temperature Coefficient</strong> পাওয়া যায়! ③ এই প্রশ্নটি <strong>2025 BB AD (ICT) DU</strong>-তে এসেছিল!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Why a Zener Diode Is Bidirectional</h6>
+    <p>Unlike a standard rectifier diode—which is destroyed if operated in reverse breakdown—a <strong>Zener diode</strong> has a heavily doped p-n junction engineered to conduct safely in <strong>both directions</strong>:</p>
+    <ul>
+      <li><strong>Forward Direction:</strong> Conducts like an ordinary silicon diode once forward voltage exceeds ~0.7 V.</li>
+      <li><strong>Reverse Direction:</strong> Safely conducts substantial reverse current (between <code>I_Z(min)</code> and <code>I_Z(max)</code>) without permanent damage once reverse voltage reaches its sharp breakdown threshold <code>V_Z</code>.</li>
+    </ul>
+    <h6>2. Operating Region for Voltage Regulation</h6>
+    <p>A Zener diode operates as a <strong>voltage regulator strictly in the Reverse Breakdown Region</strong>. In this region, its V-I curve is nearly vertical (very low dynamic impedance <code>r_z = ΔV_Z / ΔI_Z</code>), meaning that even large fluctuations in reverse current produce negligible change in terminal voltage, holding the output constant at <strong><code>V_out ≈ V_Z</code></strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q17.1-3 ===== -->
+<article class="qa" id="qb17-1-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Draw a Zener diode voltage regulator circuit and explain how it maintains a constant DC output voltage across a variable load.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Zener রেগুলেটর সার্কিট = <strong>সিরিজে <code>R_S</code> (কারেন্ট লিমিটার) + লোড <code>R_L</code>-এর সাথে Parallel (Shunt)-এ Reverse-Biased Zener!</strong> জাদু সমীকরণ: <strong><code>I_S = I_Z + I_L = (V_in − V_Z) / R_S</code></strong>! লোড <code>R_L</code> কমলে <code>I_L</code> বাড়ে ⇒ Zener নিজেই <code>I_Z</code> কমিয়ে দেয় যাতে <code>I_S</code> স্থির থাকে ⇒ <code>V_out = V_Z</code> একচুলও নড়ে না!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Series R_S + Shunt Reverse Zener || R_L → I_S = I_Z + I_L (Zener acts as a Dynamic Current Sponge → V_out = V_Z)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Shunt Voltage Regulator Circuit</span>
+      <span class="kw">Current-Limiting Series Resistor (R_S)</span>
+      <span class="kw">Reverse-Biased Zener in Parallel with R_L</span>
+      <span class="kw">Load Regulation (I_S = I_Z + I_L)</span>
+      <span class="kw">Line Regulation (V_in Drop Across R_S)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (Zener রেগুলেটর সার্কিট ও Load/Line পরিবর্তনে কীভাবে ভোল্টেজ স্থির রাখে + MCQ)</span>
+    <p>Zener Voltage Regulator-এ একটি সিরিজ রেজিস্টর <strong><code>R_S</code></strong>-এর পর লোড <strong><code>R_L</code></strong>-এর সাথে সমান্তরালে (Parallel / Shunt) একটি <strong>Reverse-Biased Zener Diode</strong> (Cathode ওপরে `+` লাইনে, Anode নিচে Ground-এ!) লাগানো থাকে। এখানে <code>V_in &gt; V_Z</code> হতে হবে।</p>
+    <ol class="steps">
+      <li><strong>Load Regulation (যখন <code>V_in</code> স্থির, কিন্তু লোড <code>R_L</code> বদলায়):</strong><br>
+        সিরিজ রেজিস্টরের মধ্য দিয়ে মোট কারেন্ট <code>I_S = (V_in − V_Z) / R_S = I_Z + I_L</code> (ধ্রুবক!)।
+        <ul>
+          <li><strong>যদি <code>R_L</code> কমে (লোড কারেন্ট <code>I_L</code> বাড়ে):</strong> Zener স্বয়ংক্রিয়ভাবে নিজের কারেন্ট <strong><code>I_Z</code> ঠিক ততটুকুই কমিয়ে দেয়</strong> ⇒ মোট <code>I_S</code> ও <code>R_S</code>-এর ড্রপ স্থির থাকে ⇒ <strong><code>V_out = V_Z</code> স্থির থাকে!</strong></li>
+          <li><strong>যদি <code>R_L</code> বাড়ে (লোড কারেন্ট <code>I_L</code> কমে):</strong> Zener অতিরিক্ত কারেন্ট <strong>নিজের মধ্য দিয়ে টেনে নেয় (<code>I_Z</code> বাড়ে)</strong> ⇒ <code>V_out = V_Z</code> স্থির থাকে!</li>
+        </ul>
+      </li>
+      <li><strong>Line Regulation (যখন ইনপুট ভোল্টেজ <code>V_in</code> বদলায়):</strong> <code>V_in</code> বাড়লে <code>I_S</code> ও <code>I_Z</code> বেড়ে যায়, ফলে অতিরিক্ত ভোল্টেজ পুরোটা সিরিজ রেজিস্টর <code>R_S</code>-এর দুই প্রান্তে ড্রপ হয়ে যায় ⇒ আউটপুটে ঠিক <code>V_Z</code>-ই থাকে!</li>
+      <li><strong>সীমাবদ্ধতা:</strong> ঠিকমতো রেগুলেশন চলতে হলে <code>I_Z</code>-কে অবশ্যই <code>I_Zmin ≤ I_Z ≤ I_Zmax</code>-এর মধ্যে থাকতে হবে (অর্থাৎ লোড খুব ছোট হয়ে <code>V_out &lt; V_Z</code> হলে Zener বন্ধ হয়ে রেগুলেশন হারাবে, আর লোড ওপেন হলে <code>I_Zmax</code> ছাড়ালে পুড়ে যাবে!)।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Zener রেগুলেটরে সিরিজ রেজিস্টর <strong><code>R_S</code></strong>-এর কাজ কী? → <strong>ইনপুট-আউটপুট ভোল্টেজ পার্থক্য (<code>V_in − V_Z</code>) ড্রপ করা এবং Zener কারেন্ট সীমিত রেখে পুড়ে যাওয়া থেকে বাঁচানো!</strong> ② Zener ডায়োড সবসময় লোডের সাথে <strong>Parallel (Shunt)</strong> এবং <strong>Reverse Bias</strong>-এ যুক্ত থাকে! ③ সর্বোচ্চ নিরাপদ Zener ক্ষমতা: <code>P_Zmax = V_Z × I_Zmax</code>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Zener Shunt Voltage Regulator Circuit Diagram</h6>
+    <pre class="diagram">              I_S        R_S
+   + o────────►─────[▓▓▓▓▓▓▓▓]───────┬───────────┬───────o +
+                                     │           │
+                                  I_Z▼        I_L▼
+  Unregulated                      ──┴── (Z)    ┌┴┐       Constant DC
+  DC Input V_in                    ▲   ▲        │ │ R_L   Output V_out = V_Z
+  (V_in &gt; V_Z)                     └─┬─┘ Zener  └┬┘       (Variable Load)
+                                     │ (Reverse) │
+   − o───────────────────────────────┴───────────┴───────o − (GND)
+
+  Key Equations:  I_S = (V_in − V_Z) / R_S = I_Z + I_L,    V_out = V_Z (constant)</pre>
+    <h6>2. Regulation Mechanism</h6>
+    <ul>
+      <li><strong>Load Regulation (Variable <code>R_L</code>, Constant <code>V_in</code>):</strong> Since <code>V_out = V_Z</code> is clamped in reverse breakdown, <code>I_S = (V_in − V_Z)/R_S</code> remains constant. When <code>R_L</code> decreases (<code>I_L</code> rises), the Zener draws proportionally less current (<code>I_Z</code> falls); when <code>R_L</code> increases (<code>I_L</code> drops), the Zener absorbs the surplus current (<code>I_Z</code> rises). Thus <code>I_S</code> and the voltage drop across <code>R_S</code> stay unchanged, holding <code>V_out = V_Z</code> steady.</li>
+      <li><strong>Line Regulation (Variable <code>V_in</code>):</strong> If <code>V_in</code> rises, <code>I_S</code> and <code>I_Z</code> increase so that the excess input voltage drops entirely across <code>R_S</code>, keeping <code>V_out ≈ V_Z</code> (valid while <code>I_Z(min) ≤ I_Z ≤ I_Z(max)</code>).</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q17.1-4 ===== -->
+<article class="qa" id="qb17-1-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>What is the work of a Rectifier? Compare Half-Wave, Center-Tapped Full-Wave and Bridge Rectifiers.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Rectifier = AC → Pulsating DC রূপান্তরকারী</strong> (ডায়োডের একমুখী ধর্ম কাজে লাগিয়ে!)। ৩ ধরন: ① <strong>Half-Wave</strong> (১ ডায়োড, অর্ধেক সিগন্যাল নষ্ট → দক্ষতা <code>40.6%</code>, Ripple <code>1.21</code>), ② <strong>Center-Tapped Full-Wave</strong> (২ ডায়োড + দামি সেন্টার-ট্যাপ ট্রান্সফরমার, <code>PIV = 2V_m</code>, দক্ষতা <code>81.2%</code>), ③ <strong>Bridge Full-Wave (সবচেয়ে জনপ্রিয়!)</strong> (৪ ডায়োড, সেন্টার-ট্যাপ লাগে না, <code>PIV = V_m</code>, দক্ষতা <code>81.2%</code>, Ripple <code>0.482</code>, <code>f_out = 2f</code>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Diodes: 1 · 2 · 4 | Efficiency: 40.6% · 81.2% · 81.2% | Ripple: 1.21 · 0.482 · 0.482 | PIV: Vm · 2Vm · Vm!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">AC to Pulsating DC Conversion</span>
+      <span class="kw">Number of Diodes (1 vs 2 vs 4)</span>
+      <span class="kw">Rectification Efficiency (40.6% vs 81.2%)</span>
+      <span class="kw">Ripple Factor (1.21 vs 0.482) &amp; Output Freq (f vs 2f)</span>
+      <span class="kw">Peak Inverse Voltage (PIV: Vm vs 2Vm vs Vm)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (Rectifier কী এবং ৩ ধরনের রেক্টিফায়ারের পূর্ণ তুলনা টেবিল + MCQ)</span>
+    <p><strong>Rectifier-এর কাজ:</strong> এক বা একাধিক p-n ডায়োড ব্যবহার করে দ্বিমুখী <strong>AC (Alternating Current)</strong>-কে একমুখী <strong>Pulsating DC (Direct Current)</strong>-এ রূপান্তর করা (এরপর Filter Capacitor ও Zener/Regulator দিয়ে মসৃণ DC বানানো হয় — যেমন কম্পিউটার SMPS, মোবাইল চার্জার, UPS!)।</p>
+    <ol class="steps">
+      <li><strong>Half-Wave Rectifier (১ ডায়োড):</strong> AC-র শুধু ধনাত্মক অর্ধচক্র পাস করে, ঋণাত্মক অর্ধচক্র ব্লক করে — অর্ধেক শক্তি নষ্ট, রিপল অনেক বেশি (<code>1.21</code>), সর্বোচ্চ দক্ষতা মাত্র <strong><code>40.6%</code></strong>।</li>
+      <li><strong>Center-Tapped Full-Wave (২ ডায়োড):</strong> দুটি অর্ধচক্রকেই DC করে ⇒ দক্ষতা দ্বিগুণ (<strong><code>81.2%</code></strong>), রিপল কম (<code>0.482</code>), আউটপুট ফ্রিকোয়েন্সি <code>2f</code>। তবে ভারী ও ব্যয়বহুল সেন্টার-ট্যাপ ট্রান্সফরমার লাগে এবং প্রতিটি ডায়োডের <strong><code>PIV = 2V_m</code></strong> (দ্বিগুণ ভোল্টেজ চাপ!)।</li>
+      <li><strong>Bridge Full-Wave Rectifier (৪ ডায়োড — ইন্ডাস্ট্রি স্ট্যান্ডার্ড!):</strong> প্রতি অর্ধচক্রে বিপরীত জোড়ার ২টি ডায়োড চালু হয় — সেন্টার-ট্যাপ ট্রান্সফরমার লাগে না, <strong><code>PIV = V_m</code></strong> (অর্ধেক!), দক্ষতা <code>81.2%</code>, ট্রান্সফরমার ইউটিলাইজেশন ফ্যাক্টর (TUF = <code>0.812</code>) সর্বোচ্চ! (একমাত্র ছোট অসুবিধা: একসাথে ২টি ডায়োড সিরিজে থাকায় <code>2 × 0.7 = 1.4 V</code> ড্রপ হয়।)</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① ৫০ Hz AC ইনপুট দিলে Half-Wave-এ আউটপুট রিপল ফ্রিকোয়েন্সি = <strong><code>50 Hz</code></strong>, আর Full-Wave/Bridge-এ = <strong><code>100 Hz (2f)</code></strong>! ② কোন রেক্টিফায়ারের <strong>PIV সর্বোচ্চ (<code>2V_m</code>)</strong>? → <strong>Center-Tapped Full-Wave</strong>! ③ রেক্টিফায়ারের আউটপুটের AC রিপল দূর করতে কী বসানো হয়? → <strong>Capacitor / LC / π-Filter</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <p>A <strong>Rectifier</strong> converts bidirectional Alternating Current (AC) into unidirectional Pulsating Direct Current (DC) using the unidirectional conduction property of p-n junction diodes (essential in power supplies, UPS, and chargers).</p>
+    <table class="tbl">
+      <thead>
+        <tr><th>Parameter</th><th>Half-Wave</th><th>Center-Tapped Full-Wave</th><th>Bridge Full-Wave</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Number of Diodes</strong></td><td>1</td><td>2</td><td>4 (2 conduct per half-cycle)</td></tr>
+        <tr><td><strong>Center-Tap Transformer</strong></td><td>Not required</td><td><strong>Required (bulky/costly)</strong></td><td>Not required</td></tr>
+        <tr><td><strong>Average DC Voltage (<code>V_dc</code>)</strong></td><td><code>V_m / π ≈ 0.318 V_m</code></td><td><code>2V_m / π ≈ 0.637 V_m</code></td><td><code>2V_m / π ≈ 0.637 V_m</code></td></tr>
+        <tr><td><strong>Max Efficiency (<code>η_max</code>)</strong></td><td><strong>40.6%</strong></td><td><strong>81.2%</strong></td><td><strong>81.2%</strong></td></tr>
+        <tr><td><strong>Ripple Factor (<code>γ</code>)</strong></td><td><strong>1.21</strong> (poor)</td><td><strong>0.482</strong> (good)</td><td><strong>0.482</strong> (good)</td></tr>
+        <tr><td><strong>Output Ripple Frequency</strong></td><td><code>f</code></td><td><code>2f</code></td><td><code>2f</code></td></tr>
+        <tr><td><strong>Peak Inverse Voltage (PIV)</strong></td><td><code>V_m</code></td><td><strong><code>2V_m</code></strong> (high rating needed)</td><td><code>V_m</code></td></tr>
+        <tr><td><strong>Transformer Utilization (TUF)</strong></td><td>0.287</td><td>0.693</td><td><strong>0.812 (Best)</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
 
         <h4 class="sub" id="qb17-2">১৭.২ Transistors (BJT, JFET, MOSFET) ও Amplifier</h4>
-        <div class="q"><b>1.</b> Describe the Cutoff, Saturation, and Active regions of operation of a Bipolar Junction Transistor (BJT) with a neat diagram.</div>
-        <div class="q"><b>2.</b> Explain the working principle of an n-channel JFET with various values of Vgs and Vds.</div>
-        <div class="q"><b>3.</b> How would you realize an AND gate and an OR gate using CMOS NAND and NOR gates? Draw the transistor-level diagram.</div>
-        <div class="q"><b>4.</b> Why is a common collector (CC) amplifier also known as an Emitter Follower? Mention its key characteristics.</div>
-        <div class="q"><b>5.</b> How does negative feedback affect the gain, bandwidth, distortion and stability of an electronic amplifier?</div>
+
+<!-- ===== Q17.2-1 ===== -->
+<article class="qa" id="qb17-2-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>Describe the Cutoff, Saturation, and Active regions of operation of a Bipolar Junction Transistor (BJT) with a neat diagram.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> BJT-র দুটি জংশন (Emitter–Base <strong>EB</strong> ও Collector–Base <strong>CB</strong>) দেখে ৩টি অঞ্চল ১ সেকেন্ডে চেনো: ① <strong>Cutoff</strong> (EB Reverse, CB Reverse) = <strong>OFF Switch</strong> (<code>I_C ≈ 0, V_CE ≈ V_CC</code>); ② <strong>Saturation</strong> (EB Forward, CB Forward) = <strong>ON Switch</strong> (<code>I_C = max, V_CE ≈ 0.2V</code>); ③ <strong>Active</strong> (EB Forward, CB Reverse) = <strong>Linear Amplifier</strong> (<code>I_C = β·I_B</code>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Cutoff (R,R) = OFF Switch · Saturation (F,F) = ON Switch · Active (F,R) = Amplifier (I_C = β I_B)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">EB &amp; CB Junction Biasing States</span>
+      <span class="kw">Cutoff Region (Open Switch, I_B = 0)</span>
+      <span class="kw">Saturation Region (Closed Switch, V_CE ≈ 0.2V)</span>
+      <span class="kw">Active Region (Linear Amplifier, I_C = βI_B)</span>
+      <span class="kw">CE Output Characteristics (I_C vs V_CE)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় BJT-র ৩টি অপারেটিং রিজিয়ন ও ডিজিটাল সুইচ/অ্যামপ্লিফায়ার ভূমিকা + MCQ)</span>
+    <p>একটি <strong>BJT (NPN বা PNP)</strong>-এর দুটি p-n জংশন থাকে: <strong>Emitter–Base (EB)</strong> এবং <strong>Collector–Base (CB)</strong>। এই দুটি জংশনের বায়াসিংয়ের ওপর ভিত্তি করে এর ৩টি প্রধান অঞ্চল:</p>
+    <ol class="steps">
+      <li><strong>১. Cutoff Region (EB = Reverse, CB = Reverse) → Open Switch (OFF):</strong> বেস কারেন্ট <code>I_B = 0</code> হওয়ায় কালেক্টর কারেন্ট প্রায় শূন্য (<code>I_C ≈ 0</code>) এবং পুরো সাপ্লাই ভোল্টেজ কালেক্টর-এমিটারে পড়ে (<code>V_CE ≈ V_CC</code>)। ডিজিটাল লজিকে এটি <strong>OFF / Logic 1 (invert)</strong> অবস্থা।</li>
+      <li><strong>২. Saturation Region (EB = Forward, CB = Forward) → Closed Switch (ON):</strong> বেস কারেন্ট অনেক বেশি থাকায় কালেক্টর কারেন্ট সর্বোচ্চ সীমায় (<code>I_C(sat) ≈ V_CC / R_C</code>) পৌঁছে যায় এবং <code>V_CE(sat) ≈ 0.2 V</code> (প্রায় শূন্য)! ডিজিটাল লজিকে এটি <strong>ON</strong> অবস্থা। <em>(সাবধান: এখানে <code>I_C = βI_B</code> আর খাটে না, বরং <code>I_C &lt; βI_B</code>!)</em></li>
+      <li><strong>৩. Active Region (EB = Forward, CB = Reverse) → Linear Amplifier:</strong> বেস-এমিটার চালু (<code>V_BE ≈ 0.7V</code>) এবং কালেক্টর-বেস রিভার্সড। এখানে কালেক্টর কারেন্ট বেস কারেন্টের সরাসরি সমানুপাতিক: <strong><code>I_C = β · I_B</code></strong> (এবং <code>I_E = I_B + I_C</code>) — ফলে ক্ষুদ্র AC সিগন্যালকে বড় করার <strong>Amplifier</strong> হিসেবে ব্যবহৃত হয়!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① ৪র্থ অঞ্চল <strong>Reverse-Active (EB Reverse, CB Forward)</strong> = খুব কম গেইন, শুধু বিশেষ অ্যাটেনুয়েটর/TTL-এ লাগে! ② ডিজিটাল কম্পিউটারে ট্রানজিস্টর সুইচ হিসেবে কোন ২ অঞ্চলে কাজ করে? → <strong>Cutoff ও Saturation</strong>! ③ <code>α = I_C / I_E</code> এবং <code>β = I_C / I_B</code>-এর সম্পর্ক: <strong><code>β = α / (1 − α)</code></strong> এবং <strong><code>α = β / (1 + β)</code></strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>BJT Common-Emitter Output Characteristics &amp; Operating Regions</h6>
+    <pre class="diagram">     I_C (mA) ▲   SATURATION
+              │   (F, F)       ACTIVE REGION (F, R) — Linear Amplifier
+              │   ┌─────── ────────────────────────── I_B = 40 μA
+              │   │  /     ────────────────────────── I_B = 30 μA
+              │   │ /      ────────────────────────── I_B = 20 μA  (I_C = β·I_B)
+              │   │/       ────────────────────────── I_B = 10 μA
+              │   /══════════════════════════════════ I_B = 0  (CUTOFF: R, R)
+              └───┴──────────────────────────────────► V_CE (V)
+                0.2V (V_CE,sat)</pre>
+    <table class="tbl">
+      <thead>
+        <tr><th>Region</th><th>EB Junction</th><th>CB Junction</th><th>Electrical Behavior</th><th>Primary Application</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Cutoff</strong></td><td>Reverse</td><td>Reverse</td><td><code>I_B = 0, I_C ≈ 0, V_CE ≈ V_CC</code></td><td>Digital <strong>OFF (Open) Switch</strong></td></tr>
+        <tr><td><strong>Saturation</strong></td><td>Forward</td><td>Forward</td><td><code>I_C = I_C(sat)</code> (max), <code>V_CE ≈ 0.2V</code></td><td>Digital <strong>ON (Closed) Switch</strong></td></tr>
+        <tr><td><strong>Active</strong></td><td>Forward</td><td>Reverse</td><td><code>I_C = β·I_B</code> (linear control)</td><td><strong>Analog Linear Amplifier</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===== Q17.2-2 ===== -->
+<article class="qa" id="qb17-2-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Explain the working principle of an n-channel JFET with various values of Vgs and Vds.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> রাবারের পানির পাইপ হাতে চেপে ধরা! <strong>n-channel JFET</strong>-এ ইলেকট্রন (পানি) Source → Drain বয়ে যায়, আর গেটের <strong>Reverse Voltage (<code>V_GS ≤ 0</code>)</strong> দুপাশের p-টাইপ Depletion Layer চওড়া করে পাইপটি চেপে ধরে! ① <code>V_GS = 0</code> ও <code>V_DS</code> বাড়ালে: প্রথমে Ohmic (সরলরেখা), তারপর <strong>Pinch-off (<code>V_DS = |V_P|</code>)</strong>-এ কারেন্ট ধ্রুব <strong><code>I_DSS</code></strong> হয়ে যায়! ② <code>V_GS</code> আরও নেগেটিভ করলে চ্যানেল সরু হয় → <code>I_D = I_DSS(1 − V_GS/V_P)²</code> কমে, আর <strong><code>V_GS = V_P</code></strong> হলে চ্যানেল পুরো বন্ধ (<strong>Cutoff, <code>I_D = 0</code></strong>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>n-JFET = Voltage-Controlled Pipe (V_GS ≤ 0) · Ohmic → Pinch-Off/Saturation (I_D = I_DSS(1 − V_GS/V_P)²) → Cutoff at V_GS = V_P!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Voltage-Controlled Unipolar Device</span>
+      <span class="kw">Reverse-Biased Gate–Channel (V_GS ≤ 0)</span>
+      <span class="kw">Ohmic, Pinch-Off (Saturation) &amp; Breakdown</span>
+      <span class="kw">Shockley Equation I_D = I_DSS(1 − V_GS/V_P)²</span>
+      <span class="kw">Ultra-High Input Impedance (I_G ≈ 0)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় n-Channel JFET-এর কার্যপ্রণালি — V_GS ও V_DS-এর প্রভাব + MCQ)</span>
+    <p><strong>n-channel JFET (Junction Field-Effect Transistor)</strong> হলো একটি <strong>Voltage-Controlled, Unipolar</strong> (কেবল ইলেকট্রন দিয়ে কারেন্ট চলে) ট্রানজিস্টর, যার n-টাইপ চ্যানেলের দুই পাশে p-টাইপ Gate অঞ্চল থাকে। গেট-সোর্স জংশন সবসময় <strong>Reverse-Biased (<code>V_GS ≤ 0</code>)</strong> রাখা হয় — ফলে গেট কারেন্ট <code>I_G ≈ 0</code> এবং ইনপুট ইম্পিড্যান্স অত্যন্ত বেশি (<code>&gt; 10⁸ Ω</code>)!</p>
+    <ol class="steps">
+      <li><strong>কেস ১ — <code>V_GS = 0 V</code> এবং <code>V_DS</code> শূন্য থেকে বাড়ানো:</strong>
+        <ul>
+          <li><strong>Ohmic / Linear Region (<code>0 &lt; V_DS &lt; |V_P|</code>):</strong> চ্যানেল খোলা থাকে এবং সাধারণ রেজিস্টরের মতো <code>V_DS</code> বাড়ার সাথে <code>I_D</code> রৈখিকভাবে বাড়ে।</li>
+          <li><strong>Pinch-Off / Saturation Region (<code>V_DS ≥ |V_P|</code>):</strong> ড্রেন প্রান্তে রিভার্স ভোল্টেজ বেশি হওয়ায় দুই পাশের Depletion Layer প্রায় ছুঁয়ে ফেলে (Pinch-off) ⇒ <code>V_DS</code> আরও বাড়ালেও ড্রেন কারেন্ট স্থির হয়ে সর্বোচ্চ <strong><code>I_DSS</code></strong>-এ পৌঁছায় (অ্যামপ্লিফায়ার অঞ্চল!)।</li>
+          <li><strong>Breakdown Region:</strong> <code>V_DS</code> অতিরিক্ত বেশি হলে Avalanche Breakdown-এ কারেন্ট হঠাৎ বেড়ে JFET নষ্ট হতে পারে।</li>
+        </ul>
+      </li>
+      <li><strong>কেস ২ — <code>V_GS</code> আরও ঋণাত্মক করা (<code>V_GS = −1 V, −2 V, ..., V_P</code>):</strong>
+        <ul>
+          <li><code>V_GS</code> যত নেগেটিভ হয়, Depletion Layer তত চওড়া হয়ে চ্যানেল সরু করে দেয় ⇒ স্যাচুরেশন কারেন্ট Shockley সমীকরণে দ্রুত কমে: <strong><code>I_D = I_DSS · (1 − V_GS / V_P)²</code></strong>, এবং Pinch-off আগেভাগেই ঘটে (<code>V_DS(sat) = V_GS − V_P</code>)!</li>
+          <li><strong>Cutoff (<code>V_GS ≤ V_P</code>):</strong> যখন <code>V_GS = V_P</code> (Pinch-off voltage, যেমন <code>−4 V</code>), তখন পুরো চ্যানেল বন্ধ হয়ে <strong><code>I_D = 0</code></strong> হয়ে যায়!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① JFET-এর <strong>Pinch-off / Saturation</strong> অঞ্চলই হলো এর <strong>অ্যামপ্লিফায়ার অঞ্চল</strong> (BJT-র Active অঞ্চলের মতো — নামের মিল দেখে গুলিয়ে ফেলো না!)। ② JFET শুধু <strong>Depletion Mode</strong>-এ কাজ করে (Enhancement Mode শুধু MOSFET-এ থাকে)! ③ যদি <code>I_DSS = 12 mA, V_P = −4 V, V_GS = −2 V</code> হয়, তবে <code>I_D = 12 × (1 − 2/4)² = 12 × 0.25 = 3 mA</code>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>n-Channel JFET Drain Characteristics &amp; Operating Principle</h6>
+    <pre class="diagram">  I_D (mA) ▲  Ohmic │    Pinch-Off / Saturation Region       │ Breakdown
+     I_DSS │    /───┼─────────────────────────────── V_GS=0V │   /
+           │   / ───┼─────────────────────────────── V_GS=-1V│  /
+           │  / ────┼─────────────────────────────── V_GS=-2V│ /
+           │ /──────┼─────────────────────────────── V_GS=-3V│/
+         0 └────────┴────────────────────────────────────────┴──► V_DS (V)
+                  |V_P|        (Cutoff at V_GS = V_P, I_D = 0)</pre>
+    <ul>
+      <li><strong>Principle:</strong> An n-channel JFET conducts majority electrons from Source to Drain through an n-type bar flanked by p-type Gates. Applying a reverse bias <code>V_GS ≤ 0</code> widens the p-n depletion zones, constricting channel width and controlling <code>I_D</code> with virtually zero gate current (<code>I_G ≈ 0</code>, ultra-high input impedance).</li>
+      <li><strong>Effect of <code>V_DS</code> (at fixed <code>V_GS = 0</code>):</strong> For small <code>V_DS</code> (<em>Ohmic region</em>), <code>I_D</code> rises linearly. At <code>V_DS = |V_P|</code> (<em>Pinch-off</em>), depletion layers nearly meet near the Drain, clamping current at <code>I_DSS</code> (<em>Saturation/Amplifier region</em>) until excessive <code>V_DS</code> triggers <em>Avalanche Breakdown</em>.</li>
+      <li><strong>Effect of Negative <code>V_GS</code>:</strong> Making <code>V_GS</code> more negative pre-narrows the channel, reducing pinch-off voltage (<code>V_DS(sat) = V_GS − V_P</code>) and lowering drain current per Shockley's law: <strong><code>I_D = I_DSS (1 − V_GS / V_P)²</code></strong>. At <code>V_GS = V_P</code>, the channel closes completely (<strong>Cutoff, <code>I_D = 0</code></strong>).</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q17.2-3 ===== -->
+<article class="qa" id="qb17-2-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>How would you realize an AND gate and an OR gate using CMOS NAND and NOR gates? Draw the transistor-level diagram.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> CMOS-এর চিরন্তন নিয়ম — <strong>PMOS উপরে (Pull-Up to <code>V_DD</code>, <code>0</code> পেলে ON)</strong> আর <strong>NMOS নিচে (Pull-Down to <code>GND</code>, <code>1</code> পেলে ON)</strong>, এবং দুটো পরস্পর Dual (Series ↔ Parallel)! ① <strong>CMOS NAND</strong> = PMOS Parallel + NMOS Series (4 MOSFET) → এর পেছনে <strong>CMOS Inverter (2 MOSFET)</strong> বসালেই <strong><code>AND = (A·B)''</code> (মোট 6 MOSFET)</strong>! ② <strong>CMOS NOR</strong> = PMOS Series + NMOS Parallel (4 MOSFET) → পেছনে <strong>Inverter</strong> বসালেই <strong><code>OR = (A+B)''</code> (মোট 6 MOSFET)</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>NAND = PMOS Parallel / NMOS Series · NOR = PMOS Series / NMOS Parallel · + CMOS NOT (2T) = AND / OR (6T each)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Pull-Up PMOS (PUN) &amp; Pull-Down NMOS (PDN)</span>
+      <span class="kw">CMOS NAND (4T) + Inverter (2T) = AND (6T)</span>
+      <span class="kw">CMOS NOR (4T) + Inverter (2T) = OR (6T)</span>
+      <span class="kw">Series–Parallel Duality Rule</span>
+      <span class="kw">Near-Zero Static Power Dissipation</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (২০১৯ BB BUET AME প্রশ্ন — ৬টি MOSFET দিয়ে CMOS AND ও OR আঁকার সহজ নিয়ম!)</span>
+    <p>CMOS লজিকে প্রতিটি এক-ধাপের গেটই প্রকৃতিগতভাবে <strong>Inverting</strong> (কারণ PMOS উপরে `0`-তে ও NMOS নিচে `1`-এ চালু হয়)। তাই সরাসরি ১-ধাপে AND বা OR বানানো যায় না — বরং <strong>NAND + NOT = AND</strong> এবং <strong>NOR + NOT = OR</strong> বানাতে হয় (প্রতিটিতে <code>4 + 2 = 6</code>টি MOSFET লাগে!):</p>
+    <ol class="steps">
+      <li><strong>১. CMOS AND Gate = 2-Input CMOS NAND + CMOS NOT (6 Transistors):</strong>
+        <ul>
+          <li><strong>NAND ধাপ (4T):</strong> ওপরে ২টি <strong>PMOS Parallel-এ</strong> (<code>A</code> বা <code>B</code> যেকোনোটি `0` হলেই আউটপুট `1`!) এবং নিচে ২টি <strong>NMOS Series-এ</strong> (উভয়ই `1` হলেই কেবল `GND = 0`!) ⇒ আউটপুট <code>X = (A·B)'</code>।</li>
+          <li><strong>Inverter ধাপ (2T):</strong> ওপরে ১টি PMOS + নিচে ১টি NMOS-এর গেটে <code>X</code> দিলে উল্টে গিয়ে পাওয়া যায় <strong><code>Y = X' = A·B</code> (AND)</strong>!</li>
+        </ul>
+      </li>
+      <li><strong>২. CMOS OR Gate = 2-Input CMOS NOR + CMOS NOT (6 Transistors):</strong>
+        <ul>
+          <li><strong>NOR ধাপ (4T):</strong> ওপরে ২টি <strong>PMOS Series-এ</strong> (উভয়ই `0` হলেই কেবল `V_DD = 1`!) এবং নিচে ২টি <strong>NMOS Parallel-এ</strong> (যেকোনোটি `1` হলেই `GND = 0`!) ⇒ আউটপুট <code>X = (A+B)'</code>।</li>
+          <li><strong>Inverter ধাপ (2T):</strong> <code>X</code>-কে CMOS NOT-এ পাঠালে পাওয়া যায় <strong><code>Y = X' = A + B</code> (OR)</strong>!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① ২-ইনপুট CMOS গেটে ট্রানজিস্টর সংখ্যা: <strong>NOT = 2</strong>, <strong>NAND = 4</strong>, <strong>NOR = 4</strong>, <strong>AND = 6</strong>, <strong>OR = 6</strong>! ② <code>n</code>-ইনপুট CMOS NAND বা NOR বানাতে লাগে <strong><code>2n</code>টি MOSFET</strong> (<code>n</code> PMOS + <code>n</code> NMOS)! ③ CMOS-এর সবচেয়ে বড় সুবিধা: স্থির অবস্থায় (Static) কখনোই <code>V_DD</code> থেকে <code>GND</code> সরাসরি পথ তৈরি হয় না ⇒ <strong>Static Power Dissipation প্রায় শূন্য!</strong></div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer &amp; Transistor Diagrams — 10 Marks)</span>
+    <h6>1. Realizing AND Gate = CMOS NAND (4T) + CMOS Inverter (2T) = 6 Transistors</h6>
+    <pre class="diagram">             V_DD                               V_DD
+         ┌────┴────┐                              │
+      A─o┤P1    P2 ├o─B     (PMOS Parallel)    ┌──┴──┐
+         └────┬────┘                       X──o┤ P3  │ (Inverter)
+              ├────────────────────────────┤   └──┬──┘
+              │  X = (A·B)'                │      ├────► Y = A·B (AND)
+           A──┤N1   (NMOS Series)          │   ┌──┴──┐
+              │                            └───┤ N3  │
+           B──┤N2                              └──┬──┘
+              │                                   │
+             GND                                 GND</pre>
+    <h6>2. Realizing OR Gate = CMOS NOR (4T) + CMOS Inverter (2T) = 6 Transistors</h6>
+    <pre class="diagram">             V_DD                               V_DD
+              │                                   │
+           A─o┤P1   (PMOS Series)              ┌──┴──┐
+              │                            X──o┤ P3  │ (Inverter)
+           B─o┤P2                              └──┬──┘
+              ├────────────────────────────┤      ├────► Y = A + B (OR)
+              │  X = (A+B)'                │   ┌──┴──┐
+         ┌────┴────┐                       └───┤ N3  │
+      A──┤N1    N2 ├──B     (NMOS Parallel)    └──┬──┘
+         └────┬────┘                              │
+             GND                                 GND</pre>
+    <p><strong>Verification:</strong> In both circuits, the Pull-Up Network (PMOS, active-LOW) and Pull-Down Network (NMOS, active-HIGH) are exact series–parallel duals, guaranteeing rail-to-rail output swing and near-zero static power dissipation.</p>
+  </div>
+</article>
+
+<!-- ===== Q17.2-4 ===== -->
+<article class="qa" id="qb17-2-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>Why is a common collector (CC) amplifier also known as an Emitter Follower? Mention its key characteristics.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Common Collector (CC)</strong>-এ ইনপুট যায় Base-এ, আউটপুট নেওয়া হয় Emitter থেকে (<code>V_E = V_B − 0.7V</code>) ⇒ ফলে আউটপুট ভোল্টেজ ইনপুট ভোল্টেজকে <strong>হুবহু অনুসরণ (Follow)</strong> করে (Voltage Gain <strong><code>A_v ≈ 1</code></strong>, <strong><code>0°</code> Phase Shift</strong>)! তাই এর নাম <strong>Emitter Follower!</strong> এর সুপার পাওয়ার = <strong>উচ্চ <code>Z_in</code> + নিম্ন <code>Z_out</code> + উচ্চ কারেন্ট গেইন (<code>1+β</code>)</strong> ⇒ সেরা <strong>Impedance Matching Buffer!</strong></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>CC = Emitter Follower: V_out follows V_in (A_v ≈ 1, 0° Phase) · High Z_in · Low Z_out · High Current Gain (Buffer)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Emitter Follower (V_out ≈ V_in)</span>
+      <span class="kw">Unity Voltage Gain (A_v ≤ 1) &amp; 0° Phase</span>
+      <span class="kw">High Input Impedance (Z_in)</span>
+      <span class="kw">Very Low Output Impedance (Z_out)</span>
+      <span class="kw">Impedance Matching Buffer Stage</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (CC অ্যামপ্লিফায়ারকে কেন Emitter Follower বলে + ৫ প্রধান বৈশিষ্ট্য + MCQ)</span>
+    <ol class="steps">
+      <li><strong>কেন "Emitter Follower" বলা হয়?</strong><br>
+        Common Collector (CC) কনফিগারেশনে কালেক্টর AC গ্রাউন্ডে থাকে, ইনপুট সিগন্যাল দেওয়া হয় <strong>Base</strong>-এ এবং আউটপুট নেওয়া হয় <strong>Emitter</strong> থেকে। যেহেতু <code>V_out = V_E = V_B − V_BE = V_in − 0.7 V</code>, তাই AC সিগন্যালের জন্য <code>ΔV_out ≈ ΔV_in</code> — অর্থাৎ <strong>Emitter ভোল্টেজ একই ফেজে (<code>0°</code>) ও প্রায় সমান মানে (<code>A_v ≈ 1</code>) Base ইনপুটকে হুবহু "অনুসরণ (Follow)" করে!</strong></li>
+      <li><strong>প্রধান ৫টি বৈশিষ্ট্য:</strong>
+        <ul>
+          <li><strong>ভোল্টেজ গেইন (<code>A_v</code>):</strong> প্রায় ১-এর সমান (<code>A_v ≈ 1</code>, সবসময় ১-এর সামান্য কম)।</li>
+          <li><strong>কারেন্ট গেইন (<code>A_i</code>):</strong> অত্যন্ত উচ্চ (<code>A_i = 1 + β</code>)।</li>
+          <li><strong>ইনপুট ইম্পিড্যান্স (<code>Z_in</code>):</strong> অত্যন্ত বেশি (উৎস থেকে প্রায় কোনো কারেন্ট টানে না → Loading Effect নেই!)।</li>
+          <li><strong>আউটপুট ইম্পিড্যান্স (<code>Z_out</code>):</strong> অত্যন্ত কম (সহজেই ভারী/কম-রোধের লোড বা স্পিকার চালাতে পারে!)।</li>
+          <li><strong>ফেজ শিফট:</strong> <strong><code>0°</code></strong> (Non-inverting — কোনো ফেজ উল্টায় না; যেখানে Common Emitter-এ <code>180°</code> উল্টায়!)।</li>
+        </ul>
+      </li>
+      <li><strong>মূল ব্যবহার:</strong> উচ্চ-ইম্পিড্যান্স সোর্স ও নিম্ন-ইম্পিড্যান্স লোডের মাঝে <strong>Impedance Matching / Buffer Stage</strong> হিসেবে!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① এই প্রশ্নটি <strong>2013 BB AME MCQ</strong>-তে এসেছিল: <em>"The common collector amplifier is also known as?"</em> → <strong>Emitter Follower</strong>! ② <strong>CE vs CC vs CB একনজরে:</strong> <strong>CE</strong> = High V &amp; I gain + <code>180°</code> phase shift (সর্বাধিক ব্যবহৃত অ্যামপ্লিফায়ার); <strong>CC</strong> = <code>A_v ≈ 1</code>, High <code>Z_in</code>, Low <code>Z_out</code> (Buffer); <strong>CB</strong> = Low <code>Z_in</code>, High <code>Z_out</code>, <code>A_i &lt; 1</code> (High-frequency RF)! ③ MOSFET-এ এর সমতুল্য = <strong>Source Follower (Common Drain)</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Why CC Is Called an Emitter Follower</h6>
+    <p>In a <strong>Common Collector (CC)</strong> BJT configuration, the collector is AC-grounded, input is applied at the Base, and output is taken from the Emitter across <code>R_E</code>. Since <code>V_E = V_B − V_BE(≈0.7 V)</code>, any AC change at the base produces an almost identical, in-phase voltage swing at the emitter (<code>v_out ≈ v_in</code>)—thus the emitter "follows" the input voltage.</p>
+    <h6>Key Characteristics &amp; Application</h6>
+    <ul>
+      <li><strong>Voltage Gain (<code>A_v</code>):</strong> Unity or slightly less than 1 (<code>A_v ≈ 1</code>).</li>
+      <li><strong>Current Gain (<code>A_i</code>):</strong> Very high (<code>A_i ≈ 1 + β</code>), providing moderate power gain.</li>
+      <li><strong>Phase Shift:</strong> <strong><code>0°</code></strong> (in-phase / non-inverting, unlike CE's <code>180°</code>).</li>
+      <li><strong>Impedances:</strong> <strong>Very high input impedance (<code>Z_in</code>)</strong> and <strong>very low output impedance (<code>Z_out</code>)</strong>.</li>
+      <li><strong>Primary Role:</strong> Ideal <strong>voltage buffer / impedance-matching stage</strong> coupling high-impedance sources to low-impedance loads without signal attenuation.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q17.2-5 ===== -->
+<article class="qa" id="qb17-2-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>How does negative feedback affect the gain, bandwidth, distortion and stability of an electronic amplifier?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Negative Feedback = আউটপুটের একটি ক্ষুদ্র অংশ <strong><code>180°</code> বিপরীত ফেজে</strong> ইনপুটে ফিরিয়ে দেওয়া! এতে গেইন কিছুটা <strong>কমে</strong> ঠিকই (<code>A_f = A / (1 + Aβ)</code>), কিন্তু বিনিময়ে ৪টি বিশাল পুরস্কার মেলে — <strong>① Bandwidth <code>(1+Aβ)</code> গুণ বাড়ে, ② Distortion ও Noise <code>(1+Aβ)</code> গুণ কমে, ③ Gain Stability <code>(1+Aβ)</code> গুণ বাড়ে!</strong> (একদম <em>"অল্প গেইন বিসর্জন দিয়ে বিশাল গুণমান অর্জন!"</em>)</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Negative Feedback (Factor D = 1 + Aβ): Gain ↓ (÷D) · Bandwidth ↑ (×D) · Distortion/Noise ↓ (÷D) · Stability ↑ (×D)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Closed-Loop Gain A_f = A / (1 + Aβ)</span>
+      <span class="kw">Gain-Bandwidth Product Constant (BW ↑)</span>
+      <span class="kw">Reduced Nonlinear Distortion &amp; Noise</span>
+      <span class="kw">Desensitivity / Gain Stability Improvement</span>
+      <span class="kw">Negative (Amplifier) vs Positive (Oscillator)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (Negative Feedback-এর ৪টি প্রভাব সূত্রসহ + Positive Feedback পার্থক্য + MCQ)</span>
+    <p>যখন অ্যামপ্লিফায়ারের আউটপুটের একটি অংশ (<code>β</code>) <strong>বিপরীত ফেজে (Out of Phase, <code>180°</code>)</strong> ইনপুটে ফেরত পাঠানো হয়, তখন তাকে <strong>Negative (Degenerative) Feedback</strong> বলে। এখানে মূল ম্যাজিক ফ্যাক্টর হলো <strong><code>(1 + Aβ)</code></strong> (Desensitivity Factor):</p>
+    <ol class="steps">
+      <li><strong>১. Gain (বিবর্ধন) → কমে যায়:</strong> <code>A_f = A / (1 + Aβ)</code>। যদি লুপ গেইন <code>Aβ ≫ 1</code> হয়, তবে <code>A_f ≈ 1/β</code> (অর্থাৎ গেইন আর ট্রানজিস্টরের অস্থির <code>A</code>-এর ওপর নয়, কেবল স্থির রেজিস্টর নেটওয়ার্ক <code>β</code>-র ওপর নির্ভর করে!)।</li>
+      <li><strong>২. Bandwidth (ব্যান্ডউইথ) → <code>(1 + Aβ)</code> গুণ বেড়ে যায়:</strong> যেহেতু <code>Gain × Bandwidth = Constant (GBW)</code>, তাই গেইন যত গুণ কমে, ব্যান্ডউইথ ঠিক তত গুণ বাড়ে: <strong><code>BW_f = BW · (1 + Aβ)</code></strong> (ফ্ল্যাট ফ্রিকোয়েন্সি রেসপন্স!)।</li>
+      <li><strong>৩. Distortion ও Noise → <code>(1 + Aβ)</code> গুণ কমে যায়:</strong> অ্যামপ্লিফায়ারের ভেতরে তৈরি হওয়া নন-লিনিয়ার বিকৃতি ও নয়েজ <strong><code>D_f = D / (1 + Aβ)</code></strong> হারে কমে গিয়ে আউটপুট স্ফটিক-স্বচ্ছ (High Fidelity) হয়!</li>
+      <li><strong>৪. Gain Stability (স্থিতিশীলতা) → <code>(1 + Aβ)</code> গুণ বেড়ে যায়:</strong> তাপমাত্রা, বয়স বা সাপ্লাই ভোল্টেজ বদলে ওপেন-লুপ গেইন <code>A</code> বদলালেও ক্লোজড-লুপ গেইনের পরিবর্তন <code>(1 + Aβ)</code> ভাগ কমে যায়: <strong><code>dA_f / A_f = [1 / (1 + Aβ)] · (dA / A)</code></strong>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>2013 BB AME MCQ:</strong> <em>"Negative feedback in an amplifier:"</em> → <strong>Reduces the gain</strong> (এবং bandwidth ও stability বাড়ায়)! ② আর <strong>Positive Feedback</strong> (<code>0°</code> ইন-ফেজ, <code>Aβ = 1</code> — Barkhausen Criterion) অ্যামপ্লিফায়ারকে কী বানিয়ে ফেলে? → <strong>Oscillator (দোলক)</strong>! ③ <strong>Gain–Bandwidth Product (GBW)</strong> Negative Feedback দিলেও <strong>অপরিবর্তিত (Constant)</strong> থাকে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Effects of Negative Feedback (Feedback Factor <code>β</code>, Open-Loop Gain <code>A</code>, Desensitivity <code>D = 1 + Aβ</code>)</h6>
+    <table class="tbl">
+      <thead>
+        <tr><th>Parameter</th><th>Formula with Negative Feedback</th><th>Effect &amp; Engineering Benefit</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Voltage Gain</strong></td><td><code>A_f = A / (1 + Aβ) ≈ 1 / β</code></td><td><strong>Decreased</strong> by factor <code>(1 + Aβ)</code>; becomes independent of transistor variations.</td></tr>
+        <tr><td><strong>Bandwidth</strong></td><td><code>BW_f = BW · (1 + Aβ)</code></td><td><strong>Increased</strong> by factor <code>(1 + Aβ)</code> (Gain–Bandwidth Product remains constant).</td></tr>
+        <tr><td><strong>Distortion &amp; Noise</strong></td><td><code>D_f = D / (1 + Aβ)</code></td><td><strong>Reduced</strong> by factor <code>(1 + Aβ)</code>, improving linearity and signal fidelity.</td></tr>
+        <tr><td><strong>Gain Stability</strong></td><td><code>dA_f/A_f = (dA/A) / (1 + Aβ)</code></td><td><strong>Improved</strong> by factor <code>(1 + Aβ)</code> against temperature, aging, and supply drift.</td></tr>
+      </tbody>
+    </table>
+    <p><em>(Note: Negative feedback also customizes input/output impedances depending on topology [voltage/current × series/shunt], whereas excessive phase shift at high frequencies must be compensated to avoid turning into positive-feedback oscillation.)</em></p>
+  </div>
+</article>
+
+
+<div class="concept-box">
+  <div class="cb-title">📘 কনসেপ্ট ফাউন্ডেশন ২ — Inductance, Parallel Circuits, AC Power, Motor Slip ও Media Bitrate চিটশিট!</div>
+  <p><strong>BB AD (ICT) [DU 2025]</strong> ও <strong>BB AME [BUET]</strong>-এর সব ইলেকট্রিক্যাল ও কমিউনিকেশন ম্যাথ মাত্র ৫টি মাস্টার সূত্রে বন্দি:</p>
+  <ol class="steps">
+    <li><strong>Coil Inductance:</strong> <strong><code>L = (μ₀ · μᵣ · N² · A) / l</code></strong> (পাকসংখ্যা <code>N</code>-এর <strong>বর্গের</strong> সমানুপাতিক — পাক দ্বিগুণ হলে ইন্ডাক্ট্যান্স <strong>৪ গুণ</strong>!)।</li>
+    <li><strong>Parallel Resistance:</strong> <code>1/R_eq = 1/R₁ + 1/R₂ + ...</code> — এবং সমান্তরাল তুল্য রোধ <strong>সবসময় ক্ষুদ্রতম রোধটির চেয়েও ছোট</strong> (<code>R_eq &lt; R_min</code>)!</li>
+    <li><strong>AC Power Triangle:</strong> Real Power <strong><code>P = VI cos θ</code> (Watts)</strong>, Apparent Power <code>S = VI</code> (VA), Reactive Power <code>Q = VI sin θ</code> (VAR), Power Factor = <strong><code>cos θ</code></strong>!</li>
+    <li><strong>3-Phase Alternator &amp; Induction Motor:</strong> ফ্রিকোয়েন্সি <strong><code>f = (P · N_s) / 120</code></strong> ⇒ সিঙ্ক্রোনাস স্পিড <strong><code>N_s = 120f / P</code></strong> ⇒ মোটরের পূর্ণ-লোড গতি <strong><code>N = N_s (1 − s)</code></strong>!</li>
+    <li><strong>Digital Media &amp; Packetization Math:</strong> Video Bitrate <strong><code>R = Pixels × log₂(Levels) × fps</code></strong>; আর Voice Packetization Delay <strong><code>T_p = L (bits) / R (bps)</code></strong>!</li>
+  </ol>
+</div>
 
         <h4 class="sub" id="qb17-3">১৭.৩ Passive Components, Electrical Machines ও Media Math</h4>
-        <div class="q"><b>1.</b> On what physical parameters does the inductance of a coil depend (number of turns, core permeability, cross-sectional area, coil length)?</div>
-        <div class="q"><b>2.</b> What are the fundamental differences between a battery and a capacitor?</div>
-        <div class="q"><b>3.</b> In a circuit, resistors of 10 Ω, 20 Ω, and 30 Ω are connected in parallel, and a voltage source of 60 V is applied across them. Find the equivalent resistance and the total current flowing from the source.</div>
-        <div class="q"><b>4.</b> Two resistors R1 and R2 are connected in parallel with R1 &lt; R2. Prove that the total equivalent resistance of the combination is always less than R1.</div>
-        <div class="q"><b>5.</b> A power system provides 200 V AC at 25 A. The phase angle between current and voltage is 25°. Calculate the real power consumed by the system (P = VI cos θ).</div>
-        <div class="q"><b>6.</b> A 3-phase, 12-pole alternator running at 500 rpm supplies power to an 8-pole induction motor. If the slip is 3%, what is the full-load speed of the motor?</div>
-        <div class="q"><b>7.</b> Suppose a digitized TV picture is transmitted using a matrix of 480×500 pixels, each pixel having 32 possible intensity values, sending 30 pictures per second. Find the source data rate R in bps.</div>
-        <div class="q"><b>8.</b> A digitally encoded voice source is encoded at a constant rate of 128 kbps. Determine the packetization delay for a packet length of L = 1500 bytes.</div>
+
+<!-- ===== Q17.3-1 ===== -->
+<article class="qa" id="qb17-3-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>On what physical parameters does the inductance of a coil depend (number of turns, core permeability, cross-sectional area, coil length)?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> একটিমাত্র সোনালি সূত্র মনে রাখলেই ৪টি প্যারামিটার হাতের মুঠোয়: <strong><code>L = (μ₀ · μᵣ · N² · A) / l</code></strong>! ① <strong><code>N²</code></strong> (পাকসংখ্যার <em>বর্গের</em> সমানুপাতিক!), ② <strong><code>μ</code></strong> (কোরের Permeability — বাতাসের চেয়ে Iron/Ferrite কোর দিলে <code>L</code> শতগুণ বাড়ে!), ③ <strong><code>A</code></strong> (প্রস্থচ্ছেদের ক্ষেত্রফল — সমানুপাতিক), ④ <strong><code>l</code></strong> (কয়েলের দৈর্ঘ্য — <em>ব্যস্তানুপাতিক</em>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>L = μ N² A / l → Proportional to μ, N² (Squared!), A · Inversely Proportional to Length l!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Solenoid Formula L = (μ₀ μᵣ N² A) / l</span>
+      <span class="kw">Square of Number of Turns (L ∝ N²)</span>
+      <span class="kw">Core Magnetic Permeability (μ = μ₀ μᵣ)</span>
+      <span class="kw">Cross-Sectional Area (L ∝ A)</span>
+      <span class="kw">Inverse of Coil Length (L ∝ 1/l)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (২০২৫ BB AD ICT DU প্রশ্ন — ইন্ডাক্ট্যান্স যে ৪টি ভৌত রাশির ওপর নির্ভর করে + MCQ)</span>
+    <p>একটি সলিনয়েড বা কয়েলের স্ব-ইন্ডাক্ট্যান্স (Self-Inductance, একক: <strong>Henry [H]</strong>) এর জ্যামিতি ও কোরের উপাদানের ওপর নির্ভর করে — সূত্রটি হলো: <strong><code>L = (μ₀ · μᵣ · N² · A) / l</code></strong>। এর ৪টি ভৌত প্যারামিটার:</p>
+    <ol class="steps">
+      <li><strong>১. পাকসংখ্যা (Number of Turns, <code>N</code>):</strong> ইন্ডাক্ট্যান্স পাকসংখ্যার <strong>বর্গের সমানুপাতিক (<code>L ∝ N²</code>)</strong> — অর্থাৎ পাকসংখ্যা ২ গুণ করলে ইন্ডাক্ট্যান্স <strong>৪ গুণ</strong> বেড়ে যায়!</li>
+      <li><strong>২. কোরের চৌম্বক প্রবেশ্যতা (Core Permeability, <code>μ = μ₀ μᵣ</code>):</strong> <code>L ∝ μ</code>। বাতাসের (<code>μᵣ = 1</code>) বদলে ভেতরে <strong>সফট আয়রন বা ফেরাইট কোর</strong> (<code>μᵣ = 500–5000</code>) ঢোকালে ইন্ডাক্ট্যান্স বহুগুণ বেড়ে যায়!</li>
+      <li><strong>৩. কয়েলের প্রস্থচ্ছেদের ক্ষেত্রফল (Cross-Sectional Area, <code>A</code>):</strong> <code>L ∝ A</code> — কয়েল যত মোটা (ব্যাসার্ধ বেশি), ভেতর দিয়ে তত বেশি চৌম্বক ফ্লাক্স যেতে পারে ⇒ ইন্ডাক্ট্যান্স বেশি।</li>
+      <li><strong>৪. কয়েলের দৈর্ঘ্য (Coil Length, <code>l</code>):</strong> <code>L ∝ 1/l</code> — একই পাকসংখ্যা বেশি লম্বা জায়গায় ছড়িয়ে দিলে ফ্লাক্স ঘনত্ব কমে ⇒ ইন্ডাক্ট্যান্স <strong>কমে যায়</strong> (ব্যস্তানুপাতিক!)।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>সুপার কমন ফাঁদ:</strong> ইন্ডাক্ট্যান্স কি কয়েলের মধ্য দিয়ে প্রবাহিত কারেন্ট <code>I</code> বা ফ্রিকোয়েন্সি <code>f</code>-এর ওপর নির্ভর করে? → <strong>না!</strong> (লিনিয়ার কোরে <code>L</code> কেবল জ্যামিতি ও কোরের ওপর নির্ভর করে; তবে <strong>Inductive Reactance <code>X_L = 2πfL</code></strong> ফ্রিকোয়েন্সি <code>f</code>-এর ওপর নির্ভর করে!) ② ইন্ডাক্টরে সঞ্চিত চৌম্বক শক্তি: <strong><code>E = ½ L I²</code></strong>! ③ <code>μ₀ = 4π × 10⁻⁷ H/m</code>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Physical Parameters Determining Coil Inductance</h6>
+    <p>For a closely wound air- or magnetic-core solenoid, the inductance <code>L</code> (in <strong>Henries, H</strong>) is governed by:</p>
+    <pre class="diagram">                 μ₀ · μᵣ · N² · A
+          L  =  ──────────────────    (where μ₀ = 4π × 10⁻⁷ H/m)
+                        l</pre>
+    <ol>
+      <li><strong>Number of Turns (<code>N</code>):</strong> <code>L ∝ N²</code> — inductance varies with the <em>square</em> of the number of turns (doubling turns quadruples <code>L</code>).</li>
+      <li><strong>Magnetic Permeability of the Core (<code>μ = μ₀ μᵣ</code>):</strong> <code>L ∝ μ</code> — inserting a high-permeability ferromagnetic core (iron/ferrite) dramatically multiplies <code>L</code> compared to an air core.</li>
+      <li><strong>Cross-Sectional Area (<code>A</code>):</strong> <code>L ∝ A</code> — a larger coil cross-section encloses more magnetic flux, increasing inductance.</li>
+      <li><strong>Coil Length (<code>l</code>):</strong> <code>L ∝ 1/l</code> — inductance is <em>inversely proportional</em> to length; stretching the same turns over a longer span reduces flux density and lowers <code>L</code>.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- ===== Q17.3-2 ===== -->
+<article class="qa" id="qb17-3-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>What are the fundamental differences between a battery and a capacitor?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Battery = ম্যারাথন দৌড়বিদ</strong> (রাসায়নিক শক্তি — <em>উচ্চ Energy Density</em>, ধীরে চার্জ/ডিসচার্জ, ঘণ্টার পর ঘণ্টা স্থির ভোল্টেজ, সীমিত ৫০০–৩,০০০ সাইকেল)! <strong>Capacitor = ১০০ মিটার স্প্রিন্টার</strong> (বৈদ্যুতিক ক্ষেত্র / Electrostatic — <em>উচ্চ Power Density</em>, মিলিসেকেন্ডে চার্জ/ডিসচার্জ, ভোল্টেজ সূচকীয়ভাবে কমে <code>e^(−t/RC)</code>, লক্ষ লক্ষ সাইকেল)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Battery = Chemical (High Energy, Slow, Flat V) · Capacitor = Electrostatic (High Power, Instant, Exponential Decay, Blocks DC)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Chemical vs Electrostatic Field Storage</span>
+      <span class="kw">Energy Density vs Power Density</span>
+      <span class="kw">Charge/Discharge Speed (Hours vs Milliseconds)</span>
+      <span class="kw">Flat Voltage vs Exponential RC Decay</span>
+      <span class="kw">Cycle Life &amp; AC/DC Filtering Roles</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (২০১৭ BB AME প্রশ্ন — Battery বনাম Capacitor-এর ৬টি মৌলিক পার্থক্য + MCQ)</span>
+    <ol class="steps">
+      <li><strong>শক্তি সঞ্চয়ের ধরন:</strong> <strong>Battery</strong> শক্তি জমা রাখে <strong>রাসায়নিক বিক্রিয়ায় (Chemical Energy)</strong>; আর <strong>Capacitor</strong> দুটি প্লেটের মাঝে <strong>ইলেকট্রোস্ট্যাটিক ফিল্ডে (<code>E = ½ CV²</code>)</strong> চার্জ হিসেবে জমা রাখে।</li>
+      <li><strong>Energy Density বনাম Power Density:</strong> ব্যাটারিতে অনেক বেশি শক্তি জমা থাকে (<strong>High Energy Density</strong> — ঘণ্টার পর ঘণ্টা ল্যাপটপ/UPS চালায়), কিন্তু ক্যাপাসিটর মুহূর্তে প্রচণ্ড কারেন্ট দিতে ও নিতে পারে (<strong>High Power Density</strong> — ক্যামেরা ফ্ল্যাশ, পাওয়ার সাপ্লাই ফিল্টার)!</li>
+      <li><strong>চার্জ ও ডিসচার্জের গতি:</strong> ব্যাটারি চার্জ হতে ঘণ্টা লাগে; ক্যাপাসিটর <strong>মাইক্রোসেকেন্ড থেকে সেকেন্ডে</strong> চার্জ-ডিসচার্জ হয়!</li>
+      <li><strong>ভোল্টেজ বৈশিষ্ট্য:</strong> ব্যাটারি প্রায় শেষ হওয়া পর্যন্ত <strong>স্থির ভোল্টেজ</strong> দেয়; ক্যাপাসিটরের ভোল্টেজ ডিসচার্জের সাথে সাথে সূচকীয়ভাবে (<code>V(t) = V₀ e^(−t/RC)</code>) দ্রুত পড়ে যায়।</li>
+      <li><strong>আয়ুষ্কাল (Cycle Life):</strong> রাসায়নিক ক্ষয়ের কারণে ব্যাটারির সাইকেল সীমিত (৫০০–৩,০০০ বার); ক্যাপাসিটর রাসায়নিক বিক্রিয়াহীন হওয়ায় <strong>লক্ষ লক্ষ চার্জ-ডিসচার্জ সাইকেল</strong> টিকে থাকে!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① স্টেডি-স্টেটে Capacitor কোন সিগন্যাল ব্লক করে ও কোনটি পাস করে? → <strong>Blocks DC (<code>X_C = 1/(2πfC) = ∞</code> at <code>f=0</code>), Passes AC!</strong> ② ক্যাপাসিটরে সঞ্চিত শক্তির সূত্র: <strong><code>E = ½ C V² = ½ Q V</code></strong>; একক: <strong>Farad (F)</strong>! ③ <strong>Supercapacitor (Ultracapacitor)</strong> দুটোর মাঝামাঝি ব্রিজ তৈরি করে (ব্রেক এনার্জি রিকভারি ও সার্ভার রাইট-ব্যাক ক্যাশে ব্যবহৃত)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <table class="tbl">
+      <thead>
+        <tr><th>Parameter</th><th>Battery</th><th>Capacitor</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Energy Storage Mechanism</strong></td><td><strong>Electrochemical reactions</strong> (chemical energy)</td><td><strong>Electrostatic electric field</strong> between plates (<code>½CV²</code>)</td></tr>
+        <tr><td><strong>Energy vs. Power Density</strong></td><td>High Energy Density, moderate Power Density</td><td>Low Energy Density, <strong>ultra-high Power Density</strong></td></tr>
+        <tr><td><strong>Charge / Discharge Time</strong></td><td>Slow (minutes to hours)</td><td>Ultra-fast (microseconds to seconds)</td></tr>
+        <tr><td><strong>Discharge Voltage Profile</strong></td><td>Nearly flat/constant until depleted</td><td>Rapid exponential decay: <code>V(t) = V₀ e^(−t/RC)</code></td></tr>
+        <tr><td><strong>Cycle Life &amp; Degradation</strong></td><td>Limited (~500–3,000 cycles due to chemical wear)</td><td>Virtually unlimited (hundreds of thousands of cycles)</td></tr>
+        <tr><td><strong>Typical Applications</strong></td><td>UPS backup, laptops, mobile phones, EVs</td><td>Rectifier filtering, decoupling, camera flash, PF correction</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===== Q17.3-3 ===== -->
+<article class="qa" id="qb17-3-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>In a circuit, resistors of 10 Ω, 20 Ω, and 30 Ω are connected in parallel, and a voltage source of 60 V is applied across them. Find the equivalent resistance and the total current flowing from the source.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> সমান্তরালে সবার ভোল্টেজ সমান (<code>60 V</code>)! তাই আগে শাখা কারেন্ট বের করলেই ১০ সেকেন্ডে খেলা শেষ: <code>I₁ = 60/10 = 6 A</code>, <code>I₂ = 60/20 = 3 A</code>, <code>I₃ = 60/30 = 2 A</code> ⇒ মোট কারেন্ট = <strong><code>6 + 3 + 2 = 11 A</code></strong>! আর তুল্য রোধ <code>R_eq = V / I = 60 / 11 ≈ 5.4545 Ω</code>! (লক্ষ্য করো: <code>5.45 Ω &lt; 10 Ω</code>!)</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>1/R_eq = 1/10 + 1/20 + 1/30 = 11/60 ⇒ R_eq = 60/11 ≈ 5.45 Ω · I_total = 60 / (60/11) = 11 A!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Parallel Reciprocal Law 1/R_eq = ∑(1/R_i)</span>
+      <span class="kw">Equivalent Resistance = 60/11 ≈ 5.45 Ω</span>
+      <span class="kw">Ohm's Law I = V / R_eq</span>
+      <span class="kw">Total Source Current = 11 A</span>
+      <span class="kw">KCL Branch Verification (6 + 3 + 2 = 11 A)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (২০২৫ BB AD ICT DU প্রশ্ন — সহজ ধাপে সমান্তরাল রোধ ও কারেন্ট নির্ণয় + MCQ)</span>
+    <ol class="steps">
+      <li><strong>ধাপ ১ — তুল্য রোধ (Equivalent Resistance, <code>R_eq</code>):</strong><br>
+        সমান্তরাল সংযোগের সূত্র: <code>1/R_eq = 1/R₁ + 1/R₂ + 1/R₃</code><br>
+        <code>1/R_eq = 1/10 + 1/20 + 1/30 = (6 + 3 + 2) / 60 = 11 / 60</code><br>
+        উল্টে দিয়ে পাই: <strong><code>R_eq = 60 / 11 ≈ 5.4545 Ω (5.45 Ω)</code></strong>!</li>
+      <li><strong>ধাপ ২ — মোট তড়িৎ প্রবাহ (Total Current, <code>I_total</code>):</strong><br>
+        ওহমের সূত্র (<code>I = V / R_eq</code>) বসিয়ে:<br>
+        <code>I_total = 60 / (60/11) = 11 A</code>!</li>
+      <li><strong>KCL দিয়ে তাৎক্ষণিক সেলফ-চেক:</strong> সমান্তরালে প্রতিটি রোধের দুই প্রান্তে <code>60 V</code> থাকে ⇒ <code>I₁ = 60/10 = 6 A</code>, <code>I₂ = 60/20 = 3 A</code>, <code>I₃ = 60/30 = 2 A</code> ⇒ মোট = <code>6 + 3 + 2 = 11 A</code> ✓!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>সর্বদা মনে রেখো:</strong> <code>1/R_eq = 11/60</code> বের করেই অনেকে তাড়াহুড়ায় উত্তর <code>11/60</code> লিখে ফেলে — <strong>উল্টাতে (Reciprocal) ভুলবে না: <code>R_eq = 60/11 Ω</code>!</strong> ② মোট অপচয়িত ক্ষমতা (Power) চাইলে: <code>P = V × I = 60 × 11 = 660 W</code>! ③ একই মানের <code>n</code>টি রোধ <code>R</code> সমান্তরালে থাকলে <code>R_eq = R / n</code>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Step-by-Step Solution</h6>
+    <pre class="diagram">  Given: R₁ = 10 Ω,  R₂ = 20 Ω,  R₃ = 30 Ω (in parallel),   V = 60 V
+
+  1. Equivalent Resistance (R_eq):
+     1 / R_eq = 1/R₁ + 1/R₂ + 1/R₃
+              = 1/10 + 1/20 + 1/30
+              = (6 + 3 + 2) / 60 = 11 / 60
+     R_eq     = 60 / 11  ≈  5.4545 Ω  (5.45 Ω)
+
+  2. Total Current from Source (Ohm's Law):
+     I_total  = V / R_eq = 60 / (60 / 11) = 11 A
+
+  KCL Cross-Check (Equal voltage 60 V across each parallel branch):
+     I₁ = 60/10 = 6 A,   I₂ = 60/20 = 3 A,   I₃ = 60/30 = 2 A
+     I_total = I₁ + I₂ + I₃ = 6 + 3 + 2 = 11 A ✓</pre>
+    <p><strong>Final Answer:</strong> Equivalent resistance = <strong><code>60/11 Ω (≈ 5.45 Ω)</code></strong>; Total current = <strong><code>11 A</code></strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q17.3-4 ===== -->
+<article class="qa" id="qb17-3-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>Two resistors R1 and R2 are connected in parallel with R1 &lt; R2. Prove that the total equivalent resistance of the combination is always less than R1.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১-লাইনের চমৎকার প্রমাণ! ① <strong>Reciprocal Proof:</strong> <code>1/R_eq = 1/R₁ + 1/R₂</code>; যেহেতু <code>R₂ &gt; 0 ⇒ 1/R₂ &gt; 0</code> ⇒ তাই <code>1/R_eq &gt; 1/R₁</code> ⇒ উল্টে দিলে অসমতা ঘুরে গিয়ে <strong><code>R_eq &lt; R₁</code></strong>! ② <strong>Ratio Proof:</strong> <code>R_eq = R₁ · [R₂ / (R₁ + R₂)]</code>; যেহেতু <code>R₂ / (R₁ + R₂) &lt; 1</code> ⇒ তাই <strong><code>R_eq &lt; R₁</code></strong> (প্রমাণিত!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>1/R_eq = 1/R₁ + 1/R₂ &gt; 1/R₁ ⇒ R_eq &lt; R₁! (Extra parallel path = more current = lower resistance!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Positive Resistance Condition (0 &lt; R₁ &lt; R₂)</span>
+      <span class="kw">Reciprocal Conductance Proof (1/R_eq &gt; 1/R₁)</span>
+      <span class="kw">Product-over-Sum Ratio R₂/(R₁ + R₂) &lt; 1</span>
+      <span class="kw">Inequality Reversal for Positive Reciprocals</span>
+      <span class="kw">Physical Interpretation (Additional Current Path)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (২টি ছোট ও নিখুঁত গাণিতিক প্রমাণ + ভৌত ব্যাখ্যা + MCQ)</span>
+    <p>বাস্তব রোধকগুলোর মান সর্বদা ধনাত্মক (<code>0 &lt; R₁ &lt; R₂</code>)। নিচের যেকোনো একটি ৩-লাইনের প্রমাণেই পূর্ণ নম্বর নিশ্চিত:</p>
+    <ol class="steps">
+      <li><strong>প্রমাণ ১ (Reciprocal / Conductance পদ্ধতি — সবচেয়ে সংক্ষিপ্ত):</strong><br>
+        সমান্তরাল সংযোগে: <code>1/R_eq = 1/R₁ + 1/R₂</code>।<br>
+        যেহেতু <code>R₂ &gt; 0</code>, তাই <code>1/R₂ &gt; 0</code>।<br>
+        অতএব, <code>1/R_eq &gt; 1/R₁</code>।<br>
+        যেহেতু <code>R_eq &gt; 0</code> এবং <code>R₁ &gt; 0</code>, উভয় পক্ষ উল্টে দিলে অসমতার চিহ্ন ঘুরে যায় ⇒ <strong><code>R_eq &lt; R₁</code></strong> (প্রমাণিত!)।</li>
+      <li><strong>প্রমাণ ২ (Product-over-Sum পদ্ধতি):</strong><br>
+        <code>R_eq = (R₁ · R₂) / (R₁ + R₂) = R₁ · [ R₂ / (R₁ + R₂) ]</code>।<br>
+        যেহেতু <code>R₁ &gt; 0</code>, তাই <code>R₁ + R₂ &gt; R₂</code> ⇒ ভগ্নাংশ <code>R₂ / (R₁ + R₂) &lt; 1</code>।<br>
+        সুতরাং <code>R₁</code>-কে ১-এর চেয়ে ছোট সংখ্যা দিয়ে গুণ করলে মান অবশ্যই <code>R₁</code>-এর চেয়ে ছোট হবে ⇒ <strong><code>R_eq &lt; R₁</code></strong> (প্রমাণিত!)।</li>
+      <li><strong>ভৌত যুক্তি:</strong> সমান্তরালে আরেকটি রোধ <code>R₂</code> যোগ করা মানে কারেন্ট প্রবাহের জন্য আরও একটি <strong>অতিরিক্ত রাস্তা</strong> খুলে দেওয়া ⇒ মোট কারেন্ট বাড়ে ⇒ তাই মোট বাধা (<code>R_eq = V/I</code>) অবশ্যই ক্ষুদ্রতম রোধ <code>R₁</code>-এর চেয়েও কমে যায়!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Series vs Parallel সীমা:</strong> সিরিজে <code>R_eq</code> সবসময় <strong>বৃহত্তম রোধের চেয়ে বড়</strong> (<code>R_eq &gt; R_max</code>), আর সমান্তরালে <code>R_eq</code> সবসময় <strong>ক্ষুদ্রতম রোধের চেয়ে ছোট</strong> (<code>R_eq &lt; R_min</code>)! ② এই সুন্দর গাণিতিক প্রমাণটি <strong>2025 BB AD (ICT) DU</strong>-তে এসেছিল!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Proof 1 — Reciprocal (Conductance) Method</h6>
+    <pre class="diagram">  Given: Two physical resistors R₁, R₂ in parallel with 0 &lt; R₁ &lt; R₂.
+
+  For parallel resistors:
+    1 / R_eq = 1 / R₁ + 1 / R₂
+
+  Since R₂ &gt; 0, we have 1 / R₂ &gt; 0. Therefore:
+    1 / R_eq &gt; 1 / R₁
+
+  Taking reciprocals of both positive sides reverses the inequality:
+    R_eq &lt; R₁    (Q.E.D.)</pre>
+    <h6>Proof 2 — Product-over-Sum Factor Method</h6>
+    <pre class="diagram">    R_eq = (R₁ · R₂) / (R₁ + R₂) = R₁ · [ R₂ / (R₁ + R₂) ]
+
+  Since R₁ &gt; 0 and R₂ &gt; 0  ⇒  R₂ &lt; R₁ + R₂  ⇒  R₂ / (R₁ + R₂) &lt; 1.
+  Multiplying R₁ by a positive fraction strictly less than 1 yields:
+    R_eq &lt; R₁    (Q.E.D.)</pre>
+    <p><em>Physical Intuition:</em> Adding any parallel branch opens an extra path for current at the same applied voltage, increasing total current and necessarily reducing total resistance below the smallest individual branch.</p>
+  </div>
+</article>
+
+<!-- ===== Q17.3-5 ===== -->
+<article class="qa" id="qb17-3-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>A power system provides 200 V AC at 25 A. The phase angle between current and voltage is 25°. Calculate the real power consumed by the system (P = VI cos θ).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> AC পাওয়ার ত্রিভুজ! Apparent Power <code>S = V × I = 200 × 25 = 5,000 VA</code>; Power Factor = <code>cos(25°) ≈ 0.9063</code> ⇒ <strong>Real Power <code>P = VI cos θ = 5,000 × 0.9063 = 4,531.54 W ≈ 4.53 kW</code></strong>! (আর Reactive Power <code>Q = 5000 × sin 25° ≈ 2,113 VAR</code>!)</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>S = 200 × 25 = 5000 VA · cos 25° ≈ 0.9063 → P = 5000 × 0.9063 = 4,531.54 W (4.53 kW)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Real / Active Power P = V I cos θ (Watts)</span>
+      <span class="kw">Apparent Power S = V I = 5,000 VA</span>
+      <span class="kw">Power Factor PF = cos(25°) ≈ 0.9063</span>
+      <span class="kw">Result P = 4,531.54 W (4.53 kW)</span>
+      <span class="kw">AC Power Triangle (S² = P² + Q²)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় AC Real Power নির্ণয় + ক্যালকুলেটর ছাড়া cos 25° টিপস + MCQ)</span>
+    <ol class="steps">
+      <li><strong>দেওয়া আছে:</strong> ভোল্টেজ <code>V = 200 V</code> (RMS), তড়িৎ প্রবাহ <code>I = 25 A</code> (RMS), ফেজ কোণ <code>θ = 25°</code>।</li>
+      <li><strong>Apparent Power (<code>S</code>):</strong> <code>S = V × I = 200 × 25 = 5,000 VA = 5 kVA</code>।</li>
+      <li><strong>Power Factor (<code>cos θ</code>):</strong> <code>cos(25°) ≈ 0.906308</code>।<br>
+        <em>(ক্যালকুলেটর ছাড়া পরীক্ষা টিপস: <code>cos 0° = 1</code>, <code>cos 30° = 0.866</code>; যেহেতু <code>25°</code> হলো <code>30°</code>-এর খুব কাছে এবং <code>cos</code> কার্ভ একটু উত্তল, তাই <code>cos 25° ≈ 0.906</code> — অথবা রেডিয়ানে <code>θ = 0.436 rad ⇒ cos θ ≈ 1 − θ²/2 = 1 − 0.095 = 0.905</code>!)</em></li>
+      <li><strong>Real Power (<code>P</code>):</strong><br>
+        <code>P = V · I · cos θ = 200 × 25 × cos(25°) = 5,000 × 0.906308 = 4,531.54 W ≈ 4.53 kW</code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① ৩টি AC ক্ষমতার একক ভুলেও গোলাবে না: <strong>Real Power (<code>P</code>) = Watt (W / kW)</strong>, <strong>Reactive Power (<code>Q</code>) = VAR / kVAR</strong>, <strong>Apparent Power (<code>S</code>) = VA / kVA</strong>! ② বিশুদ্ধ রোধক লোডে <code>θ = 0° ⇒ PF = 1</code>; বিশুদ্ধ ইন্ডাক্টর/ক্যাপাসিটরে <code>θ = 90° ⇒ P = 0 W</code>! ③ ইন্ডাস্ট্রি/ডেটা সেন্টারে ল্যাগিং পাওয়ার ফ্যাক্টর (<code>cos θ</code>) বাড়াতে কী লাগানো হয়? → <strong>Shunt Capacitor Bank</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>AC Real Power Calculation</h6>
+    <pre class="diagram">  Given:  V_rms = 200 V,   I_rms = 25 A,   Phase angle θ = 25°
+
+  Formula:  Real (Active) Power  P = V · I · cos θ
+
+  Step 1 — Apparent Power:
+           S = V · I = 200 × 25 = 5,000 VA  (5 kVA)
+
+  Step 2 — Power Factor:
+           PF = cos(25°) ≈ 0.906308
+
+  Step 3 — Real Power Consumed:
+           P = 5,000 × 0.906308 = 4,531.54 W  ≈  4.53 kW
+
+  (Bonus: Reactive Power Q = VI sin 25° = 5000 × 0.4226 ≈ 2,113.09 VAR;
+   Power Triangle check: √(P² + Q²) = √(4531.54² + 2113.09²) = 5,000 VA ✓)</pre>
+    <p><strong>Final Answer:</strong> Real power consumed = <strong><code>4,531.54 W</code></strong> (or <strong><code>4.53 kW</code></strong>).</p>
+  </div>
+</article>
+
+<!-- ===== Q17.3-6 ===== -->
+<article class="qa" id="qb17-3-q6">
+  <div class="qa-head">
+    <span class="qn-badge">৬</span>
+    <h5>A 3-phase, 12-pole alternator running at 500 rpm supplies power to an 8-pole induction motor. If the slip is 3%, what is the full-load speed of the motor?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ৩ ধাপের বিদ্যুৎ-গতির অঙ্ক! ① Alternator ফ্রিকোয়েন্সি: <code>f = (P₁·N₁)/120 = (12 × 500)/120 = 50 Hz</code>! ② 8-পোল মোটরের Synchronous Speed: <code>N_s = 120f / P₂ = (120 × 50)/8 = 750 rpm</code>! ③ ৩% স্লিপ বাদ দিলে পূর্ণ-লোড গতি: <code>N = N_s(1 − s) = 750 × 0.97</code> = <strong><code>727.5 rpm</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>f = PN/120 = 50 Hz → Motor N_s = 120(50)/8 = 750 rpm → N = 750 × (1 − 0.03) = 727.5 rpm!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Alternator Frequency f = P₁N₁ / 120 = 50 Hz</span>
+      <span class="kw">Motor Synchronous Speed N_s = 120f / P₂ = 750 rpm</span>
+      <span class="kw">Slip Definition s = (N_s − N) / N_s</span>
+      <span class="kw">Rotor Full-Load Speed N = N_s(1 − s)</span>
+      <span class="kw">Final Speed = 727.5 rpm</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (২০১৯ BB BUET AME প্রশ্ন — ৩ ধাপে পূর্ণ-লোড গতি নির্ণয় + MCQ)</span>
+    <ol class="steps">
+      <li><strong>ধাপ ১ — Alternator-এর উৎপন্ন AC ফ্রিকোয়েন্সি (<code>f</code>):</strong><br>
+        দেওয়া আছে: <code>P₁ = 12</code> পোল, <code>N₁ = 500 rpm</code>।<br>
+        <code>f = (P₁ × N₁) / 120 = (12 × 500) / 120 = 6000 / 120 = 50 Hz</code>!</li>
+      <li><strong>ধাপ ২ — 8-পোল Induction Motor-এর Synchronous Speed (<code>N_s</code>):</strong><br>
+        যেহেতু অল্টারনেটরটি এই <code>50 Hz</code> পাওয়ার মোটরে সরবরাহ করছে (<code>P₂ = 8</code> পোল):<br>
+        <code>N_s = (120 × f) / P₂ = (120 × 50) / 8 = 6000 / 8 = 750 rpm</code>!<br>
+        <em>(স্মার্ট শর্টকাট: সরাসরি <code>N_s = N₁ × (P₁/P₂) = 500 × (12/8) = 750 rpm</code>!)</em></li>
+      <li><strong>ধাপ ৩ — 3% Slip-এ মোটরের Full-Load Speed (<code>N</code>):</strong><br>
+        <code>s = 3% = 0.03</code>।<br>
+        <code>N = N_s (1 − s) = 750 × (1 − 0.03) = 750 × 0.97 = 727.5 rpm</code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Rotor Frequency (<code>f_r</code>)</strong> চাইলে সূত্র = <strong><code>f_r = s · f</code></strong> (এখানে <code>0.03 × 50 = 1.5 Hz</code>)! ② মোটর একদম স্থির (Standstill, <code>N = 0</code>) অবস্থায় Slip = <strong><code>1 (100%)</code></strong>, আর Synchronous Speed-এ (<code>N = N_s</code>) Slip = <strong><code>0</code></strong> (তবে Induction Motor কখনোই <code>s = 0</code>-তে চলতে পারে না, নইলে কোনো রোটর কারেন্ট/টর্ক তৈরি হবে না!)। ③ বাংলাদেশে জাতীয় গ্রিডের ফ্রিকোয়েন্সি = <strong><code>50 Hz</code></strong> (আমেরিকায় <code>60 Hz</code>)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Three-Step Induction Motor Speed Calculation</h6>
+    <pre class="diagram">  Given:
+    Alternator:  P₁ = 12 poles,  N₁ = 500 rpm
+    Motor:       P₂ = 8 poles,   Slip s = 3% = 0.03
+
+  Step 1 — Supply Frequency from Alternator:
+           f = (P₁ × N₁) / 120 = (12 × 500) / 120 = 50 Hz
+
+  Step 2 — Synchronous Speed of the 8-Pole Motor:
+           N_s = (120 × f) / P₂ = (120 × 50) / 8 = 750 rpm
+
+  Step 3 — Full-Load Rotor Speed of the Motor:
+           N = N_s × (1 − s)
+             = 750 × (1 − 0.03)
+             = 750 × 0.97
+             = 727.5 rpm</pre>
+    <p><strong>Final Answer:</strong> The full-load speed of the induction motor is <strong><code>727.5 rpm</code></strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q17.3-7 ===== -->
+<article class="qa" id="qb17-3-q7">
+  <div class="qa-head">
+    <span class="qn-badge">৭</span>
+    <h5>Suppose a digitized TV picture is transmitted using a matrix of 480×500 pixels, each pixel having 32 possible intensity values, sending 30 pictures per second. Find the source data rate R in bps.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ডিজিটাল ভিডিও বিটরেট = <strong>পিক্সেল × বিট/পিক্সেল × ফ্রেম/সেকেন্ড</strong>! ① পিক্সেল = <code>480 × 500 = 240,000</code>; ② <code>32</code>টি লেভেল বোঝাতে বিট = <strong><code>log₂(32) = 5 bits/pixel</code></strong> (ভুলেও ৩২ দিয়ে গুণ কোরো না!); ③ <code>30 fps</code> ⇒ <strong><code>R = 240,000 × 5 × 30 = 36,000,000 bps = 36 Mbps</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>480×500 (240k) × log₂(32) (5 bits) × 30 fps = 36,000,000 bps = 36 Mbps!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Pixels per Frame = 480 × 500 = 240,000</span>
+      <span class="kw">Quantization Bits n = log₂(32) = 5 bits/pixel</span>
+      <span class="kw">Frame Size = 1.2 Mbits/frame</span>
+      <span class="kw">Frame Rate = 30 frames/sec (fps)</span>
+      <span class="kw">Source Bit Rate R = 36,000,000 bps (36 Mbps)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ৩ ধাপে ডিজিটাল টিভি ডেটা রেট নির্ণয় + বড় ফাঁদ সতর্কতা + MCQ)</span>
+    <p>⚠️ <strong>সাবধান:</strong> অনেকেই ভুলে <code>32</code> দিয়ে সরাসরি গুণ করে ফেলে! মনে রাখবে, <code>L = 32</code>টি আলাদা তীব্রতা (intensity level) বাইনারিতে প্রকাশ করতে প্রতি পিক্সেলে <code>32</code> বিট নয়, বরং <strong><code>log₂(32) = 5 bits</code></strong> লাগে (কারণ <code>2⁵ = 32</code>)!</p>
+    <ol class="steps">
+      <li><strong>ধাপ ১ — প্রতি ফ্রেমে মোট পিক্সেল সংখ্যা:</strong><br>
+        <code>Pixels/frame = 480 × 500 = 240,000 pixels</code>।</li>
+      <li><strong>ধাপ ২ — প্রতি পিক্সেলে বিট সংখ্যা (Color/Intensity Depth):</strong><br>
+        <code>Bits/pixel = log₂(32) = 5 bits</code> (যেহেতু <code>2⁵ = 32</code>)।<br>
+        ⇒ প্রতি ফ্রেমে মোট বিট = <code>240,000 × 5 = 1,200,000 bits = 1.2 Mbits</code>।</li>
+      <li><strong>ধাপ ৩ — সোর্স ডেটা রেট <code>R</code> (প্রতি সেকেন্ডে ৩০টি ছবি):</strong><br>
+        <code>R = 1,200,000 bits/frame × 30 frames/sec = 36,000,000 bps = 36 Mbps</code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① যদি <code>32</code>-এর জায়গায় <strong>True Color RGB (24-bit)</strong> বলত, তবে প্রতি পিক্সেলে সরাসরি <code>24 bits</code> (<code>R=8, G=8, B=8</code>) গুণ হতো! ② <strong>Uncompressed</strong> এই 36 Mbps ভিডিও বাস্তব নেটওয়ার্কে কম ব্যান্ডউইথে পাঠাতে <strong>H.264 / H.265 (HEVC) / AV1</strong> কম্প্রেশন ব্যবহার করা হয়! ③ <code>1 Mbps</code> (নেটওয়ার্কিং/টেলিকম SI এককে) = সর্বদা <strong><code>10⁶ = 1,000,000 bps</code></strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Source Data Rate Derivation</h6>
+    <pre class="diagram">  Given:
+    Resolution per picture = 480 × 500 = 240,000 pixels
+    Intensity levels (M)   = 32 levels per pixel
+    Frame rate (fps)       = 30 pictures / second
+
+  Step 1 — Bits required per pixel:
+           b = log₂(M) = log₂(32) = 5 bits/pixel
+
+  Step 2 — Bits per picture (frame):
+           Bits/frame = 240,000 × 5 = 1,200,000 bits (1.2 Mbits)
+
+  Step 3 — Source Data Rate (R):
+           R = (Bits/frame) × (Frames/sec)
+             = 1,200,000 × 30
+             = 36,000,000 bps  =  36 Mbps</pre>
+    <p><strong>Final Answer:</strong> Source data rate <strong><code>R = 36,000,000 bps</code></strong> (<strong><code>36 Mbps</code></strong>).</p>
+  </div>
+</article>
+
+<!-- ===== Q17.3-8 ===== -->
+<article class="qa" id="qb17-3-q8">
+  <div class="qa-head">
+    <span class="qn-badge">৮</span>
+    <h5>A digitally encoded voice source is encoded at a constant rate of 128 kbps. Determine the packetization delay for a packet length of L = 1500 bytes.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Packetization Delay</strong> = ১৫০০ বাইটের একটি প্যাকেট পুরোপুরি ভয়েস ডেটা দিয়ে ভরতে যতক্ষণ কথা বলতে হয়! ① <strong>Bytes → Bits:</strong> <code>L = 1500 × 8 = 12,000 bits</code>! ② টেলিকম রেট <code>R = 128 kbps = 128,000 bps</code> ⇒ <strong><code>T_p = L / R = 12,000 / 128,000 = 3 / 32 = 0.09375 s = 93.75 ms</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>L = 1500 B × 8 = 12,000 bits · R = 128,000 bps → T_p = 12,000 / 128,000 = 0.09375 s = 93.75 ms!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Packetization Delay T_p = L / R</span>
+      <span class="kw">Byte-to-Bit Conversion (1500 × 8 = 12,000 bits)</span>
+      <span class="kw">Telecom SI Bitrate (128 kbps = 128,000 bps)</span>
+      <span class="kw">Exact Delay = 0.09375 s (93.75 ms)</span>
+      <span class="kw">VoIP Real-Time Latency Trade-Off</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় Packetization Delay হিসাব + VoIP বাস্তব জ্ঞান + MCQ)</span>
+    <p><strong>Packetization Delay কী?</strong> VoIP বা ডিজিটাল ভয়েস কলিংয়ে এনকোডার ধীরে ধীরে ভয়েস বিট তৈরি করে একটি বাফারে জমায় — পুরো প্যাকেটটি (<code>L</code> বাইট) পূর্ণ হয়ে নেটওয়ার্কে পাঠানোর উপযুক্ত হতে যে সময় লাগে, তা-ই <strong>Packetization Delay (<code>T_p = L / R</code>)</strong>!</p>
+    <ol class="steps">
+      <li><strong>ধাপ ১ — প্যাকেটের দৈর্ঘ্যকে বিটে রূপান্তর (<code>1 Byte = 8 bits</code>):</strong><br>
+        <code>L = 1500 bytes × 8 bits/byte = 12,000 bits</code>।</li>
+      <li><strong>ধাপ ২ — এনকোডিং রেট (টেলিকম ও নেটওয়ার্কিং SI স্ট্যান্ডার্ড: <code>1 kbps = 1,000 bps</code>):</strong><br>
+        <code>R = 128 kbps = 128 × 1,000 = 128,000 bps</code>।</li>
+      <li><strong>ধাপ ৩ — Packetization Delay নির্ণয়:</strong><br>
+        <code>T_p = L / R = 12,000 / 128,000 = 12 / 128 = 3 / 32 = 0.09375 seconds = 93.75 ms</code>!<br>
+        <em>(বাইনারি কনভেনশন নোট: যদি <code>1 kbps = 1024 bps</code> ধরা হয়, তবে <code>12,000 / 131,072 ≈ 91.55 ms</code> — তবে টেলিকম/নেটওয়ার্কিংয়ে <strong><code>93.75 ms</code></strong>-ই একমাত্র স্ট্যান্ডার্ড উত্তর!)</em></li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>VoIP ইঞ্জিনিয়ারিং প্রশ্ন:</strong> কেন বাস্তব VoIP কলিংয়ে (যেমন G.711 @ 64 kbps) ১৫০০ বাইটের বড় ইথারনেট প্যাকেট ব্যবহার না করে ছোট প্যাকেট (<code>160 bytes = 20 ms</code>) ব্যবহার হয়? → কারণ বড় প্যাকেটে <strong>Packetization Delay</strong> (যেমন এখানে <code>93.75 ms</code>!) অনেক বেড়ে গিয়ে কথায় ল্যাগ (ITU-T G.114 লিমিট <code>&lt; 150 ms</code> one-way) তৈরি হয় এবং ১টি প্যাকেট হারালে বড় অডিও কেটে যায়! ② <strong>Bytes-কে ৮ দিয়ে গুণ করতে কখনো ভুলো না!</strong></div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Packetization Delay Derivation</h6>
+    <pre class="diagram">  Given:
+    Voice encoding rate (R) = 128 kbps = 128,000 bps   (Telecom SI: 1k = 10³)
+    Packet length (L)       = 1500 bytes = 1500 × 8 = 12,000 bits
+
+  Formula:
+    Packetization Delay  T_p = L / R
+
+  Calculation:
+    T_p = 12,000 bits / 128,000 bps
+        = 12 / 128 = 3 / 32
+        = 0.09375 seconds
+        = 93.75 ms
+
+  (Note: Under binary 1024-bit convention, 12,000 / 131,072 ≈ 91.55 ms;
+   standard networking/telecom convention uses decimal SI ⇒ 93.75 ms.)</pre>
+    <p><strong>Final Answer:</strong> Packetization delay = <strong><code>93.75 ms</code></strong> (<strong><code>0.09375 seconds</code></strong>).</p>
+  </div>
+</article>
 
 
         <!-- ==================== প্রশ্নব্যাংক ১৮ ==================== -->
@@ -91081,7 +91992,7 @@ function isValidBDMobile(phone) {
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb14')">qb14 · SE/UML (+2 Gap)</button></td><td>✅ 27/27</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb15')">qb15 · Code Tracing</button></td><td>✅ 22/22</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb16')">qb16 · Adv DSA &amp; Coding</button></td><td>✅ 21/21</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
-              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb17')">qb17 · Electronics/Comm</button></td><td>⏳ 0/17</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td><td class="pm-dot-hi">🔴 Must (DU!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb17')">qb17 · Electronics/Comm</button></td><td>✅ 17/17</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td><td class="pm-dot-hi">🔴 Must (DU!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb18')">qb18 · Calculus/Discrete</button></td><td>✅ 23/23</td><td class="pm-dot-hi">🔴 Must (BUET!)</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must (DU!)</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-lo">⚪ Light</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb19')">qb19 · TOC/DFA/2026 Tech</button></td><td>✅ 19/19</td><td class="pm-dot-hi">🔴 Must (19.1 DFA!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-lo">⚪ Light</td></tr>
             </tbody>
@@ -91233,7 +92144,7 @@ function isValidBDMobile(phone) {
           <div class="pm-tier t2">
             <div class="pm-tier-title">🟡 Priority 2 — DU-এর স্পেশাল EE, Math ও Non-Tech বোনাস</div>
             <div class="pm-chips">
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb17-1')">qb17.1 &amp; 17.3 · Zener, Rectifier, Parallel R, Inductance</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb17-1')">qb17.1 &amp; 17.3 · Zener, Rectifier, Parallel R, Inductance</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb18-1')">qb18.1 &amp; 18.3 · Definite Integral &amp; Conditional Prob.</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb10')">qb10 · BB ICT Guideline &amp; Banking Tech</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb8-5')">qb8.5 · AI/ML in Cyber Defense Short Note</button>
@@ -91283,7 +92194,7 @@ function isValidBDMobile(phone) {
               <button class="jump-chip" type="button" onclick="jumpToBank('qb3')">qb3 · K-Map, Gates, MUX, Flip-Flop, ADC/DAC</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb1')">qb1 · Paging, Scheduling, Micro vs Mono Kernel</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb10')">qb10 · Policy/Guideline/Procedure &amp; Audit Risk</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb17')">qb17 · BJT/JFET/CMOS, Motor Slip, Op-Amp, Media Math</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb17')">qb17 · BJT/JFET/CMOS, Motor Slip, Op-Amp, Media Math</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb7-1')">qb7 · DBMS Basics, Distributed DB, DW/Mining</button>
             </div>
           </div>
