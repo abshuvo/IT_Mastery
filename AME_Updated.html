@@ -77759,33 +77759,1216 @@ INNER JOIN Branches b ON a.branch_id = b.branch_id;</pre>
         <!-- ==================== প্রশ্নব্যাংক ১৫ ==================== -->
         <h3 class="sec" id="qb15">প্রশ্নব্যাংক ১৫: Code Output Tracing ও Language Internals (C/C++/Java/Python) (ধারা ১৬.১৫)</h3>
 
+<div class="concept-box">
+  <div class="cb-title">📘 কনসেপ্ট ফাউন্ডেশন — Code Output Tracing-এ ১০০% নির্ভুল হওয়ার ৬টি গোল্ডেন রুল!</div>
+  <p>কোডের আউটপুট বের করতে গিয়ে অনেকেই ভয় পান বা ভুল অপশন দাগান! পরীক্ষার হলে যেকোনো কোড দেখলেই নিচের <strong>৬টি চেকপয়েন্ট</strong> পরপর মাথায় চালাবেন—একটি প্রশ্নও আর ভুল হবে না:</p>
+  <ol class="steps">
+    <li><strong>চেক ১ — আগে দেখুন Compiler Error আছে কি না!</strong> (<code>const</code> ভেরিয়েবল বদলানো <code>i++</code>, C <code>struct</code>-এর ভেতর <code>= 3</code> ইনিশিয়ালাইজার, Constructor-এ Return Type <code>int</code>, Interface-এর <code>run()</code>-এ <code>public</code> বাদ দেওয়া — এসব থাকলে কোড রানই হবে না, সরাসরি <strong>Compiler Error</strong>!)</li>
+    <li><strong>চেক ২ — Pointer (<code>&amp;</code> ও <code>*</code>) থাকলে কাগজে ২টি বক্স আঁকুন!</strong> বক্সের ভেতর মান (Value) আর নিচে ঠিকানা (Address) লিখুন। <code>p = &amp;x</code> মানে <code>p</code> বক্সে <code>x</code>-এর ঠিকানা; <code>*p = 15</code> মানে সরাসরি <code>x</code>-এর বক্সের ভেতর গিয়ে মান <code>15</code> বসানো!</li>
+    <li><strong>চেক ৩ — Non-Evaluated ও Short-Circuit ট্র্যাপ চিনুন!</strong> <code>sizeof(i++)</code>-এর ভেতরের <code>i++</code> কখনো <strong>রান হয় না</strong>! আর <code>0 &amp;&amp; (++x)</code> বা <code>1 || (++x)</code>-এ প্রথম শর্তেই ফলাফল ঠিক হয়ে গেলে পরের <code>++x</code> <strong>রান হয় না (Short-Circuit)</strong>!</li>
+    <li><strong>চেক ৪ — <code>=</code> (Assignment) বনাম <code>==</code> (Comparison) এবং <code>&amp;</code> (Bitwise) বনাম <code>&amp;&amp;</code> (Logical):</strong> <code>if (x = 100)</code> মানে তুলনা নয়, <code>x</code>-এ <code>100</code> বসিয়ে True বানানো! আর <code>5 &amp; 3</code> হলো বাইনারি বিট-বাই-বিট AND (<code>101 &amp; 011 = 001 = 1</code>), কিন্তু <code>5 &amp;&amp; 3</code> হলো লজিক্যাল True (<code>1</code>)!</li>
+    <li><strong>চেক ৫ — Java OOP-এ ৩টি শব্দ আলাদা রাখুন:</strong> একই নাম + ভিন্ন প্যারামিটার = <strong>Overload</strong>; একই নাম + একই প্যারামিটার (instance) = <strong>Override</strong>; একই নাম + একই প্যারামিটার (<code>static</code>) = <strong>Method Hiding</strong>!</li>
+    <li><strong>চেক ৬ — Python-এর ২টি কুখ্যাত ট্র্যাপ:</strong> <code>-9 // 2 = <strong>-5</strong></code> (Floor division নিচে <code>-∞</code> দিকে যায়, <code>-4</code> নয়!), আর <code>2 ** 3 ** 2 = <strong>512</strong></code> (পাওয়ার ডান থেকে বামে <code>2 ** 9</code> হিসাব হয়!)।</li>
+  </ol>
+</div>
+
         <h4 class="sub" id="qb15-1">১৫.১ C/C++ Pointers, Memory ও Operator Traps</h4>
-        <div class="q"><b>1.</b> Find the output and explain: <code>int fun(int *p){ *p = *p + 10; return *p; } int main(){ int x = 5; cout &lt;&lt; fun(&amp;x); }</code></div>
-        <div class="q"><b>2.</b> Assume int size is 4 bytes; predict the output: <code>int i = 12; sizeof(i++); printf("%d %d", i, sizeof(i));</code> — Why does i++ not execute inside sizeof()?</div>
-        <div class="q"><b>3.</b> Determine the output: <code>void f(){ int i = i++, j = j++, k = k++; printf("%d %d %d", i, j, k); }</code></div>
-        <div class="q"><b>4.</b> Find the error/bug in the block of code: <code>if (x = 100) cout &lt;&lt; "x is 100";</code></div>
-        <div class="q"><b>5.</b> What will be the output if you compile and execute: <code>void main(){ const int i = 5; i++; printf("%d", i); }</code>? Differentiate <code>const int *p</code> and <code>int * const p</code>.</div>
-        <div class="q"><b>6.</b> Why does having an in-declaration member initializer inside a C <code>struct</code> cause a compiler error when allocating with <code>malloc(sizeof(struct xx))</code>?</div>
-        <div class="q"><b>7.</b> Differentiate <code>malloc()</code>, <code>calloc()</code>, <code>realloc()</code> and <code>free()</code>. Which header file (<code>stdlib.h</code>) must be included? What are a memory leak and a dangling pointer?</div>
-        <div class="q"><b>8.</b> In C, if you pass an array as an argument to a function, what actually gets passed (Base address of the array)? Which expression correctly accesses the 7th element of <code>int arr[100]</code>?</div>
-        <div class="q"><b>9.</b> Differentiate Logical AND (<code>&amp;&amp;</code>) and Bitwise AND (<code>&amp;</code>). Evaluate <code>5 &amp; 3</code>, <code>5 | 3</code>, <code>5 ^ 3</code> and <code>5 &lt;&lt; 2</code>.</div>
-        <div class="q"><b>10.</b> Explain the purpose of the <code>volatile</code>, <code>static</code>, <code>extern</code> and <code>register</code> keywords in C. Which of <code>floor()</code> and <code>ceil()</code> rounds 9.87 to 10?</div>
+
+<!-- ===== Q15.1-1 ===== -->
+<article class="qa" id="qb15-1-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>Find the output and explain: <code>int fun(int *p){ *p = *p + 10; return *p; } int main(){ int x = 5; cout &lt;&lt; fun(&amp;x); }</code> <em>[2025 BB AD ICT (DU)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <code>x</code> হলো একটা মানিব্যাগ যার ভেতর <code>5</code> টাকা আছে (ঠিকানা <code>0x100</code>)। <code>fun(&amp;x)</code> মানে মানিব্যাগটার <strong>আসল ঠিকানা</strong> <code>p</code>-এর হাতে দেওয়া! ফাংশনের ভেতর <code>*p = *p + 10</code> মানে ঠিকানা ধরে আসল মানিব্যাগে গিয়ে <code>5 + 10 = 15</code> করে দেওয়া → আউটপুট = <strong><code>15</code></strong> (এবং <code>main()</code>-এর <code>x</code>-ও এখন <code>15</code>!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>&amp;x = Address of x</code> | <code>*p = Value AT Address p (Dereference)</code> | <code>Call by Pointer → Modifies Original!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Address-of Operator (&amp;x)</span>
+      <span class="kw">Dereference Operator (*p)</span>
+      <span class="kw">Pass by Pointer / Address</span>
+      <span class="kw">In-Place Memory Mutation</span>
+      <span class="kw">Output = 15 (x becomes 15)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় লাইন-বাই-লাইন ড্রাই-রান + MCQ ফ্যাক্টস)</span>
+    <p><strong>সঠিক আউটপুট:</strong> <strong><code>15</code></strong></p>
+    <ol class="steps">
+      <li><strong>ধাপ ১ (<code>int x = 5;</code>):</strong> RAM-এ <code>x</code> নামে একটি ঘর তৈরি হয় (ধরি তার ঠিকানা <code>0x100</code>) এবং ভেতরে মান বসে <strong><code>5</code></strong>।</li>
+      <li><strong>ধাপ ২ (<code>fun(&amp;x)</code> কল):</strong> <code>&amp;x</code> মানে হলো <code>x</code>-এর মান (<code>5</code>) নয়, বরং <code>x</code>-এর <strong>মেমোরি ঠিকানা (<code>0x100</code>)</strong> ফাংশন <code>fun</code>-এর পয়েন্টার <code>int *p</code>-এর কাছে পাঠানো হলো! এখন <code>p = 0x100</code>।</li>
+      <li><strong>ধাপ ৩ (<code>*p = *p + 10;</code>):</strong> <code>*p</code>-কে বলে <strong>Dereferencing</strong>—অর্থাৎ <code>p</code>-এর ভেতর যে ঠিকানা আছে (<code>0x100</code>), সরাসরি সেই বাড়িতে গিয়ে তার মান পড়ো বা বদলাও!
+        <br>— ডানদিক: <code>*p + 10 = 5 + 10 = 15</code>।
+        <br>— বামদিক: সেই <code>15</code> মানটি সরাসরি <code>0x100</code> (অর্থাৎ <code>main()</code>-এর আসল <code>x</code>)-এ বসিয়ে দেওয়া হলো! ফলে <strong><code>x</code> এখন <code>15</code></strong>।</li>
+      <li><strong>ধাপ ৪ (<code>return *p;</code> → <code>cout</code>):</strong> <code>*p</code> অর্থাৎ <code>15</code> রিটার্ন করে এবং <code>cout</code> স্ক্রিনে প্রিন্ট করে <strong><code>15</code></strong>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① যদি পরের লাইনে আবার <code>cout &lt;&lt; x;</code> থাকত তবে কী প্রিন্ট হতো? → <strong><code>15</code></strong> (কারণ Call by Address আসল <code>x</code>-কে চিরতরে বদলে দিয়েছে!)। ② যদি ফাংশনটি হতো <code>int fun(int p)</code> (স্টার <code>*</code> ছাড়া, Call by Value) এবং কল হতো <code>fun(x)</code>, তবে <code>fun(x)</code> রিটার্ন করত <code>15</code> কিন্তু <code>main()</code>-এর <code>x</code> থেকে যেত <strong><code>5</code></strong>! ③ <code>*</code> চিহ্ন ডিক্লারেশনে (<code>int *p</code>) বোঝায় "<code>p</code> একটি Pointer", আর এক্সপ্রেশনে (<code>*p</code>) বোঝায় "Value at address"!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Output</h6>
+    <pre class="diagram">  Output: 15</pre>
+    <h6>2. Memory-Level Step-by-Step Execution Trace</h6>
+    <pre class="diagram">  Step 1: main() allocates x = 5 at address 0x100.
+  Step 2: fun(&amp;x) passes address 0x100 to pointer parameter p (p = 0x100).
+  Step 3: *p = *p + 10  =&gt;  dereferences 0x100 (reads 5), computes 5 + 10 = 15,
+          writes 15 back directly into address 0x100 (mutating main's x to 15).
+  Step 4: return *p returns 15 to cout, printing 15.</pre>
+    <p><strong>Key Principle:</strong> Passing <code>&amp;x</code> implements <strong>Pass-by-Pointer (Pass-by-Address)</strong>, enabling the callee to directly read and mutate the caller's original variable in memory rather than working on a local copy.</p>
+  </div>
+</article>
+
+<!-- ===== Q15.1-2 ===== -->
+<article class="qa" id="qb15-1-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Assume <code>int</code> size is 4 bytes; predict the output: <code>int i = 12; int j = sizeof(i++); printf("%d %d", i, j);</code> — Why does <code>i++</code> not execute inside <code>sizeof()</code>? <em>[2023 BB AP (BIBM)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <code>sizeof()</code> কোনো ফাংশন নয়—এটি কম্পাইলারের <strong>স্কেল/ফিতা (Compile-time Operator)</strong>! একটা বাক্সের সাইজ মাপতে বাক্স খুলে ভেতরের কাজ চালানোর দরকার নেই—শুধু গায়ের লেবেল (<code>int</code> = 4 bytes) দেখেই কম্পাইলার <code>4</code> বসিয়ে দেয়! তাই ভেতরের <strong><code>i++</code> কখনোই রান হয় না</strong> → <code>i</code> থেকে যায় <strong><code>12</code></strong>, আর সাইজ = <strong><code>4</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>sizeof(expr) = Compile-Time Type Inspection ONLY → ZERO Side-Effects! → Output: 12 4</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Compile-Time Operator (Not Function)</span>
+      <span class="kw">Unevaluated Operand</span>
+      <span class="kw">Zero Runtime Side-Effects</span>
+      <span class="kw">size_t Return Type</span>
+      <span class="kw">VLA Runtime Exception (C99)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কারণ + ড্রাই-রান + MCQ ট্র্যাপ)</span>
+    <p><strong>সঠিক আউটপুট:</strong> <strong><code>12 4</code></strong> <em>(খুব সাবধান! ৯০% ছাত্র ভুল করে <code>13 4</code> দাগায়!)</em></p>
+    <ol class="steps">
+      <li><strong>১. কেন <code>i++</code> এক্সিকিউট হলো না?</strong>
+        <ul>
+          <li><code>sizeof</code> কোনো রানটাইম লাইব্রেরি ফাংশন নয়—এটি C/C++-এর একটি <strong>Compile-Time Operator</strong>!</li>
+          <li>কম্পাইলার যখন <code>sizeof(i++)</code> দেখে, তখন সে শুধু দেখে <code>i++</code> এক্সপ্রেশনটির <strong>ডেটা টাইপ কী</strong>! যেহেতু <code>i</code> একটি <code>int</code>, তাই <code>i++</code>-এর টাইপও <code>int</code>, যার সাইজ <code>4 bytes</code>।</li>
+          <li>কম্পাইলার কোড জেনারেট করার আগেই পুরো <code>sizeof(i++)</code>-কে সরাসরি ধ্রুবক <strong><code>4</code></strong> দিয়ে প্রতিস্থাপন করে দেয় (<code>int j = 4;</code>)! ফলে রানটাইমে <code>i++</code>-এর কোনো মেশিন কোডই তৈরি হয় না—তাই <code>i</code>-এর মান <strong><code>12</code>-ই থেকে যায়!</strong></li>
+        </ul>
+      </li>
+      <li><strong>২. ব্যতিক্রম (প্রো লেভেল নোট):</strong> C99 স্ট্যান্ডার্ডে শুধুমাত্র <strong>VLA (Variable Length Array</strong> — যেমন <code>int a[n]; sizeof(a);</code> যেখানে <code>n</code> রানটাইমে ইনপুট নেওয়া হয়) হলেই <code>sizeof</code> রানটাইমে হিসাব হয়; বাকি সব সাধারণ এক্সপ্রেশনে অপারেন্ড কখনোই ইভ্যালুয়েট হয় না!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>sizeof</code> কি একটি ফাংশন নাকি অপারেটর? → <strong>Compile-Time Unary Operator!</strong> ② <code>sizeof(printf("Hello"))</code> চালালে কি "Hello" প্রিন্ট হবে? → <strong>না!</strong> শুধু <code>printf</code>-এর রিটার্ন টাইপ <code>int</code>-এর সাইজ <code>4</code> দেবে! ③ <code>sizeof('A')</code>-এর উত্তর C-তে <strong><code>4</code></strong> (কারণ C-তে character literal হলো <code>int</code>!), কিন্তু C++-এ <strong><code>1</code></strong> (কারণ C++-এ <code>char</code>)! — <strong>BUET-এর সুপার-ক্লাসিক ট্র্যাপ!</strong> ④ <code>sizeof</code> রিটার্ন করে <strong><code>size_t</code></strong> (unsigned integer; সঠিক format specifier হলো <code>%zu</code>)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Output</h6>
+    <pre class="diagram">  Output: 12 4</pre>
+    <h6>2. Technical Explanation</h6>
+    <ol class="steps">
+      <li><strong>Compile-Time Evaluation:</strong> Per the C/C++ standard (C11 §6.5.3.4), <code>sizeof</code> is a <strong>compile-time operator</strong> (not a runtime function). It inspects only the static <em>type</em> of its operand without evaluating the operand's value.</li>
+      <li><strong>Unevaluated Operand (No Side Effects):</strong> The expression <code>i++</code> has static type <code>int</code> (4 bytes). The compiler immediately replaces <code>sizeof(i++)</code> with the constant integer <code>4</code> during compilation; the increment operation <code>i++</code> is completely discarded and never executes at runtime.</li>
+      <li><strong>Result:</strong> Therefore, <code>i</code> remains unchanged at <strong><code>12</code></strong>, and <code>sizeof(i)</code> evaluates to <strong><code>4</code></strong>, printing <code>12 4</code>. <em>(Sole exception: C99 Variable-Length Arrays [VLAs], whose sizes are computed at runtime.)</em></li>
+    </ol>
+  </div>
+</article>
+
+<!-- ===== Q15.1-3 ===== -->
+<article class="qa" id="qb15-1-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Determine the output: <code>void f(){ int i = i++, j = j++, k = k++; printf("%d %d %d", i, j, k); }</code> <em>[2023 BB AP (BIBM)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> নতুন ভাড়া নেওয়া খালি রুমের ময়লা (<strong>Uninitialized Local Variable = Garbage Value</strong>)! ফাংশনের ভেতরের লোকাল ভেরিয়েবল <code>i, j, k</code>-কে শূন্য দেওয়া হয়নি—তাই ওগুলোতে আগের মেমোরির আবর্জনা (Garbage) পড়ে আছে! তার ওপর আবার <code>i = i++</code> (একই ভেরিয়েবল নিজেকেই বদলাচ্ছে) → ফলাফল = <strong>Garbage Values (Undefined Behavior)!</strong></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Local (auto) uninitialized = Garbage | Global/Static uninitialized = 0 | i = i++ = Undefined Behavior!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Uninitialized Local (Automatic) Variables</span>
+      <span class="kw">Garbage Values on Stack</span>
+      <span class="kw">Undefined Behavior (UB)</span>
+      <span class="kw">Sequence Point Violation (i = i++)</span>
+      <span class="kw">Local vs Global/Static Default = 0</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ২টি কারণ + MCQ ট্র্যাপ)</span>
+    <p><strong>সঠিক আউটপুট (MCQ উত্তর):</strong> <strong><code>garbage values</code></strong> (টেকনিক্যালি: <strong>Undefined Behavior — Garbage Values</strong>)!</p>
+    <ol class="steps">
+      <li><strong>কারণ ১ — Uninitialized Local (Stack) Variable:</strong> ফাংশন <code>f()</code>-এর ভেতরে তৈরি সাধারণ লোকাল ভেরিয়েবলগুলোর Storage Class হলো <code>auto</code> (Stack মেমোরিতে থাকে)। C/C++ এদেরকে অটোমেটিক <code>0</code> করে দেয় না—ওই মেমোরি ঠিকানায় আগে যা পড়ে ছিল সেই <strong>এলোমেলো সংখ্যা (Garbage Value)</strong> ওগুলোতে থেকে যায়!</li>
+      <li><strong>কারণ ২ — নিজের অনির্ধারিত মান দিয়ে নিজেকে ইনিশিয়ালাইজ (<code>int i = i++;</code>):</strong> ডিক্লারেশনের সময় ডানদিকে <code>i++</code> পড়তে গেলে সে ওই <strong>Garbage Value</strong>-ই পড়ে এবং একই স্টেটমেন্টে (Sequence Point ছাড়া) <code>i</code>-কে দুইবার মডিফাই করার চেষ্টা করে—যা C/C++ স্ট্যান্ডার্ডে কঠোরভাবে <strong>Undefined Behavior (UB)</strong>! তাই আউটপুট কখনোই <code>0 0 0</code> বা <code>1 1 1</code> হবে না—আসবে অনির্দিষ্ট <strong>Garbage Values</strong>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① ফাংশনের ভেতরের Uninitialized <code>local (auto)</code> বা <code>register</code> ভেরিয়েবলের ডিফল্ট মান = <strong>Garbage Value</strong>! ② <strong><code>global</code></strong>, <strong><code>static</code></strong>, বা <code>calloc()</code>-এর ডিফল্ট মান সবসময় = <strong><code>0</code> (Zero)</strong>! ③ <code>int i = 5; i = i++ + ++i;</code> — একই স্টেটমেন্টে একটি ভেরিয়েবল একবারের বেশি পরিবর্তন করলে C/C++-এ তা <strong>Undefined Behavior</strong>! (কিন্তু Java-তে Left-to-Right নির্দিষ্টভাবে সংজ্ঞায়িত!)</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Output</h6>
+    <pre class="diagram">  Output: Garbage values (Undefined Behavior)</pre>
+    <h6>2. Technical Reasons</h6>
+    <ol class="steps">
+      <li><strong>Indeterminate Stack Memory:</strong> Local variables <code>i</code>, <code>j</code>, and <code>k</code> have <code>automatic</code> storage duration on the call stack and are <em>not</em> zero-initialized (unlike <code>static</code> or global variables, which default to <code>0</code>). Reading an uninitialized variable yields unpredictable <strong>garbage values</strong>.</li>
+      <li><strong>Undefined Behavior (Unsequenced Modification):</strong> In C/C++, <code>i</code> enters scope immediately before its initializer, so <code>int i = i++;</code> both reads an indeterminate value and attempts an unsequenced write/post-increment on the same scalar object—violating sequence-point rules and invoking <strong>Undefined Behavior (UB)</strong>. Hence the program prints unpredictable garbage values (or may fail under strict sanitizers).</li>
+    </ol>
+  </div>
+</article>
+
+<!-- ===== Q15.1-4 ===== -->
+<article class="qa" id="qb15-1-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>Find the error/bug in the block of code: <code>if (x = 100) cout &lt;&lt; "x is 100";</code> <em>[2011 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১টি সমান চিহ্ন (<code>=</code>) = <strong>জোর করে মান বসানো (Assignment)</strong>; ২টি সমান চিহ্ন (<code>==</code>) = <strong>সমান কি না প্রশ্ন করা (Equality Check)</strong>! এখানে <code>if (x = 100)</code> মানে "x কি ১০০?" তা চেক না করে বরং <code>x</code>-এর মান জোর করে <code>100</code> বানিয়ে দিল, আর C/C++-এ শূন্য ছাড়া যেকোনো সংখ্যা (<code>100</code>) মানেই <strong>TRUE</strong> → তাই <code>x</code> যাই থাকুক না কেন, সবসময়ই <code>"x is 100"</code> প্রিন্ট হয়ে যাবে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>= (Assign) vs == (Compare)</code> | <code>In C/C++: 0 = FALSE, Any Non-Zero (100, -5) = TRUE!</code> | <code>Yoda Trick: if (100 == x)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Assignment (=) vs Equality (==)</span>
+      <span class="kw">Logical Bug (Compiles Silently in C/C++)</span>
+      <span class="kw">Non-Zero Evaluates to True</span>
+      <span class="kw">Unintended Overwrite of x</span>
+      <span class="kw">Yoda Condition (100 == x) &amp; Java Boolean Safety</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ভুলের ব্যাখ্যা + প্রো প্রতিরোধ কৌশল + MCQ ট্র্যাপ)</span>
+    <p><strong>মূল ভুল (Bug):</strong> <strong>Equals-to operator mistake — তুলনা করার <code>==</code>-এর বদলে অ্যাসাইনমেন্ট অপারেটর <code>=</code> লেখা হয়েছে!</strong> (সঠিক কোড হবে: <code>if (x == 100) cout &lt;&lt; "x is 100";</code>)</p>
+    <ol class="steps">
+      <li><strong>কেন এটি মারাত্মক Logical Bug?</strong>
+        <ul>
+          <li>C এবং C++-এ <code>if (x = 100)</code> কোনো <strong>Compiler Error দেয় না</strong>—নিঃশব্দে কম্পাইল হয়ে যায়!</li>
+          <li>রান করার সময় <code>x = 100</code> দুটি ভয়ানক কাজ করে: ① <code>x</code>-এর আগের আসল মান (ধরুন <code>x = 5</code>) মুছে গিয়ে <strong><code>100</code></strong> হয়ে যায়! ② পুরো অ্যাসাইনমেন্ট এক্সপ্রেশনটির মান হয় <strong><code>100</code></strong>, আর C/C++-এ শূন্য (<code>0</code>) ছাড়া যেকোনো সংখ্যা হলো <strong>True</strong>! ফলে শর্তটি <strong>সবসময়ই True</strong> হয়ে <code>"x is 100"</code> প্রিন্ট করে দেবে!</li>
+        </ul>
+      </li>
+      <li><strong>সফটওয়্যার ইঞ্জিনিয়াররা এই ভুল কীভাবে এড়ান?</strong>
+        <ul>
+          <li><strong>Yoda Condition:</strong> ধ্রুবকটি বামে লেখা — <code>if (100 == x)</code>! এতে ভুল করে <code>if (100 = x)</code> লিখলেই সাথে সাথে <strong>Compiler Error</strong> (l-value required) ধরে দেবে!</li>
+          <li><strong>Java / C#-এ এই বাগ অসম্ভব:</strong> কারণ Java-র <code>if (...)</code> শুধুমাত্র strict <code>boolean</code> নেয়, <code>int</code> (<code>100</code>) দিলে Compile Error দেয়!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① C/C++-এ <code>if (x = 0)</code> হলে কন্ডিশন কী হবে? → <strong>False</strong> (কারণ <code>0</code> = False, এবং <code>x</code> বদলে <code>0</code> হয়ে যাবে!)। ② C/C++-এ <code>if (-5)</code> কি True নাকি False? → <strong>True!</strong> (যে কোনো Non-zero সংখ্যা, এমনকি নেগেটিভ সংখ্যাও True!) ③ <strong>Java</strong>-তে <code>if (x = 100)</code> দিলে কী হয়? → <strong>Compiler Error</strong> (incompatible types: <code>int</code> cannot be converted to <code>boolean</code>)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Identified Error</h6>
+    <p><strong>Operator Mistake (Logical Bug):</strong> The <strong>assignment operator (<code>=</code>)</strong> is erroneously used instead of the <strong>equality comparison operator (<code>==</code>)</strong>.</p>
+    <ul>
+      <li><strong>Buggy code:</strong> <code>if (x = 100) cout &lt;&lt; "x is 100";</code></li>
+      <li><strong>Corrected code:</strong> <code>if (x == 100) cout &lt;&lt; "x is 100";</code></li>
+    </ul>
+    <h6>2. Runtime Consequence &amp; Language Comparison</h6>
+    <p>In C/C++, an assignment expression evaluates to the assigned value and silently compiles inside an <code>if</code> condition. Thus, <code>x = 100</code> overwrites <code>x</code> with <code>100</code>, and since any non-zero integer evaluates to <strong><code>true</code></strong>, the branch <em>always</em> executes regardless of <code>x</code>'s prior value. <strong>Prevention:</strong> Enable <code>-Wall</code> compiler warnings, use Yoda conditions (<code>if (100 == x)</code>), or rely on strongly typed <code>boolean</code> conditions (as enforced by Java/C#).</p>
+  </div>
+</article>
+
+<!-- ===== Q15.1-5 ===== -->
+<article class="qa" id="qb15-1-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>What will be the output of: <code>void main(){ const int i = 5; i++; printf("%d", i); }</code>? Also differentiate <code>const int *p</code> and <code>int * const p</code>. <em>[2011 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <code>const</code> মানে পাথরে খোদাই করা (Read-Only)! পাথরে লেখা <code>5</code>-কে <code>i++</code> দিয়ে বদলাতে গেলেই কম্পাইলার চিৎকার করে বলবে <strong>Compiler Error!</strong> আর পয়েন্টারের <code>const</code> চেনার জাদু ট্রিক: <strong>ডান থেকে বামে পড়ো!</strong> <code>const int *p</code> = "pointer to <strong>const int</strong>" (মান বদলানো মানা!); <code>int * const p</code> = "<strong>const pointer</strong> to int" (ঠিকানা বদলানো মানা!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Read Right-to-Left!</code> | <code>const * = Value Locked (*p=X)</code> | <code>* const = Address Locked (p=X)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Compile-Time Error (Read-Only Variable)</span>
+      <span class="kw">Pointer to Constant (const int *p)</span>
+      <span class="kw">Constant Pointer (int * const p)</span>
+      <span class="kw">const int * const p (Both Locked)</span>
+      <span class="kw">Right-to-Left Reading Rule</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় উত্তর + const পয়েন্টারের জাদু ট্রিক + MCQ)</span>
+    <p><strong>পার্ট ১ — কোডের আউটপুট:</strong> <strong><code>Compiler Error!</code></strong> (এরর মেসেজ: <em>"increment of read-only variable 'i'"</em>)। কারণ <code>const int i = 5;</code> ঘোষণার ফলে <code>i</code> এখন অপরিবর্তনীয় (Immutable/Read-only); তাই <code>i++</code> দিয়ে এর মান বদলানো অবৈধ!</p>
+    <ol class="steps">
+      <li><strong>পার্ট ২ — <code>const int *p</code> বনাম <code>int * const p</code> (সবচেয়ে সহজ ট্রিক: <code>*</code>-এর বামে না ডানে <code>const</code> দেখুন!):</strong>
+        <ul>
+          <li><strong>(ক) <code>const int *p</code> (বা <code>int const *p</code>) — Pointer to a Constant Value:</strong>
+            <br><code>const</code> আছে <strong><code>*</code>-এর বামে</strong> → অর্থাৎ <strong>ভেতরের মান (<code>*p</code>) তালাবদ্ধ!</strong>
+            <br>— <code>*p = 20;</code> ❌ <strong>Compiler Error!</strong> (মান বদলাতে পারবেন না)
+            <br>— <code>p = &amp;y;</code> ✅ <strong>Valid!</strong> (পয়েন্টারকে অন্য ঠিকানায় ঘোরাতে পারবেন)</li>
+          <li><strong>(খ) <code>int * const p = &amp;x;</code> — Constant Pointer:</strong>
+            <br><code>const</code> আছে <strong><code>*</code>-এর ডানে</strong> → অর্থাৎ <strong>পয়েন্টারের ঠিকানা (<code>p</code>) তালাবদ্ধ!</strong> (অবশ্যই শুরুতে ইনিশিয়ালাইজ করতে হবে!)
+            <br>— <code>*p = 20;</code> ✅ <strong>Valid!</strong> (ওই ঠিকানার ভেতরের মান বদলাতে পারবেন)
+            <br>— <code>p = &amp;y;</code> ❌ <strong>Compiler Error!</strong> (অন্য ঠিকানায় আর ঘোরানো যাবে না — ঠিক C-এর Array Name বা C++ <code>this</code> পয়েন্টারের মতো!)</li>
+          <li><strong>(গ) <code>const int * const p = &amp;x;</code>:</strong> দু'পাশেই <code>const</code> → মান (<code>*p</code>) এবং ঠিকানা (<code>p</code>) <strong>কোনোটাই বদলানো যাবে না!</strong></li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>const int *p</code> এবং <code>int const *p</code> — দুটো কি আলাদা নাকি হুবহু এক? → <strong>হুবহু এক!</strong> (দুটোতেই <code>const</code> আছে <code>*</code>-এর বামে!) ② C++-এ <code>this</code> পয়েন্টারের ধরন কী? → <strong>Constant Pointer (<code>ClassName * const this</code>)</strong>! ③ <code>#define PI 3.14</code> বনাম <code>const double PI = 3.14;</code>: <code>#define</code> হলো Preprocessor text substitution (কোনো টাইপ চেক/স্কোপ নেই), আর <code>const</code> হলো Type-safe ও Scope-aware!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Code Output</h6>
+    <pre class="diagram">  Result: Compiler Error — "error: increment of read-only variable 'i'"</pre>
+    <p>Declaring <code>const int i = 5;</code> marks <code>i</code> as read-only; attempting to mutate it via <code>i++</code> is rejected at compile time.</p>
+
+    <h6>2. Comparison: <code>const int *p</code> vs. <code>int * const p</code></h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Declaration</th><th>English Reading (Right-to-Left)</th><th>Can Modify Value (<code>*p = 9</code>)?</th><th>Can Reassign Pointer (<code>p = &amp;y</code>)?</th></tr></thead>
+        <tbody>
+          <tr><td><code>const int *p</code></td><td>Pointer to a constant <code>int</code></td><td><strong>❌ No (Compile Error)</strong></td><td><strong>✅ Yes</strong></td></tr>
+          <tr><td><code>int * const p = &amp;x</code></td><td>Constant pointer to a mutable <code>int</code></td><td><strong>✅ Yes</strong></td><td><strong>❌ No (Compile Error)</strong></td></tr>
+          <tr><td><code>const int * const p = &amp;x</code></td><td>Constant pointer to a constant <code>int</code></td><td><strong>❌ No</strong></td><td><strong>❌ No</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q15.1-6 ===== -->
+<article class="qa" id="qb15-1-q6">
+  <div class="qa-head">
+    <span class="qn-badge">৬</span>
+    <h5>Why does having an in-declaration member initializer inside a C <code>struct</code> (e.g., <code>struct xx { int x = 3; char name[] = "hello"; };</code>) cause a compiler error when allocating with <code>malloc(sizeof(struct xx))</code>? <em>[2023 BB AP (BIBM)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <code>struct</code>-এর ডেফিনিশন হলো শুধু <strong>কাগজের নকশা (Blueprint)</strong>—নকশা আঁকার সময় কোনো ইট-বালু (RAM মেমোরি) বরাদ্দ হয় না! তাই C-তে নকশার ভেতরেই <code>int x = 3;</code> লেখা মানে "বাড়ি বানানোর আগেই আলমারিতে টাকা রাখা"—কম্পাইলার সাথে সাথে <strong>Compiler Error</strong> দেয়!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>C struct = Type Blueprint (0 Bytes Allocated!) → NO Default Member Initializers + malloc() Does NOT Run Constructors!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Blueprint Only (No Memory Allocated)</span>
+      <span class="kw">C Standard Prohibits Member Initializers</span>
+      <span class="kw">Incomplete Flexible Array Member (char name[])</span>
+      <span class="kw">malloc() Allocates Raw Uninitialized Bytes</span>
+      <span class="kw">C vs C++11 Default Member Initializers</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৩টি কারণ + সঠিক কোড + MCQ ট্র্যাপ)</span>
+    <p>২০২৩ BB AP পরীক্ষায় ঠিক এই কোডটি এসেছিল: <code>struct xx { int x=3; char name[] = "hello"; }; struct xx *s = malloc(sizeof(struct xx));</code> — এর উত্তর <strong><code>Compiler Error</code></strong>! নিচের ৩টি কারণে C কম্পাইলার এটি আটকে দেয়:</p>
+    <ol class="steps">
+      <li><strong>কারণ ১ — <code>struct</code> ডেফিনিশনে কোনো মেমোরি বরাদ্দ হয় না:</strong> C ভাষায় <code>struct xx { ... };</code> শুধুমাত্র একটি নতুন ডেটা টাইপের <strong>নকশা (Template)</strong> তৈরি করে, কোনো ভেরিয়েবল বানায় না! মেমোরিই যখন নেই, তখন <code>int x = 3;</code> মানটি রাখবে কোথায়? তাই C স্ট্যান্ডার্ড <code>struct</code>-এর ভেতরে <code>= value</code> লেখা সম্পূর্ণ নিষিদ্ধ করেছে!</li>
+      <li><strong>কারণ ২ — অসম্পূর্ণ অ্যারে (<code>char name[] = "hello";</code>):</strong> <code>struct</code>-এর ভেতরে সাইজ ছাড়া <code>char name[]</code> হলো একটি C99 <em>Flexible Array Member</em>—এর ভেতর সরাসরি স্ট্রিং অ্যাসাইন করা অবৈধ এবং <code>sizeof(struct xx)</code> এর জন্য কোনো জায়গা ধরে না! (সঠিক হতো <code>char name[20];</code> বা <code>char *name;</code>।)</li>
+      <li><strong>কারণ ৩ — <code>malloc()</code> কোনো কনস্ট্রাক্টর বা ইনিশিয়ালাইজার চালায় না:</strong> এমনকি C++11-এ <code>struct</code>-এর ভেতর ডিফল্ট মান (<code>int x = 3;</code>) লেখা বৈধ হলেও, <code>malloc()</code> শুধু কাঁচা বাইট (Garbage Memory) দেয়—তাই C++-এ ডিফল্ট ইনিশিয়ালাইজার চালাতে <code>malloc()</code> নয়, <strong><code>new</code></strong> ব্যবহার করতে হয়!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① C <code>struct</code>-এ কি ভেতরে <code>int x = 3;</code> লেখা যায়? → <strong>না (Compiler Error)!</strong> (কিন্তু C++11 থেকে <code>struct/class</code>-এ ডিফল্ট মেম্বার ইনিশিয়ালাইজার বৈধ!) ② C-তে <code>struct</code>-এর ভেরিয়েবল বানানোর সময় ইনিশিয়ালাইজ করার সঠিক উপায়: <code>struct xx a = {3, "hello"};</code> অথবা <code>malloc()</code>-এর পর <code>s-&gt;x = 3; strcpy(s-&gt;name, "hello");</code>! ③ <code>struct</code>-এর সাইজে মেম্বারদের যোগফলের চেয়ে বেশি বাইট দেখাতে পারে <strong>Structure Padding / Alignment</strong>-এর কারণে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Why the Code Produces a Compiler Error in C</h6>
+    <ol class="steps">
+      <li><strong>No Memory Allocated at Type Definition:</strong> A <code>struct</code> declaration in C defines only a user-defined <em>type blueprint</em>—zero memory is allocated until an instance is created. Consequently, the ISO C grammar strictly forbids in-declaration member initializers (<code>int x = 3;</code>).</li>
+      <li><strong>Invalid Flexible Array Member Initialization:</strong> Declaring <code>char name[] = "hello";</code> inside a C struct is illegal; a size-unspecified array at the end of a struct is a C99 <em>Flexible Array Member</em> which contributes 0 bytes to <code>sizeof(struct xx)</code> and cannot carry an initializer.</li>
+      <li><strong><code>malloc()</code> Ignores Object Initialization:</strong> Even in C++11+ (where default member initializers for fixed-size fields are valid), <code>malloc()</code> allocates raw uninitialized heap bytes and never invokes constructors/initializers—<code>new</code> is required in C++.</li>
+    </ol>
+    <h6>2. Corrected C Implementation</h6>
+    <pre><code>struct xx {
+    int x;
+    char name[20];
+};
+struct xx *s = (struct xx*) malloc(sizeof(struct xx));
+if (s != NULL) {
+    s-&gt;x = 3;
+    strcpy(s-&gt;name, "hello");
+    printf("%d %s", s-&gt;x, s-&gt;name); // Prints: 3 hello
+    free(s);
+}</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q15.1-7 ===== -->
+<article class="qa" id="qb15-1-q7">
+  <div class="qa-head">
+    <span class="qn-badge">৭</span>
+    <h5>Differentiate <code>malloc()</code>, <code>calloc()</code>, <code>realloc()</code>, and <code>free()</code>. Which header file must be included? Explain Memory Leak and Dangling Pointer. <em>[2011 BB AP, 2022 Security Printing]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> হোটেলের ঘর ভাড়া (Heap Memory)! <strong><code>malloc</code></strong> = ১টা বড় হলরুম ভাড়া নেওয়া কিন্তু আগের আবর্জনা পরিষ্কার না করে (<strong>Garbage!</strong>); <strong><code>calloc</code></strong> = <code>n</code>টা রুম ভাড়া নিয়ে সব একদম <strong>ঝকঝকে <code>0</code></strong> করে দেওয়া (Clear + Alloc!); <strong><code>realloc</code></strong> = ভাড়া রুমের সাইজ বড়/ছোট করা; <strong><code>free</code></strong> = চেকআউট করে রুম ছেড়ে দেওয়া! চেকআউট ভুলে গেলে = <strong>Memory Leak</strong>; চেকআউট করেও পুরোনো চাবি পকেটে রাখলে = <strong>Dangling Pointer!</strong></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> Header = <code>&lt;stdlib.h&gt;</code> | <code>m = 1 arg (Garbage) · c = 2 args (Zero) · r = Resize · f = Free + set NULL!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">&lt;stdlib.h&gt; Header File</span>
+      <span class="kw">malloc (Garbage) vs calloc (Zero-Init)</span>
+      <span class="kw">realloc &amp; free (Heap Memory)</span>
+      <span class="kw">Memory Leak (Unfreed Heap)</span>
+      <span class="kw">Dangling Pointer (Set p = NULL)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৪টি ফাংশন + মেমোরি বাগ + MCQ ফ্যাক্টস)</span>
+    <p>প্রোগ্রাম চলার সময় (Run-time) প্রয়োজন অনুযায়ী <strong>Heap</strong> থেকে মেমোরি নেওয়াকে বলে <strong>Dynamic Memory Allocation</strong>। এই ৪টি ফাংশনের হেডার ফাইল হলো <strong><code>#include &lt;stdlib.h&gt;</code></strong> (২০১১ BB AP MCQ — ভুলেও <code>memory.h</code> দাগাবেন না!)।</p>
+    <ol class="steps">
+      <li><strong>১. চারটি ফাংশনের সহজ পার্থক্য:</strong>
+        <ul>
+          <li><strong><code>malloc(total_bytes)</code> (Memory Allocation):</strong> মাত্র <strong>১টি</strong> আর্গুমেন্ট নেয় (যেমন <code>malloc(5 * sizeof(int))</code>)। একটানা একটা ব্লক দেয়, কিন্তু ভেতরে থাকে <strong>Garbage Value</strong>। একটু ফাস্ট!</li>
+          <li><strong><code>calloc(num_items, item_size)</code> (Contiguous Allocation):</strong> <strong>২টি</strong> আর্গুমেন্ট নেয় (যেমন <code>calloc(5, sizeof(int))</code>)। প্রতি বাইট <strong><code>0</code> (Zero)</strong> দিয়ে পরিষ্কার করে দেয়! (জিরো করার কারণে <code>malloc</code>-এর চেয়ে সামান্য ধীর।)</li>
+          <li><strong><code>realloc(ptr, new_size)</code> (Re-allocation):</strong> আগে নেওয়া মেমোরিকে বড় বা ছোট করে—পুরোনো ডেটা অক্ষুণ্ণ রেখে!</li>
+          <li><strong><code>free(ptr)</code>:</strong> ব্যবহার শেষে Heap মেমোরি OS-কে ফিরিয়ে দেয়।</li>
+        </ul>
+      </li>
+      <li><strong>২. Memory Leak বনাম Dangling Pointer (সুপার হট!):</strong>
+        <ul>
+          <li><strong>Memory Leak:</strong> <code>malloc/calloc</code> দিয়ে Heap-এ মেমোরি নিয়ে কাজ শেষে <code>free()</code> না করে পয়েন্টার হারিয়ে ফেলা! ওই RAM আর কেউ ব্যবহার করতে পারে না—ধীরে ধীরে সার্ভার RAM ফুল হয়ে ক্র্যাশ করে!</li>
+          <li><strong>Dangling Pointer:</strong> <code>free(p);</code> করার পর মেমোরি তো ছেড়ে দেওয়া হলো, কিন্তু পয়েন্টার <code>p</code> এখনো সেই মৃত ঠিকানাটাই ধরে আছে! এখন <code>*p</code> ব্যবহার করলেই ক্র্যাশ বা সিকিউরিটি হোল! <strong>১ লাইনের সমাধান:</strong> <code>free(p);</code>-এর পরপরই সবসময় লিখুন <strong><code>p = NULL;</code></strong>!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>malloc/calloc/realloc/free</code>-এর হেডার ফাইল = <strong><code>&lt;stdlib.h&gt;</code></strong>। ② <code>malloc/calloc</code> ব্যর্থ হলে (RAM না থাকলে) কী রিটার্ন করে? → <strong><code>NULL</code></strong>! ③ <code>malloc/calloc</code>-এর রিটার্ন টাইপ কী? → <strong><code>void*</code> (Generic Pointer)</strong>। ④ <code>malloc</code> (C function, নো কনস্ট্রাক্টর, রিটার্ন <code>NULL</code>) বনাম C++ <strong><code>new</code></strong> (Operator, কনস্ট্রাক্টর চালায়, ব্যর্থ হলে <code>std::bad_alloc</code> ছোড়ে, ফ্রি করে <code>delete</code> দিয়ে)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Comparison of Dynamic Memory Functions (Header: <code>#include &lt;stdlib.h&gt;</code>)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Function</th><th>Syntax</th><th>Initial Content</th><th>Purpose &amp; Failure Return</th></tr></thead>
+        <tbody>
+          <tr><td><strong><code>malloc()</code></strong></td><td><code>void* malloc(size_t bytes)</code></td><td><strong>Garbage (Uninitialized)</strong></td><td>Allocates one raw heap block of <code>bytes</code>; returns <code>NULL</code> on failure.</td></tr>
+          <tr><td><strong><code>calloc()</code></strong></td><td><code>void* calloc(size_t n, size_t size)</code></td><td><strong>All bits set to <code>0</code></strong></td><td>Allocates zero-initialized array of <code>n</code> elements; returns <code>NULL</code> on failure.</td></tr>
+          <tr><td><strong><code>realloc()</code></strong></td><td><code>void* realloc(void *ptr, size_t newSize)</code></td><td>Preserves old data; new tail is garbage</td><td>Resizes an existing heap block (may relocate &amp; copy); returns <code>NULL</code> on failure.</td></tr>
+          <tr><td><strong><code>free()</code></strong></td><td><code>void free(void *ptr)</code></td><td>N/A</td><td>Deallocates heap memory back to allocator (safe on <code>NULL</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. Memory Leak vs. Dangling Pointer</h6>
+    <ul>
+      <li><strong>Memory Leak:</strong> Occurs when dynamically allocated heap memory is no longer referenced by any pointer yet was never released via <code>free()</code>—causing progressive RAM exhaustion in long-running banking servers.</li>
+      <li><strong>Dangling Pointer:</strong> A pointer that still holds the address of a deallocated (freed) memory block or out-of-scope stack variable. Dereferencing it causes Undefined Behavior / Use-After-Free vulnerabilities. <strong>Mitigation:</strong> Always set <code>ptr = NULL;</code> immediately after <code>free(ptr);</code>.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q15.1-8 ===== -->
+<article class="qa" id="qb15-1-q8">
+  <div class="qa-head">
+    <span class="qn-badge">৮</span>
+    <h5>In C, if you pass an array as an argument to a function, what actually gets passed? Which expression correctly accesses the 7th element of <code>int arr[100]</code>? <em>[2011 &amp; 2023 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১০০টা বাক্সের গুদাম (<code>arr[100]</code>) বন্ধুকে দিতে হলে পুরো গুদাম কাঁধে করে নেওয়া লাগে না—শুধু <strong>১ম বাক্সের ঠিকানা (Base Address <code>&amp;arr[0]</code>)</strong> দিলেই হয়! আর C/Java/Python-এ গুনতি শুরু হয় <strong>০ থেকে (0-based Indexing)</strong>: ১ম = <code>arr[0]</code>, ২য় = <code>arr[1]</code> ... তাই <strong>৭ম এলিমেন্ট = <code>arr[6]</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Pass Array → Base Address (&amp;arr[0])</code> | <code>k-th Element = arr[k - 1] → 7th = arr[6] = *(arr + 6) = 6[arr]!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Base Address (&amp;arr[0])</span>
+      <span class="kw">Array-to-Pointer Decay</span>
+      <span class="kw">0-Based Indexing (7th = arr[6])</span>
+      <span class="kw">Pointer Equivalence *(arr + 6)</span>
+      <span class="kw">Pass Explicit Length n</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় দুটি উত্তর + মজার ট্র্যাপ + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. ফাংশনে Array পাস করলে আসলে কী পাস হয়? (2011 BB AP):</strong>
+        <ul>
+          <li>পুরো অ্যারে কখনোই কপি হয় না—পাস হয় অ্যারের <strong>Base Address (প্রথম এলিমেন্টের মেমোরি ঠিকানা <code>&amp;arr[0]</code>)</strong>! একে C-তে বলে <strong>Array Decay</strong>।</li>
+          <li><strong>২টি গুরুত্বপূর্ণ ফলাফল:</strong> (ক) ফাংশনের ভেতরে <code>arr[0] = 99;</code> বদলালে <code>main()</code>-এর আসল অ্যারেও বদলে যায়! (খ) ফাংশনের ভেতরে <code>sizeof(arr)</code> আর পুরো অ্যারের সাইজ দেয় না—শুধু একটি পয়েন্টারের সাইজ (<code>4/8 bytes</code>) দেয়! তাই সবসময় অ্যারের সাথে আলাদা করে সাইজ <code>n</code> পাস করতে হয়: <code>void print(int arr[], int n)</code>।</li>
+        </ul>
+      </li>
+      <li><strong>২. <code>int arr[100]</code>-এর ৭ম (7th) এলিমেন্ট অ্যাক্সেস করার সঠিক উপায় (2023 BB AP):</strong>
+        <ul>
+          <li>C-তে ইনডেক্স শুরু হয় <strong><code>0</code></strong> থেকে: 1st=<code>arr[0]</code>, 2nd=<code>arr[1]</code>, 3rd=<code>arr[2]</code>, 4th=<code>arr[3]</code>, 5th=<code>arr[4]</code>, 6th=<code>arr[5]</code>, <strong>7th = <code>arr[6]</code></strong>! (সাধারণ সূত্র: <code>k</code>-তম এলিমেন্ট = <strong><code>arr[k - 1]</code></strong>!)</li>
+          <li>সমতুল্য বৈধ এক্সপ্রেশন: <code>arr[6]</code>, <code>*(arr + 6)</code>, এবং এমনকি <strong><code>6[arr]</code></strong>! <em>(কেন <code>6[arr]</code> বৈধ? কারণ C-তে <code>a[b]</code> মানে <code>*(a + b)</code>, আর যোগ বিনিময়যোগ্য: <code>*(6 + arr) == *(arr + 6)</code>! BUET-এ অনেক সময় এটি দিয়ে চমকে দেয়!)</em></li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>int arr[100]</code>-এর শেষ (১০০তম) বৈধ ইনডেক্স কত? → <strong><code>arr[99]</code></strong> (<code>arr[100]</code> অ্যাক্সেস করলে Out-of-Bounds / Undefined Behavior!)। ② <code>arr{6}</code> বা <code>arr(6)</code> ভুল সিনট্যাক্স — সঠিক হলো square bracket <strong><code>arr[6]</code></strong>। ③ C-তে <code>void f(int arr[])</code> এবং <code>void f(int *arr)</code> — কম্পাইলারের চোখে দুটোই <strong>১০০% অভিন্ন</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. What Gets Passed When Passing an Array in C?</h6>
+    <p>When an array is passed to a function in C, it undergoes <strong>Array-to-Pointer Decay</strong>: only the <strong>base address of the array (<code>&amp;arr[0]</code>)</strong>—the memory address of its first element—is passed (not a full copy of all elements). Consequently:</p>
+    <ul>
+      <li>Function signatures <code>void f(int arr[])</code> and <code>void f(int *arr)</code> are completely identical to the compiler.</li>
+      <li>Modifications made inside the function directly mutate the caller's original array.</li>
+      <li><code>sizeof(arr)</code> inside the callee returns pointer size (4 or 8 bytes), not the total array size, so array length <code>n</code> must be passed as a separate parameter.</li>
+    </ul>
+    <h6>2. Accessing the 7th Element of <code>int arr[100]</code></h6>
+    <p>Because C uses <strong>0-based indexing</strong> (valid indices <code>0</code> through <code>99</code>), the <em>k</em>-th element sits at index <code>k − 1</code>. Therefore, the <strong>7th element</strong> is accessed by <strong><code>arr[6]</code></strong> (equivalently <code>*(arr + 6)</code> or <code>6[arr]</code>, at byte offset <code>base + 6 × sizeof(int)</code>).</p>
+  </div>
+</article>
+
+<!-- ===== Q15.1-9 ===== -->
+<article class="qa" id="qb15-1-q9">
+  <div class="qa-head">
+    <span class="qn-badge">৯</span>
+    <h5>Differentiate Logical AND (<code>&amp;&amp;</code>) and Bitwise AND (<code>&amp;</code>). Evaluate <code>5 &amp; 3</code>, <code>5 | 3</code>, <code>5 ^ 3</code>, and <code>5 &lt;&lt; 2</code> (plus <code>1 &lt;&lt; 1+2</code> precedence trap). <em>[2011 BB AP, 2020 ADA SBL]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong><code>&amp;&amp;</code> (Logical)</strong> হলো হ্যাঁ/না জজ—শুধু <strong>True (<code>1</code>)</strong> বা <strong>False (<code>0</code>)</strong> রায় দেয় এবং প্রথমটা False হলেই দ্বিতীয়টা আর পড়েই না (<strong>Short-Circuit!</strong>)। আর <strong><code>&amp;</code> (Bitwise)</strong> হলো মাইক্রোস্কোপ—দুটি সংখ্যাকে <strong>০/১ বাইনারিতে ভেঙে</strong> প্রতিটি বিট ধরে ধরে অপারেশন করে! আর <strong><code>x &lt;&lt; k</code></strong> মানেই সুপার-শর্টকাট: <strong><code>x × 2<sup>k</sup></code></strong> (<code>5 &lt;&lt; 2 = 5 × 4 = 20</code>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>5 = 101, 3 = 011</code> → <code>&amp; = 001 (1) · | = 111 (7) · ^ = 110 (6) · &lt;&lt; k = × 2^k · &gt;&gt; k = ÷ 2^k</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Logical (&amp;&amp;) vs Bitwise (&amp;)</span>
+      <span class="kw">Short-Circuit Evaluation</span>
+      <span class="kw">Bit-by-Bit Binary Operations</span>
+      <span class="kw">Left Shift (× 2^k) &amp; Right Shift (÷ 2^k)</span>
+      <span class="kw">Precedence: + Higher Than &lt;&lt;</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় পার্থক্য + বাইনারি হিসাব + ২০২0 ADA ট্র্যাপ + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. Logical AND (<code>&amp;&amp;</code>) বনাম Bitwise AND (<code>&amp;</code>):</strong>
+        <ul>
+          <li><strong><code>&amp;&amp;</code> (Logical AND):</strong> দুটো শর্ত (Boolean) যাচাই করে—উত্তর সবসময় <strong><code>1</code> (True)</strong> বা <strong><code>0</code> (False)</strong>। যেমন <code>5 &amp;&amp; 3</code> = <strong><code>1</code></strong> (কারণ দুটোই Non-zero/True!)। এতে <strong>Short-Circuit</strong> হয়: <code>(0 &amp;&amp; ++x)</code>-এ বামদিক <code>0</code> হওয়ায় ডানের <code>++x</code> রানই হয় না!</li>
+          <li><strong><code>&amp;</code> (Bitwise AND):</strong> প্রতিটি বাইনারি বিট আলাদাভাবে AND করে—উত্তর যেকোনো পূর্ণসংখ্যা হতে পারে! এতে কখনো Short-Circuit হয় না (দু'দিকই ইভ্যালুয়েট হয়)। *(২০১১ BB AP MCQ: নিচের কোনটি Logical Operator নয়? উত্তর: <strong><code>&amp;</code></strong>!)*</li>
+        </ul>
+      </li>
+      <li><strong>২. ধাপে ধাপে বাইনারি হিসাব (<code>5 = 0101<sub>2</sub></code> এবং <code>3 = 0011<sub>2</sub></code>):</strong>
+        <pre class="diagram">  5 = 0101    |  (1) 5 &amp; 3 (দুটোই 1 হলে 1):     0101 &amp; 0011 = 0001 = 1
+  3 = 0011    |  (2) 5 | 3 (যেকোনো একটা 1 হলে 1): 0101 | 0011 = 0111 = 7
+              |  (3) 5 ^ 3 (আলাদা হলে 1, এক হলে 0): 0101 ^ 0011 = 0110 = 6
+              |  (4) 5 &lt;&lt; 2 (বামে ২ ঘর শিফট = × 2²): 0101 &lt;&lt; 2 = 10100 = 5 × 4 = 20</pre>
+      </li>
+      <li><strong>৩. ⚠️ বোনাস ২০২0 ADA SBL ট্র্যাপ:</strong> <code>unsigned int a = 1, b = 2; printf("%d", a &lt;&lt; a + b);</code> — উত্তর কত?
+        <br>সাবধান! <strong><code>+</code>-এর Precedence <code>&lt;&lt;</code>-এর চেয়ে বেশি!</strong> তাই আগে যোগ হবে: <code>a &lt;&lt; (a + b) = 1 &lt;&lt; (1 + 2) = 1 &lt;&lt; 3 = 1 × 2<sup>3</sup> = <strong>8</strong></code>! (ভুল করে <code>(1 &lt;&lt; 1) + 2 = 4</code> করবেন না!)</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>5 &amp;&amp; 3</code> = <strong><code>1</code></strong>, আর <code>5 &amp; 3</code> = <strong><code>1</code></strong> — কিন্তু <code>4 &amp;&amp; 2</code> = <strong><code>1</code></strong>, আর <code>4 &amp; 2</code> = <strong><code>0</code></strong> (`100 &amp; 010 = 000`)! ② <strong>Even/Odd চেক করার দ্রুততম বিটওয়াইজ ট্রিক:</strong> <code>(n &amp; 1) == 0</code> → Even, <code>1</code> → Odd! ③ <code>x</code>-কে ২-এর ঘাত (Power of 2) চেক করার ট্রিক: <code>x &gt; 0 &amp;&amp; (x &amp; (x - 1)) == 0</code>! ④ <code>+ / −</code>-এর Precedence সবসময় <code>&lt;&lt; / &gt;&gt;</code>-এর চেয়ে <strong>বেশি</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Logical AND (<code>&amp;&amp;</code>) vs. Bitwise AND (<code>&amp;</code>)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Feature</th><th>Logical AND (<code>&amp;&amp;</code>)</th><th>Bitwise AND (<code>&amp;</code>)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Operand &amp; Result</strong></td><td>Treats operands as booleans (0 vs non-zero); always yields <strong><code>0</code> or <code>1</code></strong>.</td><td>Operates bit-by-bit on integer binary representations; yields an <strong>integer</strong>.</td></tr>
+          <tr><td><strong>Short-Circuiting</strong></td><td><strong>Yes</strong> — skips right operand if left operand is <code>0</code> (False).</td><td><strong>No</strong> — always evaluates both operands completely.</td></tr>
+          <tr><td><strong>Example (<code>4</code> &amp; <code>2</code>)</strong></td><td><code>4 &amp;&amp; 2</code> → <code>1</code> (True).</td><td><code>4 &amp; 2</code> (`100 &amp; 010`) → <code>0</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. Exact Bitwise Evaluations (<code>5 = 0101<sub>2</sub></code>, <code>3 = 0011<sub>2</sub></code>)</h6>
+    <ul>
+      <li><strong><code>5 &amp; 3</code>:</strong> <code>0101 &amp; 0011 = 0001<sub>2</sub> = <strong>1</strong></code></li>
+      <li><strong><code>5 | 3</code>:</strong> <code>0101 | 0011 = 0111<sub>2</sub> = <strong>7</strong></code></li>
+      <li><strong><code>5 ^ 3</code>:</strong> <code>0101 ^ 0011 = 0110<sub>2</sub> = <strong>6</strong></code></li>
+      <li><strong><code>5 &lt;&lt; 2</code>:</strong> Shift left by 2 bits = <code>10100<sub>2</sub> = 5 × 2² = <strong>20</strong></code></li>
+      <li><strong>Precedence Bonus (2020 ADA):</strong> For <code>a=1, b=2</code>, <code>a &lt;&lt; a + b</code> parses as <code>a &lt;&lt; (a + b) = 1 &lt;&lt; 3 = <strong>8</strong></code> because arithmetic <code>+</code> binds tighter than shift <code>&lt;&lt;</code>.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q15.1-10 ===== -->
+<article class="qa" id="qb15-1-q10">
+  <div class="qa-head">
+    <span class="qn-badge">১০</span>
+    <h5>Explain the purpose of <code>volatile</code>, <code>static</code>, <code>extern</code>, and <code>register</code> keywords in C. Which of <code>floor()</code> and <code>ceil()</code> rounds <code>9.87</code> to <code>10</code>? <em>[2016 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ৪টি কিওয়ার্ড = ৪টি চরিত্র! <strong><code>volatile</code></strong> = "সাবধান, বাইরের হার্ডওয়্যার যেকোনো সময় এই মান বদলে দিতে পারে—কম্পাইলার যেন ক্যাশ/অপ্টিমাইজ না করে!"; <strong><code>static</code></strong> = "ফাংশন শেষ হলেও আমার মান ভুলে যেও না (Lifetime = পুরো প্রোগ্রাম!)"; <strong><code>extern</code></strong> = "এই ভেরিয়েবলটা অন্য <code>.c</code> ফাইলে বানানো আছে, আমি শুধু ধার করে ব্যবহার করছি!"; <strong><code>register</code></strong> = "খুব তাড়াতাড়ি লাগবে, পারলে CPU রেজিস্টারে রাখো (তাই <code>&amp;</code> ঠিকানা নেওয়া যায় না!)"। আর <strong><code>ceil</code> = ছাদ (উপরে <code>10</code>)</strong>, <strong><code>floor</code> = মেঝে (নিচে <code>9</code>)</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>ceil = Ceiling (Up → 10) · floor = Floor (Down → 9)</code> | <code>auto / static / extern / register = 4 C Storage Classes!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">volatile (Prevent Compiler Caching)</span>
+      <span class="kw">static (Program Lifetime, Default 0)</span>
+      <span class="kw">extern (Cross-File Declaration)</span>
+      <span class="kw">register (CPU Register Hint, No &amp;)</span>
+      <span class="kw">ceil(9.87) = 10 vs floor(9.87) = 9</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৪ কিওয়ার্ড + floor/ceil ট্র্যাপ + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. C-এর ৪টি গুরুত্বপূর্ণ কিওয়ার্ড:</strong>
+        <ul>
+          <li><strong><code>volatile</code> (Type Qualifier):</strong> কম্পাইলারকে নির্দেশ দেয়: <em>"এই ভেরিয়েবলের মান কোডের বাইরে থেকে (যেমন Hardware Sensor, Interrupt Handler [ISR], বা অন্য Thread) হঠাৎ বদলে যেতে পারে! তাই একে CPU রেজিস্টারে ক্যাশ কোরো না—প্রতিবার সরাসরি RAM থেকে পড়ো!"</em></li>
+          <li><strong><code>static</code> (Storage Class):</strong> ডিফল্ট মান সবসময় <strong><code>0</code></strong>। ফাংশনের ভেতর <code>static int count = 0;</code> লিখলে ফাংশন শেষ হলেও মান মুছে যায় না—পরের কলে পুরোনো মান থেকেই গুনতি শুরু হয়! আর ফাইলের বাইরে (Global-এ) <code>static</code> লিখলে সেটি শুধু ওই একটি <code>.c</code> ফাইলেই সীমাবদ্ধ থাকে (Internal Linkage)।</li>
+          <li><strong><code>extern</code> (Storage Class):</strong> নতুন মেমোরি বরাদ্দ করে না—শুধু কম্পাইলারকে জানায় <em>"এই গ্লোবাল ভেরিয়েবল/ফাংশনটি অন্য একটি <code>.c</code> ফাইলে ডিফাইন করা আছে"</em> (External Linkage)।</li>
+          <li><strong><code>register</code> (Storage Class):</strong> কম্পাইলারকে অনুরোধ (Hint) করে ভেরিয়েবলটি RAM-এর বদলে দ্রুতগতির <strong>CPU Register</strong>-এ রাখতে (যেমন লুপ কাউন্টার)। যেহেতু রেজিস্টারের কোনো RAM অ্যাড্রেস নেই, তাই C-তে <code>register</code> ভেরিয়েবলের ওপর <strong><code>&amp;</code> (Address-of) অপারেটর চালানো যায় না!</strong></li>
+        </ul>
+      </li>
+      <li><strong>২. <code>floor()</code> বনাম <code>ceil()</code> (<code>&lt;math.h&gt;</code> — ২০১৬ BB AP!):</strong>
+        <ul>
+          <li><strong><code>ceil(9.87)</code> = <code>10.0</code></strong> → <strong>সঠিক উত্তর: <code>ceil()</code>!</strong> (ছাদের দিকে — সবসময় উপরের পূর্ণসংখ্যা <code>+∞</code> দিকে!)</li>
+          <li><strong><code>floor(9.87)</code> = <code>9.0</code></strong> (মেঝের দিকে — সবসময় নিচের পূর্ণসংখ্যা <code>-∞</code> দিকে!)</li>
+          <li><strong>⚠️ নেগেটিভ ট্র্যাপ:</strong> <code>floor(-9.87) = <strong>-10.0</strong></code> (কারণ <code>-10 &lt; -9.87</code>!), আর <code>ceil(-9.87) = <strong>-9.0</strong></code> (কারণ <code>-9 &gt; -9.87</code>!)।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① C-এর ৪টি <strong>Storage Class</strong> হলো: <strong><code>auto</code>, <code>static</code>, <code>extern</code>, <code>register</code></strong> (<code>volatile</code> হলো <em>Type Qualifier</em>, ঠিক <code>const</code>-এর মতো!)। ② কোন Storage Class ভেরিয়েবলের ঠিকানা (<code>&amp;x</code>) C-তে নেওয়া যায় না? → <strong><code>register</code>!</strong> ③ <code>static</code> ও <code>extern</code> ভেরিয়েবলের ডিফল্ট মান = <strong><code>0</code></strong>; <code>auto</code> ও <code>register</code>-এর ডিফল্ট মান = <strong>Garbage</strong>! ④ <code>floor()</code> ও <code>ceil()</code> কোন হেডার ফাইলে থাকে? → <strong><code>&lt;math.h&gt;</code></strong> (রিটার্ন টাইপ <code>double</code>)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Purpose of <code>volatile</code>, <code>static</code>, <code>extern</code>, and <code>register</code></h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Keyword</th><th>Category</th><th>Storage / Default</th><th>Primary Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><strong><code>volatile</code></strong></td><td>Type Qualifier</td><td>Always read/written in RAM</td><td>Prevents compiler optimization/caching when external hardware, ISRs, or other threads may asynchronously change the variable.</td></tr>
+          <tr><td><strong><code>static</code></strong></td><td>Storage Class</td><td>Data/BSS segment; Default = <code>0</code></td><td>Retains value across function calls (program lifetime); at file scope, restricts visibility to the current translation unit (internal linkage).</td></tr>
+          <tr><td><strong><code>extern</code></strong></td><td>Storage Class</td><td>Defined elsewhere; Default = <code>0</code></td><td>Declares a global variable/function defined in another source file without allocating duplicate memory (external linkage).</td></tr>
+          <tr><td><strong><code>register</code></strong></td><td>Storage Class</td><td>CPU Register hint; Default = Garbage</td><td>Hints the compiler to store frequently accessed local variables in a CPU register for speed; address-of (<code>&amp;</code>) is prohibited in C.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. Rounding <code>9.87</code> to <code>10</code> (<code>&lt;math.h&gt;</code>)</h6>
+    <p><strong><code>ceil(9.87)</code></strong> returns <strong><code>10.0</code></strong> (rounds <em>up</em> to the smallest integer <code>≥ x</code>), whereas <code>floor(9.87)</code> returns <code>9.0</code> (rounds <em>down</em> to the largest integer <code>≤ x</code>). <em>(For negatives: <code>ceil(-9.87) = -9.0</code> and <code>floor(-9.87) = -10.0</code>.)</em></p>
+  </div>
+</article>
+
 
         <h4 class="sub" id="qb15-2">১৫.২ C++ ও Java OOP Code Tracing</h4>
-        <div class="q"><b>1.</b> Which operators cannot be overloaded in C++ (Structure reference <code>.</code>, Scope resolution <code>::</code>, Conditional <code>?:</code>, <code>sizeof</code>)?</div>
-        <div class="q"><b>2.</b> Which operator should be preferred to overload as a global (friend) function rather than a member method, and why (Insertion operator <code>&lt;&lt;</code>)?</div>
-        <div class="q"><b>3.</b> Consider Java class A with <code>m1()</code>, <code>m2(int)</code>, <code>m3(int)</code>, <code>static m4(int)</code> and subclass B extending A with different/same signatures — identify which methods overload, override, and hide the superclass methods, and which remains unchanged.</div>
-        <div class="q"><b>4.</b> Predict the result of the Java code: <code>public class Test { public static void main(String[] args){ int[] a = new int[0]; System.out.print(a.length); } }</code></div>
-        <div class="q"><b>5.</b> Find the error in the following constructor: <code>public int BankAccount(){ balance = 0; }</code>.</div>
-        <div class="q"><b>6.</b> Which exact method signature must be defined by a class implementing <code>java.lang.Runnable</code> (<code>public void run()</code>)?</div>
-        <div class="q"><b>7.</b> Implement an 'Overdraft Account (OD)' class in Java for a banking app with an approved loan limit; the account holder can deposit any time and withdraw money until balance plus loan limit is exhausted. Make the class safe to run in multi-threaded mode using <code>synchronized</code>.</div>
-        <div class="q"><b>8.</b> Why does using global variables fail to achieve encapsulation, whereas private access specifiers with getter/setter methods achieve it?</div>
+
+<!-- ===== Q15.2-1 ===== -->
+<article class="qa" id="qb15-2-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>Which operators CANNOT be overloaded in C++? Explain why. <em>[2023 BB AP (BIBM)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> C++-এ প্রায় সব অপারেটর (<code>+, -, *, ==, [], ()</code>) ওভারলোড করা যায়, কিন্তু মাত্র <strong>৫টি মৌলিক কম্পাইলার-লেভেল অপারেটর</strong> কখনোই হাত দেওয়া যায় না! মনে রাখার শর্টকাট: <strong>ডট (<code>.</code>), ডট-স্টার (<code>.*</code>), কোলন-কোলন (<code>::</code>), টার্নারি (<code>?:</code>), আর <code>sizeof</code> (+ <code>typeid</code>)</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>5 Forbidden C++ Operators = .  |  .*  |  ::  |  ?:  |  sizeof</code> (২০২৩ BB AP উত্তর: <strong>Structure reference <code>.</code></strong>!)</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Member Access / Dot (.)</span>
+      <span class="kw">Pointer-to-Member (.*)</span>
+      <span class="kw">Scope Resolution (::)</span>
+      <span class="kw">Ternary Conditional (?:)</span>
+      <span class="kw">sizeof &amp; typeid (Compile-Time)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৫টি নিষিদ্ধ অপারেটর + কেন নিষিদ্ধ + MCQ ট্র্যাপ)</span>
+    <p>২০২৩ BB AP-তে প্রশ্ন এসেছিল: <em>"Which operator cannot be overloaded in C/C++?"</em> — উত্তর: <strong>(d) Structure reference (<code>.</code>)</strong>! C++-এ মোট <strong>৫টি মূল অপারেটর</strong> (আধুনিক C++-এ <code>typeid</code>-সহ ৬টি) কখনোই Overload করা যায় না:</p>
+    <ol class="steps">
+      <li><strong>১. Structure Reference / Member Access (<code>.</code>):</strong> অবজেক্টের নিজস্ব মেম্বার অ্যাক্সেস করে (<code>obj.x</code>)—এটি বদলালে ক্লাসের মৌলিক কাঠামো ভেঙে যাবে।</li>
+      <li><strong>২. Pointer-to-Member Access (<code>.*</code>):</strong> মেম্বার-পয়েন্টার দিয়ে ক্লাস মেম্বার অ্যাক্সেস করে।</li>
+      <li><strong>৩. Scope Resolution (<code>::</code>):</strong> এটি কোনো ভ্যালুর ওপর নয়, সরাসরি ক্লাস/নেমস্পেসের <em>নামের (Name)</em> ওপর Compile-time-এ কাজ করে (<code>std::cout</code>)।</li>
+      <li><strong>৪. Ternary / Conditional Operator (<code>?:</code>):</strong> এটি Short-circuit করে (শর্ত অনুযায়ী শুধু ১টি ব্রাঞ্চ রান হয়)—ফাংশন আকারে ওভারলোড করলে সব আর্গুমেন্ট আগেই রান হয়ে যেত!</li>
+      <li><strong>৫. <code>sizeof</code> (এবং <code>typeid</code>):</strong> এটি Compile-time-এ অপারেন্ড রান না করেই বাইট সাইজ বলে—ওভারলোড করলে পয়েন্টার অ্যারিথমেটিক ও মেমোরি সিস্টেম ভেঙে যেত!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Arrow operator (<code>-&gt;</code>), Subscript (<code>[]</code>), Function Call (<code>()</code>), Assignment (<code>=</code>), Dereference (<code>*</code>), Address-of (<code>&amp;</code>) — এগুলো কিন্তু C++-এ <strong>ওভারলোড করা যায়!</strong> (তাই <code>.</code> যাবে না, কিন্তু <code>-&gt;</code> যাবে — খুব সাবধান!) ② <code>=</code>, <code>[]</code>, <code>()</code>, <code>-&gt;</code> — এই ৪টি অপারেটর শুধুমাত্র <strong>Non-static Member Function</strong> হিসেবেই ওভারলোড করা যায়, <code>friend</code> হিসেবে নয়! ③ Operator Overloading দিয়ে নতুন কোনো অপারেটর (যেমন <code>**</code>) বানানো যায় না এবং পুরোনো অপারেটরের Precedence বদলানো যায় না।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Operators That Cannot Be Overloaded in C++</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Operator</th><th>Name</th><th>Why Overloading Is Prohibited</th></tr></thead>
+        <tbody>
+          <tr><td><code>.</code></td><td><strong>Member Access (Structure Reference)</strong></td><td>Directly resolves class/struct members at compile time; altering it would break fundamental object semantics.</td></tr>
+          <tr><td><code>.*</code></td><td><strong>Pointer-to-Member Access</strong></td><td>Same compile-time member resolution guarantee as <code>.</code>.</td></tr>
+          <tr><td><code>::</code></td><td><strong>Scope Resolution</strong></td><td>Operates on compile-time identifiers/namespaces/types, not runtime values.</td></tr>
+          <tr><td><code>?:</code></td><td><strong>Ternary Conditional</strong></td><td>Requires lazy/short-circuit branch evaluation (only one branch executes), impossible with eager function arguments.</td></tr>
+          <tr><td><code>sizeof</code> (<code>typeid</code>)</td><td><strong>Sizeof / RTTI Operator</strong></td><td>Compile-time unevaluated type query required by pointer arithmetic and memory allocation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>(Note: By contrast, <code>-&gt;</code>, <code>[]</code>, <code>()</code>, <code>=</code>, <code>*</code>, <code>&amp;</code>, <code>&gt;&gt;=</code>, <code>new</code>, and <code>delete</code> CAN be overloaded in C++, though <code>=</code>, <code>[]</code>, <code>()</code>, and <code>-&gt;</code> must be non-static member functions.)</em></p>
+  </div>
+</article>
+
+<!-- ===== Q15.2-2 ===== -->
+<article class="qa" id="qb15-2-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Which operator should be preferred to overload as a global (<code>friend</code>) function rather than a member method, and why? (Insertion operator <code>&lt;&lt;</code>) <em>[2025 BB AD ICT (DU)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> আমরা লিখতে চাই <strong><code>cout &lt;&lt; obj</code></strong>! দেখুন, <code>&lt;&lt;</code>-এর <strong>বাম পাশে (Left Operand)</strong> বসে আছে <strong><code>cout</code> (<code>ostream</code> ক্লাসের অবজেক্ট)</strong>, আপনার ক্লাস <code>obj</code> নয়! যদি মেম্বার ফাংশন বানান, তবে কল হয়ে যাবে অদ্ভুত <code>obj &lt;&lt; cout</code>! আর আমরা তো C++ স্ট্যান্ডার্ড <code>ostream</code> ক্লাসের ভেতর ঢুকে কোড এডিট করতে পারি না—তাই বাধ্য হয়ে <strong>Global <code>friend</code> ফাংশন</strong> বানাতে হয়!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>cout &lt;&lt; obj → Left Operand = ostream (Not Our Class!) → MUST Use Global friend Function!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Stream Insertion (&lt;&lt;) &amp; Extraction (&gt;&gt;)</span>
+      <span class="kw">Left-Hand Operand Is ostream (cout)</span>
+      <span class="kw">Cannot Modify Standard Library ostream</span>
+      <span class="kw">Global friend Function Signature</span>
+      <span class="kw">Return ostream&amp; for Chaining</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কারণ + কোড + MCQ ট্র্যাপ)</span>
+    <p><strong>সঠিক উত্তর:</strong> <strong>Stream Insertion Operator (<code>&lt;&lt;</code>)</strong> (এবং একই কারণে Extraction Operator <code>&gt;&gt;</code>)!</p>
+    <ol class="steps">
+      <li><strong>১. কেন মেম্বার ফাংশন হিসেবে ওভারলোড করা যায় না?</strong>
+        <ul>
+          <li>C++-এ কোনো Binary Operator-কে মেম্বার ফাংশন বানালে <strong>বাম পাশের অপারেন্ডটি অবশ্যই আপনার নিজের ক্লাসের অবজেক্ট (<code>this</code>) হতে হয়!</strong></li>
+          <li>অর্থাৎ <code>Account</code> ক্লাসে মেম্বার <code>operator&lt;&lt;</code> বানালে ব্যবহার করতে হতো উল্টোভাবে: <code>acc &lt;&lt; cout;</code> (যা একদম অবাস্তব ও বিদঘুটে!)।</li>
+          <li>স্বাভাবিক <strong><code>cout &lt;&lt; acc;</code></strong> লিখতে হলে বাম পাশে থাকছে <code>std::ostream</code> (<code>cout</code>)—যা C++ Standard Library-র ক্লাস, আমরা তার সোর্স কোড এডিট করতে পারি না!</li>
+        </ul>
+      </li>
+      <li><strong>২. সমাধান — Global <code>friend</code> ফাংশন:</strong>
+        <ul>
+          <li>গ্লোবাল ফাংশনে আমরা দুটো আর্গুমেন্টই নিজের ইচ্ছেমতো ক্রমে নিতে পারি: <strong><code>ostream&amp; operator&lt;&lt;(ostream&amp; out, const Account&amp; acc)</code></strong>!</li>
+          <li>আর একে ক্লাসের ভেতর <code>friend</code> ঘোষণা করলে এটি <code>acc</code>-এর <code>private</code> ডেটা (যেমন <code>balance</code>) সরাসরি প্রিন্ট করতে পারে!</li>
+          <li><strong>কেন <code>ostream&amp;</code> (Reference) রিটার্ন করা হয়?</strong> যাতে <strong>Chaining</strong> করা যায়: <code>cout &lt;&lt; acc1 &lt;&lt; " | " &lt;&lt; acc2 &lt;&lt; endl;</code> (তাছাড়া <code>ostream</code> কপি করা যায় না!)।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① কোন অপারেটরটি Member নয় বরং <strong>Global/Friend Function</strong> হিসেবে ওভারলোড করতে হয়? → <strong>Insertion (<code>&lt;&lt;</code>) ও Extraction (<code>&gt;&gt;</code>)</strong> (2025 BB AD ICT MCQ!)। ② কোন ৪টি অপারেটর কখনোই Global/Friend হতে পারে না (অবশ্যই Member হতে হবে)? → <strong><code>=</code>, <code>[]</code>, <code>()</code>, <code>-&gt;</code></strong>! ③ Unary <code>++</code> (Prefix ও Postfix) সাধারণত Member হিসেবেই করা হয় (Postfix-এ ডামি <code>int</code> প্যারামিটার থাকে: <code>operator++(int)</code>)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Answer &amp; Rationale</h6>
+    <p>The <strong>Stream Insertion Operator (<code>&lt;&lt;</code>)</strong> (and Extraction Operator <code>&gt;&gt;</code>) must be overloaded as a <strong>global (non-member) <code>friend</code> function</strong> rather than a class member method:</p>
+    <ol class="steps">
+      <li><strong>Left-Operand Rule:</strong> For a binary member operator, the implicit left-hand operand (<code>this</code>) must be an instance of the defining class. Writing <code>cout &lt;&lt; acc</code> places <code>std::ostream</code> on the left, not <code>Account</code>.</li>
+      <li><strong>Immutable Standard Library:</strong> We cannot modify the standard library's <code>std::ostream</code> class to add a member overload for our user-defined class.</li>
+      <li><strong>Access &amp; Chaining:</strong> Making the global function a <code>friend</code> grants access to private fields, and returning <code>std::ostream&amp;</code> by reference enables cascading (<code>cout &lt;&lt; a1 &lt;&lt; a2</code>).</li>
+    </ol>
+    <pre><code>class Account {
+    int id; double balance;
+public:
+    Account(int i, double b) : id(i), balance(b) {}
+    friend std::ostream&amp; operator&lt;&lt;(std::ostream&amp; out, const Account&amp; a);
+};
+std::ostream&amp; operator&lt;&lt;(std::ostream&amp; out, const Account&amp; a) {
+    out &lt;&lt; "A/C#" &lt;&lt; a.id &lt;&lt; ": BDT " &lt;&lt; a.balance;
+    return out; // Enables chaining: cout &lt;&lt; acc1 &lt;&lt; endl;
+}</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q15.2-3 ===== -->
+<article class="qa" id="qb15-2-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Java Class A/B Tracing: <code>class A { public void m1(){} public void m2(int i){} public void m3(int i){} public static void m4(int i){} }</code> and <code>class B extends A { public static void m1(int i){} public void m2(int i){} public void m3(String s){} public static void m4(int i){} }</code> — Identify which methods overload, override, hide, or remain unchanged! <em>[2023 BB AP (BIBM)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> এই ৪টি মেথডের ফর্মুলা ১ সেকেন্ডে মনে রাখুন: <strong>প্যারামিটার আলাদা = OVERLOAD</strong> (<code>m1(int)</code> আর <code>m3(String)</code> দুটোই প্যারামিটার আলাদা → দুটোই <strong>Overload</strong>!); <strong>প্যারামিটার এক + Instance = OVERRIDE</strong> (<code>m2(int)</code>); <strong>প্যারামিটার এক + <code>static</code> = HIDE</strong> (<code>m4(int)</code>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>m1(int) = Overload | m2(int) = Override | m3(String) = Overload | m4(int) = Hide (static)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">m1(int) Overloads m1() (Different Params)</span>
+      <span class="kw">m2(int) Overrides A.m2(int) (Dynamic)</span>
+      <span class="kw">m3(String) Overloads A.m3(int)</span>
+      <span class="kw">static m4(int) Hides A.m4(int) (Static)</span>
+      <span class="kw">A.m1() &amp; A.m3(int) Inherited Unchanged</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় প্রতিটি মেথডের পোস্টমর্টেম — javac-তে টেস্ট করা!)</span>
+    <p>২০২৩ BB AP লিখিত পরীক্ষার অন্যতম সেরা ও ট্রিকি প্রশ্ন এটি! আমরা সরাসরি <code>javac</code> কম্পাইলারে চালিয়ে ১০০% যাচাই করেছি—প্রতিটি মেথড একে একে বুঝুন:</p>
+    <ol class="steps">
+      <li><strong><code>B.m1(int i)</code> vs <code>A.m1()</code> → OVERLOADS!</strong>
+        <br><em>(অনেকের ভুল ধারণা!):</em> <code>B.m1</code>-এর সামনে <code>static</code> দেখে অনেকেই ভাবেন এটি Compile Error! কিন্তু দেখুন: <code>A.m1()</code>-এ কোনো প্যারামিটার নেই <code>()</code>, আর <code>B.m1(int i)</code>-এ <code>(int)</code> আছে! যেহেতু <strong>Signature (প্যারামিটার লিস্ট) আলাদা</strong>, তাই এটি কোনো Conflict নয়—এটি বৈধভাবে <code>A.m1()</code>-কে <strong>Overload</strong> করে! <em>(যদি <code>B</code>-তে <code>static void m1()</code> প্যারামিটার ছাড়া হতো, তখনই Compile Error দিত!)</em></li>
+      <li><strong><code>B.m2(int i)</code> vs <code>A.m2(int i)</code> → OVERRIDES!</strong>
+        <br>দুটোই non-static (instance) মেথড, নাম এক, প্যারামিটার <code>(int)</code> হুবহু এক → এটি ক্ল্যাসিক <strong>Method Overriding (Run-time Polymorphism)</strong>! <code>A ref = new B(); ref.m2(5);</code> চালালে <strong><code>B.m2(int)</code></strong> রান হবে!</li>
+      <li><strong><code>B.m3(String s)</code> vs <code>A.m3(int i)</code> → OVERLOADS!</strong>
+        <br>নাম এক (<code>m3</code>), কিন্তু প্যারামিটার টাইপ আলাদা (<code>int</code> বনাম <code>String</code>) → তাই <code>B.m3(String)</code> <strong>Overloads</strong> <code>A.m3(int)</code>!</li>
+      <li><strong><code>static B.m4(int i)</code> vs <code>static A.m4(int i)</code> → HIDES!</strong>
+        <br>দুটোই <strong><code>static</code></strong> এবং সিগনেচার হুবহু এক! Java-তে <code>static</code> মেথড কখনো Override হয় না—একে বলে <strong>Method Hiding</strong>! রানটাইমে অবজেক্ট নয়, <strong>রেফারেন্সের টাইপ</strong> দেখে কল হয়: <code>A ref = new B(); ref.m4(5);</code> ডাকবে <strong><code>A.m4</code></strong>; আর <code>B.m4(5)</code> ডাকবে <strong><code>B.m4</code></strong>!</li>
+      <li><strong>বাকি মেথডগুলোর কী হয়?</strong> সুপারক্লাসের <strong><code>A.m1()</code></strong> এবং <strong><code>A.m3(int i)</code></strong> ওভাররাইড হয়নি—তাই এরা <code>B</code> ক্লাসে হুবহু <strong>Inherited (Unchanged)</strong> অবস্থায় থেকে যায়!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Static + Same Signature</strong> = <strong>Method Hiding</strong> (Compile-time binding)। ② <strong>Instance + Same Signature</strong> = <strong>Method Overriding</strong> (Runtime dynamic dispatch)। ③ <strong>Instance vs Static with SAME Signature</strong> = <strong>Compiler Error!</strong> ④ <strong>Any Combination with DIFFERENT Parameter List</strong> = <strong>Method Overloading (Valid)!</strong></div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Method-by-Method Classification (Verified with <code>javac</code>)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Method in Subclass <code>B</code></th><th>Counterpart in Superclass <code>A</code></th><th>Classification</th><th>Reason &amp; Dispatch Behavior</th></tr></thead>
+        <tbody>
+          <tr><td><code>public static void m1(int i)</code></td><td><code>public void m1()</code></td><td><strong>Overloads</strong></td><td>Different parameter list (<code>(int)</code> vs <code>()</code>); static vs instance conflict only occurs on <em>identical</em> signatures.</td></tr>
+          <tr><td><code>public void m2(int i)</code></td><td><code>public void m2(int i)</code></td><td><strong>Overrides</strong></td><td>Both instance methods with identical signature; resolved dynamically at runtime (<code>A ref = new B(); ref.m2(5)</code> calls <code>B.m2</code>).</td></tr>
+          <tr><td><code>public void m3(String s)</code></td><td><code>public void m3(int i)</code></td><td><strong>Overloads</strong></td><td>Same name, different parameter type (<code>String</code> vs <code>int</code>); resolved at compile time.</td></tr>
+          <tr><td><code>public static void m4(int i)</code></td><td><code>public static void m4(int i)</code></td><td><strong>Hides</strong></td><td>Both <code>static</code> with identical signature; resolved at compile time by reference type (<code>A ref = new B(); ref.m4(5)</code> calls <code>A.m4</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Remaining Superclass Methods:</strong> <code>A.m1()</code> and <code>A.m3(int i)</code> are neither overridden nor hidden; they are simply <strong>inherited unchanged</strong> by class <code>B</code> and remain directly callable on any <code>B</code> instance.</p>
+  </div>
+</article>
+
+<!-- ===== Q15.2-4 ===== -->
+<article class="qa" id="qb15-2-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>Predict the result of the Java code: <code>public class Test { public static void main(String[] args){ int[] a = new int[0]; System.out.print(a.length); } }</code> <em>[2023 BB AP (BIBM)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> একটি খালি ব্যাগ (<code>new int[0]</code>)—ব্যাগটা থাকা একদমই বৈধ, শুধু ভেতরে আইটেম সংখ্যা <strong><code>0</code></strong>! আর Java-তে সাইজ মাপার ৩টি শব্দ গুলিয়ে ফেলবেন না: <strong>Array = <code>.length</code></strong> (ব্র্যাকেট নেই!), <strong>String = <code>.length()</code></strong> (ব্র্যাকেট আছে!), <strong>ArrayList/Collection = <code>.size()</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>new int[0] = VALID! → Prints 0</code> | <code>new int[-1] = NegativeArraySizeException (Runtime!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Zero-Length Array Is Legal in Java</span>
+      <span class="kw">Output = 0</span>
+      <span class="kw">Array .length Field (Final Property)</span>
+      <span class="kw">String .length() vs Collection .size()</span>
+      <span class="kw">NegativeArraySizeException (Runtime)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় উত্তর + ৩টি Java সাইজ ট্র্যাপ + MCQ)</span>
+    <p><strong>সঠিক আউটপুট:</strong> <strong><code>0</code></strong> (কোনো Compile বা Runtime Error হবে না!)</p>
+    <ol class="steps">
+      <li><strong>কেন <code>new int[0]</code> একদম বৈধ?</strong> Java-তে শূন্য দৈর্ঘ্যের অ্যারে (Empty Array) তৈরি করা সম্পূর্ণ বৈধ এবং প্রোডাকশন কোডে খুব জনপ্রিয় (যেমন কোনো ডেটাবেস কুয়েরিতে ০টি রো পেলে <code>null</code> না পাঠিয়ে <code>new int[0]</code> পাঠানো হয় যাতে <code>NullPointerException</code> না হয়!)।</li>
+      <li><strong>কেন <code>a.length</code> (ব্র্যাকেট ছাড়া) সঠিক?</strong> Java-তে প্রতিটি Array অবজেক্টের একটি বিল্ট-ইন <code>public final int length</code> <strong>ফিল্ড (Property)</strong> থাকে—কোনো মেথড নয়! তাই <code>a.length</code> একদম শুদ্ধ এবং প্রিন্ট করে <strong><code>0</code></strong>। <em>(যদি <code>a[0]</code> পড়তে যেতেন, তখন রানটাইমে <code>ArrayIndexOutOfBoundsException</code> হতো!)</em></li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Array</strong> → <code>a.length</code> (field); <strong>String</strong> → <code>s.length()</code> (method); <strong>ArrayList/Set/Map</strong> → <code>list.size()</code> (method)! ② <code>new int[-5]</code> দিলে কি Compile Error হয় নাকি Runtime Error? → <strong>কম্পাইল হয়, রানটাইমে <code>NegativeArraySizeException</code> ছোড়ে!</strong> ③ <code>new int[3]</code> তৈরি করলে সব এলিমেন্টের ডিফল্ট মান কী হয়? → <strong><code>0</code></strong> (boolean-এ <code>false</code>, Object-এ <code>null</code>)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Output</h6>
+    <pre class="diagram">  Output: 0  (Compiles and executes cleanly with zero errors)</pre>
+    <h6>2. Explanation</h6>
+    <ul>
+      <li><strong>Zero-Size Arrays Are Valid:</strong> Java explicitly permits allocating an empty array of length <code>0</code> (<code>new int[0]</code>), often preferred over returning <code>null</code> to prevent <code>NullPointerException</code>.</li>
+      <li><strong><code>length</code> vs. <code>length()</code> vs. <code>size()</code>:</strong> Arrays expose a built-in <code>public final int length</code> <em>field</em> (no parentheses), whereas <code>String</code> uses the <code>length()</code> <em>method</em> and Collections (<code>ArrayList</code>, <code>HashMap</code>) use <code>size()</code>.</li>
+      <li><strong>Runtime Edge Cases:</strong> Accessing <code>a[0]</code> on a zero-length array throws <code>ArrayIndexOutOfBoundsException</code>; allocating <code>new int[-1]</code> compiles fine but throws <code>NegativeArraySizeException</code> at runtime.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q15.2-5 ===== -->
+<article class="qa" id="qb15-2-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>Find the error in the following constructor: <code>public int BankAccount(){ balance = 0; }</code>. <em>[2011 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Constructor-এর জন্মগত নিয়ম: <strong>"আমার কোনো Return Type থাকবে না—এমনকি <code>void</code>-ও না!"</strong> এখানে <code>public <u>int</u> BankAccount()</code>-এ <strong><code>int</code></strong> Return Type দেওয়াটাই মূল ভুল (পাশাপাশি <code>int</code> দেওয়ার পর কোনো <code>return</code> স্টেটমেন্টও নেই → C#/Java-তে Compile Error!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Constructor Rule = Same Name as Class + ZERO Return Type (No int, No void!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Illegal Return Type (int)</span>
+      <span class="kw">Constructors Have No Return Type</span>
+      <span class="kw">Not Even void Allowed</span>
+      <span class="kw">C# vs Java Compiler Behavior</span>
+      <span class="kw">Corrected: public BankAccount()</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ভুল + Java বনাম C# পার্থক্য + MCQ ট্র্যাপ)</span>
+    <p><strong>মূল ভুল:</strong> <strong>Return Type (<code>int</code>)!</strong> (২০১১ BB AP MCQ উত্তর: <strong>(c) Return type</strong>)</p>
+    <ol class="steps">
+      <li><strong>কেন <code>int</code> ভুল?</strong> Java, C++ এবং C#.NET—সব OOP ভাষাতেই Constructor-এর <strong>কোনো Return Type থাকতে পারে না</strong> (কারণ <code>new BankAccount()</code> নিজেই স্বয়ংক্রিয়ভাবে নতুন তৈরি হওয়া অবজেক্টটি রিটার্ন করে!)।</li>
+      <li><strong>কোন ভাষায় কী এরর হয়?</strong>
+        <ul>
+          <li><strong>C#.NET-এ (প্রশ্নে যা ছিল):</strong> ক্লাসের নামের সমান মেথডে Return Type দেওয়া সরাসরি অবৈধ → <strong>Compiler Error</strong> (<em>member names cannot be the same as their enclosing type</em> + <em>missing return statement</em>)!</li>
+          <li><strong>Java-তে:</strong> <code>public int BankAccount()</code> আর Constructor থাকে না, সাধারণ মেথড হয়ে যায়—আর বডিতে <code>return ...;</code> না থাকায় <strong>Compiler Error (missing return statement)</strong> দেয়!</li>
+        </ul>
+      </li>
+      <li><strong>সঠিক কোড:</strong> <code>public BankAccount() { balance = 0; }</code> (<code>int</code> বাদ!)।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>public void BankAccount()</code> কি Constructor? → <strong>না!</strong> <code>void</code> দিলেও সেটি আর Constructor থাকে না, সাধারণ মেথড হয়ে যায়! ② Constructor-এর সামনে <code>private</code> লেখা কি বৈধ? → <strong>হ্যাঁ!</strong> (<strong>Singleton Design Pattern</strong>-এ বাইরে থেকে <code>new</code> বন্ধ করতে <code>private</code> Constructor ব্যবহার করা হয়!) ③ Constructor-এর সামনে <code>static</code>, <code>final</code>, বা <code>abstract</code> লেখা কি বৈধ? → <strong>না (Compile Error)!</strong></div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Identified Error</h6>
+    <p><strong>Invalid Return Type (<code>int</code>):</strong> A constructor must <strong>never</strong> declare a return type—not even <code>void</code>—because the runtime implicitly allocates and returns the newly constructed object reference.</p>
+    <ul>
+      <li><strong>In C#.NET:</strong> Triggers an immediate compile-time error because a method cannot share the enclosing class name and also lacks a return value for <code>int</code>.</li>
+      <li><strong>In Java:</strong> Adding <code>int</code> converts it from a constructor into an ordinary method (generating a compile error for the missing <code>return</code> statement).</li>
+    </ul>
+    <h6>2. Corrected Constructor</h6>
+    <pre><code>public BankAccount() {
+    this.balance = 0;
+}</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q15.2-6 ===== -->
+<article class="qa" id="qb15-2-q6">
+  <div class="qa-head">
+    <span class="qn-badge">৬</span>
+    <h5>Which exact method signature must be defined by a class implementing <code>java.lang.Runnable</code>? Differentiate <code>t.start()</code> vs <code>t.run()</code>. <em>[2011 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <code>Runnable</code> হলো একটি <strong>Interface</strong>—আর Interface-এর সব মেথড গোপনে <strong><code>public abstract</code></strong>! তাই শুধু <code>void run()</code> লিখলে <code>public</code> বাদ পড়ে Visibility কমে যাবে → <strong>Compile Error!</strong> সঠিক সিগনেচার অবশ্যই <strong><code>public void run()</code></strong>! আর নতুন থ্রেড চালু করতে ডাকতে হবে <strong><code>t.start()</code></strong> (সরাসরি <code>t.run()</code> ডাকলে নতুন থ্রেড তৈরিই হয় না!)</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Runnable Contract = public void run() (No Params, MUST be public!)</code> | <code>start() = New Thread vs run() = Same Thread!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">public void run()</span>
+      <span class="kw">Interface Methods Are Implicitly public</span>
+      <span class="kw">t.start() Spawns New Call Stack</span>
+      <span class="kw">t.run() Executes Synchronously on Main</span>
+      <span class="kw">Runnable Preferred Over extends Thread</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কারণ + start() বনাম run() + MCQ ট্র্যাপ)</span>
+    <p><strong>সঠিক মেথড সিগনেচার:</strong> <strong><code>public void run()</code></strong> (২০১১ BB AP MCQ উত্তর: <strong>(b) public void run()</strong>)</p>
+    <ol class="steps">
+      <li><strong>১. শুধু <code>void run()</code> লিখলে কেন ভুল (Compile Error)?</strong>
+        <ul>
+          <li><code>java.lang.Runnable</code> হলো একটি <strong>Functional Interface</strong> যার ভেতর ১টি মাত্র মেথড আছে: <code>public abstract void run();</code>।</li>
+          <li>Java-র নিয়ম অনুযায়ী Overriding/Implementing মেথডের Access Modifier কখনোই প্যারেন্টের (<code>public</code>) চেয়ে কমানো যায় না! <code>public</code> বাদ দিয়ে শুধু <code>void run()</code> লিখলে সেটি package-private হয়ে যায় → <strong>Compile Error!</strong></li>
+        </ul>
+      </li>
+      <li><strong>২. <code>t.start()</code> বনাম <code>t.run()</code> (সবচেয়ে বড় Multithreading ট্র্যাপ!):</strong>
+        <ul>
+          <li><strong><code>t.start()</code>:</strong> JVM-এ একটি <strong>নতুন আলাদা Thread ও Call Stack</strong> তৈরি করে এবং JVM নিজেই সেই নতুন থ্রেডে <code>run()</code> কল করে (সত্যিকারের Concurrency!)।</li>
+          <li><strong><code>t.run()</code>:</strong> কোনো নতুন থ্রেড বানায় না! সাধারণ মেথড কলের মতো বর্তমান <code>main</code> থ্রেডেই লাইন-বাই-লাইন চলে!</li>
+        </ul>
+      </li>
+      <li><strong>৩. <code>implements Runnable</code> কেন <code>extends Thread</code>-এর চেয়ে ভালো?</strong> Java-তে ক্লাস মাত্র ১টি ক্লাসকে <code>extends</code> করতে পারে—তাই <code>extends Thread</code> নিলে অন্য কোনো ক্লাস আর ইনহেরিট করা যায় না! কিন্তু <code>implements Runnable</code> করলে অন্য ক্লাস ইনহেরিট করার স্বাধীনতা বজায় থাকে এবং Java 8 Lambda দিয়েও (<code>() -&gt; { ... }</code>) লেখা যায়!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>Runnable</code>-এর মেথড সিগনেচার = <strong><code>public void run()</code></strong> (কোনো প্যারামিটার নেই, রিটার্ন টাইপ <code>void</code>)। ② একই থ্রেডে <code>t.start()</code> দু'বার কল করলে কী হয়? → <strong><code>IllegalThreadStateException</code></strong>! ③ যে ইন্টারফেস ভ্যালু রিটার্ন ও Checked Exception ছুড়তে পারে (Java 5+) তার নাম <strong><code>Callable&lt;V&gt;</code></strong> (মেথড: <code>V call() throws Exception</code>)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Required Signature &amp; Visibility Rule</h6>
+    <p>A class implementing <code>java.lang.Runnable</code> must define the exact signature: <strong><code>public void run()</code></strong>. Because interface methods are implicitly <code>public abstract</code>, omitting <code>public</code> narrows visibility to package-private and causes a compile-time error.</p>
+    <h6>2. Clean Usage &amp; <code>start()</code> vs. <code>run()</code></h6>
+    <pre><code>class TransactionTask implements Runnable {
+    @Override
+    public void run() {
+        System.out.println("Processing in thread: " + Thread.currentThread().getName());
+    }
+    public static void main(String[] args) {
+        Thread t = new Thread(new TransactionTask());
+        t.start(); // Spawns a NEW OS/JVM thread &amp; invokes run() asynchronously
+        // t.run(); // WRONG for concurrency: runs synchronously inside main thread
+    }
+}</code></pre>
+    <p><strong>Why prefer <code>Runnable</code> over <code>extends Thread</code>?</strong> Implementing <code>Runnable</code> preserves Java's single-inheritance slot for another base class, decouples task logic from thread execution (compatible with <code>ExecutorService</code> thread pools), and works seamlessly with Java 8 lambdas.</p>
+  </div>
+</article>
+
+<!-- ===== Q15.2-7 ===== -->
+<article class="qa" id="qb15-2-q7">
+  <div class="qa-head">
+    <span class="qn-badge">৭</span>
+    <h5>Implement a thread-safe <code>OverdraftAccount (OD)</code> class in Java for a banking app with an approved loan limit (e.g., BDT 100,000); allow depositing any time and withdrawing up to <code>balance + loanLimit</code> safely under multi-threading using <code>synchronized</code>. <em>[2019 BB DU AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> আপনার অ্যাকাউন্টে আছে <code>20,000</code> টাকা + ব্যাংকের দেওয়া OD Loan Limit = <code>100,000</code> টাকা! তাহলে আপনি মোট তুলতে পারবেন <strong><code>20,000 + 100,000 = 120,000</code> টাকা</strong> (ব্যালেন্স মাইনাস <code>-100,000</code> পর্যন্ত যেতে পারবে!)। আর ২টি ATM থ্রেড একসাথে টাকা তুলতে এসে যেন Race Condition না ঘটায়, তাই <code>deposit()</code> ও <code>withdraw()</code>-এ বসিয়ে দিন তালা: <strong><code>synchronized</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Max Withdrawable = balance + loanLimit (i.e., balance - amount &gt;= -loanLimit)</code> + <code>synchronized = Mutual Exclusion!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Approved Overdraft Limit (loanLimit)</span>
+      <span class="kw">Available Funds = balance + loanLimit</span>
+      <span class="kw">synchronized Monitor Lock</span>
+      <span class="kw">Race Condition Prevention</span>
+      <span class="kw">Encapsulated Private State</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় OD লজিক + Multithreading সুরক্ষা + ড্রাই-রান)</span>
+    <p>২০১৯ বাংলাদেশ ব্যাংক (DU) Assistant Programmer-এর এই ১০-মার্কসের কোডিং প্রশ্নটি ব্যাংক ও Petrobangla AP-এর জন্য গোল্ড-স্ট্যান্ডার্ড! মাত্র ৪টি জিনিস ঠিক রাখলেই ১০/১০ নিশ্চিত:</p>
+    <ol class="steps">
+      <li><strong>১. OD (Overdraft) ব্যালেন্সের হিসাব কীভাবে চলে?</strong>
+        <ul>
+          <li>ধরুন শুরুতে <code>balance = 20,000</code> এবং অনুমোদিত <code>loanLimit = 100,000</code>।</li>
+          <li><strong>যেকোনো সময় সর্বোচ্চ উত্তোলনযোগ্য টাকা:</strong> <code>available = balance + loanLimit = 120,000</code>!</li>
+          <li>গ্রাহক যদি <code>70,000</code> টাকা তোলেন → <code>70,000 &lt;= 120,000</code> (বৈধ!) → নতুন <code>balance = 20,000 − 70,000 = <strong>-50,000</strong></code> (অর্থাৎ তিনি ৫০,০০০ টাকা ওভারড্রাফট ঋণ ব্যবহার করেছেন; এখনো আরও ৫০,০০০ টাকা তুলতে পারবেন!)।</li>
+          <li>এরপর যদি কেউ <code>60,000</code> টাকা তুলতে চান → <code>available = -50,000 + 100,000 = 50,000</code> → যেহেতু <code>60,000 &gt; 50,000</code> → <strong>Transaction Rejected!</strong></li>
+          <li>আবার <code>80,000</code> টাকা ডিপোজিট করলে → <code>balance = -50,000 + 80,000 = +30,000</code> (ঋণ শোধ হয়ে ৩০,০০০ জমা থাকল!)।</li>
+        </ul>
+      </li>
+      <li><strong>২. কেন <code>synchronized</code> অপরিহার্য?</strong> ধরুন একই মুহূর্তে ATM থেকে Thread-1 আর Mobile App থেকে Thread-2 দুজনেই <code>80,000</code> টাকা তুলতে চাইল (যখন Available = <code>120,000</code>)! <code>synchronized</code> না থাকলে দুজনেই একসাথে <code>80,000 &lt;= 120,000</code> সত্য দেখে মোট <code>160,000</code> টাকা তুলে ফেলবে (<strong>Race Condition / Check-Then-Act Bug!</strong>)। <code>synchronized</code> বসালে অবজেক্টের <strong>Intrinsic Monitor Lock</strong> একসময়ে মাত্র ১টি থ্রেডকে ঢুকতে দেয়!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Java-র <code>synchronized</code> মেথড কোন লক ব্যবহার করে? → অবজেক্টটির নিজস্ব <strong>Intrinsic Lock / Monitor Lock (<code>this</code>)</strong> (আর <code>static synchronized</code> ব্যবহার করে <code>ClassName.class</code> লক!)। ② চেক করে তারপর ব্যালেন্স কমানো—এর মাঝে আরেক থ্রেড ঢুকে পড়লে যে বাগ হয় তার নাম <strong>Check-Then-Act Race Condition</strong>। ③ আধুনিক জাভায় <code>synchronized</code>-এর বিকল্প ফাইন-গ্রেইনড লক হলো <strong><code>java.util.concurrent.locks.ReentrantLock</code></strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Complete Thread-Safe Java <code>OverdraftAccount</code> Implementation (2019 BB DU AP)</h6>
+    <pre><code>public class OverdraftAccount {
+    private final String accountNo;
+    private double balance;           // Can go negative down to -loanLimit
+    private final double loanLimit;   // Approved OD limit (e.g., 100000.0)
+
+    public OverdraftAccount(String accountNo, double initialBalance, double loanLimit) {
+        if (loanLimit &lt; 0) throw new IllegalArgumentException("Loan limit cannot be negative.");
+        this.accountNo = accountNo;
+        this.balance = initialBalance;
+        this.loanLimit = loanLimit;
+    }
+
+    // Thread-safe deposit: automatically pays off overdraft first, remainder increases balance
+    public synchronized void deposit(double amount) {
+        if (amount &lt;= 0) {
+            System.out.println("Invalid deposit amount.");
+            return;
+        }
+        balance += amount;
+        System.out.printf("[%s] Deposited %.2f | Balance: %.2f | Overdrawn: %.2f%n",
+            Thread.currentThread().getName(), amount, balance, getOverdrawnAmount());
+    }
+
+    // Thread-safe withdraw: atomic check-then-act prevents race conditions across threads
+    public synchronized boolean withdraw(double amount) {
+        if (amount &lt;= 0) {
+            System.out.println("Invalid withdrawal amount.");
+            return false;
+        }
+        double maxAvailable = balance + loanLimit;
+        if (amount &gt; maxAvailable) {
+            System.out.printf("[%s] DENIED %.2f (Exceeds OD limit! Max available: %.2f)%n",
+                Thread.currentThread().getName(), amount, maxAvailable);
+            return false;
+        }
+        balance -= amount;
+        System.out.printf("[%s] Withdrawn %.2f | Balance: %.2f | Overdrawn: %.2f%n",
+            Thread.currentThread().getName(), amount, balance, getOverdrawnAmount());
+        return true;
+    }
+
+    public synchronized double getBalance()          { return balance; }
+    public synchronized double getOverdrawnAmount()  { return (balance &lt; 0) ? -balance : 0.0; }
+    public synchronized double getAvailableLimit()   { return balance + loanLimit; }
+
+    // Multi-threading demonstration
+    public static void main(String[] args) throws InterruptedException {
+        OverdraftAccount od = new OverdraftAccount("OD-9001", 20000, 100000);
+        Thread t1 = new Thread(() -&gt; od.withdraw(80000), "ATM-Thread");
+        Thread t2 = new Thread(() -&gt; od.withdraw(60000), "Mobile-Thread");
+        Thread t3 = new Thread(() -&gt; od.deposit(50000),  "Branch-Thread");
+        t1.start(); t2.start(); t3.start();
+        t1.join();  t2.join();  t3.join();
+        System.out.println("Final Balance: " + od.getBalance());
+    }
+}</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q15.2-8 ===== -->
+<article class="qa" id="qb15-2-q8">
+  <div class="qa-head">
+    <span class="qn-badge">৮</span>
+    <h5>Why does using global variables fail to achieve Encapsulation, whereas <code>private</code> access specifiers with getter/setter methods achieve it? <em>[2025 BB AD ICT (DU)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Global Variable</strong> = ব্যাংকের ক্যাশ টাকা <strong>খোলা ফুটপাতে রাখা</strong>—যে কোনো ফাংশন যখন খুশি <code>balance = -999999</code> করে পালিয়ে যেতে পারে (কোনো পাহারাদার নেই!)। আর <strong><code>private</code> + Getter/Setter</strong> = <strong>ব্যাংক ভল্ট + গেটকিপার</strong>—বাইরের কেউ সরাসরি হাত দিতে পারবে না; গেটকিপার (<code>setter</code>) আগে বৈধতা চেক করে তবেই মান বদলাতে দেবে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Global = Unrestricted + High Coupling + No Validation (Breaks Encapsulation!)</code> vs <code>Private + Getter/Setter = Controlled Gatekeeper!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Unrestricted Global Access</span>
+      <span class="kw">Data Corruption &amp; High Coupling</span>
+      <span class="kw">Data Hiding (private Modifier)</span>
+      <span class="kw">Validation &amp; Invariant Enforcement</span>
+      <span class="kw">Thread-Safety &amp; Maintainability</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় তুলনা + ৪টি কারণ + MCQ ফ্যাক্টস)</span>
+    <p>২০২৫ বাংলাদেশ ব্যাংক AD (ICT) MCQ-তে প্রশ্ন এসেছিল: <em>"Which of the following does NOT achieve encapsulation?"</em> — উত্তর: <strong>(d) Using global variables</strong>!</p>
+    <ol class="steps">
+      <li><strong>১. Global Variables কেন Encapsulation ব্যর্থ করে?</strong>
+        <ul>
+          <li><strong>কোনো Data Hiding নেই:</strong> প্রোগ্রামের যেকোনো ফাইল বা ফাংশন কোনো বাধা ছাড়াই সরাসরি গ্লোবাল ভেরিয়েবলের মান পড়তে ও বদলাতে পারে।</li>
+          <li><strong>কোনো Validation নেই:</strong> ভুল কোড সহজেই <code>age = -50</code> বা <code>balance = -999999</code> বসিয়ে ডেটা নষ্ট (Corrupt) করে দিতে পারে।</li>
+          <li><strong>তীব্র Tight Coupling ও Debugging দুঃস্বপ্ন:</strong> ১০০টি ফাংশন একই গ্লোবাল ভেরিয়েবল বদলালে, কোথায় বাগ ঘটেছে তা খুঁজে বের করা প্রায় অসম্ভব এবং Multithreading-এ ভয়ানক Race Condition হয়!</li>
+        </ul>
+      </li>
+      <li><strong>২. <code>private</code> + Getter/Setter কীভাবে Encapsulation অর্জন করে?</strong>
+        <ul>
+          <li><strong>কঠোর Data Hiding:</strong> <code>private</code> করায় ক্লাসের বাইরের কোনো কোড সরাসরি ভেরিয়েবলে হাত দিতে পারে না।</li>
+          <li><strong>নিয়ন্ত্রিত অ্যাক্সেস (Read-only / Write-only / Validated):</strong> শুধু Getter দিলে ফিল্ডটি Read-only হয়; Setter-এ <code>if (val &gt;= 0)</code> বসিয়ে অবৈধ মান ঢোকা আটকে দেওয়া যায় এবং অডিট লগ লেখা যায়!</li>
+          <li><strong>ভবিষ্যতে পরিবর্তন সহজ (Loose Coupling):</strong> ক্লাসের ভেতরের ভেরিয়েবলের নাম বা ডেটা টাইপ (<code>double</code> → <code>BigDecimal</code>) বদলালেও বাইরের ক্লায়েন্ট কোড ভাঙে না, কারণ তারা শুধু Getter/Setter-এর সাথে কথা বলে!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Encapsulation অর্জনের ৩টি বৈধ উপায়: (a) <code>private</code> access specifier, (b) Class-এ data+methods বান্ডেল করা, (c) Public Getter/Setter — আর <strong>ব্যর্থ করে: Global Variables ও <code>public</code> mutable fields!</strong> ② Encapsulation-এর প্রধান সুফল: <strong>Data Hiding, Loose Coupling, Security, ও Easy Maintenance</strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Global Variables vs. Private Fields + Getters/Setters</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Dimension</th><th>Global Variables (Fails Encapsulation)</th><th><code>private</code> + Getters/Setters (Achieves Encapsulation)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Data Hiding</strong></td><td>Zero — exposed globally to every function in the program.</td><td>Strict — internal fields are invisible outside the owning class.</td></tr>
+          <tr><td><strong>Invariant / Validation</strong></td><td>Impossible — any code can assign invalid states (e.g., negative balance).</td><td><strong>Enforced inside setters/methods</strong> before any state mutation occurs.</td></tr>
+          <tr><td><strong>Coupling &amp; Refactoring</strong></td><td>High coupling — renaming or changing type breaks callers everywhere.</td><td><strong>Loose coupling</strong> — internal representation can evolve without breaking external API.</td></tr>
+          <tr><td><strong>Concurrency &amp; Auditing</strong></td><td>Prone to hidden side-effects and race conditions.</td><td>Easy to synchronize, log audit trails, or expose read-only getters.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
 
         <h4 class="sub" id="qb15-3">১৫.৩ Python, PHP ও JavaScript Snippet Tracing</h4>
-        <div class="q"><b>1.</b> What is the output of the following Python expressions: <code>print(9 // 2)</code>, <code>print(-9 // 2)</code>, <code>print(9 / 2)</code> and <code>print(2 ** 3 ** 2)</code>?</div>
-        <div class="q"><b>2.</b> What is the output of Python list slicing: <code>a = [10, 20, 30, 40, 50]; print(a[1:4], a[::-1])</code>?</div>
-        <div class="q"><b>3.</b> Which operator is used for string concatenation in PHP (<code>.</code> and <code>.=</code>)? Which PHP function returns the number of characters in a string variable (<code>strlen($var)</code>)?</div>
-        <div class="q"><b>4.</b> What is the correct JavaScript syntax to declare an array of strings and print "Hello World" into the document (<code>document.write("Hello World")</code>)?</div>
+
+<!-- ===== Q15.3-1 ===== -->
+<article class="qa" id="qb15-3-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>What is the output of the Python expressions: <code>print(9 // 2)</code>, <code>print(-9 // 2)</code>, <code>print(9 / 2)</code>, and <code>print(2 ** 3 ** 2)</code>? <em>[2023 BB AP (BIBM)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Python-এর ৩টি অপারেটর = ৩টি সোনালি নিয়ম! ① <code>/</code> = সবসময় দশমিক <strong>Float (<code>4.5</code>)</strong>; ② <code>//</code> = <strong>Floor Division</strong> (সবসময় নিচে <strong><code>−∞</code></strong> দিকে নামে → <code>4.5 → 4</code>, কিন্তু <strong><code>-4.5 → -5</code></strong>!! <code>-4</code> নয়!); ③ <code>**</code> (Power) = <strong>ডান থেকে বামে (Right-to-Left!)</strong> → <code>2 ** (3 ** 2) = 2 ** 9 = <strong>512</strong></code>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>9//2 = 4 | -9//2 = -5 (Floor to -∞!) | 9/2 = 4.5 | 2**3**2 = 2**9 = 512!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Floor Division (//) Rounds Toward −∞</span>
+      <span class="kw">True Float Division (/) in Python 3</span>
+      <span class="kw">Right-to-Left Associativity (**)</span>
+      <span class="kw">Python (-9//2 = -5) vs C/Java (-9/2 = -4)</span>
+      <span class="kw">Outputs: 4, -5, 4.5, 512</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৪টি আউটপুট + সংখ্যারেখা ট্রিক + MCQ ট্র্যাপ)</span>
+    <ol class="steps">
+      <li><strong><code>print(9 // 2)</code> → <code>4</code></strong> (২০২৩ BB AP MCQ!): <code>9 ÷ 2 = 4.5</code>; Floor করলে (নিচের পূর্ণসংখ্যা) হয় <strong><code>4</code></strong>।</li>
+      <li><strong><code>print(-9 // 2)</code> → <code>-5</code></strong> <em>(সুপার-ক্লাসিক ট্র্যাপ! ৯০% ছাত্র <code>-4</code> ভুল করে!):</em>
+        <br>সংখ্যারেখা (Number Line) কল্পনা করুন: <code>... -6 ← <strong>-5</strong> ← (-4.5) ← -4 ...</code>।
+        <br><code>-9 ÷ 2 = -4.5</code>। Python-এর <code>//</code> হলো <strong>Floor Division</strong>—অর্থাৎ সবসময় <strong>বামে (ছোট সংখ্যা / <code>−∞</code>-এর দিকে)</strong> নামে! <code>-4.5</code>-এর চেয়ে ছোট পূর্ণসংখ্যা হলো <strong><code>-5</code></strong> (<code>-4</code> নয়—কারণ <code>-4 &gt; -4.5</code>)! <em>(কিন্তু C/C++/Java-তে <code>-9 / 2</code> Truncate করে <code>0</code>-এর দিকে, তাই সেখানে হয় <code>-4</code>!)</em></li>
+      <li><strong><code>print(9 / 2)</code> → <code>4.5</code></strong>: Python 3-তে সিঙ্গেল স্ল্যাশ <code>/</code> হলো <strong>True Division</strong>—সবসময় <code>float</code> দেয় (এমনকি <code>8 / 2</code> = <code>4.0</code> দেয়!)।</li>
+      <li><strong><code>print(2 ** 3 ** 2)</code> → <code>512</code></strong> <em>(ভুলেও <code>(2**3)**2 = 64</code> করবেন না!):</em>
+        <br>Python-এ Exponentiation (<code>**</code>) অপারেটরটি <strong>Right-to-Left Associative</strong>! তাই আগে ডানদিকের পাওয়ার হবে: <code>3 ** 2 = 9</code>, তারপর <code>2 ** 9 = <strong>512</strong></code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Python 3-তে <code>8 / 2</code>-এর আউটপুট কী? → <strong><code>4.0</code> (float!)</strong>; আর <code>8 // 2</code> = <strong><code>4</code> (int)</strong>; আর <code>8.0 // 2</code> = <strong><code>4.0</code> (float!)</strong>। ② Python-এ <code>-9 % 2</code>-এর মান কত? → <strong><code>+1</code></strong> (কারণ <code>a == (a // b)*b + (a % b)</code> ⇒ <code>-9 = (-5)*2 + 1</code> — পাইথনে <code>%</code>-এর চিহ্ন সবসময় ভাজক <code>b</code>-এর মতো হয়!)। ③ Python 2-তে <code>print 9//2</code> ব্র্যাকেট ছাড়া চলত; Python 3-তে <code>print()</code> হলো ফাংশন (ব্র্যাকেট বাধ্যতামূলক!)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Verified Outputs (Python 3) &amp; Detailed Reasons</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Expression</th><th>Output</th><th>Data Type</th><th>Explanation</th></tr></thead>
+        <tbody>
+          <tr><td><code>print(9 // 2)</code></td><td><strong><code>4</code></strong></td><td><code>int</code></td><td>Floor division: <code>⌊4.5⌋ = 4</code>.</td></tr>
+          <tr><td><code>print(-9 // 2)</code></td><td><strong><code>-5</code></strong></td><td><code>int</code></td><td>Floor division rounds toward <strong><code>−∞</code></strong>: <code>⌊−4.5⌋ = −5</code> (unlike C/Java truncation toward 0 which gives <code>−4</code>).</td></tr>
+          <tr><td><code>print(9 / 2)</code></td><td><strong><code>4.5</code></strong></td><td><code>float</code></td><td>Python 3 true division always returns a floating-point result.</td></tr>
+          <tr><td><code>print(2 ** 3 ** 2)</code></td><td><strong><code>512</code></strong></td><td><code>int</code></td><td><code>**</code> is <strong>right-associative</strong>: evaluated as <code>2 ** (3 ** 2) = 2 ** 9 = 512</code> (not <code>64</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q15.3-2 ===== -->
+<article class="qa" id="qb15-3-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>What is the output of Python list slicing: <code>a = [10, 20, 30, 40, 50]; print(a[1:4], a[::-1])</code>?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Python Slicing = <strong><code>a[start : stop : step]</code></strong>! গোল্ডেন রুল: <strong><code>start</code> ঢুকবে (Inclusive), কিন্তু <code>stop</code> বাদ যাবে (Exclusive = <code>stop - 1</code> পর্যন্ত!)</strong>। তাই <code>a[1:4]</code> মানে ইনডেক্স <code>1, 2, 3</code> = <strong><code>[20, 30, 40]</code></strong>! আর <code>a[::-1]</code> মানে শুরু থেকে শেষ উল্টো দিকে (`step = -1`) = <strong>পুরো লিস্ট উল্টে যাওয়া <code>[50, 40, 30, 20, 10]</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>[start : stop : step] → start IN, stop OUT!</code> | <code>[::-1] = Instant Reverse Copy!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Syntax [start : stop : step]</span>
+      <span class="kw">Start Inclusive, Stop Exclusive</span>
+      <span class="kw">Negative Step (-1) Reversal</span>
+      <span class="kw">Negative Indexing (a[-1] = Last)</span>
+      <span class="kw">Shallow Copy (Original Unchanged)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ইনডেক্স রুলার + ড্রাই-রান + MCQ ফ্যাক্টস)</span>
+    <p><strong>সঠিক আউটপুট:</strong> <strong><code>[20, 30, 40] [50, 40, 30, 20, 10]</code></strong></p>
+    <pre class="diagram">  Element:       10    20    30    40    50
+  + Index:        0     1     2     3     4
+  - Index:       -5    -4    -3    -2    -1</pre>
+    <ol class="steps">
+      <li><strong><code>a[1:4]</code> বিশ্লেষণ:</strong> <code>start = 1</code> (শামিল), <code>stop = 4</code> (বাদ — অর্থাৎ <code>4 − 1 = 3</code> পর্যন্ত!), <code>step = +1</code>। তাই ইনডেক্স <code>1, 2, 3</code> নিয়ে তৈরি হয় <strong><code>[20, 30, 40]</code></strong>!</li>
+      <li><strong><code>a[::-1]</code> বিশ্লেষণ:</strong> <code>start</code> খালি, <code>stop</code> খালি, কিন্তু <code>step = -1</code> (ডান থেকে বামে ১ ঘর করে উল্টো চলা!)। ফলে শেষ ইনডেক্স <code>4</code> থেকে <code>0</code> পর্যন্ত উল্টো কপি তৈরি হয়: <strong><code>[50, 40, 30, 20, 10]</code></strong>!</li>
+      <li><strong>নোট:</strong> Slicing সবসময় একটি <strong>নতুন লিস্ট কপি</strong> বানায়—আসল লিস্ট <code>a</code> অপরিবর্তিত থাকে! (কিন্তু <code>a.reverse()</code> আসল লিস্টকে In-place উল্টে দেয় এবং <code>None</code> রিটার্ন করে!)</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>a[-1]</code> = শেষ এলিমেন্ট (<code>50</code>); <code>a[-2:]</code> = শেষ দুটি (<code>[40, 50]</code>); <code>a[::2]</code> = এক ঘর পরপর (<code>[10, 30, 50]</code>)। ② Slicing-এ Out-of-range ইনডেক্স (যেমন <code>a[1:100]</code>) দিলে কি Error হয়? → <strong>না!</strong> নিরাপদে শেষ পর্যন্ত <code>[20, 30, 40, 50]</code> দেয় (কিন্তু সরাসরি <code>a[100]</code> দিলে <code>IndexError</code> হয়!)। ③ স্ট্রিং Palindrome চেক ১ লাইনে পাইথনে: <strong><code>s == s[::-1]</code></strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Output</h6>
+    <pre class="diagram">  Output: [20, 30, 40] [50, 40, 30, 20, 10]</pre>
+    <h6>2. Slicing Mechanics (<code>sequence[start : stop : step]</code>)</h6>
+    <ul>
+      <li><strong><code>a[1:4]</code>:</strong> Extracts indices <code>1, 2, 3</code> (start is <em>inclusive</em>, stop <code>4</code> is <em>exclusive</em>; default step <code>+1</code>) → <strong><code>[20, 30, 40]</code></strong>.</li>
+      <li><strong><code>a[::-1]</code>:</strong> Omitting <code>start</code> and <code>stop</code> with <code>step = -1</code> traverses the entire list in reverse order, returning a new reversed shallow copy → <strong><code>[50, 40, 30, 20, 10]</code></strong> without mutating <code>a</code>.</li>
+      <li><strong>Additional Safety:</strong> Out-of-bounds slice bounds (e.g., <code>a[2:99]</code>) clamp gracefully without throwing <code>IndexError</code>, and slicing works identically on strings and tuples.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q15.3-3 ===== -->
+<article class="qa" id="qb15-3-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Which operator is used for string concatenation in PHP (<code>.</code> and <code>.=</code>)? Which PHP function returns the number of characters in a string variable? <em>[2011 &amp; 2016 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Java/JS/Python-এ স্ট্রিং জোড়া দিতে <code>+</code> লাগে—কিন্তু <strong>PHP-তে <code>+</code> শুধুই অঙ্কের যোগ করে!</strong> PHP-তে স্ট্রিং জোড়া দেওয়ার আঠা হলো একটা <strong>ডট (<code>.</code>)</strong>, আর নিজের পেছনে জোড়া দেওয়ার শর্টকাট <strong><code>.=</code></strong>! আর স্ট্রিংয়ের দৈর্ঘ্য মাপে <strong><code>strlen($var)</code></strong> (সব PHP ভেরিয়েবলের সামনে <code>$</code> থাকে!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>PHP Concat = . (dot) &amp; .=</code> | <code>PHP String Length = strlen($var)</code> | <code>PHP Array Count = count($arr)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Dot Operator (.) for Concatenation</span>
+      <span class="kw">Concatenation Assignment (.=)</span>
+      <span class="kw">strlen($var) for Byte/Char Length</span>
+      <span class="kw">PHP + Performs Numeric Addition</span>
+      <span class="kw">Open-Source Server-Side Embedded in HTML</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় PHP সিনট্যাক্স + ট্র্যাপ + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. PHP-তে String Concatenation (২০১৬ BB AP MCQ — ২টি প্রশ্ন এসেছিল!):</strong>
+        <ul>
+          <li>দুটি বা ততোধিক স্ট্রিং জোড়া দেওয়ার অপারেটর হলো <strong><code>.</code> (Dot)</strong>! যেমন: <code>$full = "Bangladesh" . " Bank";</code> → <code>"Bangladesh Bank"</code>।</li>
+          <li>আর আগে থেকে থাকা স্ট্রিংয়ের শেষে নতুন অংশ জুড়ে দেওয়ার Assignment অপারেটর হলো <strong><code>.=</code></strong>! যেমন: <code>$add .= "1";</code> (যার মানে <code>$add = $add . "1";</code>)।</li>
+          <li><strong>⚠️ বিখ্যাত PHP ট্র্যাপ:</strong> PHP-তে <code>"10" + "20"</code> লিখলে উত্তর হয় সংখ্যা <strong><code>30</code></strong> (স্ট্রিং জোড়া দেয় না!), কিন্তু <code>"10" . "20"</code> লিখলে উত্তর হয় স্ট্রিং <strong><code>"1020"</code></strong>!</li>
+        </ul>
+      </li>
+      <li><strong>২. স্ট্রিংয়ের অক্ষর সংখ্যা বের করার ফাংশন (২০১১ BB AP MCQ!):</strong>
+        <ul>
+          <li><strong><code>strlen($variable)</code></strong> — যেমন <code>strlen("Hello")</code> রিটার্ন করে <strong><code>5</code></strong>।</li>
+          <li><em>(অপশন ট্র্যাপ!):</em> <code>len()</code> হলো <strong>Python</strong>-এর; <code>count($arr)</code> হলো PHP-তে <strong>Array-এর এলিমেন্ট সংখ্যা</strong> গোনার জন্য (স্ট্রিংয়ের জন্য নয়!); আর বাংলা/UTF-8 মাল্টিবাইট ক্যারেক্টার সঠিকভাবে গুনতে ব্যবহার হয় <code>mb_strlen($var, 'UTF-8')</code>!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① PHP পূর্ণরূপ = <strong>PHP: Hypertext Preprocessor</strong> (Recursive acronym!) — এটি একটি <strong>Open-source, general-purpose, server-side</strong> স্ক্রিপ্টিং ভাষা যা সরাসরি HTML-এর ভেতর <code>&lt;?php ... ?&gt;</code> ট্যাগে এমবেড করা যায় (2011 BB AP!)। ② PHP-তে শব্দ সংখ্যা গোনে <code>str_word_count($s)</code>, স্ট্রিং উল্টায় <code>strrev($s)</code>, পাসওয়ার্ড নিরাপদ হ্যাশ করে <strong><code>password_hash($pw, PASSWORD_BCRYPT)</code></strong> (2017 BB AME!)। ③ <code>"5" . "3"</code> = <code>"53"</code>, কিন্তু <code>"5" + "3"</code> = <code>8</code>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. PHP String Concatenation &amp; Length</h6>
+    <ul>
+      <li><strong>String Concatenation Operator:</strong> <strong><code>.</code> (dot)</strong> joins two or more strings; <strong><code>.=</code> (concatenation assignment)</strong> appends to an existing string variable. <em>(Unlike Java/JS, PHP's <code>+</code> performs arithmetic addition even on numeric strings.)</em></li>
+      <li><strong>String Length Function:</strong> <strong><code>strlen($variable)</code></strong> returns the number of bytes/ASCII characters in a string (use <code>mb_strlen($var, 'UTF-8')</code> for multi-byte Unicode/Bangla strings; <code>count($arr)</code> is for arrays, not strings).</li>
+    </ul>
+    <pre><code>&lt;?php
+$msg = "Bangladesh";
+$msg .= " Bank";              // Concatenation assignment -&gt; "Bangladesh Bank"
+echo $msg . "\n";             // Dot operator
+echo strlen($msg);            // Output: 15
+echo "10" . "20";             // Output: "1020" (string concat)
+echo "10" + "20";             // Output: 30     (numeric addition)
+?&gt;</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q15.3-4 ===== -->
+<article class="qa" id="qb15-3-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>What is the correct JavaScript syntax to declare an array of strings and print <code>"Hello World"</code> into the HTML document? Also mention the correct HTML tag for JavaScript. <em>[2011 &amp; 2016 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> JavaScript-এ <strong>Array = Square Brackets <code>['a', 'b', 'c']</code></strong> (ভুলেও C/Java-র মতো <code>{'a', 'b', 'c'}</code> কার্লি ব্র্যাকেট দেবেন না — JS-এ <code>{}</code> মানে <strong>Object</strong>!)। HTML-এ JS বসে <strong><code>&lt;script&gt;...&lt;/script&gt;</code></strong> ট্যাগের ভেতরে! আর পেজে <code>"Hello World"</code> লেখার ক্লাসিক পরীক্ষা-সিনট্যাক্স = <strong><code>document.write("Hello World");</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>JS Array = [ ... ] | JS Object = { key: val } | Tag = &lt;script&gt; | Print = document.write("Hello World")</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Square Brackets ['a', 'b', 'c']</span>
+      <span class="kw">var / let / const Declaration</span>
+      <span class="kw">document.write("Hello World")</span>
+      <span class="kw">&lt;script&gt; HTML Element</span>
+      <span class="kw">Modern DOM (textContent / console.log)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৩টি পরীক্ষিত JS সিনট্যাক্স + MCQ ট্র্যাপ)</span>
+    <ol class="steps">
+      <li><strong>১. JavaScript-এ স্ট্রিং Array ডিক্লারেশন (২০১৬ BB AP MCQ!):</strong>
+        <ul>
+          <li>সঠিক সিনট্যাক্স: <strong><code>var a = ['a', 'b', 'c'];</code></strong> অথবা আধুনিক ES6-এ <strong><code>const a = ['a', 'b', 'c'];</code></strong> (অথবা <code>let</code>)।</li>
+          <li><strong>কেন ২০১৬ BB AP-তে উত্তর <code>(d) None</code> হয়েছিল?</strong> কারণ অপশনগুলোতে <code>var a = {'a', 'b', 'c'};</code> (কার্লি ব্র্যাকেট!) ও কমা-ছাড়া অপশন ছিল—যা JavaScript-এ <strong>SyntaxError!</strong> JS-এ Array সবসময় <strong><code>[...]</code> (Square Brackets)</strong> দিয়ে হয়!</li>
+        </ul>
+      </li>
+      <li><strong>২. ডকুমেন্টে <code>"Hello World"</code> প্রিন্ট করা (২০১১ BB AP MCQ!):</strong>
+        <ul>
+          <li>পরীক্ষার স্ট্যান্ডার্ড উত্তর: <strong><code>document.write("Hello World");</code></strong> (নোট: <code>response.write</code> হলো ASP-এর, <code>echo</code> হলো PHP-এর!)।</li>
+          <li><em>(আধুনিক প্রোডাকশন নোট:</em> পেজ লোড হয়ে যাওয়ার পর <code>document.write()</code> চালালে পুরো পেজ মুছে যায়—তাই আধুনিক ওয়েব ডেভেলপমেন্টে <code>document.getElementById("out").textContent = "Hello World";</code> বা ডিবাগিংয়ে <code>console.log("Hello World");</code> ব্যবহৃত হয়।)</li>
+        </ul>
+      </li>
+      <li><strong>৩. HTML-এর কোন ট্যাগে JS বসে? (২০১১ BB AP MCQ!):</strong> <strong><code>&lt;script&gt; ... &lt;/script&gt;</code></strong> (<code>&lt;js&gt;</code> বা <code>&lt;javascript&gt;</code> নয়!)।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① JS-এ <strong><code>==</code></strong> (Loose equality — টাইপ কনভার্ট করে, যেমন <code>"5" == 5</code> হলো <code>true</code>!) বনাম <strong><code>===</code></strong> (Strict equality — মান ও টাইপ দুটোই চেক করে, <code>"5" === 5</code> হলো <code>false</code>!)। ② <strong><code>var</code></strong> = Function-scoped (Hoisted as <code>undefined</code>); <strong><code>let / const</code></strong> = Block-scoped (ES6)! ③ JS-এ <code>if (1 != 5)</code> সঠিক কন্ডিশনাল সিনট্যাক্স (<code>&lt;&gt;</code> নয় — 2011 BB AP!)। ④ JS-এ <code>typeof null</code>-এর কুখ্যাত আউটপুট = <strong><code>"object"</code></strong> (ঐতিহাসিক JS বাগ!), আর <code>typeof []</code> = <strong><code>"object"</code></strong> (অ্যারে চেক করতে <code>Array.isArray(a)</code> লাগে)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Correct JavaScript Array Declaration &amp; Output Syntax</h6>
+    <pre><code>&lt;script&gt;
+  // 1. Correct String Array declaration (Square brackets [], NOT curly braces {})
+  const fruits = ["Apple", "Banana", "Mango"];  // Or legacy: var a = ['a', 'b', 'c'];
+
+  // 2. Classic exam syntax to print directly into the HTML document
+  document.write("Hello World");
+
+  // 3. Modern safe DOM &amp; console alternatives
+  console.log("Hello World");
+  // document.getElementById("msg").textContent = "Hello World";
+&lt;/script&gt;</code></pre>
+    <h6>2. Key Exam Distinctions</h6>
+    <ul>
+      <li><strong>Array vs. Object Literals:</strong> Arrays use square brackets <code>['a', 'b', 'c']</code>; curly braces <code>{ key: value }</code> denote Objects (so <code>var a = {'a', 'b', 'c'}</code> is a SyntaxError).</li>
+      <li><strong>Script Embedding:</strong> JavaScript code belongs inside the HTML <code>&lt;script&gt;</code> element (or external <code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code>).</li>
+      <li><strong><code>var</code> vs. <code>let</code> vs. <code>const</code>:</strong> <code>var</code> is function-scoped and hoisted; <code>let</code> and <code>const</code> (ES6+) are block-scoped, with <code>const</code> preventing reassignment of the variable binding.</li>
+    </ul>
+  </div>
+</article>
 
 
         <!-- ==================== প্রশ্নব্যাংক ১৬ ==================== -->
@@ -77968,7 +79151,7 @@ INNER JOIN Branches b ON a.branch_id = b.branch_id;</pre>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb12')">qb12 · Quant/Eng/Focus</button></td><td>⏳ 0/74</td><td class="pm-dot-md">🟡 Med (Math/Eng)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb13')">qb13 · Hybrid Math</button></td><td>✅ 17/17</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SE/UML (+2 Gap)</button></td><td>🟡 2/27</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
-              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb15')">qb15 · Code Tracing</button></td><td>⏳ 0/22</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb15')">qb15 · Code Tracing</button></td><td>✅ 22/22</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb16')">qb16 · Adv DSA &amp; Coding</button></td><td>⏳ 0/21</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb17')">qb17 · Electronics/Comm</button></td><td>⏳ 0/17</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td><td class="pm-dot-hi">🔴 Must (DU!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb18')">qb18 · Calculus/Discrete</button></td><td>⏳ 0/23</td><td class="pm-dot-hi">🔴 Must (BUET!)</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must (DU!)</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-lo">⚪ Light</td></tr>
@@ -77997,7 +79180,7 @@ INNER JOIN Branches b ON a.branch_id = b.branch_id;</pre>
             <div class="pm-chips">
               <button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 · OOP, Sorting, BST, Postfix</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb11-gap')">★ 2-Stack Queue &amp; Flowchart</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb15')">qb15 · C/C++/Java Output Tracing</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb15')">qb15 · C/C++/Java Output Tracing</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb16')">qb16 · Heap, Tree Recon, DP/Greedy</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb7-2')">qb7.2 · Complex SQL Queries</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb7-3')">qb7.3 · 3NF/BCNF Normalization</button>
@@ -78064,7 +79247,7 @@ INNER JOIN Branches b ON a.branch_id = b.branch_id;</pre>
             <div class="pm-chips">
               <button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 · OOP, BankAccount/OD, Algo</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb11-gap')">★ 2-Stack Queue &amp; Flowchart</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb15')">qb15 · C/Java/Python Tracing</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb15')">qb15 · C/Java/Python Tracing</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb16')">qb16 · Heap, Hashing, DP, Coding</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb7')">qb7 · ER, SQL, Normalization, ACID</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SDLC/Agile, UML, Testing</button>
@@ -78115,7 +79298,7 @@ INNER JOIN Branches b ON a.branch_id = b.branch_id;</pre>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb3-1')">qb3.1–3.4 · 2's Comp Hex, Truth Table, NAND</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb4-2')">qb4.2–4.3 · Email Security (AES/RSA/SHA/TLS)</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb7-3')">qb7.2–7.3 · SQL Execution Order &amp; Bank 3NF</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb15-1')">qb15.1 &amp; qb16.1 · C Pointers, Min Heap</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb15-1')">qb15.1 &amp; qb16.1 · C Pointers, Min Heap</button>
             </div>
           </div>
 
