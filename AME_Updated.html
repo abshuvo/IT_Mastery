@@ -76019,28 +76019,1122 @@ document.getElementById('transferForm').addEventListener('submit', (e) =&gt; {
 
   <h3 class="sec" id="qb10">প্রশ্নব্যাংক ১০: Banking IT, Audit ও ICT</h3>
 
-        <div class="q"><b>1.</b> What is digital banking and how does it differ from traditional banking? How does it promote financial inclusion?</div>
-        <div class="q"><b>2.</b> Describe the transformative power of ICT with ten innovative applications for an online banking system.</div>
-        <div class="q"><b>3.</b> Compare mobile banking, MFS, agent banking and internet banking. What challenges exist in Bangladesh?</div>
-        <div class="q"><b>4.</b> Discuss the benefits and risks of digital banking.</div>
-        <div class="q"><b>5.</b> Explain core banking: features, architecture, centralized versus branch-based systems, and migration.</div>
-        <div class="q"><b>6.</b> Explain ATM, CDM and POS networks and interoperability.</div>
-        <div class="q"><b>7.</b> What is SWIFT and what is its role?</div>
-        <div class="q"><b>8.</b> Explain e-KYC: process and benefits.</div>
-        <div class="q"><b>9.</b> Explain open banking and API banking. How do fintech partnerships work?</div>
-        <div class="q"><b>10.</b> Explain blockchain, smart contracts and CBDC in banking.</div>
-        <div class="q"><b>11.</b> Discuss the role of AI and RPA in banking operations.</div>
-        <div class="q"><b>12.</b> Discuss Smart Bangladesh and cashless payments (QR, NFC, contactless, tokenization).</div>
-        <div class="q"><b>13.</b> Expand and explain BEFTN, RTGS, NPSB and BACH.</div>
-        <div class="q"><b>14.</b> Explain IT governance, COBIT, ITIL, ISO 27001 and PCI DSS.</div>
-        <div class="q"><b>15.</b> Explain IT audit: objectives, steps, general versus application controls and CAATs.</div>
-        <div class="q"><b>16.</b> What are Policy, Guideline and Procedure? Why should an auditor maintain internal controls through policies?</div>
-        <div class="q"><b>17.</b> Explain the types of audit risk (inherent, control, detection) and the audit risk model.</div>
-        <div class="q"><b>18.</b> Explain internal controls: preventive, detective and corrective; explain COSO.</div>
-        <div class="q"><b>19.</b> Explain audit trails, segregation of duties and maker–checker.</div>
-        <div class="q"><b>20.</b> Describe the main requirements of Bangladesh Bank’s ICT security guideline.</div>
-        <div class="q"><b>21.</b> Explain IT outsourcing, vendor management and the associated risks.</div>
-        <div class="q"><b>22.</b> Explain the importance of customer data privacy and regulatory compliance in banking.</div>
+<div class="concept-box">
+  <div class="cb-title">📘 কনসেপ্ট ফাউন্ডেশন ১ — Digital Banking, CBS ও বাংলাদেশের ৪ জাতীয় পেমেন্ট রেল এক নজরে!</div>
+  <p><strong>BB AD (ICT), SO (IT), Officer (IT) ও AME</strong> পরীক্ষার ও ভাইভার অর্ধেক ব্যাংকিং-আইটি প্রশ্ন এই ৪টি কাঠামো থেকেই আসে:</p>
+  <ol class="steps">
+    <li><strong>বাংলাদেশ ব্যাংকের ৪ জাতীয় পেমেন্ট সিস্টেম:</strong> ① <strong>BACH</strong> (Bangladesh Automated Clearing House = <strong>BACPS</strong> চেক ক্লিয়ারিং + <strong>BEFTN</strong> ইলেকট্রনিক ব্যাচ ফান্ড ট্রান্সফার), ② <strong>RTGS</strong> (তাৎক্ষণিক বড় অঙ্কের Gross Settlement, ন্যূনতম ১ লাখ টাকা!), ③ <strong>NPSB</strong> (আন্তঃব্যাংক ATM, POS ও ইন্টারনেট ব্যাংকিং সুইচ!), ④ <strong>Bangla QR</strong> (সর্বজনীন ক্যাশলেস QR পেমেন্ট)!</li>
+    <li><strong>CORE = <code>Centralized Online Real-time Exchange</code>:</strong> একটি কেন্দ্রীয় ডেটা সেন্টার থেকে সব শাখা, ATM, App ও Agent-এর রিয়েল-টাইম লেজার পরিচালনা — ফলে "Branch Customer" পরিণত হয়েছে "Bank Customer"-এ!</li>
+    <li><strong>আন্তর্জাতিক ও পরিচয় মানদণ্ড:</strong> <strong>SWIFT</strong> (২০০+ দেশে নিরাপদ মেসেজিং — নগদ টাকা সরায় না, পেমেন্ট <em>মেসেজ</em> পাঠায়; MT → <strong>ISO 20022 MX</strong>!), <strong>ISO 8583</strong> (ATM/POS কার্ড মেসেজ), <strong>e-KYC</strong> (BFIU ২০২০ — ৫ মিনিটে NID/বায়োমেট্রিক দিয়ে পেপারলেস অ্যাকাউন্ট)!</li>
+    <li><strong>ভবিষ্যৎ ব্যাংকিং (FinTech):</strong> <strong>Open Banking (APIs)</strong>, <strong>AI + RPA</strong> (ফ্রড ডিটেকশন ও বট অটোমেশন), <strong>Blockchain/Smart Contracts/CBDC</strong>, এবং <strong>Tokenization</strong> (কার্ড নম্বরের বদলে নিরাপদ ডিজিটাল টোকেন)!</li>
+  </ol>
+</div>
+
+<!-- ===== Q10-1 ===== -->
+<article class="qa" id="qb10-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>What is digital banking and how does it differ from traditional banking? How does it promote financial inclusion?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Traditional Banking</strong> = ইট-পাথরের শাখা, সকাল ১০–৪টা, কাগজের ভাউচার ও লম্বা লাইন; <strong>Digital Banking</strong> = পুরো ব্যাংকিং প্রক্রিয়ার <strong>End-to-End ডিজিটাইজেশন</strong> (২৪/৭, শাখাবিহীন, পেপারলেস, e-KYC, অ্যাপ/MFS/API)! আর এটি শাখা খোলার বিশাল খরচ কমিয়ে গ্রামে গ্রামে কম খরচে অ্যাকাউন্ট, G2P ভাতা ও ক্ষুদ্র সঞ্চয় পৌঁছে দিয়ে <strong>Financial Inclusion</strong> ঘটায়!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Traditional (Branch/Paper/10–4) vs Digital (End-to-End 24/7 App/API) → Low Cost + Remote Reach = Financial Inclusion!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">End-to-End Process Digitization</span>
+      <span class="kw">24/7 Omnichannel &amp; Paperless Ops</span>
+      <span class="kw">Cost-to-Serve Reduction</span>
+      <span class="kw">Unbanked Rural Reach (MFS/e-KYC/Agent)</span>
+      <span class="kw">Transparent G2P &amp; Micro-Finance</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (ডিজিটাল বনাম প্রথাগত ব্যাংকিং ও আর্থিক অন্তর্ভুক্তিতে ভূমিকা + MCQ)</span>
+    <ol class="steps">
+      <li><strong>Digital Banking কী?</strong> কেবল ইন্টারনেট ব্যাংকিং নয় — বরং অ্যাকাউন্ট খোলা (e-KYC), লেনদেন, ঋণ অনুমোদন, অডিট ও গ্রাহকসেবা পর্যন্ত ব্যাংকের <strong>ফ্রন্ট-এন্ড ও ব্যাক-এন্ড সব কার্যক্রমের সম্পূর্ণ ডিজিটালাইজেশন</strong> হলো Digital Banking।</li>
+      <li><strong>Traditional vs Digital Banking:</strong> প্রথাগত ব্যাংকিং শাখা-নির্ভর (ভৌত উপস্থিতি, নির্দিষ্ট অফিস সময়, কাগজপত্র ও উচ্চ পরিচালন ব্যয়); ডিজিটাল ব্যাংকিং <strong>২৪/৭</strong>, যেকোনো জায়গা থেকে স্মার্টফোন/ওয়েবে তাৎক্ষণিক, পেপারলেস ও স্বয়ংক্রিয় (AI/API-চালিত)।</li>
+      <li><strong>আর্থিক অন্তর্ভুক্তিতে (Financial Inclusion) ভূমিকা:</strong>
+        <ul>
+          <li><strong>ভৌগোলিক ও ব্যয় বাধা দূর:</strong> দুর্গম গ্রামে ব্যয়বহুল শাখা ছাড়াই MFS, Agent Banking ও মোবাইল অ্যাপে সেবা।</li>
+          <li><strong>সহজ অনবোর্ডিং (e-KYC):</strong> কেবল NID ও সেলফি/ফিঙ্গারপ্রিন্টে ৫ মিনিটে অ্যাকাউন্ট খোলা।</li>
+          <li><strong>স্বচ্ছ G2P ভাতা ও বৈধ রেমিট্যান্স:</strong> বয়স্ক ভাতা, উপবৃত্তি ও প্রবাসী আয় মধ্যস্বত্বভোগী ছাড়াই সরাসরি অ্যাকাউন্টে।</li>
+          <li><strong>ডিজিটাল ক্রেডিট হিস্ট্রি:</strong> লেনদেনের ডেটা দেখে ক্ষুদ্র ব্যবসায়ী ও নারীদের জামানতবিহীন ন্যানো-লোন!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Online Banking vs Digital Banking:</strong> Online Banking কেবল ফান্ড ট্রান্সফার/ব্যালেন্স দেখার ফ্রন্টএন্ড সুবিধা, কিন্তু <strong>Digital Banking</strong> হলো পুরো ব্যাক-এন্ড অটোমেশনসহ এন্ড-টু-এন্ড ডিজিটাল ইকোসিস্টেম! ② বাংলাদেশ ব্যাংক <strong>Digital Bank</strong> (শাখাবিহীন সম্পূর্ণ ডিজিটাল ব্যাংক) লাইসেন্সের জন্য ন্যূনতম পরিশোধিত মূলধন নির্ধারণ করেছে <strong>১২৫ কোটি টাকা</strong> (প্রথাগত ব্যাংকের ৫০০ কোটি টাকার বিপরীতে)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Digital Banking vs. Traditional Banking</h6>
+    <p><strong>Digital banking</strong> is the complete end-to-end digitization of both customer-facing channels and internal core banking workflows—eliminating paper and physical branch dependency.</p>
+    <table class="tbl">
+      <thead>
+        <tr><th>Criteria</th><th>Traditional Banking</th><th>Digital Banking</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Availability &amp; Reach</strong></td><td>Fixed banking hours; physical branch required</td><td>24/7/365 global access via mobile/web/APIs</td></tr>
+        <tr><td><strong>Onboarding &amp; Speed</strong></td><td>Paper forms, days for approval &amp; clearing</td><td>Instant e-KYC onboarding &amp; real-time settlements</td></tr>
+        <tr><td><strong>Cost Structure</strong></td><td>High branch rent, paper &amp; teller overhead</td><td>Low marginal cost per transaction (scalable)</td></tr>
+        <tr><td><strong>Personalization</strong></td><td>Uniform branch-level services</td><td>AI-driven insights, instant credit scoring &amp; alerts</td></tr>
+      </tbody>
+    </table>
+    <h6>2. How Digital Banking Promotes Financial Inclusion</h6>
+    <ul>
+      <li><strong>Overcoming Geography &amp; Cost:</strong> Reaches remote rural citizens via MFS, Agent Banking, and lightweight mobile apps without costly brick-and-mortar branches.</li>
+      <li><strong>Frictionless Onboarding:</strong> Paperless e-KYC using NID biometrics brings low-income workers, farmers, and women into formal banking in minutes.</li>
+      <li><strong>Transparent G2P &amp; Credit Access:</strong> Eliminates leakages in social safety-net transfers and builds digital transaction footprints that unlock collateral-free micro-loans and micro-savings.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q10-2 ===== -->
+<article class="qa" id="qb10-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Describe the transformative power of ICT with ten innovative applications for an online banking system.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> অনলাইন ব্যাংকিংয়ে ICT-র <strong>১০টি উদ্ভাবনী প্রয়োগ</strong> মনে রাখো ২ গুচ্ছে (৫+৫): <strong>গ্রাহক-মুখী ৫টি</strong> — ① e-KYC/Biometric Login, ② Instant Real-Time Transfers (RTGS/NPSB), ③ Contactless QR/NFC Tokenized Pay, ④ AI Chatbot &amp; Virtual Advisor, ⑤ Personal Finance Management (PFM) + Digital Nano-Loans; <strong>নিরাপত্তা/ব্যাকএন্ড ৫টি</strong> — ⑥ AI Real-Time Fraud &amp; AML, ⑦ Open Banking APIs, ⑧ Blockchain Trade Finance/LC, ⑨ Robotic Process Automation (RPA), ⑩ Cloud-Native Analytics &amp; Automated Alerts!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>e-KYC · Instant Pay · QR/NFC · AI Chatbot · Nano-Loan | AI Fraud · Open API · Blockchain LC · RPA · Smart PFM!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">e-KYC &amp; Biometric MFA</span>
+      <span class="kw">Real-Time Payment Rails &amp; Bangla QR</span>
+      <span class="kw">AI Fraud Detection &amp; Conversational Bots</span>
+      <span class="kw">Open Banking APIs &amp; Digital Micro-Credit</span>
+      <span class="kw">Blockchain Trade Finance &amp; RPA</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (অনলাইন ব্যাংকিংয়ে ICT-র ১০টি যুগান্তকারী উদ্ভাবনী প্রয়োগ + MCQ)</span>
+    <p>ICT ব্যাংকিংকে ধীরগতির খাতা-কলম থেকে দ্রুত, বুদ্ধিমান ও ব্যক্তিগতকৃত ফিনটেক প্ল্যাটফর্মে রূপান্তর করেছে। এর <strong>১০টি উদ্ভাবনী প্রয়োগ</strong>:</p>
+    <ol class="steps">
+      <li><strong>বায়োমেট্রিক ও e-KYC ইনস্ট্যান্ট অনবোর্ডিং:</strong> শাখায় না গিয়েই NID OCR ও ফেস-ম্যাচিংয়ে ৫ মিনিটে অ্যাকাউন্ট খোলা।</li>
+      <li><strong>AI-ভিত্তিক রিয়েল-টাইম ফ্রড ও AML ডিটেকশন:</strong> অস্বাভাবিক লেনদেন (ভিন্ন দেশ/সময়/অঙ্ক) মিলিসেকেন্ডেই শনাক্ত করে কার্ড/ট্রান্সফার ব্লক করা।</li>
+      <li><strong>কনভারসেশনাল AI চ্যাটবট ও ভয়েস ব্যাংকিং:</strong> বাংলা ও ইংরেজিতে ২৪/৭ ব্যালেন্স, কার্ড লক ও লোন তথ্য দেওয়া।</li>
+      <li><strong>অল্টারনেটিভ ডেটা-ভিত্তিক ইনস্ট্যান্ট ডিজিটাল ন্যানো-লোন:</strong> ইউটিলিটি বিল ও MFS হিস্ট্রি বিশ্লেষণ করে AI ক্রেডিট স্কোরিংয়ে মুহূর্তে ক্ষুদ্রঋণ!</li>
+      <li><strong>কন্ট্যাক্টলেস QR (Bangla QR), NFC ও কার্ড টোকেনাইজেশন:</strong> আসল কার্ড নম্বর গোপন রেখে নিরাপদ ট্যাপ-অ্যান্ড-পে।</li>
+      <li><strong>Open Banking ও API ইন্টিগ্রেশন:</strong> ই-কমার্স, রাইড-শেয়ারিং, ট্যাক্স পোর্টাল ও ফিনটেকের সাথে নিরাপদ API সংযোগ।</li>
+      <li><strong>পার্সোনাল ফিন্যান্স ম্যানেজমেন্ট (PFM) ড্যাশবোর্ড:</strong> গ্রাহকের ব্যয়ের খাত বিশ্লেষণ, বাজেট অ্যালার্ট ও স্বয়ংক্রিয় সঞ্চয়ের পরামর্শ।</li>
+      <li><strong>ব্লকচেইন-ভিত্তিক ট্রেড ফিন্যান্স (L/C) ও ক্রস-বর্ডার রেমিট্যান্স:</strong> কাগজপত্রের জালিয়াতি রোধ ও কয়েক দিনের বদলে মিনিটেই আন্তর্জাতিক সেটেলমেন্ট।</li>
+      <li><strong>রিয়েল-টাইম পেমেন্ট হাব (RTGS / NPSB / BEFTN / Cardless ATM):</strong> কার্ড ছাড়াই QR/OTP দিয়ে ATM থেকে নগদ উত্তোলন ও তাৎক্ষণিক ফান্ড ট্রান্সফার।</li>
+      <li><strong>RPA (Robotic Process Automation) ও অটো-রিকনসিলিয়েশন:</strong> ATM/POS বিরোধ নিষ্পত্তি, অ্যাকাউন্ট রিকনসিলিয়েশন ও রেগুলেটরি রিপোর্টিংয়ে ০% মানবীয় ভুল!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Cardless Cash Withdrawal</strong> = মোবাইল অ্যাপের জেনারেটেড QR/OTP দিয়ে ফিজিক্যাল ATM কার্ড ছাড়াই টাকা তোলা (Skimming ঝুঁকি ০%!)। ② <strong>Alternative Credit Scoring</strong> = প্রথাগত জামানত বা CIB হিস্ট্রি ছাড়া মোবাইল বিল, MFS ও ই-কমার্স ডেটা দিয়ে ঋণযোগ্যতা মাপা!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Transformative Power of ICT &amp; Ten Innovative Online Banking Applications</h6>
+    <p>ICT has transformed banking from branch-bound record-keeping into intelligent, borderless, real-time financial ecosystems—slashing transaction costs while elevating accuracy, speed, and security. Ten high-impact applications include:</p>
+    <ol>
+      <li><strong>e-KYC &amp; Biometric Onboarding:</strong> Paperless account opening in minutes using NID OCR and liveness facial recognition.</li>
+      <li><strong>Real-Time AI Fraud &amp; AML Surveillance:</strong> ML anomaly detection blocking suspicious transactions and money-laundering patterns in milliseconds.</li>
+      <li><strong>24/7 Conversational AI Chatbots &amp; Voice Banking:</strong> Multilingual NLP assistants handling balance inquiries, card freezes, and dispute logging.</li>
+      <li><strong>AI-Driven Instant Digital Nano-Loans:</strong> Automated credit scoring using transaction and utility-bill history for collateral-free micro-credit.</li>
+      <li><strong>Tokenized NFC, Contactless &amp; Bangla QR Payments:</strong> Replacing sensitive card PANs with single-use cryptographic tokens for merchant checkout.</li>
+      <li><strong>Cardless ATM Withdrawals:</strong> App-generated dynamic QR/OTP cash withdrawals eliminating physical card-skimming risks.</li>
+      <li><strong>Open Banking &amp; Embedded Finance APIs:</strong> Secure OAuth2 APIs connecting banks with fintechs, e-commerce platforms, and government fee portals.</li>
+      <li><strong>Personal Finance Management (PFM) Analytics:</strong> Automated spending categorization, cash-flow forecasting, and goal-based micro-savings tools.</li>
+      <li><strong>Blockchain Trade Finance &amp; Instant Remittances:</strong> Tamper-proof digital Letters of Credit (L/C) and low-cost cross-border settlements.</li>
+      <li><strong>Robotic Process Automation (RPA):</strong> Software bots automating ATM/NPSB reconciliation, compliance reporting, and KYC document checks.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- ===== Q10-3 ===== -->
+<article class="qa" id="qb10-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Compare mobile banking, MFS, agent banking and internet banking. What challenges exist in Bangladesh?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ৪ চ্যানেলের সহজ পরিচয় — ① <strong>Internet Banking</strong> = ব্রাউজার/ওয়েব পোর্টাল (ব্যাংক অ্যাকাউন্ট, কর্পোরেট RTGS/BEFTN/L/C); ② <strong>Mobile Banking</strong> = ব্যাংকের নিজস্ব অ্যাপ (যেমন Citytouch, CellFin — সরাসরি ব্যাংক অ্যাকাউন্টে যুক্ত); ③ <strong>MFS</strong> = মোবাইল নম্বরই ওয়ালেট (bKash, Nagad, Rocket — USSD/অ্যাপ, ব্যাংক অ্যাকাউন্ট ছাড়াই!); ④ <strong>Agent Banking</strong> = গ্রামের দোকান/আউটলেটে <em>বায়োমেট্রিক ফিঙ্গারপ্রিন্ট</em> দিয়ে আসল ব্যাংকিং (ডিপোজিট, রেমিট্যান্স, SME ঋণ)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Internet = Web Portal · Mobile = Bank App · MFS = Phone-Number Wallet · Agent = Rural Biometric Mini-Branch!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Internet Banking (Web / Corporate Portal)</span>
+      <span class="kw">Mobile Banking (Bank-Account App)</span>
+      <span class="kw">MFS (Mobile Wallet via USSD/App)</span>
+      <span class="kw">Agent Banking (Biometric Rural Outlet)</span>
+      <span class="kw">Bangladesh Challenges (Literacy, Fraud, Interop)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (৪ ডিজিটাল চ্যানেলের স্পষ্ট পার্থক্য + বাংলাদেশে ৬ প্রধান চ্যালেঞ্জ + MCQ)</span>
+    <ol class="steps">
+      <li><strong>৪ চ্যানেলের মূল পার্থক্য:</strong>
+        <ul>
+          <li><strong>Internet Banking:</strong> কম্পিউটার/মোবাইল ব্রাউজারের মাধ্যমে ব্যাংকের ওয়েব পোর্টালে পূর্ণাঙ্গ ব্যাংকিং (RTGS, BEFTN, কর্পোরেট পে-রোল, স্টেটমেন্ট)।</li>
+          <li><strong>Mobile Banking:</strong> ব্যাংকের নিজস্ব স্মার্টফোন অ্যাপ (যেমন Citytouch, EBL Skybanking, Sonali eSheba) যা সরাসরি গ্রাহকের <strong>মূল ব্যাংক অ্যাকাউন্টের</strong> সাথে যুক্ত।</li>
+          <li><strong>MFS (Mobile Financial Services):</strong> সাধারণ ব্যাংক অ্যাকাউন্ট ছাড়াই শুধু মোবাইল নম্বর দিয়ে ওয়ালেট খোলা (bKash, Rocket, Nagad, Upay) — ফিচার ফোনে USSD (<code>*247#</code>) ও স্মার্টফোন অ্যাপ দুটোতেই চলে, ছোট অঙ্কের লেনদেনে সীমাবদ্ধ।</li>
+          <li><strong>Agent Banking:</strong> বাংলাদেশ ব্যাংকের ২০১৩ নীতিমালার আওতায় গ্রামের অনুমোদিত এজেন্ট আউটলেটে <strong>বায়োমেট্রিক (ফিঙ্গারপ্রিন্ট) POS</strong>-এর মাধ্যমে আসল ব্যাংক অ্যাকাউন্ট খোলা, নগদ জমা/উত্তোলন, রেমিট্যান্স ও ক্ষুদ্রঋণ সংগ্রহ!</li>
+        </ul>
+      </li>
+      <li><strong>বাংলাদেশে প্রধান ৬ চ্যালেঞ্জ:</strong> ① ডিজিটাল ও আর্থিক সাক্ষরতার অভাব, ② OTP/ফিশিং প্রতারণা ও সোশ্যাল ইঞ্জিনিয়ারিং, ③ গ্রামীণ এলাকায় ধীর ইন্টারনেট ও বিদ্যুৎ বিভ্রাট, ④ উচ্চ MFS ক্যাশ-আউট চার্জ ও আন্তঃলেনদেনের (Interoperability) সীমাবদ্ধতা, ⑤ এজেন্ট পর্যায়ে নগদ তারল্য ও প্রতারণা ঝুঁকি, ⑥ ডিজিটাল হুন্ডি ও অনলাইন জুয়ায় অপব্যবহার!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① বাংলাদেশে MFS কোন মডেলে পরিচালিত হয়? → <strong>Bank-Led Model</strong> (অর্থাৎ ব্যাংকের সাবসিডিয়ারি/অনুমোদনে — যদিও নগদ ডাক বিভাগের সাথে কাজ করে)! ② Agent Banking-এ প্রতিটি লেনদেনের জন্য বাধ্যতামূলক অথেনটিকেশন = <strong>Biometric (Two-Factor: Fingerprint + Agent Verification)</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Comparison of Digital Banking Channels</h6>
+    <table class="tbl">
+      <thead>
+        <tr><th>Feature</th><th>Internet Banking</th><th>Mobile Banking</th><th>MFS</th><th>Agent Banking</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Interface</strong></td><td>Web browser (PC/mobile)</td><td>Dedicated bank app</td><td>Mobile wallet (App / USSD)</td><td>Human agent + biometric POS</td></tr>
+        <tr><td><strong>Core Bank A/C?</strong></td><td>Required</td><td>Required</td><td>Not required (phone # = A/C)</td><td>Full CBS bank account</td></tr>
+        <tr><td><strong>Cash In / Out</strong></td><td>No (digital transfers only)</td><td>Via ATM/QR only</td><td>Via nationwide MFS agents</td><td>Direct cash deposit/withdrawal</td></tr>
+        <tr><td><strong>Target &amp; Limits</strong></td><td>Urban/corporate; high limits</td><td>Tech-savvy retail clients</td><td>Mass market; capped limits</td><td>Rural unbanked, remittance, SME</td></tr>
+      </tbody>
+    </table>
+    <h6>2. Key Challenges in Bangladesh</h6>
+    <ol>
+      <li><strong>Digital &amp; Financial Literacy Gap:</strong> High vulnerability to OTP/PIN phishing scams among new rural users.</li>
+      <li><strong>Interoperability &amp; Fee Friction:</strong> High cash-out fees and incomplete seamless bank–MFS interoperability.</li>
+      <li><strong>Infrastructure Gaps:</strong> Unstable rural mobile broadband and power outages affecting agent outlets.</li>
+      <li><strong>Cybersecurity &amp; Abuse:</strong> Rising social engineering, agent misconduct, and misuse of wallets in illegal <em>hundi</em> and online gambling.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- ===== Q10-4 ===== -->
+<article class="qa" id="qb10-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>Discuss the benefits and risks of digital banking.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ডিজিটাল ব্যাংকিংয়ের দুই পিঠ — <strong>৬ সুফল</strong>: ২৪/৭ সুবিধা, কম পরিচালন খরচ, তাৎক্ষণিক লেনদেন, আর্থিক অন্তর্ভুক্তি, ডিজিটাল অডিট ট্রেইল (স্বচ্ছতা) ও পেপারলেস গ্রিন ব্যাংকিং! <strong>৬ ঝুঁকি</strong>: সাইবার আক্রমণ (Phishing/Ransomware/Account Takeover), ডেটা প্রাইভেসি লঙ্ঘন, সিস্টেম ডাউনটাইম (Operational Risk), থার্ড-পার্টি ভেন্ডর ঝুঁকি, টেক-সার্ভিস এক্সক্লুশন (বয়স্ক/নিরক্ষর) ও ডিজিটাল মানি লন্ডারিং!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Benefits = 24/7 · Low Cost · Speed · Inclusion · Audit Trail · Green | Risks = Cyber · Privacy · Downtime · Vendor · Digital Divide · AML!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">24/7 Convenience &amp; Operational Efficiency</span>
+      <span class="kw">Transparency &amp; Financial Inclusion</span>
+      <span class="kw">Cybersecurity &amp; Social Engineering Risk</span>
+      <span class="kw">System Downtime &amp; Third-Party Risk</span>
+      <span class="kw">Data Privacy &amp; Digital Exclusion</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (ডিজিটাল ব্যাংকিংয়ের ৬টি বড় সুবিধা ও ৬টি মূল ঝুঁকি — তুলনামূলক কাঠামো)</span>
+    <ol class="steps">
+      <li><strong>প্রধান সুবিধা (Benefits):</strong> ① <strong>২৪/৭ সহজলভ্যতা</strong> (যেকোনো সময়-স্থান থেকে লেনদেন), ② <strong>কম পরিচালন ব্যয়</strong> (কাগজ ও শাখা খরচ সাশ্রয়), ③ <strong>তাৎক্ষণিক গতি ও নির্ভুলতা</strong> (RTGS/NPSB/অটো-বুকিং), ④ <strong>আর্থিক অন্তর্ভুক্তি</strong> (প্রান্তিক ও নারী ক্ষমতায়ন), ⑤ <strong>স্বচ্ছতা ও অডিট ট্রেইল</strong> (কর ফাঁকি ও দুর্নীতি হ্রাস), ⑥ <strong>পরিবেশবান্ধব গ্রিন ব্যাংকিং</strong> (পেপারলেস স্টেটমেন্ট)।</li>
+      <li><strong>প্রধান ঝুঁকি (Risks):</strong> ① <strong>সাইবার ও ফ্রড ঝুঁকি</strong> (Phishing, OTP চুরি, Ransomware, SWIFT/ATM হ্যাক), ② <strong>অপারেশনাল ও ডাউনটাইম ঝুঁকি</strong> (সার্ভার/নেটওয়ার্ক ক্র্যাশে লাখো গ্রাহকের লেনদেন স্থবির!), ③ <strong>ডেটা প্রাইভেসি ঝুঁকি</strong> (গ্রাহকের KYC ও লেনদেন তথ্য ফাঁস), ④ <strong>থার্ড-পার্টি/ক্লাউড ভেন্ডর নির্ভরতা</strong>, ⑤ <strong>ডিজিটাল বৈষম্য</strong> (বয়স্ক ও প্রযুক্তি-অজ্ঞ গ্রাহকের ভোগান্তি), ⑥ <strong>ডিজিটাল মানি লন্ডারিং ও দ্রুত ব্যাংক-রান (Digital Bank Run)</strong>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Digital Bank Run</strong> = গুজব বা আতঙ্কে স্মার্টফোন অ্যাপের মাধ্যমে কয়েক ঘণ্টার মধ্যেই কোটি কোটি টাকা তুলে নেওয়া (যেমন ২০২৩ Silicon Valley Bank)! ② ঝুঁকি প্রশমনের মূল হাতিয়ার: <strong>MFA, 24/7 SOC, DR/BCP, VAPT ও গ্রাহক সচেতনতা</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <table class="tbl">
+      <thead>
+        <tr><th>Major Benefits of Digital Banking</th><th>Major Risks of Digital Banking</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. 24/7 Omnichannel Convenience:</strong> Instant banking anywhere without branch queues.</td><td><strong>1. Cybersecurity &amp; Fraud:</strong> Phishing, OTP social engineering, ransomware, account takeover.</td></tr>
+        <tr><td><strong>2. Lower Cost-to-Serve:</strong> Dramatic savings on physical infrastructure, paper, and manual labor.</td><td><strong>2. Operational Downtime:</strong> Core server, network, or switch failures halt services nationwide.</td></tr>
+        <tr><td><strong>3. Speed &amp; Accuracy:</strong> Real-time settlement (RTGS/NPSB) and automated error-free accounting.</td><td><strong>3. Data Privacy Breaches:</strong> Exposure of sensitive PII, KYC records, and financial profiles.</td></tr>
+        <tr><td><strong>4. Financial Inclusion:</strong> Reaches rural unbanked populations and women via MFS/e-KYC.</td><td><strong>4. Third-Party / Vendor Risk:</strong> Concentration risk in CBS vendors, APIs, and cloud providers.</td></tr>
+        <tr><td><strong>5. Auditability &amp; Green Impact:</strong> Verifiable digital audit trails curb corruption and eliminate paper.</td><td><strong>5. Digital Divide &amp; Rapid Bank Runs:</strong> Excludes digitally illiterate groups; accelerates panic withdrawals.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===== Q10-5 ===== -->
+<article class="qa" id="qb10-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>Explain core banking: features, architecture, centralized versus branch-based systems, and migration.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>CORE = Centralized Online Real-time Exchange!</strong> আগের <em>Branch-Based</em> সিস্টেমে প্রতি শাখায় আলাদা সার্ভার থাকত (রাতে ফাইল সিঙ্ক হতো — অন্য শাখায় টাকা তোলা যেত না!)। আধুনিক <strong>Centralized CBS</strong> (Temenos T24, Finacle, Flexcube, Flora/Ababil)-এ ১টি Primary DC + Hot DR সাইটে কেন্দ্রীয় ডেটাবেস, আর সব শাখা/ATM/App/RTGS রিয়েল-টাইমে যুক্ত! আর <strong>CBS Migration</strong>-এ: Data Cleansing → Mapping → Mock Runs → Reconciliation → Parallel/Phased/Big-Bang Cutover!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>CORE (Centralized Online Real-time Exchange) · DC + DR + Middleware · Migration = Clean → Map → Mock → Reconcile → Cutover!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Centralized Online Real-Time Exchange (CORE)</span>
+      <span class="kw">3-Tier CBS + Primary DC &amp; DR Architecture</span>
+      <span class="kw">Branch Customer → Bank Customer Shift</span>
+      <span class="kw">CBS Migration (ETL, Mock Runs, Reconciliation)</span>
+      <span class="kw">Big-Bang vs Phased vs Parallel Cutover</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (CBS-এর বৈশিষ্ট্য, আর্কিটেকচার, কেন্দ্রীয় বনাম শাখাভিত্তিক ও মাইগ্রেশন + MCQ)</span>
+    <ol class="steps">
+      <li><strong>Core Banking Solution (CBS) ও মূল বৈশিষ্ট্য:</strong> সব শাখাকে একটি কেন্দ্রীয় ডেটা সেন্টারের সাথে যুক্ত করে রিয়েল-টাইম লেজার আপডেট দেয়। প্রধান মডিউল: CIF (Customer Information File), Deposits/Loans, General Ledger (GL), Trade Finance, EOD/BOD (End/Beginning of Day) প্রসেসিং, সুদ হিসাব, AML/CIB রিপোর্টিং ও Omnichannel (ATM/App/RTGS) ইন্টিগ্রেশন!</li>
+      <li><strong>CBS আর্কিটেকচার:</strong> ৩-টিয়ার/এন-টিয়ার: ① <strong>Channel Layer</strong> (শাখা টেলার, ATM, App, Web, Agent), ② <strong>Middleware / ESB &amp; API Gateway</strong> (ISO 8583, SWIFT, RTGS/NPSB সংযোগ), ③ <strong>Core App Cluster</strong> (বিজনেস লজিক), ④ <strong>Centralized RDBMS</strong> (Oracle/DB2 — Primary DC থেকে রিয়েল-টাইম রেপ্লিকেশন → <strong>DR Site</strong>)!</li>
+      <li><strong>Centralized CBS বনাম পুরোনো Branch-Based সিস্টেম:</strong> Branch-based-এ প্রতি শাখায় আলাদা লোকাল ডেটাবেস থাকায় গ্রাহক কেবল নিজের শাখাতেই লেনদেন করতে পারতেন এবং কেন্দ্রীয় রিপোর্ট পেতে দিন-সপ্তাহ লাগত। Centralized CBS-এ রিয়েল-টাইম Any-Branch Banking, অভিন্ন সুদের হার ও তাৎক্ষণিক কেন্দ্রীয় MIS/অডিট নিশ্চিত হয় (তবে WAN কানেক্টিভিটি ও DC/DR রিডানড্যান্সি অপরিহার্য!)।</li>
+      <li><strong>CBS Migration (পুরোনো থেকে নতুন CBS-এ উত্তরণ — ৭ ধাপ):</strong> ① Gap Analysis ও পরিকল্পনা → ② <strong>Data Cleansing</strong> (ডুপ্লিকেট/ত্রুটিপূর্ণ গ্রাহক তথ্য শোধন) → ③ <strong>ETL Mapping</strong> → ④ একাধিক <strong>Mock Migration ও UAT</strong> → ⑤ <strong>১০০% Balance / GL Reconciliation</strong> (১ পয়সাও গরমিল নয়!) → ⑥ <strong>Cutover Strategy</strong> (<em>Phased Branch-by-Branch</em> [সবচেয়ে নিরাপদ], <em>Parallel Run</em>, অথবা <em>Big-Bang</em>) → ⑦ Post-Go-Live Hypercare ও Rollback Plan!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① বাংলাদেশে বহুল ব্যবহৃত বিশ্বমানের CBS: <strong>Temenos T24/Transact, Infosys Finacle, Oracle FLEXCUBE</strong> এবং দেশীয় <strong>FloraBank, Ababil, BankUltimus</strong>! ② CBS-এ <strong>EOD (End of Day)</strong> ব্যাচ প্রসেসে প্রতিদিনের সুদ হিসাব, GL ব্যালেন্সিং ও ব্যাকআপ সম্পন্ন হয়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Core Banking Solution (CBS): Features &amp; Architecture</h6>
+    <p><strong>CORE</strong> stands for <em>Centralized Online Real-time Exchange</em>. A CBS unites all branches and digital channels onto a single real-time ledger, turning a "branch customer" into a "bank customer."</p>
+    <pre class="diagram">  [Branches | ATMs | Mobile App | Agents | RTGS/SWIFT]
+                          │  (WAN / VPN / TLS)
+                          ▼
+  [Middleware / API Gateway / Payment Switch (ISO 8583 / ISO 20022)]
+                          │
+                          ▼
+  [Primary Data Center: HA CBS App Cluster ◄──► Centralized RDBMS (CIF, GL, Loans)]
+                          │  (Real-time Replication)
+                          ▼
+                [Geographically Remote DR Site]</pre>
+    <h6>2. Centralized CBS vs. Branch-Based Banking</h6>
+    <table class="tbl">
+      <thead>
+        <tr><th>Aspect</th><th>Branch-Based (Decentralized)</th><th>Centralized CBS</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Database Location</strong></td><td>Local DB per branch; batch EOD sync</td><td>Single central DC DB (+ Hot DR)</td></tr>
+        <tr><td><strong>Customer Access</strong></td><td>Restricted to home branch</td><td>Any-branch &amp; 24/7 omnichannel banking</td></tr>
+        <tr><td><strong>Reporting &amp; Control</strong></td><td>Delayed consolidation; high branch IT cost</td><td>Real-time MIS, unified security &amp; central patching</td></tr>
+        <tr><td><strong>Key Dependency</strong></td><td>Works offline locally</td><td>Requires redundant WAN/MPLS + DC/DR resilience</td></tr>
+      </tbody>
+    </table>
+    <h6>3. CBS Migration Strategy</h6>
+    <p>Key phases: <strong>(1)</strong> Planning &amp; Gap Analysis → <strong>(2)</strong> Legacy Data Cleansing &amp; Deduplication → <strong>(3)</strong> Automated ETL Mapping → <strong>(4)</strong> Iterative Mock Migrations &amp; UAT → <strong>(5)</strong> Strict Penny-Exact GL/Account Reconciliation → <strong>(6)</strong> Cutover (<em>Phased</em> branch-by-branch [lowest risk], <em>Parallel Run</em>, or <em>Big-Bang</em> with tested rollback) → <strong>(7)</strong> Hypercare &amp; Post-Migration Audit.</p>
+  </div>
+</article>
+
+<!-- ===== Q10-6 ===== -->
+<article class="qa" id="qb10-q6">
+  <div class="qa-head">
+    <span class="qn-badge">৬</span>
+    <h5>Explain ATM, CDM and POS networks and interoperability.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ① <strong>ATM</strong> = ২৪/৭ নগদ উত্তোলন/ব্যালেন্স; ② <strong>CDM / CRM</strong> = ২৪/৭ নগদ জমা (Cash Deposit / Cash Recycler Machine — যে নোট জমা হয় সেটাই আবার তোলা যায়!); ③ <strong>POS</strong> = দোকানে কার্ড/QR পেমেন্ট টার্মিনাল! আর <strong>Interoperability</strong> = এক ব্যাংকের কার্ড অন্য ব্যাংকের ATM/POS-এ চলার ম্যাজিক — বাংলাদেশের জাতীয় সুইচ <strong>NPSB</strong> (অথবা Visa/Mastercard/Q-Cash) ও <strong>ISO 8583</strong> মেসেজিংয়ের মাধ্যমে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>ATM (Withdraw) · CDM/CRM (Deposit/Recycle) · POS (Merchant Pay) · Interop = Acquirer → Switch (NPSB/Visa) → Issuer (ISO 8583)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">ATM, CDM &amp; Cash Recycler (CRM)</span>
+      <span class="kw">POS Terminal &amp; EMV Chip Security</span>
+      <span class="kw">Acquiring Bank vs Issuing Bank</span>
+      <span class="kw">Interoperable Switch (NPSB / Visa / Q-Cash)</span>
+      <span class="kw">ISO 8583 Messaging &amp; HSM PIN Block</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (ATM, CDM, POS ও ভিন্ন ব্যাংকের কার্ড চলার Interoperability আর্কিটেকচার + MCQ)</span>
+    <ol class="steps">
+      <li><strong>৩টি স্বয়ংক্রিয় টার্মিনাল:</strong>
+        <ul>
+          <li><strong>ATM (Automated Teller Machine):</strong> কার্ড + পিন (অথবা QR) দিয়ে ২৪/৭ নগদ উত্তোলন, ব্যালেন্স ও মিনি-স্টেটমেন্ট।</li>
+          <li><strong>CDM (Cash Deposit Machine) ও CRM (Cash Recycler Machine):</strong> শাখায় না গিয়েই ২৪/৭ আসল নোট যাচাই করে তাৎক্ষণিক অ্যাকাউন্টে নগদ টাকা জমা দেওয়া (CRM-এ জমা দেওয়া নোটই রিসাইকেল করে অন্য গ্রাহককে উত্তোলনের জন্য দেওয়া যায়!)।</li>
+          <li><strong>POS (Point of Sale):</strong> শপিংমল/দোকানে ডেবিট/ক্রেডিট কার্ড (EMV চিপ/NFC ট্যাপ) বা QR দিয়ে পণ্যমূল্য পরিশোধের মেশিন।</li>
+        </ul>
+      </li>
+      <li><strong>Interoperability কীভাবে কাজ করে ("Off-Us" লেনদেন প্রবাহ):</strong> ধরো <em>ব্যাংক A</em>-এর গ্রাহক (<strong>Issuing Bank</strong>) <em>ব্যাংক B</em>-এর ATM/POS (<strong>Acquiring Bank</strong>) ব্যবহার করল:<br>
+        <code>ATM/POS (Acquirer)</code> → <strong>ISO 8583</strong> এনক্রিপ্টেড মেসেজ (PIN এনক্রিপ্টেড <strong>HSM</strong> দিয়ে!) → <strong>Payment Switch (বাংলাদেশে NPSB / Q-Cash / Visa / Mastercard)</strong> → <code>Issuing Bank CBS</code> (ব্যালেন্স ও পিন যাচাই → অনুমোদন) → একই পথে ফিরে এসে ক্যাশ ডিসপেন্স! দিনশেষে বাংলাদেশ ব্যাংকে Net Settlement হয়!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① ATM/POS লেনদেনের আন্তর্জাতিক মেসেজিং স্ট্যান্ডার্ড কোনটি? → <strong>ISO 8583</strong>! ② নিজের ব্যাংকের ATM-এ নিজের ব্যাংকের কার্ড = <strong>On-Us Transaction</strong>; অন্য ব্যাংকের ATM-এ = <strong>Off-Us Transaction</strong>! ③ <strong>EMV</strong> = <strong>Europay, Mastercard, Visa</strong> (চিপ কার্ড — ম্যাগনেটিক স্ট্রাইপ ক্লোনিং/স্কিমিং প্রতিরোধ করে)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. ATM, CDM/CRM &amp; POS Terminals</h6>
+    <ul>
+      <li><strong>ATM (Automated Teller Machine):</strong> Self-service terminal for 24/7 cash dispensing, balance inquiries, PIN changes, and mini-statements.</li>
+      <li><strong>CDM / CRM (Cash Deposit / Cash Recycler Machine):</strong> Validates banknotes in real time (counterfeit detection) and credits customer accounts instantly; a CRM recycles deposited notes for subsequent withdrawals.</li>
+      <li><strong>POS (Point of Sale):</strong> Merchant terminal accepting EMV chip, contactless NFC, or QR card payments directly into merchant accounts.</li>
+    </ul>
+    <h6>2. Network Interoperability Architecture ("Off-Us" Flow)</h6>
+    <pre class="diagram">  [Cardholder (Bank A)] ─► [Bank B ATM / POS (Acquirer)]
+                                      │  ISO 8583 + HSM Encrypted PIN Block
+                                      ▼
+                       [Interoperable Switch: NPSB / Visa / Mastercard]
+                                      │
+                                      ▼
+                       [Bank A CBS &amp; HSM (Issuer)] ──► Authorize &amp; Debit
+                                      │
+                                      ▼
+                 Approval returns ─► Cash Dispensed / POS Receipt + Net Settlement</pre>
+    <p><strong>Interoperability Benefits:</strong> Eliminates duplicated ATM networks, reduces bank CAPEX, gives customers nationwide/global reach (via <strong>NPSB</strong> domestically and Visa/Mastercard globally), and ensures secure EMV/HSM-protected settlement.</p>
+  </div>
+</article>
+
+<!-- ===== Q10-7 ===== -->
+<article class="qa" id="qb10-q7">
+  <div class="qa-head">
+    <span class="qn-badge">৭</span>
+    <h5>What is SWIFT and what is its role?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>SWIFT</strong> = ব্যাংক জগতের <strong>"বিশ্বব্যাপী এনক্রিপ্টেড হোয়াটসঅ্যাপ"!</strong> মনে রাখবে: SWIFT নিজে <strong>টাকা রাখে না বা টাকা সরায় না</strong> — এটি কেবল ২০০+ দেশের ১১,০০০+ ব্যাংকের মধ্যে <strong>নিরাপদ, স্ট্যান্ডার্ডাইজড ফিন্যান্সিয়াল মেসেজ</strong> (L/C, রেমিট্যান্স, Nostro/Vostro সেটেলমেন্ট নির্দেশনা) আদান-প্রদান করে! প্রতিটি ব্যাংকের ইউনিক কোড = <strong>BIC / SWIFT Code (8 বা 11 অক্ষর)</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>SWIFT (Brussels, 1973) = Messaging Network (NOT a Bank!) · BIC (8/11 chars) · MT → ISO 20022 MX · CSP Security!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Society for Worldwide Interbank Financial Telecommunication</span>
+      <span class="kw">Messaging Network (No Fund Holding)</span>
+      <span class="kw">BIC / SWIFT Code (8 or 11 Characters)</span>
+      <span class="kw">MT Messages → ISO 20022 (MX) Migration</span>
+      <span class="kw">Correspondent Banking &amp; SWIFT CSP</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (SWIFT কী, কীভাবে কাজ করে, BIC কোড ও ২০১৬ রিজার্ভ হ্যাক শিক্ষা + MCQ)</span>
+    <ol class="steps">
+      <li><strong>SWIFT কী?</strong> <strong>Society for Worldwide Interbank Financial Telecommunication</strong> (প্রতিষ্ঠিত ১৯৭৩, সদর দপ্তর: <strong>বেলজিয়াম</strong>)। এটি ২০০+ দেশের ১১,০০০+ ব্যাংক ও আর্থিক প্রতিষ্ঠানকে যুক্ত করা বিশ্বের প্রধান নিরাপদ মেসেজিং নেটওয়ার্ক।</li>
+      <li><strong>গুরুত্বপূর্ণ সত্য (অনেকেই ভুল করে!):</strong> SWIFT কোনো ব্যাংক বা ক্লিয়ারিং হাউস <strong>নয়</strong> — এটি কখনোই নগদ টাকা ধারণ বা সরাসরি ট্রান্সফার করে না! এটি কেবল <em>"অমুক Nostro অ্যাকাউন্ট থেকে এত ডলার তমুক ব্যাংকে ডেবিট/ক্রেডিট করো"</em> — এই এনক্রিপ্টেড পেমেন্ট নির্দেশনা (Message) পাঠায়; আসল টাকা সরে Correspondent ব্যাংকগুলোর Nostro/Vostro অ্যাকাউন্টে!</li>
+      <li><strong>মূল ভূমিকা:</strong> ① আন্তর্জাতিক ফান্ড ট্রান্সফার ও প্রবাসী রেমিট্যান্স, ② আমদানি-রপ্তানির <strong>Letter of Credit (L/C)</strong> (MT700), ③ কেন্দ্রীয় ব্যাংকের Forex রিজার্ভ লেনদেন, ④ দ্রুত ও ডেটা-সমৃদ্ধ আধুনিক <strong>ISO 20022 (MX)</strong> মানদণ্ডে উত্তরণ এবং ⑤ ২০১৬ বাংলাদেশ ব্যাংক রিজার্ভ হ্যাকের পর চালু হওয়া বাধ্যতামূলক <strong>SWIFT CSP (Customer Security Programme)</strong>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>SWIFT / BIC Code-এর গঠন (৮ বা ১১ অক্ষর):</strong> <code>BBBB CC LL (bbb)</code> = ৪ অক্ষর Bank + ২ অক্ষর Country (<code>BD</code>) + ২ অক্ষর Location (<code>DH</code>) + ঐচ্ছিক ৩ অক্ষর Branch (যেমন বাংলাদেশ ব্যাংক = <strong><code>BBHOBDDH</code></strong>)! ② প্রথাগত পেমেন্ট মেসেজ: <code>MT103</code> (Single Customer Credit Transfer), <code>MT700</code> (L/C) — যা এখন আধুনিক XML-ভিত্তিক <strong>ISO 20022 (pacs.008)</strong>-এ রূপান্তরিত হচ্ছে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>SWIFT: Definition, Architecture &amp; Role</h6>
+    <p><strong>SWIFT (Society for Worldwide Interbank Financial Telecommunication)</strong>, founded in 1973 and headquartered in Belgium, is a member-owned global cooperative providing a standardized, highly encrypted financial messaging network linking over 11,000 institutions across 200+ countries.</p>
+    <ul>
+      <li><strong>Messaging Only (Not a Settlement Bank):</strong> SWIFT neither holds funds nor clears accounts; it transmits authenticated payment instructions settled through correspondent banks' <strong>Nostro/Vostro</strong> accounts.</li>
+      <li><strong>Standardized Identification (BIC):</strong> Uses 8- or 11-character Business Identifier Codes (<code>Bank[4] + Country[2] + Location[2] + Branch[3]</code>, e.g., <code>BBHOBDDH</code> for Bangladesh Bank).</li>
+      <li><strong>Core Roles:</strong> Cross-border wire transfers (<code>MT103</code> / ISO 20022 <code>pacs.008</code>), international Trade Finance &amp; Letters of Credit (<code>MT700</code>), securities/treasury confirmations, and global AML transparency.</li>
+      <li><strong>Security (SWIFT CSP):</strong> Following the 2016 Bangladesh Bank cyber heist, SWIFT mandated the <strong>Customer Security Programme (CSP)</strong> requiring strict network segmentation, MFA, HSM protection, and annual compliance attestation.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q10-8 ===== -->
+<article class="qa" id="qb10-q8">
+  <div class="qa-head">
+    <span class="qn-badge">৮</span>
+    <h5>Explain e-KYC: process and benefits.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> কাগজের ফর্ম + ৩ দিন অপেক্ষা বাদ! <strong>e-KYC (Electronic Know Your Customer — BFIU ২০২০ নির্দেশিকা)</strong> = ① <strong>NID স্ক্যান (OCR)</strong> → ② <strong>লাইভ সেলফি / ফিঙ্গারপ্রিন্ট (Liveness Check)</strong> → ③ <strong>নির্বাচন কমিশনের (EC) NID ডেটাবেসে রিয়েল-টাইম যাচাই</strong> → ④ <strong>AML/Sanction স্ক্রিনিং</strong> → ⑤ <strong>৫ মিনিটেই অ্যাকাউন্ট চালু!</strong></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>e-KYC (BFIU 2020) = NID Scan (OCR) → Biometric/Face Match → EC NID API Verify → AML Check → Instant A/C!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Electronic Know Your Customer (e-KYC)</span>
+      <span class="kw">BFIU Guidelines (2020) &amp; EC NID Verification</span>
+      <span class="kw">OCR, Biometric Fingerprint &amp; Face Liveness</span>
+      <span class="kw">Simplified vs Regular e-KYC Tiers</span>
+      <span class="kw">80% Cost Reduction &amp; AML Compliance</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় e-KYC-এর ৫ ধাপ, ধরন ও সুবিধাসমূহ + MCQ)</span>
+    <ol class="steps">
+      <li><strong>e-KYC কী?</strong> কাগজপত্র ও শারীরিক ফটোকপি ছাড়াই ডিজিটাল পদ্ধতিতে (NID, OCR ও বায়োমেট্রিক/ফেস-ম্যাচিং ব্যবহার করে) গ্রাহকের পরিচয় যাচাই ও অ্যাকাউন্ট খোলার প্রক্রিয়া (বাংলাদেশে <strong>BFIU-র ২০২০ সালের e-KYC গাইডলাইন</strong> অনুযায়ী পরিচালিত)।</li>
+      <li><strong>৫-ধাপের e-KYC প্রক্রিয়া:</strong>
+        <ul>
+          <li>① গ্রাহকের স্মার্ট NID-র ছবি তোলা → <strong>OCR</strong> স্বয়ংক্রিয়ভাবে নাম, জন্মতারিখ ও NID নম্বর পড়ে নেয়।</li>
+          <li>② গ্রাহকের <strong>লাইভ সেলফি (Liveness Detection</strong> — ছবি/ভিডিও জালিয়াতি রোধে!) অথবা এজেন্ট/শাখায় <strong>ফিঙ্গারপ্রিন্ট</strong> সংগ্রহ।</li>
+          <li>③ ব্যাংকের সার্ভার এনক্রিপ্টেড API দিয়ে <strong>নির্বাচন কমিশনের (Election Commission) NID ডেটাবেস</strong> থেকে ছবি ও তথ্য রিয়েল-টাইমে মিলিয়ে নেয়!</li>
+          <li>④ স্বয়ংক্রিয় <strong>UNSC / Sanction List / PEP স্ক্রিনিং</strong> ও রিস্ক গ্রেডিং।</li>
+          <li>⑤ যাচাই সফল হলেই মাত্র <strong>৫ মিনিটে</strong> CBS-এ অ্যাকাউন্ট তৈরি হয়ে যায়!</li>
+        </ul>
+      </li>
+      <li><strong>সুবিধা:</strong> অ্যাকাউন্ট খোলার সময় ৫–৭ দিন থেকে নেমে <strong>৫ মিনিট</strong>; ব্যাংকের খরচ প্রায় <strong>৮০% সাশ্রয়</strong>; ভুয়া NID/বেনামি অ্যাকাউন্ট ও মানি লন্ডারিং প্রতিরোধ; পেপারলেস গ্রিন ব্যাংকিং এবং প্রান্তিক জনগোষ্ঠীর দ্রুত আর্থিক অন্তর্ভুক্তি!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① বাংলাদেশে e-KYC নির্দেশিকা কোন সংস্থা জারি করে? → <strong>BFIU (Bangladesh Financial Intelligence Unit — জানুয়ারি ২০২০)</strong>! ② BFIU অনুযায়ী e-KYC-র ২টি স্তর: <strong>Simplified e-KYC</strong> (সীমিত মাসিক লেনদেন — যেমন ১ লাখ টাকা পর্যন্ত) এবং <strong>Regular e-KYC</strong> (পূর্ণাঙ্গ ব্যাংকিং সীমা)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. e-KYC Process Flow (BFIU Bangladesh Framework)</h6>
+    <pre class="diagram">  [1. NID Capture (OCR)] ─► [2. Live Selfie / Biometric Fingerprint (Liveness Check)]
+                                                │
+                                                ▼
+  [5. Instant CBS Account] ◄─ [4. AML/Sanction/PEP Screening] ◄─ [3. EC NID DB API Match]</pre>
+    <p>Bangladesh supports two tiers under BFIU's 2020 e-KYC Guidelines: <strong>Simplified e-KYC</strong> (lower transaction cap for rapid MFS/micro-account inclusion) and <strong>Regular e-KYC</strong> (full banking privileges).</p>
+    <h6>2. Key Benefits of e-KYC</h6>
+    <ul>
+      <li><strong>Ultra-Fast Onboarding:</strong> Cuts account-opening time from 5–7 working days to under 5 minutes.</li>
+      <li><strong>Massive Cost Reduction:</strong> Lowers paper, printing, archiving, and manual verification costs by up to 80%.</li>
+      <li><strong>Stronger Fraud &amp; AML Prevention:</strong> Real-time biometric matching against the Election Commission's NID registry eliminates forged IDs and fake/benami accounts.</li>
+      <li><strong>Financial Inclusion &amp; Green Banking:</strong> Enables remote rural onboarding without paper waste.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q10-9 ===== -->
+<article class="qa" id="qb10-q9">
+  <div class="qa-head">
+    <span class="qn-badge">৯</span>
+    <h5>Explain open banking and API banking. How do fintech partnerships work?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> আগে ব্যাংকের ডেটা ছিল তালাবদ্ধ দেয়ালে (Silo); <strong>Open Banking</strong> = <strong>গ্রাহকের সুস্পষ্ট সম্মতিতে (Consent)</strong> নিরাপদ <strong>API (OAuth 2.0 / FAPI)</strong>-র মাধ্যমে থার্ড-পার্টি ফিনটেক অ্যাপের সাথে অ্যাকাউন্ট ডেটা ও পেমেন্ট শেয়ার করা! <strong>API Banking</strong> = এর প্রযুক্তিগত ইঞ্জিন (REST/JSON APIs); আর <strong>FinTech Partnership</strong> = <em>ব্যাংকের লাইসেন্স + মূলধন + ট্রাস্ট</em> × <em>ফিনটেকের দ্রুত UX + AI উদ্ভাবন</em> = <strong>Banking-as-a-Service (BaaS)!</strong></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Open Banking = Consent-Based Data/Payment Sharing · Engine = API Banking (OAuth2/mTLS) · FinTech = Bank License + Tech Agility (BaaS)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Customer-Consented Open Banking</span>
+      <span class="kw">Standardized REST APIs (OAuth 2.0 / mTLS)</span>
+      <span class="kw">Banking-as-a-Service (BaaS) &amp; Embedded Finance</span>
+      <span class="kw">Regulatory Sandbox &amp; PSD2 Benchmark</span>
+      <span class="kw">API Gateway Security &amp; Data Governance</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (Open Banking, API Banking ও Bank–FinTech পার্টনারশিপ কীভাবে চলে + MCQ)</span>
+    <ol class="steps">
+      <li><strong>Open Banking কী?</strong> এমন একটি উন্মুক্ত আর্থিক ব্যবস্থা যেখানে <strong>গ্রাহকের অনুমোদনক্রমে (Explicit Consent)</strong> ব্যাংকগুলো নিরাপদ API-র মাধ্যমে অ্যাকাউন্ট তথ্য ও পেমেন্ট সুবিধা অনুমোদিত থার্ড-পার্টি ফিনটেক অ্যাপকে (যেমন বাজেটিং অ্যাপ, তুলনামূলক লোন প্ল্যাটফর্ম, ই-কমার্স) ব্যবহার করতে দেয় — ফলে গ্রাহকের ডেটার মালিকানা ব্যাংকের বদলে <strong>গ্রাহকের হাতে</strong> থাকে!</li>
+      <li><strong>API Banking:</strong> ব্যাংকের ভেতরের Core Banking সার্ভিসগুলোকে (যেমন অ্যাকাউন্ট ভেরিফিকেশন, বিল পে, ফান্ড ট্রান্সফার, লোন ইলিজিবিলিটি) নিরাপদ REST/JSON <strong>API</strong> আকারে পার্টনারদের কাছে প্রকাশ করা (নিরাপত্তা: <strong>OAuth 2.0, Mutual TLS [mTLS], API Gateway, Rate Limiting</strong>)।</li>
+      <li><strong>Bank–FinTech Partnership কীভাবে কাজ করে?</strong>
+        <ul>
+          <li><strong>BaaS (Banking-as-a-Service) ও Embedded Finance:</strong> ই-কমার্স বা রাইড-শেয়ারিং অ্যাপের ভেতরেই ব্যাংকের লাইসেন্স ও API ব্যবহার করে তাৎক্ষণিক পেমেন্ট বা BNPL/ন্যানো-লোন সেবা (যেমন bKash–City Bank ডিজিটাল ন্যানো-লোন!)।</li>
+          <li><strong>উভয়ের লাভ (Win–Win):</strong> ফিনটেক পায় ব্যাংকের রেগুলেটরি লাইসেন্স, মূলধন ও আস্থা; ব্যাংক পায় ফিনটেকের আধুনিক UX, AI ও নতুন তরুণ গ্রাহক!</li>
+          <li><strong>Regulatory Sandbox:</strong> বাংলাদেশ ব্যাংকের তত্ত্বাবধানে নিয়ন্ত্রিত পরিবেশে নতুন ফিনটেক প্রোডাক্ট পরীক্ষা করে তারপর বাজারে ছাড়া।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① ইউরোপে Open Banking বাধ্যতামূলক করা বিখ্যাত আইন কোনটি? → <strong>PSD2 (Revised Payment Services Directive)</strong>! ② Open Banking-এ গ্রাহকের পাসওয়ার্ড শেয়ার না করে নিরাপদ টোকেন-ভিত্তিক সম্মতি দেওয়ার প্রোটোকল = <strong>OAuth 2.0 (FAPI — Financial-grade API)</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <ul>
+      <li><strong>Open Banking:</strong> A regulated framework (pioneered by EU's <strong>PSD2</strong> and UK Open Banking) allowing third-party providers (TPPs) to access customer financial data and initiate payments via standardized APIs strictly with <strong>explicit customer consent</strong>.</li>
+      <li><strong>API Banking:</strong> The technical architecture exposing core banking functions (balance check, e-KYC, payments, loan origination) as secure REST/JSON APIs protected by <strong>API Gateways, OAuth 2.0 (FAPI), Mutual TLS (mTLS)</strong>, and granular consent tokens.</li>
+      <li><strong>How Bank–FinTech Partnerships Work:</strong> Banks provide regulatory licenses, balance-sheet liquidity, compliance, and trust; FinTechs contribute agile UX, AI analytics, and customer acquisition. Models include <strong>Banking-as-a-Service (BaaS)</strong>, <strong>Embedded Finance</strong> (in-app checkout loans/wallets), co-branded digital nano-loans, and <strong>Regulatory Sandboxes</strong> for safe supervised innovation.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q10-10 ===== -->
+<article class="qa" id="qb10-q10">
+  <div class="qa-head">
+    <span class="qn-badge">১০</span>
+    <h5>Explain blockchain, smart contracts and CBDC in banking.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ① <strong>Blockchain</strong> = সবার কাছে কপি থাকা <strong>অপরিবর্তনীয় ডিজিটাল লেজার (DLT)</strong> যেখানে প্রতিটি ব্লক আগের ব্লকের ক্রিপ্টোগ্রাফিক হ্যাশে শিকলের মতো বাঁধা (টেম্পারিং অসম্ভব!)। ② <strong>Smart Contract</strong> = ব্লকচেইনে লেখা <strong>"If–Then" স্বয়ংক্রিয় কোড</strong> (যেমন বন্দরে পণ্য পৌঁছালেই L/C-র টাকা অটো-রিলিজ!)। ③ <strong>CBDC (Central Bank Digital Currency)</strong> = কেন্দ্রীয় ব্যাংকের ইস্যু করা <strong>আইনি ডিজিটাল টাকা</strong> (ক্রিপ্টোকারেন্সি নয় — কেন্দ্রীয় ব্যাংক-সমর্থিত ১:১ বৈধ মুদ্রা)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Blockchain = Immutable Hash-Linked Ledger · Smart Contract = Self-Executing Code · CBDC = Central Bank's Digital Legal Tender!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Distributed Ledger (DLT) &amp; Immutability</span>
+      <span class="kw">Permissioned Consortium Blockchain (Banks)</span>
+      <span class="kw">Self-Executing Smart Contracts (Trade L/C)</span>
+      <span class="kw">CBDC (Retail vs Wholesale Digital Fiat)</span>
+      <span class="kw">CBDC vs Private Cryptocurrency</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় Blockchain, Smart Contracts ও CBDC এবং ব্যাংকিং প্রয়োগ + MCQ)</span>
+    <ol class="steps">
+      <li><strong>Blockchain (ব্লকচেইন):</strong> একটি বিকেন্দ্রীভূত ও অপরিবর্তনীয় <strong>Distributed Ledger Technology (DLT)</strong>, যেখানে লেনদেনের ব্লকগুলো ক্রিপ্টোগ্রাফিক হ্যাশ (SHA-256) দিয়ে চেইনের মতো যুক্ত থাকে। ব্যাংকিংয়ে পাবলিক (Bitcoin) নয়, বরং <strong>Permissioned / Consortium Blockchain</strong> (যেমন Hyperledger Fabric, R3 Corda) ব্যবহার করে ট্রেড ফিন্যান্স (L/C), আন্তঃব্যাংক রেমিট্যান্স ও শেয়ার্ড KYC জালিয়াতিমুক্ত করা হয়!</li>
+      <li><strong>Smart Contracts:</strong> ব্লকচেইনে সংরক্ষিত স্বয়ংক্রিয় প্রোগ্রাম কোড (<code>IF condition met → THEN execute payment</code>)। যেমন: রপ্তানিকারকের জাহাজ বন্দর পৌঁছানোর ডিজিটাল বিল অব লেডিং ভেরিফাই হওয়ার সাথে সাথেই মধ্যস্থতাকারী বা কাগজ ছাড়াই আমদানিকারকের L/C-র টাকা স্বয়ংক্রিয়ভাবে ছাড় হয়ে যাবে!</li>
+      <li><strong>CBDC (Central Bank Digital Currency):</strong> কোনো দেশের <strong>কেন্দ্রীয় ব্যাংক কর্তৃক ইস্যু করা কাগজের টাকার ডিজিটাল ও আইনি রূপ (Digital Legal Tender)</strong>। এর ২ ধরন: <strong>Retail CBDC</strong> (সাধারণ জনগণের দৈনন্দিন লেনদেনে — যেমন ভারতের <em>e-Rupee</em>, চীনের <em>e-CNY</em>) এবং <strong>Wholesale CBDC</strong> (ব্যাংকগুলোর আন্তঃব্যাংক ও ক্রস-বর্ডার সেটেলমেন্টে)।<br>
+        <em>সাবধান — CBDC বনাম Cryptocurrency:</em> Bitcoin/Crypto বিকেন্দ্রীভূত, অস্থিতিশীল ও বাংলাদেশে অবৈধ; কিন্তু <strong>CBDC কেন্দ্রীয় ব্যাংক-নিয়ন্ত্রিত, ১:১ স্থিতিশীল ও সম্পূর্ণ বৈধ সরকারি মুদ্রা!</strong></li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① ব্যাংকগুলোর জন্য কোন ধরনের ব্লকচেইন উপযোগী? → <strong>Permissioned / Consortium Blockchain</strong> (গোপনীয়তা, দ্রুত TPS ও নিয়ন্ত্রণের জন্য)! ② বিশ্বের প্রথম দেশ যারা সম্পূর্ণ জাতীয় পর্যায়ে CBDC (<strong>Sand Dollar</strong>) চালু করে? → <strong>বাহামা (Bahamas, ২০২০)</strong>! ③ Smart Contract জনপ্রিয়কারী ব্লকচেইন প্ল্যাটফর্ম = <strong>Ethereum (Solidity ভাষা)</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <ul>
+      <li><strong>Blockchain in Banking:</strong> An append-only, cryptographically hash-linked Distributed Ledger Technology (DLT). Banks deploy <strong>permissioned/consortium blockchains</strong> (e.g., Hyperledger Fabric, R3 Corda) for tamper-proof Trade Finance (Letters of Credit), cross-border remittances, and shared KYC registries—eliminating reconciliation delays and document forgery.</li>
+      <li><strong>Smart Contracts:</strong> Self-executing programmable agreements stored on-chain that automatically enforce contractual terms (e.g., releasing L/C funds or settling bond coupons) the instant verified conditions are satisfied—cutting intermediary costs and settlement risk.</li>
+      <li><strong>CBDC (Central Bank Digital Currency):</strong> A central bank's direct digital liability and legal tender (1:1 parity with physical fiat currency), distinct from volatile, unregulated private cryptocurrencies. Comes in <strong>Retail CBDC</strong> (public everyday payments, offline-capable) and <strong>Wholesale CBDC</strong> (instant interbank and cross-border settlements).</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q10-11 ===== -->
+<article class="qa" id="qb10-q11">
+  <div class="qa-head">
+    <span class="qn-badge">১১</span>
+    <h5>Discuss the role of AI and RPA in banking operations.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>RPA = ব্যাংকের "হাত" (Rule-Based Execution)</strong> — ক্লান্তিহীন সফটওয়্যার বট যা একই নিয়মে ডেটা এন্ট্রি, ATM রিকনসিলিয়েশন ও রিপোর্ট বানায়! <strong>AI = ব্যাংকের "মস্তিষ্ক" (Learning &amp; Judgment)</strong> — প্যাটার্ন শিখে ফ্রড ধরে, ক্রেডিট স্কোর করে ও চ্যাটবটে কথা বলে! দুটো মিলে হয় <strong>Hyperautomation / Intelligent Automation</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>RPA = Rule-Based "Hands" (Reconciliation/KYC Entry) + AI = Learning "Brain" (Fraud/Credit/Chatbots) = Hyperautomation!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Artificial Intelligence (ML, NLP, Anomaly Detection)</span>
+      <span class="kw">RPA (Rule-Based Software Bots)</span>
+      <span class="kw">Real-Time Fraud/AML &amp; Credit Scoring</span>
+      <span class="kw">Automated Reconciliation &amp; Compliance Ops</span>
+      <span class="kw">Hyperautomation &amp; Model Governance (XAI)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (ব্যাংকে AI বনাম RPA-র ভূমিকা ও বাস্তব উদাহরণ + MCQ)</span>
+    <ol class="steps">
+      <li><strong>ব্যাংকিংয়ে AI (Artificial Intelligence — মস্তিষ্ক):</strong>
+        <ul>
+          <li><strong>রিয়েল-টাইম ফ্রড ও AML মনিটরিং:</strong> প্রতি সেকেন্ডে হাজারো কার্ড/MFS লেনদেন স্কোর করে অ্যানোমালি ধরা ও False Positive কমানো।</li>
+          <li><strong>স্মার্ট ক্রেডিট আন্ডাররাইটিং:</strong> ঋণগ্রহীতার পেমেন্ট হিস্ট্রি ও আচরণ বিশ্লেষণ করে খেলাপি ঝুঁকি (Probability of Default) নির্ণয়।</li>
+          <li><strong>কনভারসেশনাল AI ও ডকুমেন্ট OCR:</strong> ২৪/৭ চ্যাটবট এবং L/C বা ট্রেড ডকুমেন্ট থেকে NLP দিয়ে স্বয়ংক্রিয় তথ্য আহরণ।</li>
+        </ul>
+      </li>
+      <li><strong>ব্যাংকিংয়ে RPA (Robotic Process Automation — হাত):</strong> এটি কোনো হার্ডওয়্যার রোবট নয় — বরং মানুষের মতোই স্ক্রিনে ক্লিক/কপি-পেস্ট করা <strong>নিয়ম-ভিত্তিক সফটওয়্যার বট</strong> (UiPath, Automation Anywhere)! ব্যবহার: ① দৈনিক <strong>ATM/POS/NPSB রিকনসিলিয়েশন</strong>, ② নতুন অ্যাকাউন্ট ডেটা এন্ট্রি ও KYC ফর্ম ভেরিফিকেশন, ③ বাংলাদেশ ব্যাংকের নিয়মিত <strong>CIB ও রেগুলেটরি রিপোর্ট</strong> তৈরি, ④ বন্ধ অ্যাকাউন্ট বা কার্ড ডিসপিউট প্রসেসিং!</li>
+      <li><strong>ঝুঁকি ও সুশাসন:</strong> AI-তে <strong>Algorithmic Bias</strong> ও Black-box সমস্যা এড়াতে <strong>Explainable AI (XAI)</strong> ও Human-in-the-Loop রাখা এবং UI বদলালে RPA বট যেন ভেঙে না পড়ে তার রক্ষণাবেক্ষণ জরুরি।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>AI vs RPA মূল পার্থক্য:</strong> <strong>RPA</strong> হলো <em>Deterministic &amp; Rule-Based</em> (নিজে শেখে না, নির্দিষ্ট নিয়ম মেনে চলে — Structured ডেটা); <strong>AI</strong> হলো <em>Probabilistic &amp; Self-Learning</em> (Unstructured ডেটা থেকে সিদ্ধান্ত নেয়)! ② AI + RPA-এর সমন্বয়কে বলে <strong>IPA (Intelligent Process Automation) / Hyperautomation</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <table class="tbl">
+      <thead>
+        <tr><th>Dimension</th><th>AI (The "Brain")</th><th>RPA (The "Hands")</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Core Nature</strong></td><td>Self-learning, cognitive, handles unstructured data</td><td>Rule-based software bots for repetitive structured tasks</td></tr>
+        <tr><td><strong>Banking Use Cases</strong></td><td>Real-time fraud/AML detection, credit risk scoring, NLP chatbots, hyper-personalized offers</td><td>ATM/NPSB/GL reconciliation, KYC data entry, automated regulatory/CIB reporting, account closure</td></tr>
+        <tr><td><strong>Key Impact</strong></td><td>Better risk accuracy, lower NPLs &amp; fraud loss</td><td>70%+ faster turnaround, 24/7 execution, near-zero human error</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Synergy (Hyperautomation):</strong> Combining AI (e.g., OCR + NLP reading scanned L/C documents) with RPA (automatically posting validated entries into CBS) maximizes operational efficiency while requiring <strong>Explainable AI (XAI)</strong> and human-in-the-loop governance to avoid bias and regulatory breaches.</p>
+  </div>
+</article>
+
+<!-- ===== Q10-12 ===== -->
+<article class="qa" id="qb10-q12">
+  <div class="qa-head">
+    <span class="qn-badge">১২</span>
+    <h5>Discuss Smart Bangladesh and cashless payments (QR, NFC, contactless, tokenization).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ক্যাশলেস অর্থনীতির ৪ আধুনিক প্রযুক্তি — ① <strong>QR / Bangla QR</strong> (সর্বনিম্ন খরচে স্মার্টফোন ক্যামেরায় স্ক্যান — Static বনাম Dynamic QR!), ② <strong>NFC (Near Field Communication)</strong> (`≤ 4 cm` দূরত্বে `13.56 MHz` ট্যাপ-অ্যান্ড-পে!), ③ <strong>Contactless EMV Cards</strong> (পিন ছাড়াই ছোট অঙ্কের দ্রুত ট্যাপ পেমেন্ট!), ④ <strong>Tokenization</strong> (আসল ১৬-ডিজিট কার্ড নম্বর PAN গোপন রেখে <em>ডিজিটাল টোকেন</em> পাঠানো — ফলে ডেটা ব্রিচেও আসল কার্ড নিরাপদ!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Bangla QR (Low-Cost Scan) · NFC (13.56 MHz ≤4cm Tap) · Contactless EMV · Tokenization (Token ≠ Real PAN)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Cashless Bangladesh &amp; Smart Economy</span>
+      <span class="kw">Interoperable Bangla QR (Static vs Dynamic)</span>
+      <span class="kw">NFC (13.56 MHz Short-Range Tap-to-Pay)</span>
+      <span class="kw">Contactless EMV Cards (Tap &amp; Go)</span>
+      <span class="kw">Payment Tokenization (PAN Protection)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (ক্যাশলেস বাংলাদেশ ও ৪টি আধুনিক পেমেন্ট প্রযুক্তি সহজ ভাষায় + MCQ)</span>
+    <p>ক্যাশলেস অর্থনীতি গড়তে বাংলাদেশ ব্যাংক ২০২৩ সাল থেকে দেশব্যাপী সর্বজনীন <strong>"Cashless Bangladesh"</strong> উদ্যোগ নিয়েছে (নগদ ছাপানো খরচ কমানো, করের আওতা বৃদ্ধি ও স্বচ্ছতা আনা)। এর ৪টি প্রধান পেমেন্ট প্রযুক্তি:</p>
+    <ol class="steps">
+      <li><strong>QR Code ও Bangla QR:</strong> কোনো দামি POS মেশিন ছাড়াই প্রিন্টেড স্টিকারে (<strong>Static QR</strong> — চায়ের দোকান/রিকশা) অথবা স্ক্রিনে প্রতি লেনদেনে অঙ্কসহ জেনারেট হওয়া (<strong>Dynamic QR</strong> — সুপারশপ) কোড স্ক্যান করে তাৎক্ষণিক পেমেন্ট! <strong>Bangla QR</strong> হলো EMVCo-সম্মত সর্বজনীন জাতীয় QR যাতে যেকোনো ব্যাংক অ্যাপ বা MFS থেকে পেমেন্ট করা যায়!</li>
+      <li><strong>NFC (Near Field Communication):</strong> <code>13.56 MHz</code> রেডিও ফ্রিকোয়েন্সিতে অতি ক্ষুদ্র দূরত্বে (<strong>≤ ৪ সেমি</strong>) কাজ করে — স্মার্টফোন (Google Pay/Apple Pay/ব্যাংক অ্যাপ) বা স্মার্টওয়াচ POS মেশিনে ছোঁয়ালেই সেকেন্ডের মধ্যে পেমেন্ট হয়ে যায়!</li>
+      <li><strong>Contactless Payments (Tap &amp; Go):</strong> EMV Contactless চিপ-যুক্ত কার্ড POS মেশিনে না ঢুকিয়ে (Swipe/Insert না করে) শুধু ওপরে ট্যাপ করলেই দ্রুত পেমেন্ট (বাংলাদেশে ছোট অঙ্কে PIN ছাড়া ও বড় অঙ্কে PIN বাধ্যতামূলক)।</li>
+      <li><strong>Tokenization (টোকেনাইজেশন — সর্বোচ্চ কার্ড সুরক্ষা!):</strong> মার্চেন্ট বা মোবাইল ওয়ালেটে গ্রাহকের আসল ১৬-ডিজিট কার্ড নম্বর (<strong>PAN</strong>) সংরক্ষণ না করে সেটির বদলে একটি <strong>অর্থহীন ডোমেইন-নির্দিষ্ট ডিজিটাল টোকেন</strong> ব্যবহার করা হয় (আসল PAN কেবল Token Vault-এ থাকে)। ফলে মার্চেন্টের সার্ভার হ্যাক হলেও হ্যাকার আসল কার্ড নম্বর চুরি করতে পারে না!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>NFC</strong> কত ফ্রিকোয়েন্সি ও দূরত্বে কাজ করে? → <strong>13.56 MHz</strong> এবং সর্বোচ্চ <strong>~4 cm (10 cm max)</strong>! ② <strong>Encryption vs Tokenization পার্থক্য:</strong> Encryption গাণিতিক Key দিয়ে রিভার্স করা যায়; কিন্তু <strong>Tokenization</strong>-এ টোকেন ও আসল PAN-এর কোনো গাণিতিক সম্পর্ক নেই — এটি কেবল সুরক্ষিত <strong>Token Vault</strong> টেবিলে ম্যাপ করা থাকে (তাই PCI DSS স্কোপ অনেক কমে!)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Cashless Payment Ecosystem &amp; Enabling Technologies</h6>
+    <p>Transitioning toward a knowledge-based Smart Economy hinges on replacing costly, opaque physical cash with interoperable, secure cashless payments (spearheaded by Bangladesh Bank's <em>Cashless Bangladesh</em> initiative):</p>
+    <ul>
+      <li><strong>QR Code &amp; Bangla QR:</strong> Zero-hardware-cost merchant acceptance using EMVCo-compliant <strong>Bangla QR</strong>, enabling payments from any bank app or MFS wallet via <em>Static QR</em> (fixed merchant ID) or <em>Dynamic QR</em> (per-invoice amount embedded).</li>
+      <li><strong>NFC (Near Field Communication):</strong> Ultra-short-range (≤4 cm, 13.56 MHz) wireless protocol powering tap-to-pay via smartphones, smartwatches, and transit cards.</li>
+      <li><strong>Contactless EMV Cards:</strong> Tap-and-go chip cards generating a unique dynamic cryptogram for every transaction—combining fast checkout with immunity against magnetic-stripe cloning.</li>
+      <li><strong>Tokenization:</strong> Replaces the sensitive 16-digit Primary Account Number (PAN) with a non-sensitive surrogate <strong>token</strong> restricted to a specific merchant/device (mapped only inside a hardened Token Vault)—rendering stolen merchant databases useless to attackers and reducing PCI DSS compliance scope.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q10-13 ===== -->
+<article class="qa" id="qb10-q13">
+  <div class="qa-head">
+    <span class="qn-badge">১৩</span>
+    <h5>Expand and explain BEFTN, RTGS, NPSB and BACH.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> বাংলাদেশ ব্যাংকের ৪টি জাতীয় পেমেন্ট স্তম্ভ — ① <strong>BACH</strong> = কেন্দ্রীয় ছাতা (যার ভেতর <code>BACPS</code> চেক ক্লিয়ারিং + <code>BEFTN</code>); ② <strong>BEFTN</strong> = ফ্রি/ব্যাচ ইলেকট্রনিক ট্রান্সফার (বেতন, বিল, ডিভিডেন্ড — T+0/T+1); ③ <strong>RTGS</strong> = <strong>তাৎক্ষণিক (Real-Time)</strong> বড় অঙ্কের (≥ ১ লাখ টাকা) একক লেনদেন (Gross, Irrevocable); ④ <strong>NPSB</strong> = সব ব্যাংকের <strong>ATM, POS ও ইন্টারনেট ব্যাংকিং অ্যাপ</strong> যুক্ত করার ২৪/৭ রিয়েল-টাইম সুইচ!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>BACH (Umbrella: BACPS+BEFTN) · BEFTN (Batch/Salary) · RTGS (Instant ≥1 Lakh Gross) · NPSB (24/7 ATM/POS/App Switch)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">BACH (Automated Clearing House — 2010)</span>
+      <span class="kw">BEFTN (Batch Electronic Fund Transfer — 2011)</span>
+      <span class="kw">RTGS (Real-Time Gross Settlement — 2015)</span>
+      <span class="kw">NPSB (National Payment Switch — 2012)</span>
+      <span class="kw">Batch Net vs Real-Time Gross Settlement</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (৪টির পূর্ণরূপ, চালুর সাল, পার্থক্য ও ব্যবহার — সুপার হিট ব্যাংক প্রশ্ন!)</span>
+    <ol class="steps">
+      <li><strong>BACH (Bangladesh Automated Clearing House — চালু: ৭ অক্টোবর ২০১০):</strong> বাংলাদেশ ব্যাংকের কেন্দ্রীয় ইলেকট্রনিক ক্লিয়ারিং প্ল্যাটফর্ম, যার ২টি অংশ — <strong>BACPS</strong> (Bangladesh Automated Cheque Processing System — MICR চেকের ছবি স্ক্যান করে ইলেকট্রনিক ক্লিয়ারিং) এবং <strong>BEFTN</strong>!</li>
+      <li><strong>BEFTN (Bangladesh Electronic Funds Transfer Network — চালু: ২৮ ফেব্রুয়ারি ২০১১):</strong> কাগজবিহীন <strong>ব্যাচ-ভিত্তিক (Deferred Net Settlement)</strong> ফান্ড ট্রান্সফার নেটওয়ার্ক — সরকারি/বেসরকারি বেতন, পেনশন, শেয়ার ডিভিডেন্ড, কর ও ইউটিলিটি বিল পরিশোধে বিনামূল্যে ব্যবহৃত হয় (অঙ্কের কোনো ন্যূনতম/সর্বোচ্চ সীমা নেই; দৈনিক একাধিক ব্যাচ সেশনে সেটেল হয়)।</li>
+      <li><strong>RTGS (Real-Time Gross Settlement — চালু: ২৯ অক্টোবর ২০১৫):</strong> তাৎক্ষণিক (Real-Time) ও এককভাবে (Gross — ব্যাচ নয়!) উচ্চমূল্যের ফান্ড ট্রান্সফার ব্যবস্থা! সাধারণত <strong>ন্যূনতম ১,০০,০০০ টাকা</strong> (সরকারি পেমেন্ট/ভ্যাট/কাস্টমসে কোনো সীমা নেই), এবং একবার সেটেল হলে তা <strong>অপরিবর্তনীয় (Final &amp; Irrevocable)</strong>! (বিদেশি মুদ্রা USD/EUR/GBP/CAD/JPY/CNY-তেও অভ্যন্তরীণ RTGS চালু আছে!)</li>
+      <li><strong>NPSB (National Payment Switch Bangladesh — চালু: ২৭ ডিসেম্বর ২০১২):</strong> দেশের সব তফসিলি ব্যাংকের <strong>ATM, POS ও ইন্টারনেট ব্যাংকিং (IBFT)</strong> নেটওয়ার্ককে এক প্ল্যাটফর্মে যুক্ত করা <strong>২৪/৭ রিয়েল-টাইম ইন্টারঅপারেবল সুইচ</strong> — এর ফলেই এক ব্যাংকের কার্ড/অ্যাপ দিয়ে অন্য ব্যাংকের ATM বা অ্যাকাউন্টে মুহূর্তেই টাকা পাঠানো যায়!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① চালুর সাল ক্রম মনে রাখো: <strong>BACH/BACPS (2010) → BEFTN (2011) → NPSB (2012) → RTGS (2015)</strong>! ② কোন সিস্টেম <strong>Batch (Net)</strong> এবং কোনটি <strong>Real-Time (Gross)</strong>? → BEFTN = <strong>Batch Net</strong>; RTGS = <strong>Real-Time Gross</strong>! ③ সাধারণ গ্রাহকের জন্য RTGS-এর ন্যূনতম লেনদেন সীমা = <strong>১,০০,০০০ টাকা</strong> (আর NPSB ২৪/৭ খোলা, কিন্তু RTGS কেবল ব্যাংকিং কর্মঘণ্টায় চলে)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <table class="tbl">
+      <thead>
+        <tr><th>Acronym</th><th>Full Expansion &amp; Launch</th><th>Settlement Type</th><th>Primary Function &amp; Limits</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>BACH</strong></td><td><strong>Bangladesh Automated Clearing House</strong> (Oct 2010)</td><td>Automated electronic clearing umbrella</td><td>Comprises <strong>BACPS</strong> (imaging-based MICR cheque clearing) and <strong>BEFTN</strong>.</td></tr>
+        <tr><td><strong>BEFTN</strong></td><td><strong>Bangladesh Electronic Funds Transfer Network</strong> (Feb 2011)</td><td>Deferred Net Settlement (Batch)</td><td>Credit &amp; debit transfers (salaries, dividends, pensions, utility bills); no floor/ceiling; zero customer fee.</td></tr>
+        <tr><td><strong>RTGS</strong></td><td><strong>Real-Time Gross Settlement</strong> (Oct 2015)</td><td>Real-time, transaction-by-transaction (Gross, Irrevocable)</td><td>High-value urgent interbank &amp; corporate transfers (min Tk 1,00,000 for regular txns; also supports FCY).</td></tr>
+        <tr><td><strong>NPSB</strong></td><td><strong>National Payment Switch Bangladesh</strong> (Dec 2012)</td><td>24/7 Real-time Interoperable Switch</td><td>Unifies interbank <strong>ATM, POS, and Internet Banking Fund Transfers (IBFT)</strong> across Bangladeshi banks.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+
+<div class="concept-box">
+  <div class="cb-title">📘 কনসেপ্ট ফাউন্ডেশন ২ — IT Governance, IS Audit, COSO ও Bangladesh Bank ICT Security Guideline এক নজরে!</div>
+  <p><strong>BB AD (ICT), Bank AME ও SO (IT)</strong>-এর লিখিত পরীক্ষায় Q14–Q22 অংশটি সবচেয়ে বেশি রিপিট হয়। ৫টি গোল্ডেন মেমোরি চাবি মনে রাখো:</p>
+  <ol class="steps">
+    <li><strong>৪টি ফ্রেমওয়ার্কের ১-লাইন পরিচয়:</strong> <strong>COBIT</strong> (ISACA) = IT Governance &amp; Business Alignment; <strong>ITIL</strong> = IT Service Management (Incident/Change/SLA); <strong>ISO/IEC 27001</strong> = Information Security Management System (ISMS); <strong>PCI DSS</strong> = Payment Card Data সুরক্ষা (১২টি শর্ত)!</li>
+    <li><strong>Policy vs Guideline vs Procedure:</strong> <strong>Policy</strong> = উচ্চস্তরের <em>বাধ্যতামূলক (Mandatory)</em> "কী করতে হবে"; <strong>Guideline</strong> = <em>পরামর্শমূলক (Recommended)</em> সেরা অনুশীলন; <strong>Procedure</strong> = ধাপে ধাপে <em>বাধ্যতামূলক</em> "কীভাবে করতে হবে"!</li>
+    <li><strong>Audit Risk Formula:</strong> <strong><code>AR = IR × CR × DR</code></strong> (অডিটর কেবল <strong>Detection Risk [DR]</strong> নিয়ন্ত্রণ করতে পারেন — IR ও CR ক্লায়েন্টের নিজস্ব ঝুঁকি!)।</li>
+    <li><strong>COSO Internal Control-এর ৫ উপাদান (<code>C-R-I-M-E</code>):</strong> <strong>C</strong>ontrol Environment, <strong>R</strong>isk Assessment, <strong>I</strong>nformation &amp; Communication, <strong>M</strong>onitoring, <strong>E</strong>xisting Control Activities!</li>
+    <li><strong>Maker–Checker ও SoD:</strong> যে ব্যক্তি লেনদেন তৈরি করে (Maker) সে কখনোই অনুমোদন (Checker) করতে পারবে না; আর Developer কখনো Production Server-এ সরাসরি কোড/DB বদলাবে না!</li>
+  </ol>
+</div>
+
+<!-- ===== Q10-14 ===== -->
+<article class="qa" id="qb10-q14">
+  <div class="qa-head">
+    <span class="qn-badge">১৪</span>
+    <h5>Explain IT governance, COBIT, ITIL, ISO 27001 and PCI DSS.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ব্যাংকের IT পরিচালনার ৫টি আন্তর্জাতিক মানদণ্ড — <strong>IT Governance</strong> = বোর্ডের কৌশলগত দিকনির্দেশনা (IT যেন ব্যবসার লক্ষ্য মেটায়); <strong>COBIT</strong> (ISACA) = গভর্ন্যান্স ও কন্ট্রোল (<em>"কী করতে হবে"</em>); <strong>ITIL</strong> = সার্ভিস ডেলিভারি/হেল্পডেস্ক/চেঞ্জ ম্যানেজমেন্ট (<em>"কীভাবে চালাতে হবে"</em>); <strong>ISO 27001</strong> = পূর্ণাঙ্গ ISMS সাইবার নিরাপত্তা সার্টিফিকেশন; <strong>PCI DSS</strong> = Visa/Mastercard-এর <strong>কার্ড ডেটা সুরক্ষা</strong> মানদণ্ড!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>COBIT (Governance/ISACA) · ITIL (ITSM/Operations) · ISO 27001 (ISMS Security) · PCI DSS (Cardholder Data)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">IT Governance (Strategic Alignment &amp; Value)</span>
+      <span class="kw">COBIT 2019 (ISACA Governance Framework)</span>
+      <span class="kw">ITIL v4 (IT Service Management — ITSM)</span>
+      <span class="kw">ISO/IEC 27001 (ISMS Certification)</span>
+      <span class="kw">PCI DSS v4.0 (Payment Card Data Standard)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় IT Governance ও ৪টি ফ্রেমওয়ার্কের পার্থক্য + MCQ)</span>
+    <ol class="steps">
+      <li><strong>IT Governance:</strong> বোর্ড ও শীর্ষ ব্যবস্থাপনার সেই নেতৃত্ব ও কাঠামো যা নিশ্চিত করে ব্যাংকের IT বিনিয়োগ ব্যবসার কৌশলের সাথে সামঞ্জস্যপূর্ণ, ঝুঁকি নিয়ন্ত্রিত এবং সর্বোচ্চ মূল্য (Value Delivery) তৈরি করছে।</li>
+      <li><strong>COBIT (Control Objectives for Information and Related Technologies — ISACA প্রণীত, সর্বশেষ COBIT 2019):</strong> IT Governance ও এন্টারপ্রাইজ রিস্ক/কন্ট্রোলের শীর্ষ ফ্রেমওয়ার্ক — এটি Governance (EDM) ও Management (APO, BAI, DSS, MEA)-কে আলাদা করে (<em>"কী নিয়ন্ত্রণ থাকতে হবে"</em>)!</li>
+      <li><strong>ITIL (Information Technology Infrastructure Library — সর্বশেষ ITIL 4):</strong> <strong>IT Service Management (ITSM)</strong>-এর সেরা অনুশীলন — Incident, Problem, Change, Service Desk ও SLA পরিচালনার জন্য (<em>"প্রতিদিনের IT সার্ভিস কীভাবে নিরবচ্ছিন্ন চালাতে হবে"</em>)!</li>
+      <li><strong>ISO/IEC 27001:</strong> আন্তর্জাতিক <strong>Information Security Management System (ISMS)</strong> মানদণ্ড (PDCA চক্র + Annex A কন্ট্রোল) — যা যেকোনো প্রতিষ্ঠানের তথ্য সম্পদের CIA (Confidentiality, Integrity, Availability) রক্ষা করে এবং আনুষ্ঠানিকভাবে <strong>সার্টিফিকেশন</strong> পাওয়া যায়!</li>
+      <li><strong>PCI DSS (Payment Card Industry Data Security Standard — সর্বশেষ v4.0):</strong> Visa, Mastercard, Amex গঠিত PCI SSC-র বাধ্যতামূলক ১২-দফা নিরাপত্তা মানদণ্ড — যেসব ব্যাংক/মার্চেন্ট কার্ড ডেটা প্রসেস বা স্টোর করে তাদের জন্য (ফায়ারওয়াল, PAN এনক্রিপশন, CVV কখনো স্টোর না করা, অ্যাক্সেস কন্ট্রোল, নিয়মিত VAPT)!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>COBIT</strong> কোন সংস্থার তৈরি? → <strong>ISACA</strong>! ② <strong>CVV/CVC</strong> (কার্ডের পেছনের ৩ অঙ্ক) কি কখনো এনক্রিপ্ট করেও স্টোর করা যায়? → <strong>PCI DSS অনুযায়ী সম্পূর্ণ নিষিদ্ধ (NEVER store CVV after auth)!</strong> ③ ISO 27001 কিসের মানদণ্ড? → <strong>ISMS (Information Security Management System)</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <p><strong>IT Governance</strong> is the board- and executive-level framework of structures, processes, and accountability ensuring that IT investments align with business objectives, deliver value, and manage technology risks responsibly.</p>
+    <table class="tbl">
+      <thead>
+        <tr><th>Framework / Standard</th><th>Issuing Body</th><th>Primary Focus</th><th>Role in Banking</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>COBIT (2019)</strong></td><td>ISACA</td><td>Enterprise IT Governance &amp; Control ("What to control")</td><td>Aligns IT with bank strategy; separates Governance (EDM) from Management.</td></tr>
+        <tr><td><strong>ITIL (v4)</strong></td><td>AXELOS / PeopleCert</td><td>IT Service Management ("How to operate")</td><td>Standardizes Incident, Problem, Change Management, Service Desk &amp; SLAs.</td></tr>
+        <tr><td><strong>ISO/IEC 27001</strong></td><td>ISO / IEC</td><td>Information Security Management System (ISMS)</td><td>Certifiable risk-based security governance protecting CIA of all bank data.</td></tr>
+        <tr><td><strong>PCI DSS (v4.0)</strong></td><td>PCI SSC (Visa/MC/Amex)</td><td>Payment Cardholder Data Security (12 Requirements)</td><td>Mandatory encryption of PAN, prohibition on storing CVV, network segmentation &amp; VAPT.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===== Q10-15 ===== -->
+<article class="qa" id="qb10-q15">
+  <div class="qa-head">
+    <span class="qn-badge">১৫</span>
+    <h5>Explain IT audit: objectives, steps, general versus application controls and CAATs.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>IT / IS Audit</strong> = ব্যাংকের আইটি সিস্টেম ও কন্ট্রোলের নিরপেক্ষ "স্বাস্থ্য পরীক্ষা"! ① <strong>৪ লক্ষ্য:</strong> Asset Safeguarding, Data Integrity, Effectiveness/Efficiency, Compliance! ② <strong>৫ ধাপ:</strong> Plan/Scope → Risk Assessment → Evidence &amp; Testing → Reporting → Follow-up! ③ <strong>ITGC (General Controls)</strong> = পুরো IT পরিবেশ (Access, Change Mgmt, Backup/DR, Physical DC) বনাম <strong>Application Controls</strong> = নির্দিষ্ট অ্যাপের ভেতর (Input/Processing/Output চেক)! ④ <strong>CAATs</strong> = ACL/IDEA/SQL দিয়ে ১০০% ডেটা অটো-অডিট!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>IT Audit = Plan → Risk → Test (ITGC + App Controls via CAATs) → Report → Follow-up!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">IS Audit Objectives (CIA &amp; Compliance)</span>
+      <span class="kw">Risk-Based Audit Lifecycle Steps</span>
+      <span class="kw">ITGC (General Controls — Environment-Wide)</span>
+      <span class="kw">Application Controls (Input/Process/Output)</span>
+      <span class="kw">CAATs (ACL, IDEA, SQL — 100% Testing)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (IT Audit-এর লক্ষ্য, ৫ ধাপ, ITGC vs Application Controls ও CAATs + MCQ)</span>
+    <ol class="steps">
+      <li><strong>IT Audit-এর ৪টি মূল লক্ষ্য:</strong> ① IT সম্পদ (সার্ভার, ডেটা, সফটওয়্যার) সুরক্ষা নিশ্চিত করা, ② ডেটার অখণ্ডতা (Integrity) যাচাই, ③ সিস্টেমের কার্যকারিতা ও দক্ষতা মূল্যায়ন, ④ বাংলাদেশ ব্যাংক ICT গাইডলাইন ও আইনি কমপ্লায়েন্স নিশ্চিত করা।</li>
+      <li><strong>IT Audit-এর ৫ ধাপ:</strong> ① Planning &amp; Scoping (অডিট চার্টার ও পরিধি) → ② Risk Assessment (ঝুঁকি চিহ্নিতকরণ) → ③ Fieldwork &amp; Evidence Collection (ইন্টারভিউ, লগ যাচাই, কন্ট্রোল ও সাবস্ট্যান্টিভ টেস্টিং) → ④ Audit Reporting (Findings, ঝুঁকির মাত্রা ও সুপারিশ) → ⑤ Follow-up (সংশোধন হয়েছে কি না পুনরায় যাচাই)।</li>
+      <li><strong>IT General Controls (ITGC) বনাম Application Controls:</strong>
+        <ul>
+          <li><strong>ITGC (General Controls):</strong> পুরো প্রতিষ্ঠানের IT অবকাঠামোর ওপর প্রযোজ্য — যেমন Access/User Management, Change Management, Data Center Physical Security, Backup &amp; DR, এবং SDLC নিয়ন্ত্রণ।</li>
+          <li><strong>Application Controls:</strong> নির্দিষ্ট একটি সফটওয়্যারের (যেমন CBS) ভেতরে লেনদেন স্তরের নিয়ন্ত্রণ — <strong>Input Controls</strong> (ফিল্ড ভ্যালিডেশন, চেক ডিজিট), <strong>Processing Controls</strong> (ম্যাকার-চেকার, ডুপ্লিকেট চেক, কন্ট্রোল টোটাল) ও <strong>Output Controls</strong> (ব্যালেন্স রিকনসিলিয়েশন)।</li>
+        </ul>
+      </li>
+      <li><strong>CAATs (Computer-Assisted Audit Techniques):</strong> অডিটররা হাতে গোনা স্যাম্পলিং না করে সফটওয়্যার টুল (যেমন <strong>ACL, IDEA, SQL স্ক্রিপ্ট, Python</strong>) দিয়ে লাখ লাখ লেনদেনের <strong>১০০% ডেটা</strong> স্বয়ংক্রিয়ভাবে যাচাই করে ডুপ্লিকেট পেমেন্ট, গ্যাপ, অযৌক্তিক লেনদেন ও জালিয়াতি ধরেন!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>CAATs</strong>-এর পূর্ণরূপ: <strong>Computer-Assisted Audit Techniques</strong> (জনপ্রিয় টুল: <strong>ACL / Galvanize</strong> ও <strong>CaseWare IDEA</strong>)! ② <strong>Compliance Testing</strong> যাচাই করে কন্ট্রোল ঠিকমতো চলছে কি না; আর <strong>Substantive Testing</strong> যাচাই করে আর্থিক লেনদেন/হিসাবের অঙ্ক সঠিক কি না! ③ অডিটরদের শীর্ষ বৈশ্বিক সার্টিফিকেশন = <strong>CISA (ISACA)</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. IT Audit Objectives &amp; Steps</h6>
+    <p><strong>IT Audit</strong> independently examines an organization's IT infrastructure, policies, and operations to safeguard assets, preserve data integrity, evaluate efficiency, and verify regulatory compliance. Standard lifecycle: <strong>(1) Planning &amp; Scoping → (2) Risk Assessment → (3) Evidence Gathering &amp; Control/Substantive Testing → (4) Reporting Findings &amp; Recommendations → (5) Follow-up Verification</strong>.</p>
+    <h6>2. IT General Controls (ITGC) vs. Application Controls</h6>
+    <table class="tbl">
+      <thead>
+        <tr><th>Criteria</th><th>IT General Controls (ITGC)</th><th>Application Controls</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Scope</strong></td><td>Organization-wide IT environment &amp; infrastructure</td><td>Specific business software (e.g., CBS, Payroll, ATM switch)</td></tr>
+        <tr><td><strong>Examples</strong></td><td>Logical access/IAM, Change Management, Physical DC security, Backup/DR, SDLC</td><td>Input validation (range/format/check-digit), processing (maker–checker, batch totals), output reconciliation</td></tr>
+        <tr><td><strong>Audit Impact</strong></td><td>Weak ITGCs undermine trust in all application controls</td><td>Ensures completeness, accuracy, and authorization of each transaction</td></tr>
+      </tbody>
+    </table>
+    <h6>3. CAATs (Computer-Assisted Audit Techniques)</h6>
+    <p><strong>CAATs</strong> (e.g., Generalized Audit Software like <strong>ACL</strong> and <strong>IDEA</strong>, SQL scripts, test data, embedded audit modules) empower auditors to analyze <strong>100% of transaction populations</strong> rapidly—detecting duplicate invoices, split-limit fraud, ghost employees, and sequence gaps far beyond manual sampling.</p>
+  </div>
+</article>
+
+<!-- ===== Q10-16 ===== -->
+<article class="qa" id="qb10-q16">
+  <div class="qa-head">
+    <span class="qn-badge">১৬</span>
+    <h5>What are Policy, Guideline and Procedure? Why should an auditor maintain internal controls through policies?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> প্রতিষ্ঠানের নিয়মের পিরামিড (ওপর → নিচ): ① <strong>Policy</strong> = বোর্ড-অনুমোদিত <strong>বাধ্যতামূলক (Mandatory)</strong> উচ্চস্তরের নিয়ম (<em>"What" — কী করতে হবে, যেমন সব পাসওয়ার্ড শক্তিশালী হবে</em>); ② <strong>Guideline</strong> = <strong>ঐচ্ছিক/পরামর্শমূলক (Advisory)</strong> সেরা অনুশীলন (<em>"Should"</em>); ③ <strong>Procedure (SOP)</strong> = <strong>বাধ্যতামূলক</strong> ধাপে ধাপে কাজের নির্দেশিকা (<em>"How" — ঠিক কোন বাটনে ক্লিক করে ইউজার তৈরি করবে</em>)! আর অডিটর পলিসি-ভিত্তিক কন্ট্রোল চান কারণ এটি <strong>নিরপেক্ষ মানদণ্ড (Objective Benchmark), ধারাবাহিকতা ও জবাবদিহি</strong> দেয়!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Policy = Mandatory "WHAT" · Standard = Specific Baseline · Guideline = Advisory "SHOULD" · Procedure = Step-by-Step "HOW"!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Policy (Mandatory High-Level Management Intent)</span>
+      <span class="kw">Guideline (Flexible Recommended Best Practice)</span>
+      <span class="kw">Procedure / SOP (Mandatory Step-by-Step)</span>
+      <span class="kw">Objective Audit Criteria / Benchmark</span>
+      <span class="kw">Consistency, Accountability &amp; Compliance</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (Policy, Guideline ও Procedure-এর পার্থক্য + অডিটর কেন পলিসি-নির্ভর + MCQ)</span>
+    <ol class="steps">
+      <li><strong>Policy, Guideline ও Procedure-এর পার্থক্য (উদাহরণ: পাসওয়ার্ড নিরাপত্তা):</strong>
+        <ul>
+          <li><strong>Policy (নীতিমালা — Mandatory "What"):</strong> শীর্ষ ব্যবস্থাপনা/বোর্ড অনুমোদিত উচ্চস্তরের বাধ্যতামূলক নির্দেশনা (যেমন: <em>"ব্যাংকের সকল সিস্টেমে শক্তিশালী পাসওয়ার্ড ও MFA বাধ্যতামূলক"</em>)।</li>
+          <li><strong>Guideline (নির্দেশিকা — Recommended / Flexible):</strong> কোনো বাধ্যতামূলক নিয়ম না থাকলে কীভাবে ভালো সিদ্ধান্ত নেওয়া যায় তার নমনীয় পরামর্শ (যেমন: <em>"পাসওয়ার্ড মনে রাখতে পাসফ্রেজ ও পাসওয়ার্ড ম্যানেজার ব্যবহার করা উত্তম"</em>)। <em>(দ্রষ্টব্য: মাঝে আরেকটি স্তর হলো <strong>Standard</strong> — নির্দিষ্ট বাধ্যতামূলক মাপকাঠি, যেমন ন্যূনতম ১২ অক্ষর + AES-256!)</em></li>
+          <li><strong>Procedure / SOP (কার্যপ্রণালী — Mandatory Step-by-Step "How"):</strong> নীতিমালা বাস্তবায়নের সুনির্দিষ্ট ধাপে ধাপে লিখিত নির্দেশনা (যেমন: <em>"ধাপ ১: Active Directory খুলুন → ধাপ ২: নতুন ইউজার রোল দিন → ধাপ ৩: Checker অনুমোদন নিন"</em>)।</li>
+        </ul>
+      </li>
+      <li><strong>অডিটর কেন Policy-র মাধ্যমে Internal Controls মূল্যায়ন ও বজায় রাখতে গুরুত্ব দেন?</strong>
+        <ul>
+          <li><strong>নিরপেক্ষ মাপকাঠি (Objective Audit Criteria):</strong> লিখিত পলিসি না থাকলে কোনো কাজ সঠিক না ভুল তা প্রমাণ করা অসম্ভব!</li>
+          <li><strong>ধারাবাহিকতা ও ব্যক্তি-নিরপেক্ষতা:</strong> কর্মী বদলি হলেও পলিসি-চালিত কন্ট্রোল একই মান বজায় রাখে।</li>
+          <li><strong>স্পষ্ট দায়বদ্ধতা (Accountability) ও আইনি সুরক্ষা:</strong> নিয়ম ভঙ্গ হলে শাস্তিমূলক ব্যবস্থা ও বাংলাদেশ ব্যাংক অডিটে প্রমাণ (Defensibility) দেওয়া যায়।</li>
+          <li><em>(সতর্কতা নোট: অডিটর নিজেরা পলিসি/কন্ট্রোল তৈরি বা অপারেট করেন না — সেটি ম্যানেজমেন্টের দায়িত্ব যাতে অডিটরের <strong>Independence</strong> অক্ষুণ্ণ থাকে; অডিটর সেগুলোর কার্যকারিতা যাচাই ও সুপারিশ করেন!)</em></li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Policy, Standard, Guideline ও Procedure-এর মধ্যে কোনটি <strong>ঐচ্ছিক/নমনীয় (Non-mandatory / Advisory)</strong>? → <strong>Guideline</strong>! ② অডিটর কি নিজে অভ্যন্তরীণ কন্ট্রোল ডিজাইন ও ইমপ্লিমেন্ট করতে পারেন? → <strong>না!</strong> (করলে <em>Self-Review Threat</em> তৈরি হয়ে অডিটরের স্বাধীনতা নষ্ট হয় — কন্ট্রোল বাস্তবায়ন ম্যানেজমেন্টের দায়িত্ব!)</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Policy vs. Guideline vs. Procedure</h6>
+    <table class="tbl">
+      <thead>
+        <tr><th>Document</th><th>Nature</th><th>Answers</th><th>Banking Example</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Policy</strong></td><td><strong>Mandatory</strong> (Board/Exec-approved)</td><td><em>What &amp; Why</em></td><td>"All CBS access must follow least privilege and MFA."</td></tr>
+        <tr><td><strong>Guideline</strong></td><td><strong>Advisory</strong> (Flexible best practice)</td><td><em>Recommended how</em></td><td>"Prefer passphrases and enterprise password vaults."</td></tr>
+        <tr><td><strong>Procedure (SOP)</strong></td><td><strong>Mandatory</strong> (Step-by-step)</td><td><em>Exact How</em></td><td>"Step 1: Fill IAM ticket → Step 2: Manager approval → Step 3: SysAdmin provisioning."</td></tr>
+      </tbody>
+    </table>
+    <h6>2. Why Internal Controls Must Be Anchored in Policies (Audit Perspective)</h6>
+    <ul>
+      <li><strong>Objective Audit Benchmark:</strong> Policies define formal criteria against which auditors test compliance rather than relying on subjective opinion.</li>
+      <li><strong>Consistency &amp; Continuity:</strong> Standardized controls operate uniformly across branches regardless of staff turnover.</li>
+      <li><strong>Clear Accountability &amp; Regulatory Defensibility:</strong> Assigns ownership, enables enforcement against violations, and demonstrates due diligence to Bangladesh Bank regulators.</li>
+      <li><em>(Auditor Independence Note: Management owns and implements policies/controls; auditors independently evaluate their design and operating effectiveness and recommend improvements.)</em></li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q10-17 ===== -->
+<article class="qa" id="qb10-q17">
+  <div class="qa-head">
+    <span class="qn-badge">১৭</span>
+    <h5>Explain the types of audit risk (inherent, control, detection) and the audit risk model.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Audit Risk (AR)</strong> = ভুল/জালিয়াতি থাকা সত্ত্বেও অডিটরের "সব ঠিক আছে (Unqualified Opinion)" বলে ফেলার ঝুঁকি! সূত্র: <strong><code>AR = IR × CR × DR</code></strong> — ① <strong>IR (Inherent)</strong> = কোনো কন্ট্রোল ছাড়াই কাজের স্বাভাবিক ঝুঁকি (নগদ টাকা/অনলাইন ব্যাংকিং-এ উচ্চ!); ② <strong>CR (Control)</strong> = ব্যাংকের নিজস্ব কন্ট্রোল সেই ভুল ধরতে ব্যর্থ হওয়ার ঝুঁকি; ③ <strong>DR (Detection)</strong> = অডিটরের টেস্টেও ভুল ধরা না পড়ার ঝুঁকি (<strong>একমাত্র এটিই অডিটর নিয়ন্ত্রণ করেন: <code>DR = AR / (IR × CR)</code>!</strong>)</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>AR = IR × CR × DR · Auditor Controls ONLY DR (Inverse to IR &amp; CR: High IR/CR ⇒ Lower DR ⇒ More Testing)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Audit Risk Model (AR = IR × CR × DR)</span>
+      <span class="kw">Inherent Risk (IR — Natural Exposure)</span>
+      <span class="kw">Control Risk (CR — Internal Control Failure)</span>
+      <span class="kw">Detection Risk (DR — Auditor-Controlled)</span>
+      <span class="kw">Inverse Relationship (DR = AR / (IR × CR))</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় ৩ ধরনের অডিট ঝুঁকি, সূত্র ও গাণিতিক উদাহরণ + MCQ)</span>
+    <p><strong>Audit Risk (AR):</strong> কোনো সিস্টেম বা আর্থিক বিবরণীতে বড় ধরনের ত্রুটি বা জালিয়াতি (Material Misstatement) থাকা সত্ত্বেও অডিটর ভুলবশত "কোনো সমস্যা নেই" মতামত দেওয়ার সম্ভাবনা।</p>
+    <ol class="steps">
+      <li><strong>১. Inherent Risk (IR — অন্তর্নিহিত ঝুঁকি):</strong> কোনো অভ্যন্তরীণ কন্ট্রোল না থাকলে একটি প্রক্রিয়া বা সম্পদের স্বাভাবিক ঝুঁকি কতটা। যেমন: চেয়ার-টেবিলের চেয়ে <strong>নগদ ভল্ট, SWIFT ও ইন্টারনেট ব্যাংকিং</strong>-এর Inherent Risk অনেক বেশি! (অডিটর এটি বদলাতে পারেন না।)</li>
+      <li><strong>২. Control Risk (CR — নিয়ন্ত্রণ ঝুঁকি):</strong> ব্যাংকের নিজস্ব অভ্যন্তরীণ কন্ট্রোল (যেমন Maker–Checker, Firewall, WAF) কোনো বড় ভুল বা জালিয়াতি ঠেকাতে বা ধরতে ব্যর্থ হওয়ার ঝুঁকি। (এটিও ব্যাংকের ম্যানেজমেন্টের হাতে; অডিটর শুধু মূল্যায়ন করেন।)</li>
+      <li><strong>৩. Detection Risk (DR — শনাক্তকরণ ব্যর্থতার ঝুঁকি):</strong> অডিটরের নিজস্ব অডিট পরীক্ষা-নিরীক্ষা ও স্যাম্পলিংয়ের পরেও বড় কোনো ত্রুটি চোখ এড়িয়ে যাওয়ার ঝুঁকি। <strong>একমাত্র DR-ই অডিটর সরাসরি নিয়ন্ত্রণ করতে পারেন</strong> (বেশি স্যাম্পল, CAATs ও গভীর টেস্ট করে DR কমানো যায়!)।</li>
+      <li><strong>Audit Risk Model ও উদাহরণ:</strong> <strong><code>AR = IR × CR × DR</code></strong> ⇒ <strong><code>DR = AR / (IR × CR)</code></strong>।<br>
+        <em>উদাহরণ:</em> গ্রহণযোগ্য <code>AR = 5% (0.05)</code>, যদি <code>IR = 80% (0.8)</code> এবং <code>CR = 50% (0.5)</code> হয়, তবে অনুমোদিত <code>DR = 0.05 / (0.8 × 0.5) = 0.125 (12.5%)</code> — অর্থাৎ <code>IR × CR</code> (Risk of Material Misstatement) বেশি হলে অডিটরকে DR কমিয়ে অনেক বেশি Substantive Testing করতে হবে!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>IR × CR</code>-কে একসাথে কী বলে? → <strong>RMM (Risk of Material Misstatement)</strong>! ② <code>IR</code> বা <code>CR</code> বাড়লে অনুমোদিত <code>DR</code> কী হয়? → <strong>কমে যায় (Inverse Relationship)</strong> ⇒ ফলে অডিটরের কাজের পরিমাণ ও স্যাম্পল সাইজ <strong>বাড়ে</strong>! ③ অডিটর কোন ঝুঁকিটি সরাসরি নিয়ন্ত্রণ করতে পারেন? → <strong>শুধু Detection Risk (DR)</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Audit Risk Model &amp; Three Components</h6>
+    <pre class="diagram">  Audit Risk Model:    AR = IR × CR × DR      ⇒      DR = AR / (IR × CR)
+  Where (IR × CR) = Risk of Material Misstatement (RMM — client-side)</pre>
+    <ul>
+      <li><strong>Inherent Risk (IR):</strong> Susceptibility of an account, system, or process to material error/fraud <em>assuming no internal controls exist</em> (e.g., high in cash vaults, SWIFT, online banking). Outside auditor's control.</li>
+      <li><strong>Control Risk (CR):</strong> Risk that a material misstatement will not be prevented or detected on a timely basis by the bank's own internal controls (e.g., weak maker–checker or unpatched firewall). Evaluated, not controlled, by the auditor.</li>
+      <li><strong>Detection Risk (DR):</strong> Risk that the auditor's own audit procedures fail to detect an existing material misstatement. <strong>The only component directly controlled by the auditor</strong> (lowered via larger sample sizes, CAATs, experienced auditors, and deeper substantive testing).</li>
+    </ul>
+    <p><strong>Worked Example:</strong> If target <code>AR = 0.05</code>, assessed <code>IR = 0.80</code>, and <code>CR = 0.50</code>, then allowable <code>DR = 0.05 / (0.80 × 0.50) = 0.125 (12.5%)</code>—demonstrating the inverse relationship between client risk (RMM) and detection risk.</p>
+  </div>
+</article>
+
+<!-- ===== Q10-18 ===== -->
+<article class="qa" id="qb10-q18">
+  <div class="qa-head">
+    <span class="qn-badge">১৮</span>
+    <h5>Explain internal controls: preventive, detective and corrective; explain COSO.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> বাড়ির নিরাপত্তার ৩ স্তর — ① <strong>Preventive</strong> (ঘটার <em>আগেই</em> ঠেকায়: তালা, Firewall, MFA, Maker–Checker), ② <strong>Detective</strong> (ঘটার <em>সময়/পরে</em> ধরে ফেলে: CCTV, IDS, SIEM লগ, Audit Trail, Reconciliation), ③ <strong>Corrective</strong> (ঘটার পর <em>ঠিক করে</em>: Backup Restore, DR Failover, Patching, Antivirus Quarantine)! আর <strong>COSO Framework</strong>-এর ৫ স্তম্ভ মনে রাখার সেরা ছন্দ: <strong><code>C-R-I-M-E</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Controls: Prevent (Stop) → Detect (Spot) → Correct (Fix) | COSO 5 Components = C-R-I-M-E!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Preventive Controls (Proactive Blocking)</span>
+      <span class="kw">Detective Controls (Logs, IDS, Audit)</span>
+      <span class="kw">Corrective Controls (Backup, DR, Patching)</span>
+      <span class="kw">COSO Internal Control Framework</span>
+      <span class="kw">5 COSO Components (C-R-I-M-E)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (Preventive/Detective/Corrective কন্ট্রোল ও COSO-এর ৫ উপাদান C-R-I-M-E + MCQ)</span>
+    <ol class="steps">
+      <li><strong>৩ ধরনের Internal Control (সময়ের ক্রমে):</strong>
+        <ul>
+          <li><strong>Preventive Controls (প্রতিরোধমূলক — ঘটনার আগে, সবচেয়ে সাশ্রয়ী!):</strong> ভুল বা হামলা ঘটার আগেই থামায় — যেমন Firewall, WAF, MFA, RBAC, Segregation of Duties, Maker–Checker, Input Validation, সিকিউরিটি ট্রেনিং।</li>
+          <li><strong>Detective Controls (শনাক্তকরণমূলক — ঘটনার সময় বা পরে):</strong> কোনো অনিয়ম বা অনুপ্রবেশ ঘটে গেলে তা দ্রুত চিহ্নিত করে — যেমন IDS, SIEM অ্যালার্ট, CCTV, Audit Logs, দৈনিক ATM/GL Reconciliation, ভেরিয়্যান্স অডিট।</li>
+          <li><strong>Corrective Controls (সংশোধনমূলক — ঘটনার পর পুনরুদ্ধার):</strong> ক্ষয়ক্ষতি সীমিত করে সিস্টেম আগের স্বাভাবিক অবস্থায় ফিরিয়ে আনে — যেমন Backup থেকে Restore, DR সাইটে Failover, Antivirus Quarantine, জরুরি Security Patching ও Incident Response।</li>
+        </ul>
+      </li>
+      <li><strong>COSO Internal Control Framework (Committee of Sponsoring Organizations of the Treadway Commission):</strong> অভ্যন্তরীণ নিয়ন্ত্রণের বিশ্বস্বীকৃত মানদণ্ড, যার <strong>৩টি লক্ষ্য</strong> (Operations, Reporting, Compliance) এবং <strong>৫টি উপাদান (<code>C-R-I-M-E</code>)</strong>:
+        <ul>
+          <li><strong>C — Control Environment:</strong> শীর্ষ নেতৃত্বের নৈতিকতা ও "Tone at the Top"।</li>
+          <li><strong>R — Risk Assessment:</strong> অভ্যন্তরীণ ও বাহ্যিক ঝুঁকি চিহ্নিত ও বিশ্লেষণ।</li>
+          <li><strong>I — Information &amp; Communication:</strong> সঠিক তথ্য সময়মতো সংশ্লিষ্ট সবার কাছে পৌঁছানো।</li>
+          <li><strong>M — Monitoring Activities:</strong> কন্ট্রোলগুলো ঠিকমতো কাজ করছে কি না তা নিরবচ্ছিন্ন তদারকি ও অডিট।</li>
+          <li><strong>E — Existing Control Activities:</strong> অনুমোদন, Maker–Checker, পাসওয়ার্ড ও ভৌত নিরাপত্তার মতো বাস্তব নিয়ন্ত্রণমূলক কাজ!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>IDS</strong> কোন ধরনের কন্ট্রোল? → <strong>Detective</strong>; আর <strong>IPS</strong> (যেটি নিজেই ট্রাফিক ব্লক করে) = <strong>Preventive</strong>! ② ব্যাকআপ থেকে রিস্টোর / DRP = <strong>Corrective Control</strong>! ③ আরও ২টি সহায়ক কন্ট্রোল: <strong>Deterrent</strong> (ভয় দেখিয়ে নিরুৎসাহিত করা — যেমন সতর্কবার্তা সাইনবোর্ড) এবং <strong>Compensating</strong> (মূল কন্ট্রোল সম্ভব না হলে বিকল্প কন্ট্রোল — যেমন ছোট শাখায় SoD না থাকলে ম্যানেজারের দৈনিক লগ রিভিউ)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Three Core Categories of Internal Controls</h6>
+    <table class="tbl">
+      <thead>
+        <tr><th>Control Type</th><th>Timing &amp; Purpose</th><th>Banking &amp; IT Examples</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Preventive</strong></td><td><em>Before</em> an event — stops errors/attacks proactively</td><td>Firewalls/IPS, MFA, RBAC, Maker–Checker, SoD, input validation</td></tr>
+        <tr><td><strong>Detective</strong></td><td><em>During/After</em> an event — uncovers anomalies quickly</td><td>IDS, SIEM alerts, audit trails, CCTV, daily GL/ATM reconciliation</td></tr>
+        <tr><td><strong>Corrective</strong></td><td><em>After</em> an event — restores normal state &amp; fixes root cause</td><td>Backup restoration, DR failover, malware quarantine, emergency patching</td></tr>
+      </tbody>
+    </table>
+    <h6>2. COSO Internal Control Framework (5 Interrelated Components — "CRIME")</h6>
+    <p>Developed by the <strong>Committee of Sponsoring Organizations of the Treadway Commission (COSO)</strong> to achieve <em>Operational, Reporting, and Compliance</em> objectives across five components:</p>
+    <ol>
+      <li><strong>Control Environment:</strong> Ethical values, board oversight, and "tone at the top."</li>
+      <li><strong>Risk Assessment:</strong> Systematic identification and analysis of fraud, cyber, and operational risks.</li>
+      <li><strong>Control Activities:</strong> Concrete policies and actions (approvals, SoD, reconciliations, IT access controls).</li>
+      <li><strong>Information &amp; Communication:</strong> Timely flow of reliable security and financial data across the bank.</li>
+      <li><strong>Monitoring Activities:</strong> Ongoing supervisory checks and independent internal/external audits.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- ===== Q10-19 ===== -->
+<article class="qa" id="qb10-q19">
+  <div class="qa-head">
+    <span class="qn-badge">১৯</span>
+    <h5>Explain audit trails, segregation of duties and maker–checker.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> অভ্যন্তরীণ জালিয়াতি (Insider Fraud) ঠেকানোর ব্যাংকিং ত্রয়ী — ① <strong>Audit Trail</strong> = ব্ল্যাকবক্সের মতো অপরিবর্তনীয় রেকর্ড (<strong>Who, What, When, Where, Old→New Value</strong> — Non-Repudiation!); ② <strong>Segregation of Duties (SoD)</strong> = কোনো ১ জন ব্যক্তির হাতেই পুরো প্রক্রিয়ার ক্ষমতা না দেওয়া (যেমন Developer ≠ Prod Admin ≠ DBA ≠ Auditor!); ③ <strong>Maker–Checker (Dual Control / Four-Eyes)</strong> = একজন লেনদেন এন্ট্রি করবে (Maker), আরেকজন যাচাই করে অনুমোদন দেবে (Checker)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Audit Trail = Immutable 5W Log · SoD = Split Incompatible Roles (Dev ≠ Ops) · Maker–Checker = Four-Eyes Dual Approval!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Immutable Audit Trail (Who/What/When/Old→New)</span>
+      <span class="kw">Non-Repudiation &amp; Forensic Evidence</span>
+      <span class="kw">Segregation of Duties (SoD — Anti-Fraud)</span>
+      <span class="kw">Maker–Checker (Four-Eyes / Dual Control)</span>
+      <span class="kw">Compensating Controls (Small Branches)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (Audit Trail, SoD ও Maker–Checker — ব্যাংকের ৩ শক্তিশালী ফ্রড প্রতিরোধক + MCQ)</span>
+    <ol class="steps">
+      <li><strong>Audit Trail (অডিট ট্রেইল — Detective Control):</strong> সিস্টেম ও ডেটাবেসের প্রতিটি গুরুত্বপূর্ণ কাজের সময়ানুক্রমিক ও <strong>অপরিবর্তনীয় (Write-Once / Tamper-Evident)</strong> লগ রেকর্ড — যেখানে থাকে: <strong>কে করেছে (User ID), কী করেছে (Action), কখন (NTP-synced Timestamp), কোথা থেকে (IP/Terminal), এবং আগের ও পরের মান (Before/After Value)</strong>। এটি <strong>Non-Repudiation</strong> (কেউ নিজের কাজ অস্বীকার করতে পারে না!) ও ফরেনসিক তদন্তের মূল প্রমাণ।</li>
+      <li><strong>Segregation of Duties (SoD — Preventive Control):</strong> একই ব্যক্তির হাতে কখনোই পরস্পরবিরোধী একাধিক ক্ষমতা (যেমন: প্রোগ্রামিং + প্রোডাকশন ডিপ্লয়মেন্ট, বা সম্পদ রক্ষা + হিসাব লেখা, বা ভেন্ডর তৈরি + পেমেন্ট অনুমোদন) না দেওয়া — যাতে একজন কর্মী একা জালিয়াতি করে তা গোপন করতে না পারে!</li>
+      <li><strong>Maker–Checker (Dual Control / Four-Eyes Principle — Preventive Control):</strong> ব্যাংকিংয়ের প্রতিটি সংবেদনশীল লেনদেন বা কনফিগারেশন পরিবর্তনে <strong>ন্যূনতম ২ জন ব্যক্তি</strong> লাগবে — <strong>Maker</strong> (যিনি ডেটা এন্ট্রি বা রিকোয়েস্ট তৈরি করেন) এবং <strong>Checker</strong> (ভিন্ন একজন কর্মকর্তা যিনি যাচাই করে ফাইনাল অনুমোদন/Authorize দেন)। এতে অসাবধানতাবশত ভুল (যেমন ১ লাখের জায়গায় ১০ লাখ টাইপ করা!) এবং অভ্যন্তরীণ আত্মসাৎ দুটোই ঠেকানো যায়!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Maker–Checker-এর আরেক জনপ্রিয় নাম = <strong>Four-Eyes Principle / Dual Control</strong>! ② অডিট লগ যেন কোনো অ্যাডমিন মুছে ফেলতে না পারে সেজন্য সেগুলো আলাদা কেন্দ্রীয় <strong>WORM (Write Once, Read Many) / SIEM</strong> সার্ভারে পাঠানো হয়! ③ SoD ও Maker–Checker-এর একমাত্র সীমাবদ্ধতা = <strong>Collusion (একাধিক কর্মীর যোগসাজশ)</strong> — যা ধরতে Audit Trail ও Job Rotation লাগে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <ul>
+      <li><strong>Audit Trail:</strong> A chronological, tamper-evident, append-only log recording every critical transaction or system change—capturing <em>User ID, Timestamp (NTP-synced), Source IP, Action, and Before/After values</em>. Guarantees <strong>non-repudiation</strong>, anomaly detection, and forensic reconstruction (protected in central SIEM/WORM storage).</li>
+      <li><strong>Segregation of Duties (SoD):</strong> A preventive control dividing incompatible responsibilities across different individuals (e.g., separating <em>Developers</em> from <em>Production Admins</em>, <em>Custody of Assets</em> from <em>Record-Keeping</em>, and <em>IT Ops</em> from <em>IS Audit</em>) so no single insider can both commit and conceal fraud.</li>
+      <li><strong>Maker–Checker (Four-Eyes / Dual Control):</strong> A specific operational form of SoD requiring two distinct authorized users for every critical transaction or parameter change—the <strong>Maker</strong> initiates/enters the request and an independent <strong>Checker</strong> verifies and authorizes it—preventing both typographical errors and unauthorized fund transfers. <em>(Residual collusion risk is mitigated via mandatory leave, job rotation, and independent audit reviews.)</em></li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q10-20 ===== -->
+<article class="qa" id="qb10-q20">
+  <div class="qa-head">
+    <span class="qn-badge">২০</span>
+    <h5>Describe the main requirements of Bangladesh Bank’s ICT security guideline.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Bangladesh Bank Guideline on ICT Security for Banks &amp; NBFIs (v4.0 — ২০২৩)</strong>-এর ৮ প্রধান বাধ্যবাধকতা: ① <strong>IT Governance &amp; CISO</strong> (স্বতন্ত্র CISO + বোর্ড IT রিস্ক কমিটি), ② <strong>Access Control &amp; 2FA/MFA</strong> (Least Privilege + Maker–Checker), ③ <strong>DC &amp; Hot/Warm DR Site</strong> (ভৌগোলিক দূরত্ব + নিয়মিত DR ড্রিল!), ④ <strong>24/7 SOC, SIEM &amp; BGD e-GOV CIRT</strong>, ⑤ <strong>নিয়মিত VAPT ও Source Code Review</strong>, ⑥ <strong>Encryption &amp; HSM</strong> (ডেটা ইন ট্রানজিট + অ্যাট রেস্ট), ⑦ <strong>Alternative Delivery Channel (ATM/App/MFS) সুরক্ষা</strong>, ⑧ <strong>Vendor/Cloud Governance ও Incident Reporting (BB-তে দ্রুত রিপোর্ট)!</strong></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>BB ICT v4.0 (2023) = CISO/Governance · MFA/IAM · DC+DR Drill · 24/7 SOC/SIEM · Periodic VAPT · Encryption/HSM · ADC Security · BB Incident Report!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">BB ICT Security Guideline v4.0 (2023)</span>
+      <span class="kw">Independent CISO &amp; IT Risk Committee</span>
+      <span class="kw">Primary DC, Geographically Remote DR &amp; BCP Drills</span>
+      <span class="kw">24/7 SOC/SIEM, VAPT &amp; PCI DSS / ISO 27001</span>
+      <span class="kw">Mandatory 2FA, Encryption &amp; Incident Reporting</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (বাংলাদেশ ব্যাংক ICT Security Guideline v4.0-এর ৮ মূল বাধ্যবাধকতা + MCQ)</span>
+    <p>ব্যাংক ও আর্থিক প্রতিষ্ঠানের সাইবার স্থিতিশীলতা নিশ্চিত করতে বাংলাদেশ ব্যাংক <strong>"Guideline on ICT Security for Banks and Non-Bank Financial Institutions" (সর্বশেষ Version 4.0 — ২০২৩)</strong> জারি করেছে। এর ৮টি মূল বাধ্যতামূলক শর্ত:</p>
+    <ol class="steps">
+      <li><strong>ICT Governance ও স্বতন্ত্র CISO:</strong> বোর্ড-অনুমোদিত ICT Security Policy, IT Steering ও IT Risk Management Committee এবং IT অপারেশন থেকে <strong>স্বতন্ত্র Chief Information Security Officer (CISO)</strong> নিয়োগ!</li>
+      <li><strong>কঠোর Access Control ও MFA:</strong> Least Privilege, Role-Based Access (RBAC), Maker–Checker, Privileged Access Management (PAM) এবং অ্যাডমিন/ইন্টারনেট ব্যাংকিং-এ বাধ্যতামূলক <strong>2FA/MFA</strong>।</li>
+      <li><strong>Data Center (DC), Disaster Recovery (DR) ও BCP:</strong> ভৌত নিরাপত্তাসম্পন্ন (Biometric, CCTV, Fire Suppression, Precision AC, Dual UPS) প্রাইমারি DC, নিরাপদ ভৌগোলিক দূরত্বে <strong>DR Site</strong>, নির্ধারিত <strong>RTO/RPO</strong> এবং <strong>নিয়মিত (অন্তত বছরে ২ বার) DR Failover ড্রিল</strong>!</li>
+      <li><strong>২৪/৭ SOC, SIEM ও Incident Response:</strong> নিজস্ব বা ম্যানেজড <strong>SOC/SIEM</strong> দিয়ে রিয়েল-টাইম লগ মনিটরিং, দ্রুত Incident Response Team (CSIRT) এবং বড় সাইবার ঘটনা ঘটলে <strong>নির্ধারিত সময়ের মধ্যে বাংলাদেশ ব্যাংকে রিপোর্টিং</strong>!</li>
+      <li><strong>নিয়মিত VAPT ও Patch Management:</strong> নতুন অ্যাপ/পরিবর্তন লাইভে যাওয়ার আগে এবং নিয়মিতভাবে (বাৎসরিক/ষাণ্মাসিক) <strong>Vulnerability Assessment &amp; Penetration Testing (VAPT)</strong> ও সময়মতো সিকিউরিটি প্যাচিং।</li>
+      <li><strong>নেটওয়ার্ক ও ক্রিপ্টোগ্রাফিক সুরক্ষা:</strong> DMZ নেটওয়ার্ক সেগমেন্টেশন, WAF, IDS/IPS, TLS 1.2/1.3, ডেটাবেস এনক্রিপশন ও PIN/Key সুরক্ষায় <strong>HSM</strong>; আন্তর্জাতিক মানদণ্ড (<strong>ISO 27001, PCI DSS, SWIFT CSP</strong>) অনুসরণ।</li>
+      <li><strong>Alternative Delivery Channel (ADC) নিরাপত্তা:</strong> ATM/POS (EMV চিপ, অ্যান্টি-স্কিমিং, CCTV), ইন্টারনেট/মোবাইল ব্যাংকিং (OTP, সেশন টাইমআউট, ট্রানজ্যাকশন লিমিট ও SMS অ্যালার্ট) সুরক্ষা।</li>
+      <li><strong>Vendor, Cloud ও Customer Awareness:</strong> ভেন্ডর/আউটসোর্সিংয়ে কঠোর SLA ও NDA, ক্লাউড ব্যবহারে ডেটা রেসিডেন্সি/সুরক্ষা নীতি, এবং কর্মী ও গ্রাহকদের নিয়মিত সাইবার সচেতনতা প্রশিক্ষণ!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① বাংলাদেশ ব্যাংকের ICT Security Guideline-এর সংস্করণ বিবর্তন: <code>v1.0 (2005) → v2.0 (2010) → v3.0 (2015) → v4.0 (2023)</code> (v4.0-এ Cloud, API, Open Banking, Zero Trust ও SOC-এর ওপর বিশেষ জোর দেওয়া হয়েছে!)। ② <strong>CISO</strong> কেন IT হেডের অধীনে না থেকে সরাসরি CRO/MD-র কাছে রিপোর্ট করেন? → <strong>Conflict of Interest এড়িয়ে স্বাধীনতা (Independence) বজায় রাখতে!</strong></div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Core Requirements of Bangladesh Bank's ICT Security Guideline (v4.0, 2023)</h6>
+    <ol>
+      <li><strong>ICT Governance &amp; Independent CISO:</strong> Board-approved ICT security policy, IT Risk Management Committee, clear SoD, and an independent <strong>CISO</strong> free from IT operational conflicts.</li>
+      <li><strong>Identity, Access &amp; Authentication:</strong> Least privilege (RBAC), Maker–Checker, Privileged Access Management (PAM), strong password standards, and mandatory <strong>2FA/MFA</strong> for admin and e-banking channels.</li>
+      <li><strong>Data Center, DR &amp; Business Continuity (BCP):</strong> Hardened primary DC (environmental/biometric controls), geographically distant <strong>DR site</strong>, defined RTO/RPO, offline/immutable backups, and periodic live DR failover drills.</li>
+      <li><strong>Continuous Monitoring &amp; Incident Reporting:</strong> 24/7 <strong>SOC/SIEM</strong> monitoring, CSIRT readiness, audit log retention, and prompt mandatory cyber-incident notification to Bangladesh Bank.</li>
+      <li><strong>Periodic VAPT &amp; Secure SDLC:</strong> Mandatory pre-release and regular <strong>VAPT</strong>, source-code review, formal change management, and timely vulnerability patching.</li>
+      <li><strong>Network, Crypto &amp; Standards Compliance:</strong> DMZ segmentation, WAF/IDS/IPS, strong encryption in transit/at rest, <strong>HSM</strong> for keys/PINs, plus compliance with <strong>ISO 27001, PCI DSS, and SWIFT CSP</strong>.</li>
+      <li><strong>ADC &amp; Modern Tech Controls:</strong> Security controls for ATM/POS (EMV, anti-skimming), Mobile/Internet Banking, APIs, and Cloud computing (data sovereignty/residency).</li>
+      <li><strong>Third-Party Risk &amp; Awareness:</strong> Vendor due diligence, strict SLAs/NDAs, right-to-audit clauses, and ongoing staff &amp; customer cybersecurity awareness programs.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- ===== Q10-21 ===== -->
+<article class="qa" id="qb10-q21">
+  <div class="qa-head">
+    <span class="qn-badge">২১</span>
+    <h5>Explain IT outsourcing, vendor management and the associated risks.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>IT Outsourcing</strong> = ব্যাংকের কিছু আইটি কাজ (CBS মেইনটেন্যান্স, ATM ম্যানেজড সার্ভিস, VAPT, ক্লাউড/SOC) বাইরের বিশেষজ্ঞ ভেন্ডরকে দেওয়া (খরচ কমায় ও দ্রুত দক্ষতা আনে)! কিন্তু <strong>গোল্ডেন রুল:</strong> <em>"ব্যাংক কাজ আউটসোর্স করতে পারে, কিন্তু <strong>দায়বদ্ধতা (Accountability) ও ঝুঁকি কখনো আউটসোর্স করতে পারে না!</strong>"</em> মূল ঝুঁকি: <strong>Vendor Lock-in, Data Breach, Fourth-Party Risk, SLA Failure ও Compliance Loss</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Outsource Tasks, NEVER Accountability! · Vendor Lifecycle: Due Diligence → SLA/NDA/Right-to-Audit → Monitor → Exit Plan!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">IT Outsourcing &amp; Managed Services</span>
+      <span class="kw">Accountability Cannot Be Outsourced</span>
+      <span class="kw">Vendor Lock-In &amp; Concentration Risk</span>
+      <span class="kw">SLA, NDA, Right-to-Audit &amp; Source Escrow</span>
+      <span class="kw">Fourth-Party Supply-Chain &amp; Exit Strategy</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (IT Outsourcing, ভেন্ডর ম্যানেজমেন্ট ও প্রধান ঝুঁকি-প্রতিকার + MCQ)</span>
+    <ol class="steps">
+      <li><strong>IT Outsourcing কী?</strong> ব্যাংকের নিজস্ব টিমের বাইরে বিশেষায়িত থার্ড-পার্টি ভেন্ডরের মাধ্যমে সফটওয়্যার ডেভেলপমেন্ট, CBS সাপোর্ট, ক্লাউড হোস্টিং, ATM ম্যানেজড সার্ভিস বা ২৪/৭ SOC পরিচালনা করা (সুবিধা: দক্ষ বিশেষজ্ঞ প্রাপ্তি, দ্রুত ডেলিভারি ও CAPEX সাশ্রয়)।</li>
+      <li><strong>প্রধান ৬টি ঝুঁকি (Associated Risks):</strong>
+        <ul>
+          <li><strong>ডেটা ব্রিচ ও প্রাইভেসি ফাঁস:</strong> ভেন্ডরের দুর্বল নিরাপত্তায় গ্রাহকের সংবেদনশীল তথ্য চুরি (Supply-Chain Attack — যেমন SolarWinds/MOVEit!)।</li>
+          <li><strong>Vendor Lock-In ও Concentration Risk:</strong> একটিমাত্র ভেন্ডরের ওপর অতি-নির্ভরতায় পরে অন্যত্র সরা ব্যয়বহুল বা অসম্ভব হয়ে পড়া।</li>
+          <li><strong>চতুর্থ-পক্ষের ঝুঁকি (Fourth-Party Risk):</strong> ভেন্ডর নিজেই আবার অজানা সাব-কন্ট্রাক্টরের কাছে ডেটা পাঠিয়ে দেওয়া!</li>
+          <li><strong>SLA ব্যর্থতা ও লুকানো খরচ:</strong> ডাউনটাইমে সময়মতো সাপোর্ট না পাওয়া বা মেইনটেন্যান্স ফি বাড়িয়ে দেওয়া।</li>
+          <li><strong>অপারেশনাল ও রেগুলেটরি ঝুঁকি:</strong> ভেন্ডর দেউলিয়া হয়ে যাওয়া, অথবা বিদেশে ডেটা হোস্ট করে বাংলাদেশ ব্যাংকের ডেটা রেসিডেন্সি নিয়ম ভঙ্গ!</li>
+        </ul>
+      </li>
+      <li><strong>কার্যকর Vendor Management (৫ ধাপ):</strong> ① <strong>Due Diligence</strong> (আর্থিক সামর্থ্য, ISO 27001/SOC 2 সার্টিফিকেশন যাচাই), ② <strong>কঠোর চুক্তি</strong> (স্পষ্ট <strong>SLA ও পেনাল্টি, NDA, ডেটা মালিকানা, Right-to-Audit</strong> ও <strong>Source Code Escrow</strong>!), ③ <strong>Least-Privilege অ্যাক্সেস ও মনিটরিং</strong> (ভেন্ডর অ্যাক্সেস সময়-সীমিত ও রেকর্ডকৃত), ④ নিয়মিত পারফরম্যান্স ও সিকিউরিটি রিভিউ, ⑤ আগে থেকেই লিখিত <strong>Exit Strategy</strong> (ভেন্ডর ছাড়ার নিরাপদ পরিকল্পনা)!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Source Code Escrow</strong> কী? → ভেন্ডর দেউলিয়া হয়ে গেলে বা সাপোর্ট বন্ধ করলে যাতে ব্যাংক সফটওয়্যারের সোর্স কোড পায়, সেজন্য একজন নিরপেক্ষ তৃতীয় পক্ষের (Escrow Agent) কাছে কোড জমা রাখা! ② <strong>Right-to-Audit Clause</strong> = ব্যাংক ও বাংলাদেশ ব্যাংক উভয়েরই ভেন্ডরের সিস্টেম ও সিকিউরিটি অডিট করার চুক্তিগত অধিকার!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. IT Outsourcing &amp; Key Risks</h6>
+    <p><strong>IT Outsourcing</strong> delegates specific IT functions (CBS maintenance, cloud hosting, managed SOC, ATM networks, VAPT) to external vendors for specialized expertise and cost efficiency. However, a fundamental banking governance rule holds: <em>a bank may outsource operations, but never accountability</em>. Major risks include:</p>
+    <ul>
+      <li><strong>Data Security &amp; Supply-Chain Breaches:</strong> Weak vendor controls exposing bank/customer PII.</li>
+      <li><strong>Vendor Lock-In &amp; Concentration Risk:</strong> Prohibitive switching costs or systemic reliance on one dominant provider.</li>
+      <li><strong>Fourth-Party (Subcontractor) Risk:</strong> Loss of visibility when vendors further subcontract sensitive services.</li>
+      <li><strong>Service &amp; Financial Continuity Risk:</strong> SLA breaches, poor incident response, or sudden vendor insolvency.</li>
+      <li><strong>Regulatory Non-Compliance:</strong> Violations of Bangladesh Bank's data residency, audit, or privacy rules.</li>
+    </ul>
+    <h6>2. Vendor Management Controls</h6>
+    <ol>
+      <li><strong>Pre-Contract Due Diligence:</strong> Assess vendor financial health, ISO 27001/SOC 2 reports, and past breach history.</li>
+      <li><strong>Ironclad Contracts:</strong> Enforce measurable <strong>SLAs with penalties</strong>, strict <strong>NDAs</strong>, data ownership, <strong>Right-to-Audit</strong> (for bank &amp; BB), subcontractor approval, and <strong>Source Code Escrow</strong>.</li>
+      <li><strong>Ongoing Monitoring &amp; Access Control:</strong> Grant time-bound least-privilege vendor access (via PAM) and review KPIs/security quarterly.</li>
+      <li><strong>Exit &amp; Transition Strategy:</strong> Maintain a tested plan for secure data return/destruction and vendor replacement.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- ===== Q10-22 ===== -->
+<article class="qa" id="qb10-q22">
+  <div class="qa-head">
+    <span class="qn-badge">২২</span>
+    <h5>Explain the importance of customer data privacy and regulatory compliance in banking.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ব্যাংকের আসল পুঁজি টাকা নয় — <strong>গ্রাহকের আস্থা (Trust)!</strong> গ্রাহকের NID, বায়োমেট্রিক, অ্যাকাউন্ট ব্যালেন্স ও লেনদেন তথ্য (<strong>PII</strong>) রক্ষা করাই <strong>Data Privacy</strong>; আর <strong>Regulatory Compliance</strong> = বাংলাদেশ ব্যাংকের ICT Guideline, BFIU AML/KYC, PCI DSS ও ডেটা সুরক্ষা আইন মেনে চলা! ব্যর্থ হলে = <strong>বিশাল জরিমানা, লাইসেন্স ঝুঁকি, Identity Theft ও অপূরণীয় সুনাম ক্ষতি!</strong></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Privacy (Protect PII · Consent · Minimization · Encryption) + Compliance (BB ICT · AML/BFIU · PCI DSS) = Customer Trust &amp; Survival!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Personally Identifiable Information (PII)</span>
+      <span class="kw">Fiduciary Trust &amp; Reputation Protection</span>
+      <span class="kw">Data Minimization, Consent &amp; Encryption</span>
+      <span class="kw">AML/CFT, KYC (BFIU) &amp; BB ICT Compliance</span>
+      <span class="kw">PCI DSS, GDPR &amp; Legal Penalty Avoidance</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (গ্রাহকের ডেটা প্রাইভেসি ও রেগুলেটরি কমপ্লায়েন্সের ৫ গুরুত্ব ও সুরক্ষা কৌশল + MCQ)</span>
+    <p>ব্যাংক গ্রাহকের সবচেয়ে সংবেদনশীল ব্যক্তিগত ও আর্থিক তথ্য (<strong>PII</strong> — NID, ছবি, ফিঙ্গারপ্রিন্ট, ফোন, আয়, ঋণ ও লেনদেন ইতিহাস) সংরক্ষণ করে। এগুলোর সুরক্ষা ও আইনি কমপ্লায়েন্স কেন অপরিহার্য:</p>
+    <ol class="steps">
+      <li><strong>গ্রাহকের আস্থা ও সুনাম রক্ষা (Fiduciary Trust):</strong> একবার বড় ডেটা ব্রিচ ঘটলে গ্রাহক আমানত তুলে নেন এবং বছরের পর বছর ধরে গড়া ব্যাংকের সুনাম মুহূর্তেই ধসে পড়ে!</li>
+      <li><strong>আর্থিক জালিয়াতি ও Identity Theft প্রতিরোধ:</strong> ফাঁস হওয়া KYC ও ফোন ডেটা ব্যবহার করে প্রতারকরা সিম ক্লোনিং, ভুয়া ঋণ ও টার্গেটেড ফিশিং (Spear Phishing) চালায়।</li>
+      <li><strong>আইনি জরিমানা ও লাইসেন্স ঝুঁকি এড়ানো:</strong> <strong>Bank Company Act</strong>, <strong>Money Laundering Prevention Act (BFIU AML/KYC)</strong>, <strong>Bangladesh Bank ICT Security Guideline v4.0</strong>, <strong>PCI DSS</strong> এবং আন্তর্জাতিক <strong>GDPR</strong> (বিদেশি/রেমিট্যান্স ক্লায়েন্টের জন্য) অমান্য করলে ভারী জরিমানা, মামলা ও পরিচালন নিষেধাজ্ঞা আসে।</li>
+      <li><strong>আন্তর্জাতিক করেসপন্ডেন্ট ব্যাংকিং ও বাণিজ্য সচল রাখা:</strong> বৈশ্বিক ব্যাংকগুলো (SWIFT/L/C পার্টনার) কেবল কঠোর AML/KYC ও ডেটা সুরক্ষা-সম্মত ব্যাংকের সাথেই লেনদেন বজায় রাখে!</li>
+      <li><strong>বাস্তবায়নের মূল প্রযুক্তিগত নীতি:</strong> <strong>Data Minimization</strong> (প্রয়োজনের অতিরিক্ত ডেটা সংগ্রহ না করা), <strong>Explicit Consent</strong>, <strong>Encryption at Rest &amp; in Transit</strong>, <strong>Data Masking/Tokenization</strong>, <strong>DLP (Data Loss Prevention)</strong>, RBAC ও নির্দিষ্ট সময় পর নিরাপদ Data Retention/Disposal!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Privacy vs Security পার্থক্য:</strong> <em>Security</em> হলো অননুমোদিত আক্রমণ থেকে ডেটা রক্ষা করার প্রযুক্তিগত ঢাল (Encryption, Firewall); আর <em>Privacy</em> হলো বৈধভাবে ডেটা সংগ্রহ, ব্যবহার, সম্মতি (Consent) ও শেয়ারিংয়ের ওপর গ্রাহকের অধিকার! ② সংবেদনশীল ফাইল ইমেইল বা USB দিয়ে ব্যাংকের বাইরে যাওয়া ঠেকানোর টুল = <strong>DLP (Data Loss Prevention)</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Why Customer Data Privacy &amp; Regulatory Compliance Matter in Banking</h6>
+    <p>Banks are custodians of highly sensitive Personally Identifiable Information (PII)—including NIDs, biometrics, balances, credit histories, and payment habits. Upholding data privacy and regulatory compliance is vital for five reasons:</p>
+    <ol>
+      <li><strong>Preserving Fiduciary Trust &amp; Brand Equity:</strong> Public trust is a bank's core asset; a single privacy breach triggers customer attrition and long-term reputational damage.</li>
+      <li><strong>Preventing Identity Theft &amp; Targeted Fraud:</strong> Leaked KYC data directly fuels SIM-swap fraud, synthetic-identity loans, and spear-phishing against depositors.</li>
+      <li><strong>Avoiding Severe Legal &amp; Financial Penalties:</strong> Mandatory adherence to Bangladesh Bank's <em>ICT Security Guideline v4.0</em>, <em>Bank Company Act</em>, <em>BFIU AML/CFT &amp; e-KYC regulations</em>, <em>PCI DSS</em>, and international frameworks (e.g., <em>GDPR</em> for cross-border clients) prevents heavy fines and regulatory sanctions.</li>
+      <li><strong>Sustaining Global Correspondent Relationships:</strong> International clearing partners and SWIFT counterparties require strict AML, sanctions, and privacy compliance to maintain credit lines and L/C confirmation.</li>
+      <li><strong>Enabling Safe Digital Innovation:</strong> Open Banking, AI analytics, and cloud adoption succeed only when anchored in privacy-by-design controls—<strong>explicit consent, data minimization, encryption, tokenization/masking, RBAC, and Data Loss Prevention (DLP)</strong>.</li>
+    </ol>
+  </div>
+</article>
+
 
   <h3 class="sec" id="qb11">প্রশ্নব্যাংক ১১: Programming, OOP ও Algorithm</h3>
 
@@ -89980,7 +91074,7 @@ function isValidBDMobile(phone) {
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb7')">qb7 · DBMS &amp; SQL</button></td><td>✅ 57/57</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must (Core!)</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb8')">qb8 · Cloud/AI (+3 Gap)</button></td><td>✅ 53/53</td><td class="pm-dot-md">🟡 Med (A*/ML)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must (AI)</td><td class="pm-dot-md">🟡 Med (Cloud)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb9')">qb9 · Web Tech</button></td><td>✅ 56/56</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td></tr>
-              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb10')">qb10 · Banking IT/Audit</button></td><td>⏳ 0/22</td><td class="pm-dot-lo">⚪ Skip!</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb10')">qb10 · Banking IT/Audit</button></td><td>✅ 22/22</td><td class="pm-dot-lo">⚪ Skip!</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 · OOP/Algo (+2 Gap)</button></td><td>✅ 25/25</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb12')">qb12 · Quant/Eng/Focus</button></td><td>✅ 74/74</td><td class="pm-dot-md">🟡 Med (Math/Eng)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb13')">qb13 · Hybrid Math</button></td><td>✅ 17/17</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
@@ -90141,7 +91235,7 @@ function isValidBDMobile(phone) {
             <div class="pm-chips">
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb17-1')">qb17.1 &amp; 17.3 · Zener, Rectifier, Parallel R, Inductance</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb18-1')">qb18.1 &amp; 18.3 · Definite Integral &amp; Conditional Prob.</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb10')">qb10 · BB ICT Guideline &amp; Banking Tech</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb10')">qb10 · BB ICT Guideline &amp; Banking Tech</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb8-5')">qb8.5 · AI/ML in Cyber Defense Short Note</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb12')">qb12 · Quant Word Math, Translation, GK</button>
             </div>
@@ -90188,7 +91282,7 @@ function isValidBDMobile(phone) {
             <div class="pm-chips">
               <button class="jump-chip" type="button" onclick="jumpToBank('qb3')">qb3 · K-Map, Gates, MUX, Flip-Flop, ADC/DAC</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb1')">qb1 · Paging, Scheduling, Micro vs Mono Kernel</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb10')">qb10 · Policy/Guideline/Procedure &amp; Audit Risk</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb10')">qb10 · Policy/Guideline/Procedure &amp; Audit Risk</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb17')">qb17 · BJT/JFET/CMOS, Motor Slip, Op-Amp, Media Math</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb7-1')">qb7 · DBMS Basics, Distributed DB, DW/Mining</button>
             </div>
@@ -90237,7 +91331,7 @@ function isValidBDMobile(phone) {
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb14-gap-q2')">★ UFP/COCOMO Effort Math</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb9')">qb9 · REST vs SOAP, HTTP Persistent/Non-Persistent</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 &amp; qb16 · QuickSort, BST, Max Heap, Matrix/Prime</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb10')">qb10 · Digital Banking, Blockchain, IS Audit</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb10')">qb10 · Digital Banking, Blockchain, IS Audit</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb1')">qb1 · Thrashing, Paging Bits, Deadlock</button>
             </div>
           </div>
