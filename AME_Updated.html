@@ -81,7 +81,7 @@
       position: sticky; top: var(--header-h); z-index: 40;
       height: var(--tabs-h);
       background: var(--navy-2);
-      display: grid; grid-template-columns: repeat(3, 1fr);
+      display: grid; grid-template-columns: repeat(4, 1fr);
       border-bottom: 1px solid rgba(196,163,90,.25);
     }
     .part-tab {
@@ -869,12 +869,14 @@
       body.p3-summary-only .sidebar,
       body.p3-summary-only #part1,
       body.p3-summary-only #part2,
+      body.p3-summary-only #part4,
       body.p3-bn-only .app-header,
       body.p3-bn-only .part-tabs,
       body.p3-bn-only .study-bar,
       body.p3-bn-only .sidebar,
       body.p3-bn-only #part1,
       body.p3-bn-only #part2,
+      body.p3-bn-only #part4,
       body.p3-bn-only .conf-bar,
       body.p3-bn-only .recall-controls,
       body.p3-bn-only .lang-switch,
@@ -884,6 +886,7 @@
       body.p3-en-only .sidebar,
       body.p3-en-only #part1,
       body.p3-en-only #part2,
+      body.p3-en-only #part4,
       body.p3-en-only .conf-bar,
       body.p3-en-only .recall-controls,
       body.p3-en-only .lang-switch {
@@ -1028,6 +1031,127 @@
     body.dark-theme code { background: rgba(196,163,90,0.16); color: #f6df9e; padding: 1px 4px; border-radius: 4px; }
     body.dark-theme pre code { background: transparent; color: inherit; padding: 0; }
     body.dark-theme .fb { background: #2a3647; }
+
+    /* ===== PART 4: POST-WISE EXAM ROADMAP ===== */
+    .pm-filter-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 14px; margin: 14px 0 22px;
+      position: sticky; top: calc(var(--header-h) + var(--tabs-h) + 6px); z-index: 20;
+      box-shadow: 0 4px 14px rgba(15,23,42,.06);
+    }
+    .pm-pill {
+      background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: .18s; font-family: inherit;
+    }
+    .pm-pill:hover { border-color: var(--gold); color: var(--navy); }
+    .pm-pill.active { background: var(--navy); color: var(--gold-2); border-color: var(--navy); }
+    .pm-reset-btn {
+      margin-left: auto; background: transparent; color: var(--muted);
+      border: 1px dashed var(--line); border-radius: 8px; padding: 5px 10px;
+      font-size: 12px; cursor: pointer; font-family: inherit;
+    }
+    .pm-reset-btn:hover { border-color: #b91c1c; color: #b91c1c; }
+
+    .pm-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 20px 22px; margin: 0 0 22px;
+      box-shadow: 0 3px 12px rgba(15,23,42,.04);
+      border-top: 4px solid var(--navy);
+    }
+    .pm-card.pm-featured { border-top-color: var(--gold); }
+    .pm-card.pm-hidden { display: none; }
+    .pm-card-head {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      justify-content: space-between; margin-bottom: 12px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    }
+    .pm-card-head h4 { margin: 0; font-size: 18px; color: var(--navy); }
+    .pm-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .pm-tag {
+      font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: rgba(196,163,90,.18); color: var(--navy); border: 1px solid rgba(196,163,90,.45);
+    }
+    .pm-tag.buet { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .pm-tag.du   { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .pm-tag.bibm { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .pm-prog {
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--paper); color: var(--muted); border: 1px solid var(--line);
+    }
+    .pm-tier {
+      margin: 10px 0; padding: 10px 13px; border-radius: 10px;
+      background: var(--paper); border-left: 4px solid var(--line);
+    }
+    .pm-tier.t1 { border-left-color: #dc2626; }
+    .pm-tier.t2 { border-left-color: #d97706; }
+    .pm-tier.t3 { border-left-color: #2563eb; }
+    .pm-tier.tskip { border-left-color: #64748b; opacity: .9; }
+    .pm-tier-title { font-weight: 700; font-size: 13.5px; margin-bottom: 6px; color: var(--navy); }
+    .pm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .jump-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--card); color: var(--navy); border: 1px solid rgba(196,163,90,.55);
+      border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: .15s; font-family: inherit; text-decoration: none;
+    }
+    .jump-chip:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); transform: translateY(-1px); }
+    .jump-chip.gap { border-color: #dc2626; color: #991b1b; }
+    .jump-chip.gap:hover { background: #dc2626; color: #fff; }
+    .jump-chip.pending { border-style: dashed; }
+
+    .pm-checklist { list-style: none; padding: 0; margin: 10px 0 0; }
+    .pm-checklist li {
+      display: flex; align-items: flex-start; gap: 9px; padding: 6px 8px;
+      border-radius: 7px; font-size: 13.8px; line-height: 1.5;
+    }
+    .pm-checklist li:hover { background: rgba(196,163,90,.09); }
+    .pm-checklist input[type="checkbox"] {
+      margin-top: 4px; width: 16px; height: 16px; accent-color: #16a34a; cursor: pointer; flex-shrink: 0;
+    }
+    .pm-checklist li.done label { text-decoration: line-through; opacity: .62; }
+    .pm-checklist label { cursor: pointer; flex: 1; }
+
+    .pm-sprint {
+      margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+      background: rgba(196,163,90,.12); border: 1px solid rgba(196,163,90,.4);
+      font-size: 13.5px;
+    }
+    .pm-dot-hi { color: #dc2626; font-weight: 700; }
+    .pm-dot-md { color: #d97706; font-weight: 700; }
+    .pm-dot-lo { color: #64748b; }
+
+    @keyframes jumpPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(196,163,90,.85); background: rgba(196,163,90,.28); }
+      70%  { box-shadow: 0 0 0 12px rgba(196,163,90,0); }
+      100% { box-shadow: 0 0 0 0 rgba(196,163,90,0); }
+    }
+    .jump-pulse { animation: jumpPulse 1.6s ease-out; border-radius: 8px; }
+
+    /* Dark theme overrides for Part 4 */
+    body.dark-theme .pm-filter-bar,
+    body.dark-theme .pm-card { background: var(--card); border-color: var(--line); }
+    body.dark-theme .pm-card-head h4,
+    body.dark-theme .pm-tier-title { color: var(--gold-2); }
+    body.dark-theme .pm-pill { background: #222f41; color: #dbe5f1; border-color: var(--line); }
+    body.dark-theme .pm-pill.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    body.dark-theme .pm-tier { background: #151e2b; }
+    body.dark-theme .pm-tag { background: rgba(196,163,90,.2); color: var(--gold-2); }
+    body.dark-theme .pm-tag.buet { background: #451a1a; color: #fecaca; border-color: #991b1b; }
+    body.dark-theme .pm-tag.du   { background: #0c2d48; color: #bae6fd; border-color: #0369a1; }
+    body.dark-theme .pm-tag.bibm { background: #132e21; color: #bbf7d0; border-color: #15803d; }
+    body.dark-theme .jump-chip { background: #222f41; color: #f1f5f9; border-color: rgba(196,163,90,.55); }
+    body.dark-theme .jump-chip:hover { background: var(--gold); color: var(--navy); }
+    body.dark-theme .jump-chip.gap { background: #3b1919; color: #fecaca; border-color: #f87171; }
+    body.dark-theme .jump-chip.gap:hover { background: #dc2626; color: #fff; }
+    body.dark-theme .pm-sprint { background: rgba(196,163,90,.12); border-color: rgba(196,163,90,.35); }
+    @media (max-width: 720px) {
+      .part-tab { font-size: 11px; padding: 0 3px; text-align: center; }
+      .part-tab small { font-size: 9px; letter-spacing: .5px; }
+      .pm-filter-bar { position: static; }
+    }
+
   </style>
 </head>
 <body>
@@ -1036,7 +1160,7 @@
       <div class="crest">IT</div>
       <div>
         <h1>AME / AE (IT) ব্যাংক নিয়োগ পরীক্ষা</h1>
-        <p>প্রশ্ন বিশ্লেষণ · প্রস্তুতি ব্লুপ্রিন্ট · প্রশ্নব্যাংক &nbsp;|&nbsp; ২৮ অক্টোবর ২০২৬</p>
+        <p>প্রশ্ন বিশ্লেষণ · ব্লুপ্রিন্ট · প্রশ্নব্যাংক · পোস্ট-ভিত্তিক রোডম্যাপ &nbsp;|&nbsp; ২৮ অক্টোবর ২০২৬</p>
       </div>
     </div>
     <div class="header-actions">
@@ -1091,6 +1215,10 @@
     <button class="part-tab" data-part="3">
       <small>Part 03</small>
       খণ্ড ৩ · প্রশ্নব্যাংক
+    </button>
+    <button class="part-tab" data-part="4">
+      <small>Part 04</small>
+      🎯 পোস্ট-ভিত্তিক রোডম্যাপ
     </button>
   </nav>
 
@@ -1197,6 +1325,7 @@
           <a href="#qb1-5">১.৫ Deadlock</a>
           <a href="#qb1-6">১.৬ Process &amp; Thread</a>
           <a href="#qb1-7">১.৭ Sync, Disk, Admin</a>
+          <a href="#qb1-gap">১.৮ ★ Gap: ACL, RMS, P-C, Bash</a>
         </div>
         <div class="sb-group"><button>ব্যাংক ২ · Network</button>
           <a href="#qb2">প্রশ্নব্যাংক ২ · Network</a>
@@ -1210,6 +1339,7 @@
           <a href="#qb2-8">২.৮ Firewall, VPN</a>
           <a href="#qb2-9">২.৯ Routing, Media</a>
           <a href="#qb2-10">২.১০ Troubleshooting</a>
+          <a href="#qb2-gap">২.১১ ★ Gap: Active Directory</a>
         </div>
         <div class="sb-group"><button>ব্যাংক ৩ · DLD</button>
           <a href="#qb3">প্রশ্নব্যাংক ৩ · Digital Logic</a>
@@ -1232,6 +1362,7 @@
           <a href="#qb4-6">৪.৬ Incident Response</a>
           <a href="#qb4-7">৪.৭ Policy ও Access</a>
           <a href="#qb4-8">৪.৮ Network / Banking / Web</a>
+          <a href="#qb4-gap">৪.৯ ★ Gap: Firewall Rule-Order</a>
         </div>
         <div class="sb-group"><button>ব্যাংক ৫ · Architecture</button>
           <a href="#qb5">প্রশ্নব্যাংক ৫ · Architecture</a>
@@ -1242,6 +1373,7 @@
           <a href="#qb5-5">৫.৫ Parallel Systems</a>
           <a href="#qb5-6">৫.৬ I/O, 8085/8086, PPI</a>
           <a href="#qb5-7">৫.৭ ALU ও Arithmetic</a>
+          <a href="#qb5-gap">৫.৮ ★ Gap: Disk Pack Math</a>
         </div>
         <div class="sb-group"><button>ব্যাংক ৬ · Data Center</button>
           <a href="#qb6">প্রশ্নব্যাংক ৬ · Data Center ও Hardware</a>
@@ -1271,6 +1403,7 @@
           <a href="#qb8-3">৮.৩ Use Cases</a>
           <a href="#qb8-4">৮.৪ Machine Learning</a>
           <a href="#qb8-5">৮.৫ AI ও GenAI</a>
+          <a href="#qb8-gap">৮.৬ ★ Gap: SaaS, FL, A* Search</a>
         </div>
         <div class="sb-group"><button>ব্যাংক ৯ · Web</button>
           <a href="#qb9">প্রশ্নব্যাংক ৯ · Web Technology</a>
@@ -1284,6 +1417,7 @@
         </div>
         <div class="sb-group"><button>ব্যাংক ১১ · Programming</button>
           <a href="#qb11">প্রশ্নব্যাংক ১১ · Programming, OOP ও Algorithm</a>
+          <a href="#qb11-gap">১১.১ ★ Gap: 2-Stack Queue, Flowchart</a>
         </div>
         <div class="sb-group"><button>ব্যাংক ১২ · Quant &amp; English</button>
           <a href="#qb12">প্রশ্নব্যাংক ১২ · Quant, English ও Non-tech</a>
@@ -1300,6 +1434,7 @@
           <a href="#qb14-2">১৪.২ Coupling, Cohesion ও Design</a>
           <a href="#qb14-3">১৪.৩ UML ডায়াগ্রাম</a>
           <a href="#qb14-4">১৪.৪ Software Testing ও CMMI</a>
+          <a href="#qb14-gap">১৪.৫ ★ Gap: Git, UFP/COCOMO</a>
           <a href="#qb15">প্রশ্নব্যাংক ১৫: Code Output ও Internals</a>
           <a href="#qb15-1">১৫.১ C/C++ Pointers ও Traps</a>
           <a href="#qb15-2">১৫.২ C++/Java OOP Tracing</a>
@@ -1322,6 +1457,33 @@
           <a href="#qb19-1">১৯.১ Compiler Design ও Automata</a>
           <a href="#qb19-2">১৯.২ Matrix, Graph Theory ও PERT</a>
           <a href="#qb19-3">১৯.৩ Next-Gen Fintech ও Cyber Trends</a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- SIDEBAR 4 -->
+    <aside class="sidebar" id="sb4">
+      <div class="sb-head">
+        <div class="sb-kicker">Sidebar Menu · 04</div>
+        <h2>পোস্ট-ভিত্তিক পরীক্ষার রোডম্যাপ</h2>
+        <input class="sb-search" type="search" placeholder="পোস্ট বা টপিক খুঁজুন…" oninput="filterNav(this, 'sb4')" />
+      </div>
+      <nav class="sb-nav">
+        <div class="sb-group"><button>মাস্টার ম্যাট্রিক্স</button>
+          <a href="#p4-overview">১. ৬টি পোস্টের সিলেবাস ম্যাট্রিক্স</a>
+        </div>
+        <div class="sb-group"><button>পোস্ট-ভিত্তিক গাইড</button>
+          <a href="#p4-post-petro">২.১ ⛽ Petrobangla AP (BUET)</a>
+          <a href="#p4-post-ap">২.২ 🏦 Bank AP (BIBM/DU)</a>
+          <a href="#p4-post-ad">২.৩ 🏛️ BB AD (ICT)</a>
+          <a href="#p4-post-ame">২.৪ ⚙️ AME / AE / ANE / AHE</a>
+          <a href="#p4-post-so">২.৫ 💼 SO (IT) / Officer (IT)</a>
+          <a href="#p4-post-ada">২.৬ 🗄️ ADA / ASA</a>
+        </div>
+        <div class="sb-group"><button>কুইক রিভিশন ও সতর্কতা</button>
+          <a href="#p4-gap-index">৩. ১৪টি নতুন Exam-Gap প্রশ্ন</a>
+          <a href="#p4-bodies">৪. BUET vs DU vs BIBM কৌশল</a>
+          <a href="#p4-traps">৫. ⚠️ ৬টি গাইডবই ভুল সতর্কতা</a>
         </div>
       </nav>
     </aside>
@@ -6279,6 +6441,318 @@ allow/deny: /etc/cron.allow, cron.deny</pre>
       </table>
     </div>
     <p><b>Conclusion:</b> cron = a clock plus a command table. Task Scheduler = a full automation framework (triggers, conditions, retries, history). Bank nightly batches work on either; Windows gains missed-run and power handling, Linux server rooms standardize on cron.</p>
+  </div>
+</article>
+
+        
+        <h4 class="sub" id="qb1-gap">১.৮ Exam-Gap Supplement: Windows ACL, Real-Time Scheduling, Producer-Consumer ও Bash Scripting</h4>
+
+<!-- ===== GAP OS Q1 ===== -->
+<article class="qa" id="qb1-gap-q1">
+  <div class="qa-head">
+    <span class="qn-badge">G1</span>
+    <h5>User X belongs to Group A and Group B. A folder grants "Read" to Group A, "Explicit Deny Write" to Group B, and "Write" to User X individually. Can User X write to the folder? Explain Windows NTFS/ACL Explicit Deny vs Explicit Allow precedence logic. <em>[2026 BSCS Sonali &amp; Janata Bank AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ব্যাংকের ভল্টের দরজায় ২ জন গার্ড! একজন ম্যানেজার আপনাকে ব্যক্তিগতভাবে <strong>Allow (ঢোকার অনুমতি)</strong> দিয়েছেন, কিন্তু হেড অফিসের সিকিউরিটি লিস্টে আপনার গ্রুপের পাশে লাল কালিতে লেখা <strong>Explicit Deny (একদম নিষেধ!)</strong>। নিরাপত্তার স্বার্থে <strong>একটা লাল ক্রস (Explicit Deny) সব সবুজ টিককে (Allow) বাতিল করে দেয়!</strong> তাই User X লিখতে (Write) <strong>পারবে না!</strong></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>ED &gt; EA &gt; ID &gt; IA &gt; Implicit Deny</code> (Explicit Deny → Explicit Allow → Inherited Deny → Inherited Allow → Default Deny)</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Explicit Deny Overrides Explicit Allow</span>
+      <span class="kw">NTFS ACL Precedence Hierarchy</span>
+      <span class="kw">Cumulative Effective Permissions</span>
+      <span class="kw">Explicit vs Inherited ACE</span>
+      <span class="kw">Least Privilege &amp; Implicit Deny</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + MCQ ফ্যাক্টস)</span>
+    <p><strong>সরাসরি উত্তর:</strong> <strong>না (NO) — User X ওই ফোল্ডারে Write করতে পারবে না!</strong> (তবে Group A-এর মাধ্যমে শুধু <strong>Read</strong> করতে পারবে।)</p>
+    <ol class="steps">
+      <li><strong>১. কেন User X Write করতে পারবে না?</strong>
+        <ul>
+          <li>Windows NTFS ফাইল সিস্টেমে প্রতিটি ফাইল/ফোল্ডারের সাথে একটি <strong>DACL (Discretionary Access Control List)</strong> থাকে, যার প্রতিটি এন্ট্রিকে বলে <strong>ACE (Access Control Entry)</strong>।</li>
+          <li>একজন ইউজার একাধিক গ্রুপের সদস্য হলে তার সব <strong>Allow</strong> পারমিশন সাধারণত <strong>যোগ (Cumulative)</strong> হয়। কিন্তু Windows-এর গোল্ডেন রুল হলো: <strong>Explicit Deny সবসময় Explicit Allow-এর চেয়ে শক্তিশালী (Explicit Deny ALWAYS overrides Explicit Allow)!</strong></li>
+          <li>এখানে User X ব্যক্তিগতভাবে <code>Explicit Allow Write</code> পেলেও যেহেতু সে Group B-এর সদস্য এবং Group B-তে <code>Explicit Deny Write</code> দেওয়া আছে—তাই <strong>Deny জিতে যাবে</strong> এবং Write ব্লক হয়ে যাবে!</li>
+        </ul>
+      </li>
+      <li><strong>২. Windows NTFS পারমিশন যাচাইয়ের ৫ ধাপের অগ্রাধিকার (Precedence Order — মুখস্থ!):</strong>
+        <ul>
+          <li><strong>ধাপ ১ (সর্বোচ্চ ক্ষমতা): Explicit Deny</strong> — সরাসরি এই ফোল্ডারে দেওয়া Deny (ব্যক্তি বা যেকোনো গ্রুপে থাকলেই ব্লক!)।</li>
+          <li><strong>ধাপ ২: Explicit Allow</strong> — সরাসরি এই ফোল্ডারে দেওয়া Allow।</li>
+          <li><strong>ধাপ ৩: Inherited Deny</strong> — উপরের (Parent) ফোল্ডার থেকে উত্তরাধিকার সূত্রে পাওয়া Deny।</li>
+          <li><strong>ধাপ ৪: Inherited Allow</strong> — উপরের ফোল্ডার থেকে পাওয়া Allow।</li>
+          <li><strong>ধাপ ৫ (সর্বনিম্ন / ডিফল্ট): Implicit Deny</strong> — কোনো Allow বা Deny কিছুই না থাকলে ডিফল্টভাবে অ্যাক্সেস <strong>বন্ধ</strong>!</li>
+        </ul>
+      </li>
+      <li><strong>৩. মজার ব্যতিক্রম (Exam Trap!):</strong> যদি <em>Parent Folder</em> থেকে <strong>Inherited Deny</strong> আসে, কিন্তু বর্তমান সাব-ফোল্ডারে সরাসরি <strong>Explicit Allow</strong> দেওয়া থাকে, তাহলে <strong>Explicit Allow জিতবে!</strong> কারণ <strong>Explicit &gt; Inherited</strong> (সরাসরি আদেশ উত্তরাধিকার আদেশের চেয়ে বড়)। কিন্তু একই লেভেলে (দুটোই Explicit বা দুটোই Inherited) সবসময় <strong>Deny &gt; Allow</strong>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Explicit Deny</strong> vs <strong>Explicit Allow</strong> → <strong>Explicit Deny wins!</strong> ② <strong>Explicit Allow</strong> vs <strong>Inherited Deny</strong> → <strong>Explicit Allow wins!</strong> ③ কোনো ইউজারের জন্য কোনো ACE-ই না থাকলে → <strong>Implicit Deny (Access Denied)</strong>। ④ নেটওয়ার্কে <strong>Share Permission + NTFS Permission</strong> দুটো একসাথে থাকলে → <strong>Most Restrictive (সর্বোচ্চ কড়াকড়ি / Intersection)</strong> কার্যকর হয়! ⑤ Windows সিকিউরিটি কনট্রোলের লিস্টের নাম <strong>DACL</strong> (অ্যাক্সেস কন্ট্রোল) এবং অডিট লগিং লিস্টের নাম <strong>SACL (System ACL)</strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Final Verdict for User X</h6>
+    <p><strong>No — User X CANNOT write to the folder.</strong> User X will only retain <strong>Read</strong> access (via Group A), while <strong>Write</strong> access is blocked.</p>
+
+    <h6>2. Step-by-Step Permission Evaluation</h6>
+    <pre class="diagram">  User X Effective Token = { User X, Group A, Group B }
+  Folder DACL Entries:
+    [1] Group B  -&gt; Explicit DENY  (Write)   &lt;-- Priority 1 (Evaluated FIRST -&gt; BLOCKS WRITE!)
+    [2] User X   -&gt; Explicit ALLOW (Write)   &lt;-- Priority 2 (Overridden by Explicit Deny)
+    [3] Group A  -&gt; Explicit ALLOW (Read)    &lt;-- Priority 2 (No conflicting Deny -&gt; READ GRANTED)
+  Result: Effective Permission = READ ONLY (Write DENIED)</pre>
+
+    <h6>3. Windows NTFS ACL Precedence Hierarchy (Highest to Lowest)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Rank</th><th>ACE Type</th><th>Behavior &amp; Precedence Rule</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1 (Highest)</strong></td><td><strong>Explicit Deny</strong></td><td>Directly assigned Deny on the object (to user or any member group). <strong>Overrides all Explicit &amp; Inherited Allows.</strong></td></tr>
+          <tr><td><strong>2</strong></td><td><strong>Explicit Allow</strong></td><td>Directly assigned Allow on the object. Cumulative across user/groups; <strong>overrides Inherited Deny</strong>.</td></tr>
+          <tr><td><strong>3</strong></td><td><strong>Inherited Deny</strong></td><td>Deny propagated from a parent folder. Overrides Inherited Allow.</td></tr>
+          <tr><td><strong>4</strong></td><td><strong>Inherited Allow</strong></td><td>Allow propagated from a parent folder.</td></tr>
+          <tr><td><strong>5 (Default)</strong></td><td><strong>Implicit Deny</strong></td><td>If no matching Allow ACE exists in the DACL, Windows denies access by default (Fail-Safe Default / Least Privilege).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Architectural Principle:</strong> Windows evaluates Access Control Entries (ACEs) in canonical order inside the <strong>DACL</strong>. Even when a user holds an individual <em>Explicit Allow</em>, membership in <em>any</em> group carrying an <em>Explicit Deny</em> takes precedence to prevent accidental privilege escalation and enforce <strong>Least Privilege</strong> in enterprise/banking environments. <em>(Note: When accessing via a network share, the effective permission is the <strong>most restrictive intersection</strong> of Share Permissions and NTFS Permissions.)</em></p>
+  </div>
+</article>
+
+<!-- ===== GAP OS Q2 ===== -->
+<article class="qa" id="qb1-gap-q2">
+  <div class="qa-head">
+    <span class="qn-badge">G2</span>
+    <h5>A real-time system has 4 periodic events with periods 50, 100, 200, and 250 ms requiring 35, 20, 10, and x ms of CPU time respectively. What is the largest value of x for which the system is schedulable? Explain EDF vs Rate Monotonic Scheduling (RMS). <em>[2021 ASA JBL]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১টি CPU = <strong>১০০% (1.00)</strong> সময়ের কেক! প্রথম ৩ জন মিলে খেয়েছে <code>35/50 (70%) + 20/100 (20%) + 10/200 (5%) = 95%</code>। বাকি আছে মাত্র <strong>৫% (0.05)</strong>! তাহলে <code>250 ms</code>-এর ৫% = <strong><code>12.5 ms</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>EDF = Σ(Ci / Ti) ≤ 1.00</code> (100% CPU Limit) | <code>RMS Sufficient Bound = n(2^(1/n) - 1)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">CPU Utilization U = Σ(Ci/Ti) ≤ 1</span>
+      <span class="kw">Earliest Deadline First (EDF)</span>
+      <span class="kw">Rate Monotonic Scheduling (RMS)</span>
+      <span class="kw">Liu-Layland Bound n(2^(1/n)−1)</span>
+      <span class="kw">Hard vs Soft Real-Time System</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + অঙ্কের সমাধান + MCQ ফ্যাক্টস)</span>
+    <p><strong>মূল কনসেপ্ট:</strong> Real-Time OS-এ কিছু কাজ নির্দিষ্ট সময় পরপর (Period = <code>T<sub>i</sub></code>) বারবার আসে এবং প্রতিটি কাজ করতে <code>C<sub>i</sub></code> সময় লাগে। প্রতিটি কাজ CPU-এর কত ভাগ দখল করে তার অনুপাত হলো <code>C<sub>i</sub> / T<sub>i</sub></code>। সব কাজের মোট CPU ব্যবহার <strong>১ (বা ১০০%)</strong>-এর বেশি হলে কাজগুলো ডেডলাইনের মধ্যে শেষ করা কখনোই সম্ভব নয়!</p>
+    <ol class="steps">
+      <li><strong>১. প্রদত্ত তথ্য (Given):</strong>
+        <ul>
+          <li>Event 1: <code>C<sub>1</sub> = 35 ms</code>, <code>T<sub>1</sub> = 50 ms</code> → CPU ব্যবহার = <code>35 / 50 = 0.70</code> (৭০%)</li>
+          <li>Event 2: <code>C<sub>2</sub> = 20 ms</code>, <code>T<sub>2</sub> = 100 ms</code> → CPU ব্যবহার = <code>20 / 100 = 0.20</code> (২০%)</li>
+          <li>Event 3: <code>C<sub>3</sub> = 10 ms</code>, <code>T<sub>3</sub> = 200 ms</code> → CPU ব্যবহার = <code>10 / 200 = 0.05</code> (৫%)</li>
+          <li>Event 4: <code>C<sub>4</sub> = x ms</code>, <code>T<sub>4</sub> = 250 ms</code> → CPU ব্যবহার = <code>x / 250</code></li>
+        </ul>
+      </li>
+      <li><strong>২. Schedulability শর্ত (Tanenbaum / EDF সূত্র):</strong>
+        <pre class="diagram">  Σ (C_i / T_i) ≤ 1
+  ⇒ (35/50) + (20/100) + (10/200) + (x/250) ≤ 1
+  ⇒ 0.70 + 0.20 + 0.05 + (x/250) ≤ 1
+  ⇒ 0.95 + (x/250) ≤ 1
+  ⇒ x / 250 ≤ 0.05
+  ⇒ x ≤ 0.05 × 250 = 12.5 ms</pre>
+        <p><strong>উত্তর:</strong> <strong><code>x = 12.5 ms</code></strong> (অর্থাৎ সর্বোচ্চ <strong>১২.৫ মিলিসেকেন্ড</strong> পর্যন্ত সিস্টেমটি Schedulable থাকবে!)</p>
+      </li>
+      <li><strong>৩. EDF বনাম RMS (লিখিত + BUET-এর জন্য সুপার জরুরি!):</strong>
+        <ul>
+          <li><strong>EDF (Earliest Deadline First — Dynamic Priority):</strong> যার ডেডলাইন সবচেয়ে কাছে, সে আগে CPU পায়। এর জন্য <code>Σ(C<sub>i</sub>/T<sub>i</sub>) ≤ 1</code> (১০০%) হলেই সিস্টেম নিশ্চিতভাবে Schedulable (Optimal uniprocessor scheduler!)। তাই EDF-এ সর্বোচ্চ <strong><code>x = 12.5 ms</code></strong>।</li>
+          <li><strong>RMS (Rate Monotonic Scheduling — Static Priority):</strong> যার Period (<code>T<sub>i</sub></code>) সবচেয়ে ছোট (অর্থাৎ Frequency বেশি), তার Priority স্থায়ীভাবে সবচেয়ে বেশি। এর Liu-Layland <em>Sufficient</em> সীমা হলো <code>n(2<sup>1/n</sup> − 1)</code> (<code>n=4</code> হলে ≈ <code>0.757</code>; <code>n → ∞</code> হলে <code>ln 2 ≈ 0.693</code> বা ৬৯.৩%)। আর Exact Response-Time Analysis (RTA) করলে এই প্রশ্নে Static-Priority RMS-এ সর্বোচ্চ <strong><code>x = 10 ms</code></strong> পর্যন্ত ডেডলাইন রক্ষা হয়।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Single-CPU Real-Time সিস্টেমে <strong>EDF</strong> হলো <strong>Optimal</strong> (১০০% CPU Utilization পর্যন্ত কাজ করতে পারে, <code>U ≤ 1</code>)। ② <strong>RMS</strong> হলো <strong>Static/Fixed Priority</strong> (ছোট Period = উচ্চ Priority); এর Asymptotic Utilization Bound হলো <strong><code>ln 2 ≈ 0.693</code> (69.3%)</strong>! ③ <code>U &gt; 1</code> হলে <strong>কোনো অ্যালগরিদমেই</strong> (EDF বা RMS কোনোটিতেই) Schedulable নয়! ④ <strong>Hard Real-Time</strong> (যেমন Airbag, Pacemaker): ১টা ডেডলাইন মিস = সিস্টেম ফেইল; <strong>Soft Real-Time</strong> (ভিডিও স্ট্রিমিং): মাঝে মাঝে মিস সহনীয়।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Schedulability Condition &amp; Exact Calculation (Standard / EDF)</h6>
+    <p>For a periodic real-time system with <em>n</em> independent preemptive tasks having execution time <code>C<sub>i</sub></code> and period <code>T<sub>i</sub></code> (with deadline <code>D<sub>i</sub> = T<sub>i</sub></code>), the necessary and sufficient schedulability condition under <strong>Earliest Deadline First (EDF)</strong> is:</p>
+    <pre class="diagram">  Total CPU Utilization:   U = Σ (C_i / T_i) ≤ 1
+
+  Given:
+    Task 1: C1 = 35 ms, T1 = 50 ms   =&gt; U1 = 35 / 50  = 0.70
+    Task 2: C2 = 20 ms, T2 = 100 ms  =&gt; U2 = 20 / 100 = 0.20
+    Task 3: C3 = 10 ms, T3 = 200 ms  =&gt; U3 = 10 / 200 = 0.05
+    Task 4: C4 = x ms,  T4 = 250 ms  =&gt; U4 = x / 250
+
+  Applying U ≤ 1:
+    0.70 + 0.20 + 0.05 + (x / 250) ≤ 1
+    0.95 + (x / 250) ≤ 1
+    x / 250 ≤ 0.05
+    x ≤ 0.05 × 250 = 12.5 ms</pre>
+    <p><strong>Final Answer:</strong> The largest value of <strong><code>x</code> is <code>12.5 ms</code></strong> (under dynamic-priority EDF scheduling).</p>
+
+    <h6>2. EDF vs. Rate Monotonic Scheduling (RMS) Comparison</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Rate Monotonic Scheduling (RMS)</th><th>Earliest Deadline First (EDF)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Priority Assignment</strong></td><td><strong>Static (Fixed):</strong> Shorter period <code>T<sub>i</sub></code> = Higher priority.</td><td><strong>Dynamic:</strong> Closest absolute deadline = Highest priority.</td></tr>
+          <tr><td><strong>Schedulability Bound</strong></td><td>Sufficient bound: <code>U ≤ n(2<sup>1/n</sup> − 1)</code> (<code>0.757</code> for <em>n</em>=4; <code>ln 2 ≈ 0.693</code> as <em>n</em> → ∞).</td><td>Necessary &amp; Sufficient: <strong><code>U ≤ 1.00</code> (100% CPU utilization)</strong>.</td></tr>
+          <tr><td><strong>Result for Given Problem</strong></td><td>By exact Response-Time Analysis (RTA), Task 4 meets <code>D<sub>4</sub>=250 ms</code> up to <code>x = 10 ms</code> (<code>R<sub>4</sub> = 200 ms</code>).</td><td>Schedulable up to <strong><code>x = 12.5 ms</code></strong> (Optimal).</td></tr>
+          <tr><td><strong>Runtime Overhead</strong></td><td>Very low (fixed priority queue; predictable overload).</td><td>Higher (dynamic deadline sorting; domino effect on overload).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== GAP OS Q3 ===== -->
+<article class="qa" id="qb1-gap-q3">
+  <div class="qa-head">
+    <span class="qn-badge">G3</span>
+    <h5>Explain the "Producer-Consumer" (Bounded Buffer) problem in operating systems. What specific synchronization issues must be solved? Write the Semaphore-based solution and explain the Deadlock trap. <em>[2026 BSCS Sonali &amp; Janata Bank AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> রেস্তোরাঁর রান্নাঘরের <strong>N-টা প্লেটের কাউন্টার (Bounded Buffer)</strong>! <strong>Producer (শেফ)</strong> খাবার বানিয়ে রাখে, <strong>Consumer (ওয়েটার)</strong> নিয়ে যায়। ৩টি নিয়ম না মানলে বিপদ: ① কাউন্টার ভরে গেলে শেফ অপেক্ষা করবে (<code>empty</code>), ② খালি থাকলে ওয়েটার অপেক্ষা করবে (<code>full</code>), ③ একসাথে দুজন প্লেট টানাটানি করলে ভাঙবে (<code>mutex</code>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>3 Semaphores = mutex(1) + empty(N) + full(0)</code> | <strong>Golden Order:</strong> <code>Resource wait FIRST, Mutex wait SECOND!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Bounded Buffer &amp; Race Condition</span>
+      <span class="kw">Mutual Exclusion (Binary Semaphore / Mutex)</span>
+      <span class="kw">Counting Semaphores (empty = N, full = 0)</span>
+      <span class="kw">Buffer Overflow &amp; Underflow</span>
+      <span class="kw">Lock-Ordering Deadlock Trap</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + সিউডোকোড + MCQ ফ্যাক্টস)</span>
+    <p><strong>Producer-Consumer সমস্যা কী?</strong> এটি অপারেটিং সিস্টেমের সবচেয়ে বিখ্যাত <strong>Process Synchronization</strong> সমস্যা। এখানে একটি নির্দিষ্ট সাইজের শেয়ার্ড বাফার (<code>N</code> স্লট) থাকে। <strong>Producer</strong> ডেটা তৈরি করে বাফারে রাখে, আর <strong>Consumer</strong> সেই ডেটা বাফার থেকে তুলে ব্যবহার করে।</p>
+    <ol class="steps">
+      <li><strong>১. ঠিক কোন ৩টি Synchronization সমস্যা সমাধান করতে হয়?</strong>
+        <ul>
+          <li><strong>(ক) Mutual Exclusion (Race Condition প্রতিরোধ):</strong> Producer ও Consumer কখনোই একই মুহূর্তে বাফারের <code>in/out</code> পয়েন্টার বা <code>count</code> ভেরিয়েবল বদলাতে পারবে না — নইলে ডেটা করাপ্ট হবে!</li>
+          <li><strong>(খ) Buffer Overflow প্রতিরোধ:</strong> বাফার পুরোপুরি ভরা (<code>N</code>টি আইটেম) থাকলে Producer-কে থামিয়ে (Block/Wait) রাখতে হবে যতক্ষণ না Consumer একটি খালি জায়গা তৈরি করে।</li>
+          <li><strong>(গ) Buffer Underflow প্রতিরোধ:</strong> বাফার খালি (<code>0</code>টি আইটেম) থাকলে Consumer-কে থামিয়ে রাখতে হবে যতক্ষণ না Producer নতুন ডেটা রাখে।</li>
+        </ul>
+      </li>
+      <li><strong>২. ৩টি Semaphore দিয়ে নিখুঁত সমাধান:</strong>
+        <ul>
+          <li><code>mutex = 1</code> (Binary Semaphore — একসময়ে শুধু একজন Critical Section-এ ঢুকবে)।</li>
+          <li><code>empty = N</code> (Counting Semaphore — কয়টি স্লট এখনো খালি আছে তা গোনে)।</li>
+          <li><code>full = 0</code> (Counting Semaphore — কয়টি স্লট ডেটায় ভরা আছে তা গোনে)।</li>
+        </ul>
+      </li>
+      <li><strong>৩. ⚠️ মারাত্মক Deadlock ট্র্যাপ (BUET/BIBM ফেভারিট!):</strong> Producer-এ যদি ভুল করে <code>wait(mutex)</code> আগে লিখে তারপর <code>wait(empty)</code> লেখা হয়—তাহলে বাফার ভরা অবস্থায় Producer <code>mutex</code> লক ধরেই ঘুমিয়ে পড়বে! Consumer ডেটা তুলে জায়গা খালি করতে চাইলেও <code>mutex</code> লক খুলতে পারবে না → <strong>চিরস্থায়ী Deadlock!</strong> তাই সবসময় <strong><code>wait(empty/full)</code> আগে, <code>wait(mutex)</code> পরে!</strong></li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Producer-Consumer সমাধানে মোট <strong>৩টি Semaphore</strong> লাগে: <strong>১টি Binary (`mutex=1`)</strong> এবং <strong>২টি Counting (`empty=N, full=0`)</strong>। ② <strong>Signaling</strong> (empty/full) করার জন্য <strong>Counting Semaphore</strong> লাগে, শুধু Mutex দিয়ে হয় না। ③ <code>wait(mutex)</code> এবং <code>wait(empty)</code>-এর ক্রম উল্টে দিলে <strong>Deadlock</strong> হয়! ④ বাস্তব উদাহরণ: OS Print Spooler, Network Packet Buffer, Kafka/Message Queue, Unix Pipe (<code>|</code>)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Problem Definition &amp; Synchronization Issues</h6>
+    <p>The <strong>Producer-Consumer (Bounded-Buffer) Problem</strong> models two concurrent processes sharing a fixed-size circular buffer of <code>N</code> slots: the <em>Producer</em> generates items and inserts them into the buffer, while the <em>Consumer</em> removes and processes them. Three synchronization requirements must be guaranteed:</p>
+    <ol class="steps">
+      <li><strong>Mutual Exclusion (No Race Condition):</strong> Producer and Consumer must never access or mutate shared buffer indices/slots simultaneously.</li>
+      <li><strong>No Buffer Overflow:</strong> Producer must block (sleep) when the buffer is full (<code>empty == 0</code>) and resume once a slot frees up.</li>
+      <li><strong>No Buffer Underflow:</strong> Consumer must block when the buffer is empty (<code>full == 0</code>) and resume once an item arrives.</li>
+    </ol>
+
+    <h6>2. Semaphore-Based Solution</h6>
+    <pre><code>// Initialization:
+semaphore mutex = 1;   // Binary semaphore for Critical Section
+semaphore empty = N;   // Counting semaphore: number of empty slots
+semaphore full  = 0;   // Counting semaphore: number of filled slots
+
+// PRODUCER PROCESS                    // CONSUMER PROCESS
+while (true) {                         while (true) {
+    item = produce_item();                 wait(full);       // 1. Wait if buffer empty
+    wait(empty);       // 1. Wait if full  wait(mutex);      // 2. Lock buffer
+    wait(mutex);       // 2. Lock buffer   item = remove_from_buffer();
+    insert_into_buffer(item);              signal(mutex);    // 3. Unlock buffer
+    signal(mutex);     // 3. Unlock        signal(empty);    // 4. Signal empty slot
+    signal(full);      // 4. Signal item   consume_item(item);
+}                                      }</code></pre>
+
+    <h6>3. Critical Deadlock Trap (Lock Ordering)</h6>
+    <p>Swapping the order of the two <code>wait()</code> calls (executing <code>wait(mutex)</code> <em>before</em> <code>wait(empty)</code> in the Producer) causes immediate <strong>Deadlock</strong>: when the buffer is full, the Producer acquires <code>mutex</code> and blocks indefinitely on <code>wait(empty)</code> while still holding <code>mutex</code>, preventing the Consumer from ever entering the critical section to free a slot. <em>(Note: The two <code>signal()</code> calls may be swapped without deadlock, though releasing <code>mutex</code> first minimizes lock contention.)</em></p>
+  </div>
+</article>
+
+<!-- ===== GAP OS Q4 ===== -->
+<article class="qa" id="qb1-gap-q4">
+  <div class="qa-head">
+    <span class="qn-badge">G4</span>
+    <h5>Practical Linux/UNIX CLI &amp; Shell Scripting: (i) How do you show hidden files in a directory? (ii) Write a shell script to create folder "A" with read-only permission. (iii) Copy contents of folder "P" into a subfolder with the same name as the current directory. <em>[2021 ASA JBL, 2022 ADA SBL/JBL]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Linux-এ ডট (<code>.</code>) দিয়ে শুরু ফাইল হলো "অদৃশ্য ভূত"—তাদের দেখতে লাগে <strong><code>ls -a</code></strong>! ফোল্ডার Read-only করতে <code>mkdir A &amp;&amp; chmod 444 A</code> (আর ভেতরে <code>cd</code> করে ঢুকতে চাইলে <strong><code>555</code></strong> — কারণ ডিরেক্টরিতে <code>x</code> ছাড়া ঢোকা যায় না!)। আর বর্তমান ফোল্ডারের নাম বের করার জাদু কমান্ড <strong><code>$(basename "$PWD")</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Hidden = ls -a (dotfile)</code> | <code>RO Dir = chmod 444 / 555</code> | <code>Current Dir Name = basename "$PWD"</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">ls -a / ls -la (Dotfiles)</span>
+      <span class="kw">chmod 444 vs chmod 555 (Execute Bit on Dir)</span>
+      <span class="kw">basename "$PWD"</span>
+      <span class="kw">mkdir -p &amp; cp -r</span>
+      <span class="kw">#!/bin/bash (Shebang)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কমান্ড + স্ক্রিপ্ট + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. Hidden Files কীভাবে দেখবেন? (2022 ADA):</strong>
+        <ul>
+          <li>Linux/UNIX-এ যেসব ফাইল বা ফোল্ডারের নামের শুরুতে একটি ডট (<code>.</code>) থাকে (যেমন <code>.bashrc</code>, <code>.env</code>, <code>.gitignore</code>), সেগুলো <strong>Hidden File</strong>।</li>
+          <li>দেখার কমান্ড: <strong><code>ls -a</code></strong> (সব ফাইল + <code>.</code> ও <code>..</code> দেখায়), অথবা <strong><code>ls -la</code></strong> (বিস্তারিত পারমিশন, সাইজ ও তারিখসহ দেখায়)। আর <code>.</code> ও <code>..</code> বাদে শুধু আসল হিডেন ফাইল দেখতে <strong><code>ls -A</code></strong>।</li>
+        </ul>
+      </li>
+      <li><strong>২. "A" নামে Read-Only ফোল্ডার তৈরি (2021 ASA):</strong>
+        <ul>
+          <li>কমান্ড: <code>mkdir A &amp;&amp; chmod 444 A</code> (কঠোর Read-Only — কেউ লিখতে বা ফাইল বানাতে পারবে না)।</li>
+          <li><strong>প্রো টিপ (পরীক্ষায় লিখলে ফুল মার্কস!):</strong> Linux-এ একটি <em>Directory</em>-র ভেতরে ঢুকতে (<code>cd A</code>) ও ফাইল পড়তে <strong>Read (4) + Execute (1) = 5</strong> লাগে! তাই ইউজাররা যেন ফোল্ডারটি খুলতে ও পড়তে পারে কিন্তু কিছু বদলাতে না পারে, তার বাস্তবসম্মত Read-Only পারমিশন হলো <strong><code>chmod 555 A</code></strong> (<code>r-xr-xr-x</code>)।</li>
+        </ul>
+      </li>
+      <li><strong>৩. ফোল্ডার "P"-এর সব কন্টেন্ট বর্তমান ফোল্ডারের নামের সাব-ফোল্ডারে কপি করা (2021 ASA):</strong>
+        <ul>
+          <li><code>$PWD</code> দেয় পুরো পাথ (যেমন <code>/home/user/Banking</code>), আর <strong><code>basename "$PWD"</code></strong> সেখান থেকে শুধু ফোল্ডারের নামটি (<code>Banking</code>) কেটে বের করে!</li>
+          <li>তারপর <code>mkdir -p "subfolder/$cur_dir"</code> দিয়ে টার্গেট ফোল্ডার বানিয়ে <code>cp -r P/. "subfolder/$cur_dir/"</code> দিয়ে <code>P</code>-এর ভেতরের সব ফাইল (হিডেন ফাইলসহ!) কপি করা হয়।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Bash স্ক্রিপ্টের ১ম লাইন <code>#!/bin/bash</code>-কে বলে <strong>Shebang (Hashbang)</strong>। ② স্ক্রিপ্ট চালানোর আগে এক্সিকিউটেবল করতে হয় <strong><code>chmod +x script.sh</code></strong>। ③ ডিরেক্টরিতে <strong>Execute (<code>x</code>)</strong> পারমিশন মানে "ডিরেক্টরির ভেতরে প্রবেশ (<code>cd</code>/traverse) করার অনুমতি"। ④ কমন Linux CLI MCQ: <code>grep</code> (টেক্সট সার্চ), <code>ps aux</code> (চলমান প্রসেস), <code>df -h</code> (ডিস্ক ফ্রি স্পেস), <code>du -sh</code> (ফোল্ডার সাইজ), <code>ss -tulnp</code> / <code>netstat</code> (ওপেন পোর্ট), <code>tail -f</code> (লাইভ লগ)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Showing Hidden Files in UNIX/Linux</h6>
+    <p>In UNIX/Linux, filenames starting with a dot (<code>.</code>) are hidden (e.g., <code>.bashrc</code>, <code>.ssh</code>). Use:</p>
+    <ul>
+      <li><code>ls -a</code> — lists all files including hidden files, current directory (<code>.</code>), and parent directory (<code>..</code>).</li>
+      <li><code>ls -la</code> — long listing format showing permissions, owner, size, timestamp, and hidden files.</li>
+      <li><code>ls -A</code> — lists hidden files while omitting <code>.</code> and <code>..</code>.</li>
+    </ul>
+
+    <h6>2. Shell Script — Part (i) Read-Only Folder &amp; Part (ii) Dynamic Copy</h6>
+    <pre><code>#!/bin/bash
+# (i) Create folder "A" with read-only permission
+mkdir -p A
+chmod 444 A
+# Note: Use `chmod 555 A` (r-xr-xr-x) if users must traverse (`cd`) and read files inside
+# while strictly blocking file creation, deletion, or renaming.
+
+# (ii) Copy contents of folder "P" into a subfolder named after the current directory
+CUR_DIR=$(basename "$PWD")          # Extracts only the current folder's name
+TARGET_DIR="subfolder/${CUR_DIR}"   # Destination path inside subfolder
+
+mkdir -p "$TARGET_DIR"              # Create destination safely if absent
+cp -r P/. "$TARGET_DIR/"            # Copy ALL contents of P (including dotfiles) into target
+echo "Copied contents of P into $TARGET_DIR successfully."</code></pre>
+
+    <h6>3. High-Yield Linux Admin Commands Cheat Table</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Command</th><th>Purpose (SysAdmin / Bank Exam Favorite)</th></tr></thead>
+        <tbody>
+          <tr><td><code>chmod 555 dir</code> / <code>chmod 600 key</code></td><td>Read+Traverse-only directory / Owner-only private SSH key permission.</td></tr>
+          <tr><td><code>grep -rn "ERR" /var/log/</code></td><td>Recursively search pattern with line numbers across server logs.</td></tr>
+          <tr><td><code>ps aux</code> / <code>top</code> / <code>kill -9 PID</code></td><td>Inspect running processes, CPU/RAM load, and force-terminate hung PID.</td></tr>
+          <tr><td><code>df -h</code> vs <code>du -sh *</code></td><td>Filesystem free disk space (<code>df</code>) vs directory disk usage (<code>du</code>).</td></tr>
+          <tr><td><code>tar -czvf bkp.tar.gz dir/</code></td><td>Archive &amp; gzip-compress a directory for backup.</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </article>
 
@@ -15648,6 +16122,78 @@ Vlan    Mac Address       Type        Ports
 <li><b>Return Loss &amp; Propagation Delay Skew:</b> Ensures all 4 pairs deliver signals within acceptable nanosecond timing tolerances for Gigabit/10-Gigabit Ethernet.</li>
 </ol>
 </div> </article>
+
+        
+        <h4 class="sub" id="qb2-gap">২.১১ Exam-Gap Supplement: Active Directory, Domain ও Workgroup</h4>
+
+<!-- ===== GAP NET Q1 ===== -->
+<article class="qa" id="qb2-gap-q1">
+  <div class="qa-head">
+    <span class="qn-badge">G5</span>
+    <h5>What is Active Directory (AD)? Differentiate between Domain and Workgroup. Scenario: An office has 3 departments with 50–70 Windows employees each—do you need Active Directory? Justify and outline its use. <em>[2016 BB AP, 2024 Combined 3 Bank BIBM SO IT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Workgroup</strong> হলো একটা মেসবাড়ি—প্রতিটি রুমের (PC) আলাদা তালা ও আলাদা চাবি (১০–১৫ জনের বেশি হলেই বিশৃঙ্খলা!)। আর <strong>Active Directory Domain</strong> হলো ব্যাংকের <strong>সেন্ট্রাল হোটেল রিসেপশন (Domain Controller)</strong>—একটাই মাস্টার কী-কার্ড (Single Sign-On) দিয়ে ১৫০–২১০ জন কর্মীর লগইন, পাসওয়ার্ড পলিসি, USB ব্লক ও প্রিন্টার রুল ১ ক্লিকে (<strong>GPO</strong>) কন্ট্রোল করা যায়!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> AD Hierarchy = <code>Forest → Tree → Domain → OU (FTDO)</code> | Core Protocols = <code>LDAP (389/636) + Kerberos (88) + DNS (53)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Domain Controller (DC) &amp; AD DS</span>
+      <span class="kw">Forest / Tree / Domain / OU</span>
+      <span class="kw">Group Policy Object (GPO)</span>
+      <span class="kw">LDAP (389/636) &amp; Kerberos (88)</span>
+      <span class="kw">Centralized Authentication (SSO)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + ব্যাংক সিনারিও + MCQ ফ্যাক্টস)</span>
+    <p><strong>Active Directory (AD) কী?</strong> Microsoft Windows Server-এর একটি কেন্দ্রীয় <strong>Directory Service (AD DS)</strong>, যা পুরো অফিসের সব ইউজার অ্যাকাউন্ট, কম্পিউটার, প্রিন্টার ও সিকিউরিটি পলিসি একটি সেন্ট্রাল ডেটাবেসে (<code>NTDS.dit</code>) সংরক্ষণ ও নিয়ন্ত্রণ করে। যে সার্ভারে AD চলে তাকে <strong>Domain Controller (DC)</strong> বলে।</p>
+    <ol class="steps">
+      <li><strong>১. সিনারিও উত্তর (৩টি ডিপার্টমেন্ট × ৫০–৭০ জন = মোট ১৫০–২১০টি Windows PC):</strong>
+        <ul>
+          <li><strong>অবশ্যই হ্যাঁ — Active Directory একদম অপরিহার্য!</strong> কারণ <strong>Workgroup</strong> (Peer-to-Peer) সর্বোচ্চ <strong>১০–২০টি PC</strong>-র ছোট অফিসের জন্য উপযোগী। ২১০টি পিসিতে Workgroup চালালে প্রতিটি পিসিতে গিয়ে আলাদা ইউজার, পাসওয়ার্ড ও সিকিউরিটি সেট করতে হবে—যা অসম্ভব ও চরম ঝুঁকিপূর্ণ!</li>
+          <li><strong>কীভাবে সাজাবো?</strong> ১টি Primary Domain (যেমন <code>bank.local</code>) + রিডানড্যান্সির জন্য অন্তত ২টি <strong>Domain Controller (PDC + Secondary DC)</strong> তৈরি করব। ৩টি ডিপার্টমেন্টের জন্য ৩টি আলাদা <strong>OU (Organizational Unit)</strong> বানাবো (যেমন <code>OU=Accounts</code>, <code>OU=IT</code>, <code>OU=HR</code>) এবং <strong>GPO (Group Policy Object)</strong> দিয়ে এক ক্লিকে সবার পাসওয়ার্ড কমপ্লেক্সিটি, USB পোর্ট ব্লক, স্ক্রিন লক, সফটওয়্যার ইনস্টলেশন ও শেয়ার্ড ফোল্ডার পারমিশন (RBAC) চালু করব!</li>
+        </ul>
+      </li>
+      <li><strong>২. AD-এর লজিক্যাল কাঠামো (উপর থেকে নিচে):</strong>
+        <ul>
+          <li><strong>Forest (বন):</strong> সর্বোচ্চ সিকিউরিটি বাউন্ডারি—একাধিক Tree নিয়ে গঠিত।</li>
+          <li><strong>Tree (গাছ):</strong> একই নেমস্পেস শেয়ার করা ডোমেইনগুলোর গ্রুপ (যেমন <code>bank.com</code> → <code>dhaka.bank.com</code>)।</li>
+          <li><strong>Domain:</strong> ইউজার, পিসি ও পলিসির মূল প্রশাসনিক ইউনিট।</li>
+          <li><strong>OU (Organizational Unit):</strong> ডোমেইনের ভেতরে ডিপার্টমেন্টভিত্তিক ফোল্ডার, যেখানে <strong>GPO</strong> অ্যাপ্লাই করা হয়।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Active Directory যে ৩টি কোর প্রোটোকলের ওপর দাঁড়িয়ে আছে: <strong>DNS (Port 53)</strong>, <strong>Kerberos Authentication (Port 88)</strong>, এবং <strong>LDAP (Port 389; LDAPS = 636)</strong>! ② AD-এর ডেটাবেস ফাইলের নাম <strong><code>NTDS.dit</code></strong>। ③ <strong>Workgroup</strong> হলো Decentralized / Peer-to-Peer (সর্বোচ্চ ~১০–২০ PC); <strong>Domain</strong> হলো Centralized / Client-Server (হাজার হাজার PC)। ④ AD-তে যে ৫টি বিশেষ রোল ডোমেইন কনসিস্টেন্সি রক্ষা করে তাকে <strong>FSMO Roles</strong> (Flexible Single Master Operations) বলে।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Active Directory (AD) &amp; Logical Hierarchy</h6>
+    <p><strong>Active Directory Domain Services (AD DS)</strong> is Microsoft's centralized enterprise directory service that stores information about network objects (users, computers, groups, printers, shared folders) in a hierarchical database (<code>NTDS.dit</code>) hosted on <strong>Domain Controllers (DCs)</strong>, providing centralized authentication (<strong>Kerberos</strong>), directory lookup (<strong>LDAP</strong>), and policy enforcement (<strong>GPO</strong>).</p>
+    <pre class="diagram">  [ FOREST: enterprise.bank ]   &lt;-- Top Security &amp; Schema Boundary
+       └── [ TREE: bank.local ]
+             └── [ DOMAIN: hq.bank.local ]  (Managed by Primary + Secondary DC)
+                   ├── [ OU: Dept_1_Operations ] --&gt; GPO: Block USB, 10-min Screen Lock
+                   ├── [ OU: Dept_2_Accounts   ] --&gt; GPO: CBS App Access, Strict Password
+                   └── [ OU: Dept_3_IT_Admin   ] --&gt; GPO: Admin Tools, Audit Logging</pre>
+
+    <h6>2. Domain vs. Workgroup Comparison</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Feature</th><th>Workgroup (Peer-to-Peer)</th><th>Domain (Client-Server / Active Directory)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Administration</strong></td><td>Decentralized — each PC manages its own local SAM database.</td><td><strong>Centralized</strong> — managed via Domain Controller (DC).</td></tr>
+          <tr><td><strong>Scalability</strong></td><td>Suitable only for small offices (<strong>≤ 10–20 PCs</strong>).</td><td>Scales to <strong>hundreds of thousands</strong> of users and machines.</td></tr>
+          <tr><td><strong>Authentication</strong></td><td>User must hold a separate account on every PC.</td><td><strong>Single Sign-On (SSO):</strong> One domain credential logs into any authorized PC.</td></tr>
+          <tr><td><strong>Policy &amp; Security</strong></td><td>Manual per-machine setup; no central audit trail.</td><td>Automated <strong>Group Policy Objects (GPO)</strong>, central password policy, BitLocker, centralized SIEM audit logs.</td></tr>
+          <tr><td><strong>Hardware / Cost</strong></td><td>No dedicated server required (low cost).</td><td>Requires Windows Server OS + CALs + redundant DCs.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>3. Scenario Justification (3 Departments × 50–70 Employees = 150–210 PCs)</h6>
+    <p><strong>Yes, Active Directory is essential.</strong> Managing 150–210 Windows machines in a Workgroup is operationally unfeasible and fails enterprise security compliance (Bangladesh Bank ICT Guidelines). Deploying AD delivers: (1) <strong>Centralized Identity &amp; SSO</strong> across all workstations, (2) <strong>Departmental Isolation via OUs &amp; GPOs</strong> (tailored software deployment, USB restriction, patch enforcement via WSUS), (3) <strong>Role-Based Access Control (RBAC)</strong> to shared network files/printers, and (4) <strong>Instant Offboarding &amp; Centralized Auditing</strong> (disabling one AD account instantly revokes access across all 210 PCs).</p>
+  </div>
+</article>
 
         <h3 class="sec" id="qb3">প্রশ্নব্যাংক ৩: Digital Logic Design</h3>
 
@@ -37135,6 +37681,72 @@ server {
 </article>
          
 
+        
+        <h4 class="sub" id="qb4-gap">৪.৯ Exam-Gap Supplement: Firewall Rule-Order &amp; First-Match Evaluation</h4>
+
+<!-- ===== GAP SEC Q1 ===== -->
+<article class="qa" id="qb4-gap-q1">
+  <div class="qa-head">
+    <span class="qn-badge">G6</span>
+    <h5>A firewall has ordered rules: Rule 1 = Port 89 (Deny/Allow), Rule 2 = Port &lt; 443 (Deny), Rule 3 = Port 443 (Allow). When a packet arrives on Port 443, is it accepted or rejected? Explain "First-Match Rule Evaluation", Rule Shadowing, and Implicit Deny. <em>[2026 Sonali Bank PLC ADA]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ফায়ারওয়াল হলো কোডিংয়ের <strong><code>if → else if → else</code></strong> চেকপোস্ট! প্যাকেট ঢুকেই <strong>উপর থেকে নিচে (Rule 1 → Rule 2 → Rule 3)</strong> চেক হয়। যে রুলটা <strong>সর্বপ্রথম ম্যাচ করবে (First-Match)</strong>, সাথে সাথে সেটার অ্যাকশন কার্যকর হয়ে বাকি রুলগুলো <strong>বাদ (Skip)</strong> হয়ে যাবে! আর কোনো রুলই ম্যাচ না করলে সবার নিচের অদৃশ্য <strong>Implicit Deny All</strong> প্যাকেটটিকে ড্রপ করে দেবে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Top-Down First-Match → Specific Rules TOP, General Rules BOTTOM, Implicit DENY at END!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Top-Down First-Match Evaluation</span>
+      <span class="kw">Implicit Deny All (Default Deny)</span>
+      <span class="kw">Rule Shadowing Anomaly</span>
+      <span class="kw">Specific-Before-General Ordering</span>
+      <span class="kw">Stateless ACL vs Stateful Session Table</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + প্যাকেট ট্রেস + MCQ ফ্যাক্টস)</span>
+    <p><strong>সরাসরি উত্তর:</strong> প্যাকেটটি <strong>Port 443</strong> নিয়ে এলে সেটি <strong>ACCEPTED (অনুমোদিত / Allow)</strong> হবে (যদি Rule 3 = Allow হয়; আর Rule 3-এর অ্যাকশন Reject/Deny হলে Rejected হবে—কারণ <strong>Rule 3-ই প্রথম ম্যাচ করে!</strong>)।</p>
+    <ol class="steps">
+      <li><strong>১. ধাপে ধাপে First-Match Evaluation (প্যাকেট Port = 443):</strong>
+        <ul>
+          <li><strong>Rule 1 চেক (<code>port == 89</code>):</strong> <code>443 == 89</code>? → <strong>False (ম্যাচ করেনি)</strong> → পরের রুলে যাও।</li>
+          <li><strong>Rule 2 চেক (<code>port &lt; 443</code>):</strong> <code>443 &lt; 443</code>? → <strong>False!</strong> (খুব সাবধান! এখানে strict less-than <code>&lt;</code> আছে, <code>≤</code> নয়! তাই 443 ম্যাচ করে না!) → পরের রুলে যাও।</li>
+          <li><strong>Rule 3 চেক (<code>port == 443</code>):</strong> <code>443 == 443</code>? → <strong>TRUE (প্রথম ম্যাচ!)</strong> → ফায়ারওয়াল এখানেই থেমে যাবে এবং Rule 3-এর অ্যাকশন (Allow HTTPS) কার্যকর করবে!</li>
+          <li><em>(সতর্কতা / বিপরীত কেস):</em> যদি Rule 2 হতো <code>port ≤ 443 → DENY</code>, তাহলে Rule 2-ই আগে ম্যাচ করে প্যাকেটটিকে <strong>Reject</strong> করে দিত এবং Rule 3 কখনোই রান হতো না—এই ভুল ডিজাইনকে বলে <strong>Rule Shadowing (ছায়া পড়ে যাওয়া)!</strong></li>
+        </ul>
+      </li>
+      <li><strong>২. First-Match (First Inspection) রুল কী ও কেন রুল সাজানো (Ordering) এত গুরুত্বপূর্ণ?</strong>
+        <ul>
+          <li>ফায়ারওয়ালের Access Control List (ACL) সবসময় <strong>Sequential (Top-to-Bottom)</strong> চেক করে এবং প্রথম যে রুলটি মিলে যায় তা প্রয়োগ করেই প্রসেসিং থামায় (যাতে প্রসেসিং সুপার ফাস্ট থাকে এবং কনফ্লিক্ট না হয়)।</li>
+          <li><strong>গোল্ডেন ডিজাইন নিয়ম:</strong> সবচেয়ে <strong>Specific (নির্দিষ্ট) রুলগুলো সবার উপরে</strong>, <strong>General (বড় রেঞ্জের) রুলগুলো নিচে</strong>, এবং সবার শেষে <strong>Implicit Deny Any-Any (Default Deny)</strong>!</li>
+        </ul>
+      </li>
+      <li><strong>৩. Stateful বনাম Stateless (বোনাস কনসেপ্ট):</strong> Stateless প্যাকেট-ফিল্টার প্রতিটি প্যাকেটের জন্য বারবার Rule 1 থেকে চেক করে; কিন্তু আধুনিক <strong>Stateful Firewall</strong> প্রথম প্যাকেটটি Rule টেবিলে চেক করে <strong>State/Session Table</strong>-এ সেভ করে রাখে, ফলে রিটার্ন/পরবর্তী প্যাকেটগুলো দ্রুত পাস হয়ে যায়!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① ফায়ারওয়াল ACL কাজ করে <strong>Top-Down First-Match</strong> পদ্ধতিতে (Best-Match নয় — <em>Routing Table</em> কাজ করে Longest Prefix / Best-Match পদ্ধতিতে, কনফিউজ হবেন না!)। ② কোনো রুলের সাথেই প্যাকেট না মিললে সবার নিচে অদৃশ্যভাবে কাজ করে <strong>Implicit Deny All</strong>। ③ উপরের একটি ব্রড রুল (যেমন <code>Deny Any</code> বা <code>Deny port &lt;= 443</code>) নিচের নির্দিষ্ট রুলকে অকার্যকর করে ফেললে তাকে বলে <strong>Rule Shadowing</strong>। ④ Port 443 = <strong>HTTPS (TLS)</strong>; Port 80 = HTTP; Port 22 = SSH।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Step-by-Step Packet Trace (Incoming Packet on Port 443)</h6>
+    <pre class="diagram">  Packet arrives: Destination Port = 443 (HTTPS)
+    ├── Check Rule 1: port == 89   --&gt; FALSE (443 != 89)  --&gt; Continue
+    ├── Check Rule 2: port &lt; 443   --&gt; FALSE (strict '&lt;', 443 is NOT less than 443) --&gt; Continue
+    ├── Check Rule 3: port == 443  --&gt; TRUE  (FIRST MATCH FOUND!) --&gt; Execute Rule 3 Action &amp; STOP
+    └── [Implicit Rule N+1: DENY ANY]  (Skipped because Rule 3 matched)
+
+  Verdict: ACCEPTED (assuming standard Rule 3 = ALLOW Port 443; executed strictly per Rule 3).</pre>
+
+    <h6>2. Explanation of "First-Match" (First-Inspection) Rule Evaluation</h6>
+    <p>Firewalls process Access Control Lists (ACLs) sequentially from <strong>top to bottom</strong> using a <strong>First-Match</strong> algorithm (equivalent to an <code>if / else if / else</code> ladder). As soon as a packet's 5-tuple (Source IP, Destination IP, Protocol, Source Port, Destination Port) satisfies a rule, the firewall immediately executes that rule's action (<code>ALLOW</code>, <code>DROP</code>, or <code>REJECT</code>) and <strong>terminates evaluation</strong> without inspecting lower rules.</p>
+
+    <h6>3. Key Security Principles &amp; Anomalies</h6>
+    <ol class="steps">
+      <li><strong>Implicit Deny (Default Deny):</strong> Every enterprise firewall terminates its rulebase with an invisible catch-all <code>DENY ANY ANY</code> rule—any traffic not explicitly permitted is blocked by default.</li>
+      <li><strong>Rule Shadowing Anomaly:</strong> If a broad upper rule subsumes a specific lower rule (e.g., placing <code>Rule 2: DENY port &lt;= 443</code> above <code>Rule 3: ALLOW port 443</code>), Rule 3 becomes completely unreachable ("shadowed") and port 443 traffic is inadvertently dropped.</li>
+      <li><strong>Best Practice (Specific-Before-General):</strong> Always place <strong>most specific rules</strong> (single host/port exceptions) at the top, <strong>broader subnet/range rules</strong> below them, and <strong>Deny All</strong> at the bottom. <em>(Contrast: Routers use <strong>Longest Prefix Match</strong>, whereas Firewall ACLs strictly use <strong>First-Match</strong>.)</em></li>
+    </ol>
+  </div>
+</article>
+
         <h3 class="sec" id="qb5">প্রশ্নব্যাংক ৫: Computer Architecture ও Microprocessor</h3>
 
         <h4 class="sub" id="qb5-1">৫.১ Pipeline</h4>
@@ -46265,6 +46877,97 @@ Speedup = 100 s / 55 s = 1.818x</pre>
         </tr>
       </tbody>
     </table>
+  </div>
+</article>
+
+  
+        <h4 class="sub" id="qb5-gap">৫.৮ Exam-Gap Supplement: Disk Pack Capacity, Sector Addressing ও Formatted Space Math</h4>
+
+<!-- ===== GAP ARCH Q1 ===== -->
+<article class="qa" id="qb5-gap-q1">
+  <div class="qa-head">
+    <span class="qn-badge">G7</span>
+    <h5>A disk pack has 16 surfaces, 128 tracks/surface, 256 sectors/track, and 512 bytes/sector. Calculate: (a) Total unformatted capacity, (b) Bits required to address a sector, (c) Formatted disk space with 32 bytes/sector overhead, and (d) Memory lost with 64 bytes/sector overhead. (Also solve the 32-surface variant.) <em>[2021 ANE RBL, 2021 ASA JBL, 2022 SBL/BDBL SO IT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১টি বহুতল বইয়ের তাক (Disk Pack)! <strong>Surfaces</strong> = তলা, <strong>Tracks</strong> = প্রতিটি তলার সারি, <strong>Sectors</strong> = প্রতিটি সারির বক্স, আর <strong>Bytes/Sector</strong> = প্রতিটি বক্সের ওজন! সব গুণ করলে <strong>Raw Capacity</strong>! আর প্রতিটি বক্সে প্যাকিং ফোম (<strong>Overhead</strong>) কাটলে যা থাকে তা <strong>Formatted Space</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Raw = S × T × Sec × B</code> | <code>Addr Bits = log2(S) + log2(T) + log2(Sec)</code> | <code>Formatted = Total_Sec × (B − Overhead)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Surfaces × Tracks × Sectors × Bytes</span>
+      <span class="kw">CHS Sector Addressing Bits</span>
+      <span class="kw">Unformatted vs Formatted Capacity</span>
+      <span class="kw">Format Overhead (Inter-sector Gap / ECC)</span>
+      <span class="kw">1 MB = 2^20 Bytes = 1,048,576 B</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় সূত্র + সব ৩টি ব্যাংক পরীক্ষার সমাধান + MCQ ফ্যাক্টস)</span>
+    <p>এই অঙ্কটি ব্যাংক পরীক্ষায় <strong>৩ বার সরাসরি এসেছে (২০২১ ANE, ২০২১ ASA, ২০২২ SBL/BDBL)</strong>! সবগুলো সংখ্যা ২-এর ঘাত (Power of 2) বানিয়ে নিলে ক্যালকুলেটর ছাড়াই ৩০ সেকেন্ডে ১০০% নির্ভুল উত্তর বের করা যায়!</p>
+    <ol class="steps">
+      <li><strong>১. ২-এর ঘাতে রূপান্তর (Shortcut Trick):</strong>
+        <ul>
+          <li><code>Surfaces = 16 = 2<sup>4</sup></code> (অর্থাৎ Surface চিনতে লাগে <strong>4 bits</strong>)</li>
+          <li><code>Tracks/surface = 128 = 2<sup>7</sup></code> (Track চিনতে লাগে <strong>7 bits</strong>)</li>
+          <li><code>Sectors/track = 256 = 2<sup>8</sup></code> (Sector চিনতে লাগে <strong>8 bits</strong>)</li>
+          <li><code>Bytes/sector = 512 = 2<sup>9</sup> bytes</code></li>
+          <li><strong>মোট Sector সংখ্যা</strong> = <code>2<sup>4</sup> × 2<sup>7</sup> × 2<sup>8</sup> = 2<sup>19</sup> = 524,288 sectors</code>।</li>
+        </ul>
+      </li>
+      <li><strong>২. চারটি প্রশ্নের ধাপে ধাপে সমাধান (১৬ Surface):</strong>
+        <ul>
+          <li><strong>(a) মোট Raw (Unformatted) Capacity:</strong> <code>2<sup>19</sup> sectors × 2<sup>9</sup> bytes = 2<sup>28</sup> bytes = 2<sup>8</sup> × 2<sup>20</sup> bytes = <strong>256 MB</strong></code> (<code>268,435,456 bytes</code>)।</li>
+          <li><strong>(b) একটি Sector অ্যাড্রেস করতে প্রয়োজনীয় Bit:</strong> <code>log<sub>2</sub>(16) + log<sub>2</sub>(128) + log<sub>2</sub>(256) = 4 + 7 + 8 = <strong>19 bits</strong></code>! <em>(যদি নির্দিষ্ট কোনো Byte অ্যাড্রেস করতে বলে, তবে আরও <code>log<sub>2</sub>(512) = 9 bits</code> যোগ হয়ে <code>19 + 9 = 28 bits</code> হবে!)</em></li>
+          <li><strong>(c) 32 bytes/sector Overhead থাকলে Formatted Space:</strong> প্রতিটি সেক্টরে ব্যবহারযোগ্য বাইট = <code>512 − 32 = 480 bytes</code>। মোট Formatted Space = <code>524,288 × 480 bytes = 251,658,240 bytes ÷ 2<sup>20</sup> = <strong>240 MB</strong></code>! <em>(শর্টকাট: <code>256 MB × (480 / 512) = 256 × 15/16 = 240 MB</code>!)</em></li>
+          <li><strong>(d) 64 bytes/sector Overhead হলে নষ্ট (Lost) মেমোরি:</strong> <code>524,288 × 64 bytes = 2<sup>19</sup> × 2<sup>6</sup> = 2<sup>25</sup> bytes = <strong>32 MB</strong></code>! (তখন Formatted Space = <code>256 − 32 = 224 MB</code>!)</li>
+        </ul>
+      </li>
+      <li><strong>৩. ২০২১ ASA JBL ভ্যারিয়েন্ট (32 Surfaces, 64B Overhead):</strong> Surface দ্বিগুণ (<code>32 = 2<sup>5</sup></code>) হওয়ায় সব মান দ্বিগুণ হবে! Raw Capacity = <strong><code>512 MB</code></strong>, Sector Address Bits = <code>5 + 7 + 8 = <strong>20 bits</strong></code>, Lost Space = <strong><code>64 MB</code></strong>, এবং Formatted Disk Space = <code>512 − 64 = <strong>448 MB</strong></code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Platter সংখ্যা <code>P</code> দিলে এবং <em>both sides usable</em> হলে <code>Surfaces = 2P</code> (কখনো কখনো বাইরের ২টি সারফেস বাদ দেয় — প্রশ্ন মনোযোগ দিয়ে পড়বেন!)। ② <strong>Track</strong>-এর ক্ষুদ্র অংশ = <strong>Sector</strong>; একাধিক Sector মিলে OS-এর বরাদ্দ ইউনিট = <strong>Cluster / Block</strong>। ③ <strong>Cylinder</strong> = সব সারফেসের একই ব্যাসার্ধের Track-গুলোর সমষ্টি! ④ বাইনারি মেমোরি হিসাবের সময় <strong><code>1 MB = 2<sup>20</sup> = 1,048,576 bytes</code></strong> ব্যবহার করবেন!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Given Specifications (Case 1: 2021 ANE &amp; 2022 SBL/BDBL)</h6>
+    <ul>
+      <li>Number of Surfaces (<code>S</code>) = <code>16 = 2<sup>4</sup></code></li>
+      <li>Tracks per Surface (<code>T</code>) = <code>128 = 2<sup>7</sup></code></li>
+      <li>Sectors per Track (<code>Sec</code>) = <code>256 = 2<sup>8</sup></code></li>
+      <li>Bytes per Sector (<code>B</code>) = <code>512 = 2<sup>9</sup> bytes</code></li>
+      <li><strong>Total Sectors</strong> = <code>16 × 128 × 256 = 2<sup>4+7+8</sup> = 2<sup>19</sup> = 524,288 sectors</code></li>
+    </ul>
+
+    <h6>2. Step-by-Step Solutions</h6>
+    <pre class="diagram">  (a) Unformatted (Raw) Capacity:
+      = Total Sectors × Bytes/Sector
+      = 2^19 × 2^9 bytes = 2^28 bytes = 2^8 MB = 256 MB  (268,435,456 bytes)
+
+  (b) Minimum Bits to Address a Sector (CHS Addressing):
+      = log2(Surfaces) + log2(Tracks) + log2(Sectors)
+      = 4 + 7 + 8 = 19 bits
+      (Note: Addressing a specific byte requires 19 + log2(512) = 28 bits.)
+
+  (c) Formatted Disk Space (Overhead = 32 bytes/sector):
+      Usable bytes/sector = 512 − 32 = 480 bytes
+      Formatted Capacity  = 524,288 × 480 bytes = 251,658,240 bytes
+                          = 251,658,240 / 1,048,576 = 240 MB
+      (Lost overhead space = 256 − 240 = 16 MB)
+
+  (d) Memory Lost with 64 bytes/sector Overhead:
+      Lost Space = Total Sectors × Overhead = 2^19 × 2^6 = 2^25 bytes = 32 MB
+      (Resulting Formatted Space = 256 − 32 = 224 MB)</pre>
+
+    <h6>3. Summary Table (Including 2021 ASA 32-Surface Variant)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Exam Variant</th><th>Total Sectors</th><th>Sector Addr Bits</th><th>Raw Capacity</th><th>Overhead/Sec</th><th>Lost Space</th><th>Formatted Space</th></tr></thead>
+        <tbody>
+          <tr><td><strong>16 Surfaces (32B ov)</strong></td><td>524,288 (<code>2<sup>19</sup></code>)</td><td><strong>19 bits</strong></td><td><strong>256 MB</strong></td><td>32 B</td><td>16 MB</td><td><strong>240 MB</strong></td></tr>
+          <tr><td><strong>16 Surfaces (64B ov)</strong></td><td>524,288 (<code>2<sup>19</sup></code>)</td><td><strong>19 bits</strong></td><td><strong>256 MB</strong></td><td>64 B</td><td><strong>32 MB</strong></td><td><strong>224 MB</strong></td></tr>
+          <tr><td><strong>32 Surfaces (64B ov — 2021 ASA)</strong></td><td>1,048,576 (<code>2<sup>20</sup></code>)</td><td><strong>20 bits</strong></td><td><strong>512 MB</strong></td><td>64 B</td><td><strong>64 MB</strong></td><td><strong>448 MB</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </article>
 
@@ -72250,6 +72953,224 @@ function reduce(String word, Iterator&lt;Int&gt; values):
   </div>
 </article>
 
+  
+        <h4 class="sub" id="qb8-gap">৮.৬ Exam-Gap Supplement: Multi-Tenant SaaS, Federated Learning ও A* Heuristic Search</h4>
+
+<!-- ===== GAP CLOUD/AI Q1 ===== -->
+<article class="qa" id="qb8-gap-q1">
+  <div class="qa-head">
+    <span class="qn-badge">G8</span>
+    <h5>What is SaaS and Multi-Tenant Architecture? How are they related? Discuss advantages and disadvantages of multi-tenancy. For a multi-vendor e-commerce application, should you choose a Single Shared DB or Separate DB per vendor? Justify. <em>[2024 Combined 3 Bank BIBM SO IT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Single-Tenant</strong> হলো সবার জন্য আলাদা আলাদা ডুপ্লেক্স বাড়ি (খরচ বেশি, প্রাইভেসি সর্বোচ্চ)। আর <strong>Multi-Tenant SaaS</strong> হলো বিশাল এক <strong>অ্যাপার্টমেন্ট বিল্ডিং</strong>—জমি, লিফট, জেনারেটর (Server/App Code) সবাই শেয়ার করে, কিন্তু প্রতি ফ্ল্যাটের তালা-চাবি ও ডেটা (<code>tenant_id</code>) আলাদা! খরচ কম, মেইনটেন্যান্স সহজ—তবে পাশের ফ্ল্যাটের হইচই (<strong>Noisy Neighbor</strong>) সামলাতে হয়!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> 3 DB Models = <code>Pool (Shared DB) · Bridge (Separate Schema) · Silo (Separate DB)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">SaaS &amp; Multi-Tenancy</span>
+      <span class="kw">Pool vs Bridge vs Silo DB Model</span>
+      <span class="kw">Tenant_ID &amp; Row-Level Security (RLS)</span>
+      <span class="kw">Noisy Neighbor &amp; Cross-Tenant Leakage</span>
+      <span class="kw">Economies of Scale &amp; Multi-Vendor E-Commerce</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + ই-কমার্স সিদ্ধান্ত + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. SaaS ও Multi-Tenant Architecture কী এবং সম্পর্ক কী?</strong>
+        <ul>
+          <li><strong>SaaS (Software as a Service):</strong> ইন্টারনেটের মাধ্যমে সাবস্ক্রিপশন ভিত্তিতে রেডিমেড সফটওয়্যার ব্যবহার (যেমন Salesforce, Gmail, Microsoft 365, Shopify)।</li>
+          <li><strong>Multi-Tenant Architecture:</strong> একটিমাত্র সফটওয়্যার ইনস্ট্যান্স ও শেয়ার্ড ইনফ্রাস্ট্রাকচার দিয়ে একইসাথে শত শত বা হাজার হাজার আলাদা গ্রাহক/প্রতিষ্ঠানকে (<strong>Tenants</strong>) সার্ভিস দেওয়া, যেখানে প্রতিটি টেন্যান্টের ডেটা লজিক্যালি সম্পূর্ণ আলাদা থাকে।</li>
+          <li><strong>সম্পর্ক:</strong> Multi-tenancy হলো SaaS-এর <strong>মূল ইঞ্জিন!</strong> এর কারণেই SaaS প্রোভাইডার কম খরচে হাজারো ক্লায়েন্টকে সার্ভিস দিতে পারে এবং ১ বার আপডেট করলে সবার সফটওয়্যার একসাথে আপডেট হয়ে যায়।</li>
+        </ul>
+      </li>
+      <li><strong>২. Multi-Tenancy-র সুবিধা ও অসুবিধা:</strong>
+        <ul>
+          <li><strong>সুবিধা:</strong> খরচ অনেক কম (Shared Hardware/Licenses), রিসোর্স অপচয় কম, নতুন গ্রাহক সেকেন্ডেই অনবোর্ড করা যায়, সেন্ট্রাল মেইনটেন্যান্স ও জিরো-ডাউনটাইম আপগ্রেড।</li>
+          <li><strong>অসুবিধা:</strong> <strong>Data Leakage ঝুঁকি</strong> (কুয়েরিতে <code>WHERE tenant_id = ?</code> ভুল হলে একজনের ডেটা অন্যজন দেখে ফেলবে!), <strong>Noisy Neighbor</strong> (একজন বড় গ্রাহক ভারী কুয়েরি চালালে অন্যদের সাইট স্লো হয়ে যাওয়া), কাস্টমাইজেশন সীমিত, এবং গ্লোবাল আউটেজ হলে সবাই একসাথে ডাউন হয়।</li>
+        </ul>
+      </li>
+      <li><strong>৩. Multi-Vendor E-Commerce অ্যাপে Single Shared DB বনাম Separate DB — কোনটি নেবেন?</strong>
+        <ul>
+          <li><strong>সিদ্ধান্ত: Single Shared Database (Pool Model — প্রতিটি টেবিলে <code>vendor_id</code> + Indexing/Partitioning + Row-Level Security)!</strong></li>
+          <li><strong>কেন?</strong> (ক) দারাজ/অ্যামাজনের মতো মাল্টি-ভেন্ডর সাইটে একজন ক্রেতা <strong>একই সার্চ বারে</strong> ১০০০ ভেন্ডরের প্রোডাক্ট খোঁজে ও <strong>একই কার্টে</strong> ৫ ভেন্ডরের পণ্য চেকআউট করে! Separate DB হলে প্রতিটি সার্চে ১০০০টি ডেটাবেস জয়েন করা অসম্ভব স্লো হয়ে যেত! (খ) ৫,০০০ ভেন্ডরের জন্য ৫,০০০ আলাদা ডেটাবেস মেইনটেইন ও স্কিমা মাইগ্রেট করা ব্যয়বহুল দুঃস্বপ্ন।</li>
+          <li><em>(বিপরীত ব্যাংকিং নোট:</em> কিন্তু <strong>Core Banking SaaS বা Strict Regulatory Tenant</strong> হলে সর্বোচ্চ ডেটা আইসোলেশন ও অডিট কমপ্লায়েন্সের জন্য <strong>Separate DB (Silo Model)</strong> বেছে নিতে হয়!)</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Multi-tenant DB-র ৩টি প্যাটার্ন: <strong>Pool</strong> (Shared DB, Shared Schema — সবচেয়ে সস্তা), <strong>Bridge</strong> (Shared DB, Separate Schema), <strong>Silo</strong> (Separate DB per tenant — সর্বোচ্চ আইসোলেশন)। ② একটি টেন্যান্টের অতিরিক্ত লোডের কারণে অন্য টেন্যান্ট স্লো হওয়াকে বলে <strong>Noisy Neighbor Problem</strong>। ③ Shared DB-তে Cross-tenant ডেটা লিক ঠেকানোর আধুনিক DBMS ফিচার হলো <strong>Row-Level Security (RLS)</strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. SaaS, Multi-Tenancy, and Their Relationship</h6>
+    <p><strong>SaaS (Software as a Service)</strong> delivers cloud-hosted applications over the internet on a subscription basis. <strong>Multi-Tenant Architecture</strong> is the foundational design pattern behind SaaS in which a <em>single shared application instance</em> and underlying infrastructure serve multiple independent customer organizations (<strong>tenants</strong>) while maintaining strict logical isolation of each tenant's data and configurations.</p>
+
+    <h6>2. Three Multi-Tenant Database Isolation Models</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Model</th><th>Architecture</th><th>Cost</th><th>Isolation</th><th>Best Use Case</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Pool (Single Shared DB)</strong></td><td>All tenants share tables, separated by a <code>tenant_id</code> column + Row-Level Security (RLS).</td><td>Lowest</td><td>Logical</td><td><strong>Multi-vendor e-commerce</strong>, consumer SaaS (thousands of small tenants).</td></tr>
+          <tr><td><strong>2. Bridge (Separate Schema)</strong></td><td>One DB instance; each tenant owns a distinct schema/table set.</td><td>Medium</td><td>Moderate</td><td>Mid-sized B2B SaaS needing mild schema customization.</td></tr>
+          <tr><td><strong>3. Silo (Separate DB)</strong></td><td>Dedicated database instance per tenant.</td><td>Highest</td><td><strong>Physical / Strictest</strong></td><td><strong>Regulated Banking SaaS</strong>, Healthcare (HIPAA/PCI DSS), Enterprise VIP tiers.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>3. Pros &amp; Cons of Multi-Tenancy</h6>
+    <ul>
+      <li><strong>Advantages:</strong> Economies of scale (lower TCO), efficient hardware utilization, rapid tenant onboarding, centralized patching and CI/CD upgrades.</li>
+      <li><strong>Disadvantages:</strong> <strong>Noisy Neighbor</strong> resource contention, catastrophic blast radius on software bugs/outages, strict security engineering needed to prevent <strong>cross-tenant data leakage</strong>, and limited per-tenant customization.</li>
+    </ul>
+
+    <h6>4. Architectural Decision: Multi-Vendor E-Commerce Application</h6>
+    <p><strong>Recommended Choice: Single Shared Database (Pool Model) with <code>vendor_id</code> discriminator, Composite Indexing, Horizontal Partitioning/Sharding, and Row-Level Security (RLS).</strong></p>
+    <ol class="steps">
+      <li><strong>Cross-Vendor Marketplace Queries:</strong> Customers search products, compare prices, filter reviews, and checkout single carts spanning <em>multiple vendors simultaneously</em>—a single unified DB executes cross-vendor SQL queries/joins cleanly, whereas Separate DBs would require expensive distributed fan-out queries across thousands of databases.</li>
+      <li><strong>Operational Scalability &amp; Schema Evolution:</strong> Onboarding 50,000+ sellers requires zero DB provisioning overhead, and rolling out a schema update runs once instead of migrating 50,000 separate databases.</li>
+      <li><strong>Mitigating Risks:</strong> Enforce <code>tenant_id/vendor_id</code> predicates via ORM middleware &amp; DB Row-Level Security, apply API rate-limiting + read replicas to tame noisy neighbors, and cache hot catalogs in Redis/Elasticsearch.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- ===== GAP CLOUD/AI Q2 ===== -->
+<article class="qa" id="qb8-gap-q2">
+  <div class="qa-head">
+    <span class="qn-badge">G9</span>
+    <h5>Explain Reinforcement Learning (RL), Deep Learning (DL), and Federated Learning (FL). Compare how each differs in learning mechanism, data usage/privacy, and real-world banking applications. <em>[2025 Combined Bank BIBM Officer IT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ৩ ভাবে পড়াশোনা! <strong>Deep Learning (DL)</strong> = সব বই ১টা বিশাল সেন্ট্রাল লাইব্রেরিতে এনে বহু-স্তরের ব্রেন (Neural Network) দিয়ে পড়া; <strong>Reinforcement Learning (RL)</strong> = ভিডিও গেম খেলে খেলে <strong>পুরস্কার (+Reward) ও শাস্তি (−Penalty)</strong> থেকে শেখা; আর <strong>Federated Learning (FL)</strong> = <strong>"ডেটা কোথাও যাবে না, শিক্ষক (Model) সবার বাসায় গিয়ে শিখে আসবে!"</strong> — প্রাইভেসি ১০০% অক্ষুণ্ণ!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>DL = Multi-Layer Neural Net (Central Data)</code> | <code>RL = Agent + Env + Reward/Penalty</code> | <code>FL = Decentralized Training (Weights Sent, Raw Data Stays Local!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Agent–Environment–Reward (MDP)</span>
+      <span class="kw">Deep Neural Networks (Backpropagation)</span>
+      <span class="kw">Decentralized Training &amp; FedAvg</span>
+      <span class="kw">Data Privacy (Raw Data Never Leaves Device)</span>
+      <span class="kw">Cross-Bank Fraud / AML Collaboration</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + তুলনা + MCQ ফ্যাক্টস)</span>
+    <p>আধুনিক AI-তে <strong>RL, DL ও FL</strong> তিনটি সম্পূর্ণ ভিন্ন শেখার কৌশল (যদিও বাস্তবে এগুলো একসাথেও ব্যবহার করা যায়—যেমন <em>Deep RL</em> বা <em>Federated Deep Learning</em>!):</p>
+    <ol class="steps">
+      <li><strong>১. Reinforcement Learning (RL — পুরস্কার ও শাস্তির মাধ্যমে শেখা):</strong>
+        <ul>
+          <li>এখানে কোনো ফিক্সড লেবেলড ডেটাসেট থাকে না! একটি <strong>Agent</strong> পরিবেশের (<strong>Environment</strong>) সাথে ইন্টারঅ্যাক্ট করে <strong>Action</strong> নেয়। ভালো কাজ করলে <strong>Reward (+)</strong> পায়, ভুল করলে <strong>Penalty (−)</strong> পায়। লক্ষ্য: দীর্ঘমেয়াদে সর্বোচ্চ Cumulative Reward পাওয়ার <strong>Policy</strong> শেখা (Trial &amp; Error)।</li>
+          <li><strong>উদাহরণ:</strong> দাবা/Go খেলা (AlphaGo), স্বয়ংক্রিয় গাড়ি, এবং ব্যাংকে <strong>Algorithmic Trading ও Dynamic Loan/Portfolio Optimization</strong>।</li>
+        </ul>
+      </li>
+      <li><strong>২. Deep Learning (DL — বহু-স্তরের নিউরাল নেটওয়ার্ক):</strong>
+        <ul>
+          <li>মানুষের মস্তিষ্কের আদলে তৈরি অনেকগুলো <strong>Hidden Layer</strong>-যুক্ত Artificial Neural Network (CNN, RNN, Transformer)। সাধারণত বিশাল ডেটা <strong>একটি সেন্ট্রাল সার্ভারে/GPU ক্লাস্টারে</strong> এনে <strong>Backpropagation ও Gradient Descent</strong> দিয়ে স্বয়ংক্রিয়ভাবে জটিল প্যাটার্ন (Automatic Feature Extraction) শেখে।</li>
+          <li><strong>উদাহরণ:</strong> চেকের স্বাক্ষর/হাতের লেখা চেনা (OCR), e-KYC ফেস ভেরিফিকেশন, ক্রেডিট কার্ড ফ্রড ডিটেকশন, এবং LLM চ্যাটবট।</li>
+        </ul>
+      </li>
+      <li><strong>৩. Federated Learning (FL — ডেটা না পাঠিয়ে সম্মিলিত শেখা):</strong>
+        <ul>
+          <li>গুগলের তৈরি গোপনীয়তা-সুরক্ষিত (<strong>Privacy-Preserving</strong>) ডিস্ট্রিবিউটেড ML পদ্ধতি! সাধারণ ML-এ সব ডেটা সেন্ট্রাল সার্ভারে আপলোড করতে হয়—যা ব্যাংকিং আইনে (GDPR / Data Privacy) নিষিদ্ধ হতে পারে।</li>
+          <li><strong>কীভাবে কাজ করে?</strong> সেন্ট্রাল সার্ভার গ্লোবাল মডেলটি প্রতিটি ব্যাংক বা মোবাইল ডিভাইসে পাঠায় → প্রতিটি লোকাল নোড <strong>নিজের ডেটা নিজের কাছেই রেখে</strong> মডেল ট্রেইন করে → শুধু শেখা <strong>Model Weights / Gradients</strong> (কাঁচা ডেটা নয়!) এনক্রিপ্ট করে সার্ভারে পাঠায় → সার্ভার সবগুলো গড় করে (<strong>Federated Averaging — FedAvg</strong>) আরও স্মার্ট গ্লোবাল মডেল বানায়!</li>
+          <li><strong>ব্যাংকিং উদাহরণ:</strong> বাংলাদেশের ১০টি ব্যাংক নিজেদের গ্রাহকের গোপন তথ্য শেয়ার না করেই যৌথভাবে <strong>Anti-Money Laundering (AML) ও Cross-Bank Fraud Detection</strong> মডেল ট্রেইন করতে পারে! (মোবাইলে Gboard কী-বোর্ড প্রেডিকশনও FL-এ চলে।)</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Federated Learning</strong>-এ সেন্ট্রাল সার্ভারে কী পাঠানো হয়? → <strong>Model Updates / Weights / Gradients</strong> (কখনোই Raw Customer Data নয়!)। ② FL-এর সবচেয়ে জনপ্রিয় অ্যাগ্রিগেশন অ্যালগরিদম হলো <strong>FedAvg (Federated Averaging)</strong>। ③ <strong>RL</strong>-এর গাণিতিক কাঠামো হলো <strong>MDP (Markov Decision Process)</strong> এবং মূল দ্বন্দ্ব হলো <strong>Exploration vs Exploitation</strong>। ④ <strong>Deep Learning</strong>-এর প্রধান সুবিধা: ম্যানুয়াল ফিচার ইঞ্জিনিয়ারিং লাগে না (<strong>Automatic Feature Extraction</strong>), তবে বিপুল ডেটা ও GPU লাগে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Conceptual Overview</h6>
+    <pre class="diagram">  [RL]  Agent --(Action)--&gt; Environment --(New State + Reward)--&gt; Agent  (Trial &amp; Error)
+  [DL]  Central Big Data ==&gt; [Input -&gt; Hidden Layer 1 -&gt; ... -&gt; Hidden Layer N -&gt; Output] (GPU)
+  [FL]  Bank A (Local Data) --\  (Encrypted Weights ONLY, NO Raw Data)
+        Bank B (Local Data) ---+--&gt; [Central Aggregator: FedAvg] ==&gt; Updated Global Model
+        Bank C (Local Data) --/</pre>
+
+    <h6>2. Comprehensive Comparison: RL vs. DL vs. FL</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Dimension</th><th>Reinforcement Learning (RL)</th><th>Deep Learning (DL)</th><th>Federated Learning (FL)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Learning Mechanism</strong></td><td>Sequential decision-making via <strong>Agent–Environment interaction</strong> maximizing cumulative reward (MDP, Q-Learning, Policy Gradient).</td><td>Multi-layered Artificial Neural Networks (CNN, RNN, Transformer) trained via <strong>Backpropagation &amp; Gradient Descent</strong>.</td><td><strong>Collaborative decentralized training:</strong> local nodes train on local data and send only model parameters/gradients for central aggregation (<strong>FedAvg</strong>).</td></tr>
+          <tr><td><strong>Data Usage &amp; Location</strong></td><td>Generated dynamically online through interactions (no static pre-labeled dataset required).</td><td>Requires massive <strong>centralized</strong> datasets (images, text, transactions) pooled in one server/cloud.</td><td><strong>Data remains strictly decentralized on edge/local silos</strong>—raw data is never transmitted to the central server.</td></tr>
+          <tr><td><strong>Privacy &amp; Compliance</strong></td><td>Environment-dependent (moderate risk).</td><td>High privacy/regulatory risk due to central PII pooling.</td><td><strong>Privacy-by-Design:</strong> ideal for GDPR, HIPAA, and strict central-bank data residency laws.</td></tr>
+          <tr><td><strong>Key Challenges</strong></td><td>Sample inefficiency, reward shaping, Exploration vs. Exploitation trade-off.</td><td>High GPU compute cost, Black-box opacity, overfitting on small data.</td><td>Communication overhead, Non-IID local data skew, Byzantine/poisoning clients.</td></tr>
+          <tr><td><strong>Banking &amp; Real-World Uses</strong></td><td>Algorithmic trading, dynamic credit-limit pricing, robo-advisors, autonomous control.</td><td>Check OCR &amp; signature verification, e-KYC biometrics, real-time card fraud detection, NLP chatbots.</td><td><strong>Cross-bank AML &amp; fraud detection consortia</strong> (without sharing customer PII), smartphone predictive keyboards (Gboard), multi-hospital medical AI.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== GAP CLOUD/AI Q3 ===== -->
+<article class="qa" id="qb8-gap-q3">
+  <div class="qa-head">
+    <span class="qn-badge">G10</span>
+    <h5>Construct a logical argument explaining why a Heuristic Search (like A* Search) is much faster than a Blind/Uninformed Search (like BFS), and explain when A* guarantees vs does not guarantee the optimal path (Admissible Heuristic). <em>[2026 BSCS Sonali &amp; Janata Bank AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ঢাকা থেকে চট্টগ্রাম যাওয়ার রাস্তা খোঁজা! <strong>BFS (Blind Search)</strong> অন্ধের মতো চারদিকে সমানভাবে খোঁজে—রাজশাহী, সিলেট, খুলনা সব গলি চেক করে তারপর চট্টগ্রাম পায়! কিন্তু <strong>A* (Heuristic Search)</strong> হাতে একটা <strong>কম্পাস/GPS (<code>h(n)</code> = সোজা দূরত্ব)</strong> নিয়ে শুধু দক্ষিণ-পূর্ব দিকের রাস্তাগুলো চেক করে—তাই ১০০ গুণ দ্রুত লক্ষ্যে পৌঁছায়!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>f(n) = g(n) [এখন পর্যন্ত খরচ] + h(n) [বাকি আনুমানিক দূরত্ব]</code> | <strong>Optimal শর্ত:</strong> <code>h(n) ≤ h*(n) (Admissible — কখনো বাড়িয়ে বলবে না!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Evaluation Function f(n) = g(n) + h(n)</span>
+      <span class="kw">Informed vs Blind Search (BFS O(b^d))</span>
+      <span class="kw">Search Space Pruning</span>
+      <span class="kw">Admissible Heuristic h(n) ≤ h*(n)</span>
+      <span class="kw">Speed vs Optimality Trade-off</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় যুক্তি + উদাহরণ + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. Blind Search (BFS) কেন ধীরগতির?</strong>
+        <ul>
+          <li><strong>BFS (Breadth-First Search)</strong>-এর কাছে লক্ষ্য (Goal) কোন দিকে আছে তার কোনো বাড়তি ধারণা (Domain Knowledge) থাকে না। তাই সে শুরু থেকে ১ ধাপ, ২ ধাপ, ৩ ধাপ—এভাবে চারপাশের <strong>সব অপ্রয়োজনীয় নোড</strong> সমানভাবে খুঁজতে থাকে!</li>
+          <li>যদি প্রতিটি নোডের <code>b</code>টি শাখা থাকে এবং লক্ষ্য <code>d</code> গভীরতায় থাকে, তবে BFS-এ সময় ও মেমোরি লাগে সূচকীয় <strong><code>O(b<sup>d</sup>)</code></strong> (যেমন <code>b=10, d=6</code> হলে ১০ লক্ষ নোড!)।</li>
+        </ul>
+      </li>
+      <li><strong>২. Heuristic Search (A*) কেন অনেক দ্রুত?</strong>
+        <ul>
+          <li>A* প্রতিটি নোড <code>n</code>-কে একটি স্কোর দেয়: <strong><code>f(n) = g(n) + h(n)</code></strong>, যেখানে <code>g(n)</code> = শুরু থেকে <code>n</code> পর্যন্ত আসল খরচ, এবং <code>h(n)</code> = <code>n</code> থেকে লক্ষ্যে যাওয়ার <strong>আনুমানিক দূরত্ব (Heuristic — যেমন সোজাসুজি দূরত্ব বা Manhattan Distance)</strong>।</li>
+          <li>A* একটি Priority Queue (Min-Heap) ব্যবহার করে সবসময় <strong>সর্বনিম্ন <code>f(n)</code></strong>-এর নোডটিকে আগে এক্সপান্ড করে। ফলে উল্টো দিকের লক্ষ লক্ষ অপ্রয়োজনীয় পথ শুরুতেই বাদ পড়ে যায় (<strong>Search Space Pruning</strong>) এবং এটি তীরের মতো লক্ষ্যের দিকে ছুটে চলে!</li>
+        </ul>
+      </li>
+      <li><strong>৩. কখন A* নিখুঁত (Optimal) পথ দেয়, আর কখন দেয় না?</strong>
+        <ul>
+          <li><strong>Admissible Heuristic হলে (<code>h(n) ≤ h*(n)</code>):</strong> অর্থাৎ অনুমান <code>h(n)</code> যদি কখনোই আসল বাকি দূরত্ব <code>h*(n)</code>-এর চেয়ে <strong>বেশি (Overestimate) না হয়</strong> (আশাবাদী অনুমান), তাহলে A* <strong>১০০% নিশ্চিতভাবে সবচেয়ে ছোট (Optimal) পথটিই</strong> খুঁজে দেবে!</li>
+          <li><strong>কখন পারফেক্ট পথের গ্যারান্টি থাকে না?</strong> যদি দ্রুততার জন্য <strong>Inadmissible Heuristic</strong> (যেমন <code>Weighted A*: f(n) = g(n) + w·h(n)</code> যেখানে <code>w &gt; 1</code>, অথবা শুধু <code>h(n)</code> দেখা <em>Greedy Best-First Search</em>) ব্যবহার করা হয়, তাহলে এটি <em>হয়তো</em> একটি ভালো পথ মিস করে সামান্য লম্বা (Sub-optimal) পথ দিতে পারে—কিন্তু বিশাল ম্যাপ বা গেমে ১০×–১০০× দ্রুত ফলাফল দেয় (<strong>Speed vs. Optimality Trade-off</strong>)!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① A*-এর মূল সূত্র: <strong><code>f(n) = g(n) + h(n)</code></strong>। ② যদি <code>h(n) = 0</code> হয়, তবে A* হয়ে যায় <strong>Dijkstra's Algorithm / Uniform Cost Search</strong>! ③ যদি <code>g(n) = 0</code> (শুধু <code>f(n) = h(n)</code>) হয়, তবে সেটি <strong>Greedy Best-First Search</strong> (দ্রুত কিন্তু Optimal নয়!)। ④ A* Optimal হওয়ার শর্ত (Tree Search): <strong>Admissible</strong> (<code>h(n) ≤ h*(n)</code>); Graph Search-এ: <strong>Consistent / Monotonic</strong> (<code>h(n) ≤ c(n,n') + h(n')</code>)। ⑤ 4-direction গ্রিডে জনপ্রিয় Admissible Heuristic = <strong>Manhattan Distance</strong> (<code>|x1−x2| + |y1−y2|</code>); মুক্ত জায়গায় = <strong>Euclidean Distance</strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Why Heuristic Search (A*) Outperforms Blind Search (BFS)</h6>
+    <pre class="diagram">  BFS (Uninformed):   Explores concentric circles in ALL directions  --&gt; O(b^d) nodes expanded!
+  A*  (Informed):     Uses f(n) = g(n) + h(n) compass toward Goal   --&gt; Direct pruned corridor!</pre>
+    <ol class="steps">
+      <li><strong>Elimination of Blind Exploration:</strong> Uninformed algorithms like <strong>BFS</strong> possess zero domain knowledge about where the goal lies; they expand every node level-by-level in all directions, suffering exponential explosion <code>O(b<sup>d</sup>)</code> in both time and memory.</li>
+      <li><strong>Guided Expansion via Evaluation Function:</strong> <strong>A* Search</strong> ranks frontier nodes in a priority queue by <code>f(n) = g(n) + h(n)</code>, combining exact path cost incurred so far (<code>g(n)</code>) with an informed estimate of remaining cost to the goal (<code>h(n)</code>).</li>
+      <li><strong>Massive Branch Pruning:</strong> Nodes leading away from the goal receive higher <code>h(n)</code> values and stay buried in the priority queue, allowing A* to focus computation strictly along promising paths and dramatically reducing the effective branching factor.</li>
+    </ol>
+
+    <h6>2. Speed vs. Optimality Trade-Off (Admissible vs. Inadmissible Heuristics)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Search Variant</th><th>Formula</th><th>Optimal?</th><th>Speed / Practical Behavior</th></tr></thead>
+        <tbody>
+          <tr><td><strong>BFS (Blind)</strong></td><td>FIFO Level Order</td><td>Yes (unit edge cost)</td><td>Very slow — expands all directions blindly <code>O(b<sup>d</sup>)</code>.</td></tr>
+          <tr><td><strong>A* (Admissible <code>h</code>)</strong></td><td><code>f(n) = g(n) + h(n)</code>, <code>h(n) ≤ h*(n)</code></td><td><strong>Yes (Guaranteed)</strong></td><td>Fast — never overestimates true cost, so true optimal path is never pruned.</td></tr>
+          <tr><td><strong>Weighted A* / Inadmissible <code>h</code></strong></td><td><code>f(n) = g(n) + w·h(n)</code> (<code>w &gt; 1</code>)</td><td><strong>No</strong> (Bounded sub-optimal)</td><td><strong>Much faster</strong> — trades absolute perfection for real-time speed in massive maps/games.</td></tr>
+          <tr><td><strong>Greedy Best-First</strong></td><td><code>f(n) = h(n)</code></td><td>No</td><td>Very fast but easily trapped in local detours/dead-ends.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Logical Conclusion:</strong> In real-world systems (GPS navigation, robotics, network routing, game AI), an <em>admissible</em> heuristic makes A* both fast and optimal; when search spaces are astronomical, intentionally relaxing admissibility (Weighted A*) sacrifices strict optimality to achieve orders-of-magnitude faster near-optimal solutions.</p>
+  </div>
+</article>
+
   <h3 class="sec" id="qb9">প্রশ্নব্যাংক ৯: Web Technology</h3>
 
         <h4 class="sub" id="qb9-1">৯.১ HTTP</h4>
@@ -72366,6 +73287,215 @@ function reduce(String word, Iterator&lt;Int&gt; values):
         <div class="q"><b>21.</b> Write programs to check prime, check palindrome and swap two numbers without a temporary variable.</div>
         <div class="q"><b>22.</b> Explain call by value versus call by reference; arrays versus pointers.</div>
         <div class="q"><b>23.</b> Differentiate compiler, interpreter and assembler.</div>
+
+  
+        <h4 class="sub" id="qb11-gap">১১.১ Exam-Gap Supplement (Answered): Queue using Two Stacks ও Algorithm Flowcharts</h4>
+
+<!-- ===== GAP DSA Q1 ===== -->
+<article class="qa" id="qb11-gap-q1">
+  <div class="qa-head">
+    <span class="qn-badge">G11</span>
+    <h5>You have two stacks (LIFO). Explain the logic required to implement a Queue (FIFO) using only these two stacks. Show step-by-step operations, code, and amortized time complexity. <em>[2026 BSCS Sonali &amp; Janata Bank AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১টি ক্যান (Stack 1)-এ <code>10, 20, 30</code> পরপর রাখলে <code>30</code> উপরে থাকে (উল্টো হয়ে গেছে!)। এবার ক্যানটা উল্টিয়ে আরেকটি খালি ক্যানে (Stack 2) ঢেলে দিন—ব্যস! <strong>দু'বার উল্টালে সোজা হয়ে যায়!</strong> এখন <code>10</code> সবার উপরে চলে এসেছে (FIFO)! নতুন ডেটা সবসময় <code>Stack 1</code>-এ ঢুকবে (Enqueue), আর বের হবে সবসময় <code>Stack 2</code> থেকে (Dequeue)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Double Reverse (LIFO + LIFO) = FIFO!</code> | <code>Enqueue → push(S1) O(1)</code> | <code>Dequeue → if S2 empty, pour S1→S2, then pop(S2) = Amortized O(1)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">LIFO to FIFO Double Reversal</span>
+      <span class="kw">Input Stack (S1) &amp; Output Stack (S2)</span>
+      <span class="kw">Lazy Transfer on Empty S2</span>
+      <span class="kw">Amortized O(1) Dequeue</span>
+      <span class="kw">Worst-Case O(n) Single Transfer</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় লজিক + ট্রেস + কোড + MCQ ফ্যাক্টস)</span>
+    <p><strong>মূল আইডিয়া:</strong> Stack কাজ করে <strong>LIFO (Last-In, First-Out)</strong> পদ্ধতিতে, আর Queue কাজ করে <strong>FIFO (First-In, First-Out)</strong> পদ্ধতিতে। একটি স্ট্যাকের সব ডেটা পপ করে দ্বিতীয় স্ট্যাকে পুশ করলে তাদের ক্রম পুরোপুরি উল্টে যায়—তখন প্রথম ঢোকা আইটেমটিই সবার উপরে চলে আসে!</p>
+    <ol class="steps">
+      <li><strong>১. সবচেয়ে সেরা পদ্ধতি (Lazy Transfer / Amortized O(1)):</strong>
+        <ul>
+          <li>দুটি স্ট্যাক নিন: <strong><code>S1</code> (Inbox / Enqueue Stack)</strong> এবং <strong><code>S2</code> (Outbox / Dequeue Stack)</strong>।</li>
+          <li><strong>Enqueue(x):</strong> কোনো চিন্তা ছাড়াই সরাসরি <code>S1.push(x)</code> করুন! সময় = <strong><code>O(1)</code></strong>।</li>
+          <li><strong>Dequeue():</strong>
+            <br>— যদি <code>S2</code> খালি না থাকে → সরাসরি <code>S2.pop()</code> করে ফেরত দিন (<strong><code>O(1)</code></strong>)!
+            <br>— যদি <code>S2</code> খালি হয় → <code>S1</code> খালি না হওয়া পর্যন্ত একে একে <code>S1.pop()</code> করে <code>S2.push()</code> করুন, তারপর <code>S2.pop()</code> দিন!
+            <br>— দুটো স্ট্যাকই খালি হলে → <strong>Queue Underflow (Empty)</strong>!</li>
+        </ul>
+      </li>
+      <li><strong>২. হাতে-কলমে ট্রেস (Enqueue 10, 20, 30 → Dequeue → Enqueue 40 → Dequeue):</strong>
+        <ul>
+          <li><code>Enqueue(10), Enqueue(20), Enqueue(30)</code> → <code>S1 = [10, 20, 30(top)]</code>, <code>S2 = []</code>।</li>
+          <li><code>Dequeue()</code> → <code>S2</code> খালি! তাই <code>S1</code> ঢেলে দিন <code>S2</code>-এ → <code>S1 = []</code>, <code>S2 = [30, 20, 10(top)]</code> → <code>S2.pop()</code> ফেরত দেয় <strong><code>10</code></strong>! (<code>S2 = [30, 20(top)]</code>)।</li>
+          <li><code>Enqueue(40)</code> → <code>S1 = [40(top)]</code>, <code>S2 = [30, 20(top)]</code> (খুব সাবধান! <code>S2</code> খালি না হওয়া পর্যন্ত <code>40</code>-কে <code>S2</code>-এ ঢালব না!)।</li>
+          <li><code>Dequeue()</code> → <code>S2</code> খালি নয় → সরাসরি <code>S2.pop()</code> ফেরত দেয় <strong><code>20</code></strong>! ঠিক FIFO ক্রম বজায় থাকল!</li>
+        </ul>
+      </li>
+      <li><strong>৩. Time Complexity কেন Amortized O(1)?</strong> প্রতিটি এলিমেন্ট জীবনে সর্বোচ্চ ২ বার <code>push</code> (১ বার S1, ১ বার S2) এবং ২ বার <code>pop</code> হয়! তাই <code>n</code>টি অপারেশনে মোট কাজ ≤ <code>4n</code> → গড়ে প্রতিটি অপারেশন <strong><code>Amortized O(1)</code></strong>! (যদিও কোনো একটি একক Dequeue-তে Transfer লাগলে Worst-case <code>O(n)</code>)।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① একটি Queue বানাতে ন্যূনতম <strong>২টি Stack</strong> লাগে (উল্টোটাও সত্য: ১টি Stack বানাতে ন্যূনতম ২টি Queue লাগে, অথবা ১টি Queue দিয়ে রোটেট করেও করা যায়)। ② Lazy-transfer পদ্ধতিতে <code>Enqueue = O(1)</code>, <code>Dequeue = Amortized O(1)</code> (Worst-case <code>O(n)</code>), Space = <code>O(n)</code>। ③ বিকল্প "Enqueue-costly" পদ্ধতিতে Enqueue = <code>O(n)</code>, Dequeue = <code>O(1)</code> — কিন্তু Lazy-transfer বাস্তবে বহুগুণ ফাস্ট!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Core Logic (Two-Stack Lazy Transfer Approach)</h6>
+    <p>A Stack follows <strong>LIFO</strong> while a Queue follows <strong>FIFO</strong>. Moving elements from one stack to a second stack reverses their order, turning the oldest (bottom) element into the top element. We maintain two stacks: <strong><code>inStack (S1)</code></strong> for incoming elements and <strong><code>outStack (S2)</code></strong> for outgoing elements.</p>
+    <pre class="diagram">  Enqueue(10, 20, 30):    S1: [10, 20, 30&lt;-top]     S2: [ ]
+  Dequeue() (S2 empty):   Pour S1 -&gt; S2 =&gt; S1: [ ]  S2: [30, 20, 10&lt;-top]  =&gt; pop() returns 10
+  Enqueue(40):            S1: [40&lt;-top]             S2: [30, 20&lt;-top]
+  Dequeue() (S2 non-emp): S1: [40&lt;-top]             S2: [30&lt;-top]          =&gt; pop() returns 20</pre>
+
+    <h6>2. Implementation (C++ / Java-Style Pseudocode)</h6>
+    <pre><code>class QueueUsingTwoStacks {
+    Stack&lt;Integer&gt; s1 = new Stack&lt;&gt;(); // Input stack
+    Stack&lt;Integer&gt; s2 = new Stack&lt;&gt;(); // Output stack
+
+    // Time: O(1)
+    void enqueue(int x) {
+        s1.push(x);
+    }
+
+    // Time: Amortized O(1), Worst-case O(n)
+    int dequeue() {
+        if (s2.isEmpty()) {
+            if (s1.isEmpty()) throw new RuntimeException("Queue Underflow");
+            while (!s1.isEmpty()) {
+                s2.push(s1.pop()); // Reverse LIFO order into FIFO order
+            }
+        }
+        return s2.pop();
+    }
+}</code></pre>
+
+    <h6>3. Complexity Analysis</h6>
+    <ul>
+      <li><strong>Enqueue:</strong> Strictly <code>O(1)</code> (single push to <code>s1</code>).</li>
+      <li><strong>Dequeue:</strong> Worst-case <code>O(n)</code> when <code>s2</code> is empty and all <em>n</em> items are moved from <code>s1</code>; however, each element is pushed and popped at most twice across its entire lifetime (once in <code>s1</code>, once in <code>s2</code>), yielding <strong>Amortized <code>O(1)</code></strong> per operation.</li>
+      <li><strong>Space Complexity:</strong> <code>O(n)</code> total storage across both stacks.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== GAP DSA Q2 ===== -->
+<article class="qa" id="qb11-gap-q2">
+  <div class="qa-head">
+    <span class="qn-badge">G12</span>
+    <h5>Explain standard Flowchart symbols and draw/describe Flowcharts for: (a) Finding the largest of three distinct numbers A, B, C; and (b) ATM PIN code verification (with 3-attempt card lock security). <em>[2026 BSCS AP &amp; 2026 Sonali Bank PLC ADA]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ফ্লোচার্টের ৪টি আকৃতি মানেই ৪টি ট্রাফিক সাইন! <strong>ডিম্বাকার (Oval)</strong> = শুরু/শেষ; <strong>সামান্তরিক (Parallelogram)</strong> = ইনপুট/আউটপুট; <strong>আয়তক্ষেত্র (Rectangle)</strong> = হিসাব/প্রসেস; আর <strong>হীরক/রম্বস (Diamond ◆)</strong> = Yes/No সিদ্ধান্ত! ATM ফ্লোচার্টে শুধু <code>attempts &lt; 3</code> ডায়মন্ড লুপটা বসালেই ১০/১০!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>O-P-R-D = Oval (Start/End) · Parallelogram (I/O) · Rectangle (Process) · Diamond (Decision)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Terminal (Oval) &amp; I/O (Parallelogram)</span>
+      <span class="kw">Process (Rectangle) &amp; Decision (Diamond)</span>
+      <span class="kw">Nested Conditional Branching</span>
+      <span class="kw">ATM PIN Retry Counter (Max 3 Attempts)</span>
+      <span class="kw">Card Lock / Fraud Alert Security Flow</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় সিম্বল + দুটি ফ্লোচার্ট + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. ফ্লোচার্টের ৪টি স্ট্যান্ডার্ড সিম্বল (ভুল করলে নম্বর কাটা যায়!):</strong>
+        <ul>
+          <li><strong>Oval / Terminal (ডিম্বাকার):</strong> প্রোগ্রাম শুরু (<code>Start</code>) ও শেষ (<code>Stop/End</code>)।</li>
+          <li><strong>Parallelogram (সামান্তরিক):</strong> ইনপুট নেওয়া (<code>Read A, B, C</code> / <code>Input PIN</code>) ও আউটপুট দেখানো (<code>Print</code>)।</li>
+          <li><strong>Rectangle (আয়তক্ষেত্র):</strong> কোনো হিসাব বা অ্যাসাইনমেন্ট (<code>attempts = attempts + 1</code>)।</li>
+          <li><strong>Diamond (রম্বস/হীরক):</strong> শর্ত যাচাই (<code>Is A &gt; B?</code> / <code>Is PIN valid?</code>) — এখান থেকে সবসময় ২টি তীর বের হয়: <strong>Yes (True)</strong> ও <strong>No (False)</strong>!</li>
+        </ul>
+      </li>
+      <li><strong>২. (a) তিনটি সংখ্যা A, B, C-এর মধ্যে বৃহত্তম নির্ণয় (2026 BSCS AP):</strong>
+        <ul>
+          <li>শুরু → ইনপুট <code>A, B, C</code> → প্রথম ডায়মন্ড <code>Is A &gt; B?</code></li>
+          <li><strong>Yes হলে:</strong> চেক করুন <code>Is A &gt; C?</code> → Yes হলে প্রিন্ট <code>A</code>, No হলে প্রিন্ট <code>C</code>।</li>
+          <li><strong>No হলে:</strong> চেক করুন <code>Is B &gt; C?</code> → Yes হলে প্রিন্ট <code>B</code>, No হলে প্রিন্ট <code>C</code>। → শেষ!</li>
+        </ul>
+      </li>
+      <li><strong>৩. (b) ATM PIN ভেরিফিকেশন ফ্লোচার্ট (2026 Sonali Bank ADA):</strong>
+        <ul>
+          <li>ব্যাংকিং পরীক্ষায় শুধু <code>PIN Valid? Yes/No</code> আঁকলে অর্ধেক নম্বর পাবেন—<strong>সিকিউরিটি রি-ট্রাই লুপ (সর্বোচ্চ ৩ বার চেষ্টা, নইলে কার্ড ব্লক!)</strong> যোগ করলেই ফুল মার্কস!</li>
+          <li><code>Start → Insert Card → Set attempts = 0 → Input PIN → Verify PIN with Bank Server (Hash/CBS)</code> → <strong>Valid (Yes)?</strong> → <code>Grant Access &amp; Show Transaction Menu → Eject Card → Stop</code>। <strong>Invalid (No)?</strong> → <code>attempts = attempts + 1</code> → চেক <code>attempts &lt; 3?</code> → Yes হলে <code>Show "Invalid PIN, Try Again"</code> বলে আবার <code>Input PIN</code>-এ ফেরত যান; No হলে <strong><code>Block/Lock Card &amp; Alert Bank → Stop</code></strong>!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Flowchart-এ <strong>Decision / Branching</strong> বোঝাতে ব্যবহৃত হয় <strong>Diamond (রম্বস)</strong>। ② <strong>Input / Output</strong> বোঝায় <strong>Parallelogram (সামান্তরিক)</strong>। ③ একই পেজে দুটি লাইন জোড়া দিতে ছোট বৃত্ত (<strong>On-page Connector</strong>) এবং অন্য পেজে যেতে পঞ্চভুজ (<strong>Off-page Connector</strong>) ব্যবহার হয়। ④ ৩টি সংখ্যার বড়টি বের করতে সর্বনিম্ন মাত্র <strong>২টি তুলনা (Comparisons)</strong> লাগে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Standard ANSI Flowchart Symbols</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Symbol</th><th>Name</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>( Oval )</code></td><td>Terminator</td><td>Start / End of the algorithm.</td></tr>
+          <tr><td><code>/ Parallelogram /</code></td><td>Input / Output</td><td>Reading user input or displaying output.</td></tr>
+          <tr><td><code>[ Rectangle ]</code></td><td>Process</td><td>Calculations, variable assignments, or system actions.</td></tr>
+          <tr><td><code>&lt; Diamond &gt;</code></td><td>Decision</td><td>Boolean condition branching into <code>Yes/True</code> and <code>No/False</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. (a) Flowchart — Largest of Three Distinct Numbers (A, B, C)</h6>
+    <pre class="diagram">                         ( START )
+                             |
+                             v
+                     / Read A, B, C /
+                             |
+                             v
+                       &lt; Is A &gt; B ? &gt;
+                      /              \
+                 Yes /                \ No
+                    v                  v
+             &lt; Is A &gt; C ? &gt;      &lt; Is B &gt; C ? &gt;
+             /          \         /          \
+        Yes /         No \   Yes /         No \
+           v              v     v              v
+     / Print A /     / Print C /   / Print B /  / Print C /
+           \              |        /              /
+            \_____________|_______/______________/
+                          v
+                       ( STOP )</pre>
+
+    <h6>3. (b) Flowchart — Secure ATM PIN Verification (with 3-Attempt Lock)</h6>
+    <pre class="diagram">                         ( START )
+                             |
+                             v
+              / Insert ATM Card &amp; Read Card Data /
+                             |
+                             v
+                    [ Set attempts = 0 ]
+                             |
+           +----------------&gt;|
+           |                 v
+           |        / Prompt &amp; Input 4-Digit PIN /
+           |                 |
+           |                 v
+           |      [ Encrypt PIN &amp; Verify with Bank Host ]
+           |                 |
+           |                 v
+           |        &lt; Is PIN Valid ? &gt;
+           |         /              \
+           |    Yes /                \ No
+           |       v                  v
+           |  / Display Success /  [ attempts = attempts + 1 ]
+           |       |                  |
+           |       v                  v
+           |  [ Show Banking       &lt; attempts &lt; 3 ? &gt;
+           |    Transaction Menu ]   /            \
+           |       |            Yes /              \ No
+           |       |               v                v
+           |       |     / Display "Wrong PIN,   [ Lock Card &amp; Log
+           |       |       Try Again" /            Security Alert ]
+           |       |               |                |
+           |       |               +---(Loop Back)  v
+           |       |                         / Display "Card Blocked" /
+           |       v                                |
+           |  [ Eject Card ] &lt;----------------------+
+           |       |
+           |       v
+           |    ( STOP )</pre>
+  </div>
+</article>
 
   <h3 class="sec" id="qb12">প্রশ্নব্যাংক ১২: Quantitative, English ও Non-technical</h3>
 
@@ -74619,6 +75749,165 @@ INNER JOIN Branches b ON a.branch_id = b.branch_id;</pre>
         <div class="q"><b>8.</b> Differentiate Alpha testing and Beta testing; Smoke testing and Sanity testing.</div>
 
 
+        
+        <h4 class="sub" id="qb14-gap">১৪.৫ Exam-Gap Supplement (Answered): Git Version Control ও Effort Estimation (UFP / COCOMO)</h4>
+
+<!-- ===== GAP SE Q1 ===== -->
+<article class="qa" id="qb14-gap-q1">
+  <div class="qa-head">
+    <span class="qn-badge">G13</span>
+    <h5>What is Version Control (e.g., Git)? Explain the specific difference between "Committing" code (`git commit`) and "Pushing" code (`git push`), along with Git's 4-area architecture and Branch/Merge/Pull concepts. <em>[2026 BSCS Sonali &amp; Janata Bank AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> চিঠি লিখে ডাকঘরে পাঠানো! <strong>Working Directory</strong> = খসড়া কাগজে লেখা; <strong><code>git add</code> (Staging Area)</strong> = চিঠিটা খামে ভরা; <strong><code>git commit</code> (Local Repo)</strong> = খামটা সিলগালা করে নিজের ড্রয়ারে তারিখসহ সেভ রাখা (<strong>Offline / শুধু আপনার পিসিতে!</strong>); আর <strong><code>git push</code> (Remote Repo)</strong> = চিঠিটা ডাকবাক্সে ফেলে ক্লাউড/GitHub-এ টিমের সবার কাছে পাঠিয়ে দেওয়া (<strong>Online / Network লাগে!</strong>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>WorkDir --(add)--&gt; Stage --(commit: Local Snapshot)--&gt; Local Repo --(push: Network Upload)--&gt; Remote Repo</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Distributed Version Control (DVCS)</span>
+      <span class="kw">Staging Area (Index) &amp; SHA-1 Hash</span>
+      <span class="kw">git commit (Local Offline Snapshot)</span>
+      <span class="kw">git push (Remote Network Upload)</span>
+      <span class="kw">git fetch vs git pull (fetch + merge)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + পার্থক্য + MCQ ফ্যাক্টস)</span>
+    <p><strong>Version Control System (VCS) কী?</strong> সফটওয়্যার কোডে সময়ের সাথে যত পরিবর্তন হয় তার সম্পূর্ণ ইতিহাস (কে, কখন, কী বদলেছে) সংরক্ষণ করার সিস্টেম—যাতে ভুল হলে যেকোনো পুরোনো ভার্সনে ফিরে যাওয়া (Rollback) যায় এবং ১০ জন ডেভেলপার একসাথে কাজ করতে পারে। <strong>Git</strong> হলো বিশ্বের সবচেয়ে জনপ্রিয় <strong>Distributed VCS (DVCS)</strong>—অর্থাৎ প্রতি ডেভেলপারের পিসিতেই পুরো রিপোজিটরির সম্পূর্ণ কপি থাকে!</p>
+    <ol class="steps">
+      <li><strong>১. Git-এর ৪টি ধাপ (Workflow):</strong>
+        <ul>
+          <li><strong>Working Directory:</strong> আপনার পিসির যে ফোল্ডারে আপনি কোড এডিট করছেন।</li>
+          <li><strong>Staging Area (Index):</strong> <code>git add file.js</code> দিলে যেসব পরিবর্তন পরবর্তী সেভে যাবে সেগুলো এখানে রেডি হয়।</li>
+          <li><strong>Local Repository (<code>.git</code>):</strong> <code>git commit -m "msg"</code> দিলে Staging-এর ফাইলগুলো একটি ইউনিক <strong>SHA-1 Hash</strong> আইডিসহ আপনার <strong>নিজের পিসিতেই</strong> স্থায়ী স্ন্যাপশট হিসেবে সেভ হয়।</li>
+          <li><strong>Remote Repository (GitHub/GitLab):</strong> <code>git push origin main</code> দিলে আপনার লোকাল কমিটগুলো ইন্টারনেট দিয়ে টিমের শেয়ার্ড সার্ভারে আপলোড হয়।</li>
+        </ul>
+      </li>
+      <li><strong>২. `git commit` বনাম `git push`-এর মূল পার্থক্য (পরীক্ষার কোর প্রশ্ন!):</strong>
+        <ul>
+          <li><strong>কাজ কোথায় হয়?</strong> <code>commit</code> সম্পূর্ণ <strong>Local (আপনার পিসিতে)</strong> হয়; <code>push</code> হয় <strong>Remote Server-এ (GitHub/GitLab/Bitbucket)</strong>।</li>
+          <li><strong>ইন্টারনেট লাগে?</strong> <code>commit</code> করতে <strong>ইন্টারনেট লাগে না (Offline)</strong>; <code>push</code> করতে <strong>নেটওয়ার্ক/ইন্টারনেট ও Authentication (SSH/Token) অবশ্যই লাগে</strong>।</li>
+          <li><strong>অন্য টিম মেম্বার দেখতে পায়?</strong> <code>commit</code> করলে <strong>কেউ দেখতে পায় না</strong>; <code>push</code> করলে টিমের সবাই দেখতে ও <code>pull</code> করতে পারে!</li>
+          <li><strong>কোনটা আগে?</strong> আগে অবশ্যই <code>add → commit</code> করতে হবে, তারপর <code>push</code>! (কমিট না করে শুধু ফাইল সেভ করে <code>push</code> করলে কিছু আপলোড হবে না!)</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Git হলো <strong>Distributed VCS (DVCS)</strong>; SVN/CVS হলো <strong>Centralized VCS (CVCS)</strong>। ② <strong><code>git pull</code> = <code>git fetch</code> + <code>git merge</code></strong> (<code>fetch</code> শুধু রিমোট ডেটা নামায়, লোকাল কোডে মার্জ করে না!)। ③ <strong><code>git merge</code></strong> ইতিহাস (Merge Commit) অক্ষুণ্ণ রাখে; <strong><code>git rebase</code></strong> হিস্ট্রি রিরাইট করে সোজা (Linear) বানায় (শেয়ার্ড পাবলিক ব্রাঞ্চে Rebase করা উচিত নয়!)। ④ Git প্রতিটি কমিট শনাক্ত করে ৪০-অক্ষরের <strong>SHA-1 হ্যাশ</strong> দিয়ে; Git-এর উদ্ভাবক <strong>Linus Torvalds (2005)</strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Version Control &amp; Git 4-Area Architecture</h6>
+    <p>A <strong>Version Control System (VCS)</strong> tracks every modification to source code over time, enabling team collaboration, branching, auditing, and rollback. <strong>Git</strong> is a <strong>Distributed VCS (DVCS)</strong> where every developer holds a complete local repository history.</p>
+    <pre class="diagram">  [ Working Directory ] --(git add)--&gt; [ Staging Area ] --(git commit)--&gt; [ Local Repo (.git) ] --(git push)--&gt; [ Remote Repo ]
+         (Edit code)                   (Select changes)                   (Offline Snapshot)                    (GitHub/GitLab)
+                                                                          &lt;----(git fetch)---------------------
+                                       &lt;------------(git pull = fetch + merge)---------------------------------</pre>
+
+    <h6>2. Specific Differences: `git commit` vs. `git push`</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Committing Code (<code>git commit</code>)</th><th>Pushing Code (<code>git push</code>)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Target Location</strong></td><td>Records staged changes into the <strong>Local Repository</strong> (<code>.git</code> folder).</td><td>Uploads committed snapshots from Local Repo to a <strong>Remote Repository</strong> (e.g., GitHub/GitLab).</td></tr>
+          <tr><td><strong>Network / Offline</strong></td><td>Works <strong>100% offline</strong>—zero network access needed.</td><td><strong>Requires network connectivity</strong> and remote write authentication (SSH key / PAT).</td></tr>
+          <tr><td><strong>Team Visibility</strong></td><td>Private to the developer's workstation; teammates cannot see it yet.</td><td>Publishes commits so teammates can review (PR), merge, and pull them.</td></tr>
+          <tr><td><strong>Order &amp; Dependency</strong></td><td>Precedes push (requires <code>git add</code> first); generates a unique cryptographic <strong>SHA-1 hash</strong>.</td><td>Depends on existing local commits; can be rejected if remote has newer diverged commits.</td></tr>
+          <tr><td><strong>Safety / Undo</strong></td><td>Easy &amp; safe to amend or reset locally (<code>git commit --amend</code>).</td><td>Rewriting pushed history on shared branches disrupts teammates (use <code>git revert</code> instead).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== GAP SE Q2 ===== -->
+<article class="qa" id="qb14-gap-q2">
+  <div class="qa-head">
+    <span class="qn-badge">G14</span>
+    <h5>Software Effort Estimation: A software project has Unadjusted Function Points (UFP) = 180, Value Adjustment Factor (VAF) = 0.87, and Performance/Productivity Factor = 4 (FP/person-month). Calculate the Adjusted Function Points and required Effort in person-months. Also explain the 5 Function Point components and COCOMO model. <em>[2023 Combined 5 Bank BIBM Officer IT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> বাড়ি বানানোর বাজেট হিসাব! কত বর্গফুট কাজ আছে (<strong><code>UFP = 180</code></strong>) × জায়গার জটিলতা ফ্যাক্টর (<strong><code>VAF = 0.87</code></strong>) = আসল কাজের পরিমাণ (<strong><code>FP = 156.6</code></strong>)। একজন মিস্ত্রি মাসে ৪ বর্গফুট করলে (<code>Productivity = 4</code>), মোট সময় = <code>156.6 ÷ 4 = <strong>39.15 person-months</strong></code>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>FP = UFP × VAF</code> | <code>VAF = 0.65 + 0.01 × ΣFi</code> | <code>5 FP Parts = EI, EO, EQ, ILF, EIF</code> | <code>COCOMO = a × (KLOC)^b</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">FP = UFP × VAF</span>
+      <span class="kw">Effort = FP / Productivity (39.15 PM)</span>
+      <span class="kw">5 Components (EI, EO, EQ, ILF, EIF)</span>
+      <span class="kw">14 General System Characteristics (0–5)</span>
+      <span class="kw">COCOMO (Organic / Semi-Detached / Embedded)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় অঙ্ক + কনসেপ্ট + MCQ ফ্যাক্টস)</span>
+    <p><strong>Function Point Analysis (FPA) কী?</strong> সফটওয়্যার বানানোর আগেই এর সাইজ, সময় ও জনবল (Effort) হিসাব করার একটি <strong>Language-Independent</strong> পদ্ধতি (আবিষ্কারক: <em>Allan Albrecht, IBM, 1979</em>)। কোডের লাইন (LOC) গণনা করলে জাভা ও পাইথনে ভিন্ন সংখ্যা আসে—কিন্তু Function Point ইউজার যে ৫ ধরনের ফাংশন পায় তা দিয়ে সাইজ মাপে!</p>
+    <ol class="steps">
+      <li><strong>১. ২০২৩ Combined 5 Bank Officer IT অঙ্কের সমাধান:</strong>
+        <ul>
+          <li>প্রদত্ত: <code>UFP = 180</code>, <code>VAF (Value-Added / Value Adjustment Factor) = 0.87</code>, <code>Performance / Productivity Factor = 4 FP/person-month</code>।</li>
+          <li><strong>ধাপ ১ (Adjusted Function Points):</strong> <code>FP = UFP × VAF = 180 × 0.87 = <strong>156.6 FP</strong></code>।</li>
+          <li><strong>ধাপ ২ (Required Effort):</strong> <code>Effort = FP ÷ Productivity = 156.6 ÷ 4 = <strong>39.15 person-months</strong></code>!</li>
+          <li><em>(পরীক্ষার নোট:</em> কখনো কখনো প্রশ্নে Performance Factor-কে "FP per person-month" হিসেবে দিলে ভাগ (<code>156.6 / 4 = 39.15 PM</code>) করতে হয়—এটাই Pressman/BIBM-এর স্ট্যান্ডার্ড উত্তর! উত্তর লেখার সময় ইউনিট <code>FP/person-month</code> স্পষ্ট উল্লেখ করে দেবেন।)</li>
+        </ul>
+      </li>
+      <li><strong>২. UFP-এর ৫টি উপাদান (5 Functional Components — MCQ সুপার হট!):</strong>
+        <ul>
+          <li><strong>EI (External Inputs):</strong> ইউজারের ডেটা এন্ট্রি স্ক্রিন/ফর্ম।</li>
+          <li><strong>EO (External Outputs):</strong> প্রসেসড রিপোর্ট/গ্রাফ (যেমন মাসিক ব্যাংক স্টেটমেন্ট)।</li>
+          <li><strong>EQ (External Inquiries):</strong> সরাসরি ইনপুট-আউটপুট সার্চ/কুয়েরি (যেমন ব্যালেন্স চেক)।</li>
+          <li><strong>ILF (Internal Logical Files):</strong> অ্যাপের ভেতরের নিজস্ব ডেটাবেস টেবিল।</li>
+          <li><strong>EIF (External Interface Files):</strong> অন্য বাইরের সিস্টেমের রেফারেন্স ডেটা (যেমন NID/CIB API)।</li>
+        </ul>
+      </li>
+      <li><strong>৩. COCOMO (Constructive Cost Model — Barry Boehm):</strong>
+        <ul>
+          <li>সূত্র: <strong><code>Effort (PM) = a × (KLOC)<sup>b</sup></code></strong> এবং <code>Development Time (TDEV) = c × (Effort)<sup>d</sup></code>।</li>
+          <li>৩টি প্রজেক্ট মোড: (ক) <strong>Organic</strong> (ছোট, সহজ, অভিজ্ঞ টিম; <code>a=2.4, b=1.05</code>), (খ) <strong>Semi-Detached</strong> (মাঝারি জটিল; <code>a=3.0, b=1.12</code>), (গ) <strong>Embedded</strong> (কঠোর হার্ডওয়্যার/রিয়েল-টাইম বা কোর ব্যাংকিং; <code>a=3.6, b=1.20</code>)।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>VAF</strong>-এর সূত্র: <code>0.65 + 0.01 × ΣF<sub>i</sub></code> (১৪টি General System Characteristics, প্রতিটির মান ০–৫ → তাই <code>ΣF<sub>i</sub></code> = 0 থেকে 70 → <strong>VAF-এর রেঞ্জ সবসময় <code>0.65 থেকে 1.35</code></strong>!)। ② <strong>Function Point</strong> হলো <strong>Programming-Language Independent</strong>; <strong>LOC / COCOMO</strong> হলো Language-Dependent। ③ COCOMO-র প্রবক্তা <strong>Barry Boehm (1981)</strong>; এর ৩ স্তর: Basic, Intermediate, Detailed।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Step-by-Step Numerical Solution (2023 Combined 5 Bank Officer IT)</h6>
+    <pre class="diagram">  Given:
+    Unadjusted Function Points (UFP) = 180
+    Value Adjustment Factor (VAF)    = 0.87
+    Productivity / Performance Factor (P) = 4 FP per person-month
+
+  Step 1: Adjusted Function Points (FP)
+    FP = UFP × VAF
+       = 180 × 0.87
+       = 156.6 Function Points
+
+  Step 2: Required Effort (in Person-Months)
+    Effort = FP / Productivity
+           = 156.6 / 4
+           = 39.15 person-months</pre>
+    <p><strong>Final Answer:</strong> Adjusted Function Points = <strong><code>156.6 FP</code></strong>; Required Project Effort = <strong><code>39.15 person-months</code></strong>. <em>(Note: VAF is computed from 14 General System Characteristics rated 0–5 via <code>VAF = 0.65 + 0.01 × ΣF<sub>i</sub></code>, yielding a range of <code>0.65–1.35</code>.)</em></p>
+
+    <h6>2. Five Function Point Components (IFPUG / Albrecht)</h6>
+    <ul>
+      <li><strong>External Inputs (EI):</strong> User transactions updating internal data (e.g., loan application form).</li>
+      <li><strong>External Outputs (EO):</strong> Derived/computed reports or alerts sent outside (e.g., monthly account statement).</li>
+      <li><strong>External Inquiries (EQ):</strong> Interactive query-response pairs without altering stored data (e.g., balance inquiry).</li>
+      <li><strong>Internal Logical Files (ILF):</strong> User-identifiable data tables maintained inside the application.</li>
+      <li><strong>External Interface Files (EIF):</strong> Read-only data groups referenced from external systems (e.g., National ID / CIB verification).</li>
+    </ul>
+
+    <h6>3. Basic COCOMO Model Summary (Barry Boehm)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Project Mode</th><th>Characteristics</th><th>Effort Formula (PM)</th><th>Dev Time TDEV (Months)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Organic</strong></td><td>Small, well-understood apps; experienced team (e.g., payroll/inventory).</td><td><code>2.4 × (KLOC)<sup>1.05</sup></code></td><td><code>2.5 × (Effort)<sup>0.38</sup></code></td></tr>
+          <tr><td><strong>Semi-Detached</strong></td><td>Medium complexity; mixed experience (e.g., compilers, DB utilities).</td><td><code>3.0 × (KLOC)<sup>1.12</sup></code></td><td><code>2.5 × (Effort)<sup>0.35</sup></code></td></tr>
+          <tr><td><strong>Embedded</strong></td><td>Tight hardware/real-time/regulatory constraints (e.g., ATM switch, avionics).</td><td><code>3.6 × (KLOC)<sup>1.20</sup></code></td><td><code>2.5 × (Effort)<sup>0.32</sup></code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
         <!-- ==================== প্রশ্নব্যাংক ১৫ ==================== -->
         <h3 class="sec" id="qb15">প্রশ্নব্যাংক ১৫: Code Output Tracing ও Language Internals (C/C++/Java/Python) (ধারা ১৬.১৫)</h3>
 
@@ -74774,26 +76063,521 @@ INNER JOIN Branches b ON a.branch_id = b.branch_id;</pre>
         <div class="q"><b>6.</b> Explain how an API Gateway works in a microservices-based Open Banking architecture (handling authentication, rate limiting, routing and payload validation).</div>
         
         <footer class="page-foot">
-          AME / AE (IT) প্রস্তুতি পোর্টাল &nbsp;·&nbsp; তিন খণ্ড, তিন সাইডবার &nbsp;·&nbsp; শুধু প্রস্তুতির জন্য &nbsp;·&nbsp; ২৮ অক্টোবর ২০২৬
+          AME / AE (IT) প্রস্তুতি পোর্টাল &nbsp;·&nbsp; চার খণ্ড, চার সাইডবার &nbsp;·&nbsp; শুধু প্রস্তুতির জন্য &nbsp;·&nbsp; ২৮ অক্টোবর ২০২৬
         </footer>
       </section>
+
+      <!-- ===================== PART 4: POST-WISE ROADMAP ===================== -->
+      <section class="part" id="part4">
+        <div class="hero">
+          <div class="meta">খণ্ড ০৪ &nbsp;·&nbsp; EXAM-EVE COMMAND CENTER &nbsp;·&nbsp; POST-WISE REVISION ROADMAP</div>
+          <h2>🎯 পোস্ট-ভিত্তিক পরীক্ষার রোডম্যাপ ও কুইক রিভিশন গাইড</h2>
+          <p>কোন পোস্টের পরীক্ষার আগে ঠিক কোন ব্যাংক ও টপিকগুলো আগে পড়বেন (Petrobangla AP [BUET], Bank AP, BB AD ICT, AME/AE/ANE, SO/Officer IT, ADA/ASA) — প্রতিটি বাটনে ১ ক্লিকেই সরাসরি Part 3-এর সেই অধ্যায়ে চলে যান!</p>
+        </div>
+
+        <div class="pm-filter-bar" id="pmFilterBar">
+          <button class="pm-pill active" type="button" onclick="filterPostRoadmap('all', this)">📋 সব পোস্ট (৬টি)</button>
+          <button class="pm-pill" type="button" onclick="filterPostRoadmap('petro', this)">⛽ Petrobangla AP (BUET)</button>
+          <button class="pm-pill" type="button" onclick="filterPostRoadmap('ap', this)">🏦 Bank AP</button>
+          <button class="pm-pill" type="button" onclick="filterPostRoadmap('ad', this)">🏛️ BB AD (ICT)</button>
+          <button class="pm-pill" type="button" onclick="filterPostRoadmap('ame', this)">⚙️ AME / AE / ANE</button>
+          <button class="pm-pill" type="button" onclick="filterPostRoadmap('so', this)">💼 SO / Officer (IT)</button>
+          <button class="pm-pill" type="button" onclick="filterPostRoadmap('ada', this)">🗄️ ADA / ASA</button>
+          <button class="pm-reset-btn" type="button" onclick="resetPostChecks()">↺ চেকলিস্ট রিসেট</button>
+        </div>
+
+        <!-- ===== 1. MASTER MATRIX ===== -->
+        <h3 class="sec" id="p4-overview">১. এক নজরে ৬টি পোস্টের সিলেবাস ম্যাট্রিক্স (১৯টি ব্যাংক × ৬টি পোস্ট)</h3>
+        <div class="infobox">
+          <strong>ব্যবহারের নিয়ম:</strong> <span class="pm-dot-hi">🔴 Must (সর্বোচ্চ মার্কস — বাদ দেবেন না)</span> &nbsp;|&nbsp; <span class="pm-dot-md">🟡 Medium (মাঝারি গুরুত্ব)</span> &nbsp;|&nbsp; <span class="pm-dot-lo">⚪ Light / Skip (কম গুরুত্বপূর্ণ — পরীক্ষার আগে স্কিপ করতে পারেন)</span>। বামের যেকোনো ব্যাংকে ক্লিক করলে সরাসরি Part 3-এ জাম্প করবে!
+        </div>
+        <div class="trace-wrap">
+          <table class="mini">
+            <thead>
+              <tr>
+                <th>প্রশ্নব্যাংক (১ ক্লিকে যান)</th>
+                <th>স্ট্যাটাস</th>
+                <th>⛽ Petrobangla AP (BUET)</th>
+                <th>🏦 Bank AP</th>
+                <th>🏛️ BB AD (ICT)</th>
+                <th>⚙️ AME / AE / ANE</th>
+                <th>💼 SO / Officer IT</th>
+                <th>🗄️ ADA / ASA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb1')">qb1 · OS (+4 Gap)</button></td><td>✅ 75/75</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb2')">qb2 · Network (+AD)</button></td><td>✅ 77/77</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb3')">qb3 · Digital Logic</button></td><td>✅ 57/57</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb4')">qb4 · Security (+FW)</button></td><td>✅ 86/86</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb5')">qb5 · Arch/8086 (+Disk)</button></td><td>✅ 52/52</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb6')">qb6 · DC/Virt/HW/Elec</button></td><td>✅ 124/124</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-md">🟡 Med (VM/RAID)</td><td class="pm-dot-md">🟡 Med (RAID/HW)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must (DR/VM)</td><td class="pm-dot-hi">🔴 Must (RAID/Bkp)</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb7')">qb7 · DBMS &amp; SQL</button></td><td>✅ 57/57</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must (Core!)</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb8')">qb8 · Cloud/AI (+3 Gap)</button></td><td>✅ 53/53</td><td class="pm-dot-md">🟡 Med (A*/ML)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must (AI)</td><td class="pm-dot-md">🟡 Med (Cloud)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
+              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb9')">qb9 · Web Tech</button></td><td>⏳ 0/56</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td></tr>
+              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb10')">qb10 · Banking IT/Audit</button></td><td>⏳ 0/22</td><td class="pm-dot-lo">⚪ Skip!</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
+              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb11')">qb11 · OOP/Algo (+2 Gap)</button></td><td>🟡 2/25</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
+              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb12')">qb12 · Quant/Eng/Focus</button></td><td>⏳ 0/74</td><td class="pm-dot-md">🟡 Med (Math/Eng)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb13')">qb13 · Hybrid Math</button></td><td>✅ 17/17</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
+              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SE/UML (+2 Gap)</button></td><td>🟡 2/27</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
+              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb15')">qb15 · Code Tracing</button></td><td>⏳ 0/22</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td></tr>
+              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb16')">qb16 · Adv DSA &amp; Coding</button></td><td>⏳ 0/21</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
+              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb17')">qb17 · Electronics/Comm</button></td><td>⏳ 0/17</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td><td class="pm-dot-hi">🔴 Must (DU!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td></tr>
+              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb18')">qb18 · Calculus/Discrete</button></td><td>⏳ 0/23</td><td class="pm-dot-hi">🔴 Must (BUET!)</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must (DU!)</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-lo">⚪ Light</td></tr>
+              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb19')">qb19 · TOC/DFA/2026 Tech</button></td><td>⏳ 0/19</td><td class="pm-dot-hi">🔴 Must (19.1 DFA!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-lo">⚪ Light</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ===== 2. POST-BY-POST CARDS ===== -->
+        <h3 class="sec" id="p4-posts">২. পোস্ট-ভিত্তিক পূর্ণাঙ্গ রোডম্যাপ (চেকলিস্ট + ১-ক্লিক জাম্প)</h3>
+
+        <!-- POST 1: PETROBANGLA AP (BUET) -->
+        <div class="pm-card pm-featured" id="p4-post-petro" data-post="petro">
+          <div class="pm-card-head">
+            <h4>২.১ ⛽ Petrobangla Assistant Programmer (AP) — BUET Pattern ★</h4>
+            <div class="pm-tags">
+              <span class="pm-tag buet">Probable Exam Body: BUET</span>
+              <span class="pm-tag">Pure CSE + Coding + Engineering Math</span>
+              <span class="pm-prog" data-prog-for="petro">0/7 রিভিশন সম্পন্ন</span>
+            </div>
+          </div>
+          <p><strong>কেন এই পোস্টের কৌশল আলাদা?</strong> BUET প্রশ্ন করলে মুখস্থ রচনা বা ব্যাংকিং অডিট আসে না—আসে <strong>নিখুঁত C/C++/Java কোডিং, Pointer/Recursion Output Tracing, DSA (Tree/Heap/Graph/DP/Complexity), Exact SQL &amp; Normalization, OS Scheduling/Paging/Deadlock, Cache/Pipeline/K-Map ম্যাথ, Subnetting/TCP এবং DFA/Discrete Math!</strong></p>
+
+          <div class="pm-tier t1">
+            <div class="pm-tier-title">🔴 Priority 1 — সর্বাধিক মার্কস (~৫০%): কোডিং, DSA, Output Tracing ও DBMS</div>
+            <div class="pm-chips">
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb11')">qb11 · OOP, Sorting, BST, Postfix</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb11-gap')">★ 2-Stack Queue &amp; Flowchart</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb15')">qb15 · C/C++/Java Output Tracing</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb16')">qb16 · Heap, Tree Recon, DP/Greedy</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb7-2')">qb7.2 · Complex SQL Queries</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb7-3')">qb7.3 · 3NF/BCNF Normalization</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb7-4')">qb7.4 · ACID, Schedule &amp; Locks</button>
+            </div>
+          </div>
+
+          <div class="pm-tier t2">
+            <div class="pm-tier-title">🟡 Priority 2 — কোর CSE ইঞ্জিনিয়ারিং (~৩৫%): OS, Network, DLD, Architecture</div>
+            <div class="pm-chips">
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb1-1')">qb1.1–1.5 · Paging, Scheduling, Banker's</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb1-gap')">★ RMS/EDF, Producer-Consumer, Bash</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb2-2')">qb2.2 · CIDR/VLSM Subnetting</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb2-4')">qb2.4 &amp; 2.7 · Delay/BDP, TCP AIMD</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb3-3')">qb3.3–3.6 · K-Map, Gates, MUX, FF</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb5-1')">qb5.1–5.2 · 5-Stage Pipeline, Cache Tag</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb5-gap')">★ Disk Pack Capacity Math</button>
+            </div>
+          </div>
+
+          <div class="pm-tier t3">
+            <div class="pm-tier-title">🔵 Priority 3 — BUET-এর ট্রাম্প-কার্ড (~১৫%): TOC/DFA, SE/UML, Security, Discrete Math</div>
+            <div class="pm-chips">
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb19-1')">qb19.1 · DFA / NFA / Compiler / Regex</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SDLC, Coupling, UML, Testing</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb14-gap')">★ Git Commit vs Push &amp; UFP</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb4-2')">qb4.2 &amp; 4.4 · RSA Math, SQLi, XSS</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb8-gap-q3')">★ A* Heuristic vs BFS</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb18')">qb18 · Tautology, Probability, Calculus</button>
+            </div>
+          </div>
+
+          <div class="pm-tier tskip">
+            <div class="pm-tier-title">⚪ পরীক্ষার আগে সময় বাঁচাতে স্কিপ/হালকা রাখুন (Low ROI for Petrobangla AP)</div>
+            <p style="margin:0;font-size:13.2px">Banking-specific Audit/COSO/BB ICT Guidelines (<code>qb10</code>), Data Center HVAC/UPS/Fire Suppression/3-Phase Motor Electrical (<code>qb6-2</code>, <code>qb6-3</code>, <code>qb6-10</code>, <code>qb17</code>)।</p>
+          </div>
+
+          <ul class="pm-checklist" data-group="petro">
+            <li><input type="checkbox" id="chk-petro-1" onchange="togglePostCheck(this)"><label for="chk-petro-1">C/C++/Java কোডিং প্র্যাকটিস: Merge Sorted Array, Balanced Parentheses, Palindrome/Prime, Tree Sum, OOP Class</label></li>
+            <li><input type="checkbox" id="chk-petro-2" onchange="togglePostCheck(this)"><label for="chk-petro-2">Code Output Tracing (Pointers, Recursion, `sizeof(i++)`, Java Override vs Hide, Time Complexity Recurrence)</label></li>
+            <li><input type="checkbox" id="chk-petro-3" onchange="togglePostCheck(this)"><label for="chk-petro-3">DSA হাতে আঁকা: BST + In/Pre/Post-order Tree Construction, Min/Max Heap, Hashing Linear Probing, Dijkstra/Prim/Kruskal</label></li>
+            <li><input type="checkbox" id="chk-petro-4" onchange="togglePostCheck(this)"><label for="chk-petro-4">DBMS মাস্টারি: ER Diagram → Relational Schema, 1NF/2NF/3NF/BCNF, Complex `JOIN + GROUP BY + HAVING + Subquery`</label></li>
+            <li><input type="checkbox" id="chk-petro-5" onchange="togglePostCheck(this)"><label for="chk-petro-5">OS + Arch ম্যাথ: Paging/TLB EAT, CPU Scheduling (FCFS/SJF/RR/RMS), Banker's Algo, Direct-Mapped Cache, Disk Pack</label></li>
+            <li><input type="checkbox" id="chk-petro-6" onchange="togglePostCheck(this)"><label for="chk-petro-6">Network + DLD ম্যাথ: CIDR/VLSM Subnetting, Propagation/Tx Delay &amp; BDP, K-Map (3/4-var), NAND/NOR Universal Proof</label></li>
+            <li><input type="checkbox" id="chk-petro-7" onchange="togglePostCheck(this)"><label for="chk-petro-7">BUET বোনাস: DFA অঙ্কন (even 0s/1s, ending with 01), Truth Table Tautology, Conditional Probability, Git &amp; UML</label></li>
+          </ul>
+          <div class="pm-sprint"><strong>⚡ পরীক্ষার আগের রাতের ৬ ঘণ্টার স্প্রিন্ট:</strong> ঘণ্টা ১–২: SQL + Normalization + OS/Cache/Disk Pack সূত্র → ঘণ্টা ৩–৪: C/Java Tracing + Tree/Heap/Dijkstra/2-Stack Queue → ঘণ্টা ৫: Subnetting + K-Map + DFA → ঘণ্টা ৬: পার্ট ৪-এর ১৪টি Gap ও ৬টি ভুল ট্র্যাপ রিভিশন!</div>
+        </div>
+
+        <!-- POST 2: BANK AP -->
+        <div class="pm-card" id="p4-post-ap" data-post="ap">
+          <div class="pm-card-head">
+            <h4>২.২ 🏦 Bangladesh Bank / Combined Bank — Assistant Programmer (AP)</h4>
+            <div class="pm-tags">
+              <span class="pm-tag bibm">BIBM / BSCS</span>
+              <span class="pm-tag du">DU</span>
+              <span class="pm-prog" data-prog-for="ap">0/6 রিভিশন সম্পন্ন</span>
+            </div>
+          </div>
+          <p><strong>প্যাটার্ন:</strong> প্রোগ্রামিং + OOP + DSA + SQL-এর পাশাপাশি ২০২৫–২০২৬ সালে <strong>Web Security, Cloud/VM vs Container, AI/XAI/A*, Git, Windows ACL এবং AI/Privacy Focus Writing</strong> থেকে প্রচুর প্রশ্ন আসছে!</p>
+
+          <div class="pm-tier t1">
+            <div class="pm-tier-title">🔴 Priority 1 — Must Cover (৬০% মার্কস)</div>
+            <div class="pm-chips">
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb11')">qb11 · OOP, BankAccount/OD, Algo</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb11-gap')">★ 2-Stack Queue &amp; Flowchart</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb15')">qb15 · C/Java/Python Tracing</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb16')">qb16 · Heap, Hashing, DP, Coding</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb7')">qb7 · ER, SQL, Normalization, ACID</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SDLC/Agile, UML, Testing</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb14-gap')">★ Git Commit vs Push</button>
+            </div>
+          </div>
+
+          <div class="pm-tier t2">
+            <div class="pm-tier-title">🟡 Priority 2 — আধুনিক BIBM/BSCS ফেভারিট (৪০% মার্কস)</div>
+            <div class="pm-chips">
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb1-gap')">★ Windows ACL, Producer-Consumer</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb2')">qb2 · OSI, TCP/UDP, Subnet, DNS/OSPF</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb4')">qb4 · CIA, Auth, Hashing, SQLi, XSS</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb8')">qb8 · Cloud, ML, GenAI/XAI, A* Search</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb6-4')">qb6.4 &amp; 6.7 · RAID Storage, VM vs Container</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb9')">qb9 · HTTP, Cookies/JWT, REST vs SOAP</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb12-2')">qb12.2 · AI &amp; Data Privacy Focus Writing</button>
+            </div>
+          </div>
+
+          <ul class="pm-checklist" data-group="ap">
+            <li><input type="checkbox" id="chk-ap-1" onchange="togglePostCheck(this)"><label for="chk-ap-1">OOP (4 Pillars, Overload vs Override, Multithreaded Bank/OD Account Class) + Compiler vs Interpreter</label></li>
+            <li><input type="checkbox" id="chk-ap-2" onchange="togglePostCheck(this)"><label for="chk-ap-2">DSA: Binary Search, Bubble vs Merge/Quick Sort, 2-Stack Queue, Hashing, Adjacency Matrix, Largest-of-3 Flowchart</label></li>
+            <li><input type="checkbox" id="chk-ap-3" onchange="togglePostCheck(this)"><label for="chk-ap-3">SQL + DB Design (Library M:N Book-Borrower, IT Dept JOIN, 2nd Highest Salary, ACID)</label></li>
+            <li><input type="checkbox" id="chk-ap-4" onchange="togglePostCheck(this)"><label for="chk-ap-4">OS &amp; Security Scenarios: Process vs Thread, Producer-Consumer, Windows ACL Explicit Deny, New User Onboarding Policy</label></li>
+            <li><input type="checkbox" id="chk-ap-5" onchange="togglePostCheck(this)"><label for="chk-ap-5">Modern Tech: Git Commit vs Push, Agile vs Waterfall, A* Search vs BFS, VM vs Container, 4×2TB RAID 0/5/10 &amp; Boot Order</label></li>
+            <li><input type="checkbox" id="chk-ap-6" onchange="togglePostCheck(this)"><label for="chk-ap-6">Focus Writing &amp; Translation: "AI in Banking (Bangla)" + "Data Privacy &amp; AML/KYC Compliance (English)"</label></li>
+          </ul>
+        </div>
+
+        <!-- POST 3: BB AD (ICT) -->
+        <div class="pm-card" id="p4-post-ad" data-post="ad">
+          <div class="pm-card-head">
+            <h4>২.৩ 🏛️ Bangladesh Bank — Assistant Director (ICT)</h4>
+            <div class="pm-tags">
+              <span class="pm-tag du">DU Pattern (2025)</span>
+              <span class="pm-tag bibm">Mixed MCQ + Crisp Written</span>
+              <span class="pm-prog" data-prog-for="ad">0/6 রিভিশন সম্পন্ন</span>
+            </div>
+          </div>
+          <p><strong>প্যাটার্ন (২০২৫ BB AD ICT অনুযায়ী):</strong> DU-এর প্রশ্ন সংক্ষিপ্ত কিন্তু সব শাখা ছুঁয়ে যায় — <strong>CSE Core + Basic Electronics (Zener/Rectifier/Parallel R) + Calculus &amp; Probability + Banker's Algo + Total Latency + Mail/DNS Flow + Bank Normalization + AI Cyber Short Note!</strong></p>
+
+          <div class="pm-tier t1">
+            <div class="pm-tier-title">🔴 Priority 1 — DU AD (ICT) কোর হিটলিস্ট</div>
+            <div class="pm-chips">
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb1-4')">qb1.4–1.5 · Priority TAT &amp; Banker's Algo</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb2-3')">qb2.3–2.4 · Mail+DNS Flow, Total Latency</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb3-1')">qb3.1–3.4 · 2's Comp Hex, Truth Table, NAND</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb4-2')">qb4.2–4.3 · Email Security (AES/RSA/SHA/TLS)</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb7-3')">qb7.2–7.3 · SQL Execution Order &amp; Bank 3NF</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb15-1')">qb15.1 &amp; qb16.1 · C Pointers, Min Heap</button>
+            </div>
+          </div>
+
+          <div class="pm-tier t2">
+            <div class="pm-tier-title">🟡 Priority 2 — DU-এর স্পেশাল EE, Math ও Non-Tech বোনাস</div>
+            <div class="pm-chips">
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb17-1')">qb17.1 &amp; 17.3 · Zener, Rectifier, Parallel R, Inductance</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb18-1')">qb18.1 &amp; 18.3 · Definite Integral &amp; Conditional Prob.</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb10')">qb10 · BB ICT Guideline &amp; Banking Tech</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb8-5')">qb8.5 · AI/ML in Cyber Defense Short Note</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb12')">qb12 · Quant Word Math, Translation, GK</button>
+            </div>
+          </div>
+
+          <ul class="pm-checklist" data-group="ad">
+            <li><input type="checkbox" id="chk-ad-1" onchange="togglePostCheck(this)"><label for="chk-ad-1">Banker's Algorithm (Need Matrix + Safe Sequence) &amp; Non-Preemptive Priority Scheduling TAT</label></li>
+            <li><input type="checkbox" id="chk-ad-2" onchange="togglePostCheck(this)"><label for="chk-ad-2">Network Total Latency (Tx + Prop + RTT + Queue) + SMTP/IMAP/DNS Mail Transfer Architecture + HTTP Status Codes</label></li>
+            <li><input type="checkbox" id="chk-ad-3" onchange="togglePostCheck(this)"><label for="chk-ad-3">Bank Schema 1NF/2NF/3NF Normalization + SQL Clause Execution Order (`FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY`)</label></li>
+            <li><input type="checkbox" id="chk-ad-4" onchange="togglePostCheck(this)"><label for="chk-ad-4">Min Heap Construction + C Pointer Tracing + Array Common Elements Code + OOP Encapsulation &amp; Operator Overloading</label></li>
+            <li><input type="checkbox" id="chk-ad-5" onchange="togglePostCheck(this)"><label for="chk-ad-5">Basic EE: Zener Breakdown, Rectifier, Parallel Resistors, Coil Inductance + Hex 2's Complement (`(65)₁₆`)</label></li>
+            <li><input type="checkbox" id="chk-ad-6" onchange="togglePostCheck(this)"><label for="chk-ad-6">Definite Integral + Conditional Probability (AD/DD Bags) + 150-word Note on AI in Banking Cyber Defense</label></li>
+          </ul>
+        </div>
+
+        <!-- POST 4: AME / AE (IT) / ANE / AHE -->
+        <div class="pm-card" id="p4-post-ame" data-post="ame">
+          <div class="pm-card-head">
+            <h4>২.৪ ⚙️ AME / AE (IT) / ANE / AHE (Maintenance, Network &amp; Hardware Engineer)</h4>
+            <div class="pm-tags">
+              <span class="pm-tag buet">BUET</span>
+              <span class="pm-tag bibm">BIBM</span>
+              <span class="pm-prog" data-prog-for="ame">0/7 রিভিশন সম্পন্ন</span>
+            </div>
+          </div>
+          <p><strong>প্যাটার্ন:</strong> আপনার পোর্টালের সবচেয়ে শক্তিশালী জোন (`qb1`–`qb6` + `qb13` ১০০% কমপ্লিট!)। মূল ফোকাস: <strong>Data Center, UPS/Power/Cooling, RAID/DR/Cloud Migration, Hardware/8086/Cache/Disk Pack, Subnetting/VLSM/Media/Routing, Security/DMZ/Payment Audit, Electrical &amp; Analog Circuits!</strong></p>
+
+          <div class="pm-tier t1">
+            <div class="pm-tier-title">🔴 Priority 1 — সর্বাধিক মার্কস (৬৫% — সবগুলো অলরেডি ১০০% উত্তরসহ রেডি!)</div>
+            <div class="pm-chips">
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb6')">qb6 · DC Tier, UPS, Cooling, RAID, DR, HW, Elec</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb2')">qb2 · Subnet/VLSM, TDM/PCM, Switching, OSPF</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb2-gap')">★ Active Directory &amp; Domain</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb4')">qb4 · DMZ, Firewall, NGFW, Web Sec, Payment Audit</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb4-gap')">★ Firewall First-Match Rules</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb5')">qb5 · Pipeline, Cache/TLB, 8086, PPI</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb5-gap')">★ Disk Pack Math</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb13')">qb13 · Hybrid Math+Concept (17 Qs)</button>
+            </div>
+          </div>
+
+          <div class="pm-tier t2">
+            <div class="pm-tier-title">🟡 Priority 2 — ইলেকট্রনিক্স, DLD, OS ও ব্যাংকিং অডিট (৩৫%)</div>
+            <div class="pm-chips">
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb3')">qb3 · K-Map, Gates, MUX, Flip-Flop, ADC/DAC</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb1')">qb1 · Paging, Scheduling, Micro vs Mono Kernel</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb10')">qb10 · Policy/Guideline/Procedure &amp; Audit Risk</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb17')">qb17 · BJT/JFET/CMOS, Motor Slip, Op-Amp, Media Math</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb7-1')">qb7 · DBMS Basics, Distributed DB, DW/Mining</button>
+            </div>
+          </div>
+
+          <ul class="pm-checklist" data-group="ame">
+            <li><input type="checkbox" id="chk-ame-1" onchange="togglePostCheck(this)"><label for="chk-ame-1">Data Center: Tier I–IV, PUE/Energy Efficiency, UPS/Generator, Hot/Cold Aisle, Server Purchasing &amp; Cloud Migration Plan</label></li>
+            <li><input type="checkbox" id="chk-ame-2" onchange="togglePostCheck(this)"><label for="chk-ame-2">Hardware &amp; Arch: Cache Tag/Index/Offset, TLB Tag Bits, 8086 Addressing &amp; Flags, Disk Pack Capacity, RAID 0/1/5/10</label></li>
+            <li><input type="checkbox" id="chk-ame-3" onchange="togglePostCheck(this)"><label for="chk-ame-3">Networking Math: CIDR/VLSM Subnetting, TV Bitrate, Packetization Delay, Satellite BDP, AMPS, PCM, Checksum</label></li>
+            <li><input type="checkbox" id="chk-ame-4" onchange="togglePostCheck(this)"><label for="chk-ame-4">Security: DMZ Banking Diagram, NGFW vs Traditional, Firewall First-Match, Payment Gateway Risk Audit, RSA Math, TLS</label></li>
+            <li><input type="checkbox" id="chk-ame-5" onchange="togglePostCheck(this)"><label for="chk-ame-5">Electronics &amp; DLD: BJT Regions, JFET, CMOS NAND/NOR, 3-Phase Induction Motor Slip, K-Map, Latch vs Flip-Flop</label></li>
+            <li><input type="checkbox" id="chk-ame-6" onchange="togglePostCheck(this)"><label for="chk-ame-6">Audit &amp; Testing: Policy vs Guideline vs Procedure, Audit Risks, CMMI Level 3 V&amp;V, ATM Test Cases</label></li>
+            <li><input type="checkbox" id="chk-ame-7" onchange="togglePostCheck(this)"><label for="chk-ame-7">OS Core: Micro vs Monolithic Kernel, LRU/NRU Page Replacement, Preemptive Priority Scheduling, FAT32 vs NTFS</label></li>
+          </ul>
+        </div>
+
+        <!-- POST 5: SO (IT) / OFFICER (IT) -->
+        <div class="pm-card" id="p4-post-so" data-post="so">
+          <div class="pm-card-head">
+            <h4>২.৫ 💼 Combined Bank — Senior Officer (IT) &amp; Officer (IT)</h4>
+            <div class="pm-tags">
+              <span class="pm-tag bibm">BIBM Dominant</span>
+              <span class="pm-tag">Balanced Full-Stack IT + Scenarios</span>
+              <span class="pm-prog" data-prog-for="so">0/6 রিভিশন সম্পন্ন</span>
+            </div>
+          </div>
+          <p><strong>প্যাটার্ন:</strong> সবচেয়ে ব্যালেন্সড সিলেবাস! BIBM প্রতিটি বিষয়ের ওপর ১–২টি অ্যাপ্লাইড প্রশ্ন করে — <strong>Active Directory, Multi-Tenant SaaS, Federated Learning, GenAI+XAI, DR/BCP, SQL Query Analysis, Subnetting/9600-baud, SQA/UFP/UML এবং কোডিং/DSA!</strong></p>
+
+          <div class="pm-tier t1">
+            <div class="pm-tier-title">🔴 Priority 1 — BIBM-এর সর্বোচ্চ রিপিটেড কোর (৬০%)</div>
+            <div class="pm-chips">
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb2')">qb2 · Subnetting, TCP AIMD, 9600-Baud, Web Cache</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb2-gap')">★ Active Directory (3-Dept Scenario)</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb7')">qb7 · SQL Joins/Analysis, ACID, Indexing, NoSQL</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb8')">qb8 · Cloud/Big Data, GenAI+XAI</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb8-gap')">★ Multi-Tenant SaaS &amp; RL/DL/FL</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb4')">qb4 · TLS Stolen Key, CIA, SQLi/XSS, Ransomware</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb6-7')">qb6.7 · DR/BCP Plan, VM vs Container</button>
+            </div>
+          </div>
+
+          <div class="pm-tier t2">
+            <div class="pm-tier-title">🟡 Priority 2 — SE, Coding, Web, Banking IT ও Focus Writing (৪০%)</div>
+            <div class="pm-chips">
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SQA, Agile vs Waterfall, UML Use-Case/Class</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb14-gap-q2')">★ UFP/COCOMO Effort Math</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb9')">qb9 · REST vs SOAP, HTTP Persistent/Non-Persistent</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb11')">qb11 &amp; qb16 · QuickSort, BST, Max Heap, Matrix/Prime</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb10')">qb10 · Digital Banking, Blockchain, IS Audit</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb1')">qb1 · Thrashing, Paging Bits, Deadlock</button>
+            </div>
+          </div>
+
+          <ul class="pm-checklist" data-group="so">
+            <li><input type="checkbox" id="chk-so-1" onchange="togglePostCheck(this)"><label for="chk-so-1">Cloud &amp; AI Scenarios: Multi-Tenant SaaS (Single vs Separate DB), RL vs DL vs FL, GenAI + XAI Citizen Chatbot, DR/BCP</label></li>
+            <li><input type="checkbox" id="chk-so-2" onchange="togglePostCheck(this)"><label for="chk-so-2">Network Math &amp; Admin: Active Directory, Public vs Private IP Scenario, Subnetting, 9600-Baud Async, REST vs SOAP, DNS UDP</label></li>
+            <li><input type="checkbox" id="chk-so-3" onchange="togglePostCheck(this)"><label for="chk-so-3">DBMS Mastery: Inner/Left/Right/Full Join Result Tables, Correlated Subquery Analysis, Indexing Trade-Offs, SQL vs NoSQL</label></li>
+            <li><input type="checkbox" id="chk-so-4" onchange="togglePostCheck(this)"><label for="chk-so-4">Security &amp; Testing: Stolen TLS Private Key, 4-Digit PIN Test Cases, Microfinance App Security, CIA Breach Example</label></li>
+            <li><input type="checkbox" id="chk-so-5" onchange="togglePostCheck(this)"><label for="chk-so-5">SE &amp; Coding: SQA Criteria, Incremental vs Waterfall, UFP Effort Math, UML Diagrams, QuickSort Worst-Case, BankAccount OOP</label></li>
+            <li><input type="checkbox" id="chk-so-6" onchange="togglePostCheck(this)"><label for="chk-so-6">OS &amp; HW: Logical/Physical Address Bits, Thrashing, Disk Pack Math, DAC Resolution, RISC vs CISC, Microcontroller vs Microprocessor</label></li>
+          </ul>
+        </div>
+
+        <!-- POST 6: ADA / ASA -->
+        <div class="pm-card" id="p4-post-ada" data-post="ada">
+          <div class="pm-card-head">
+            <h4>২.৬ 🗄️ Combined Bank — ADA (Assistant Database Admin) &amp; ASA (System Admin)</h4>
+            <div class="pm-tags">
+              <span class="pm-tag bibm">BIBM / BSCS</span>
+              <span class="pm-tag">Deep DB + Linux/Windows SysAdmin + Sec</span>
+              <span class="pm-prog" data-prog-for="ada">0/6 রিভিশন সম্পন্ন</span>
+            </div>
+          </div>
+          <p><strong>প্যাটার্ন:</strong> ADA-তে <strong>DBMS + SQL + Recovery + RAID + Backup + Firewall Rules + Ransomware</strong> হলো হার্ট; আর ASA-তে <strong>Linux Shell Scripting + RMS Scheduling + Memory Fit + Disk Pack + Subnetting + System Admin Role!</strong></p>
+
+          <div class="pm-tier t1">
+            <div class="pm-tier-title">🔴 Priority 1 — ADA &amp; ASA কোর হিটলিস্ট (৬৫%)</div>
+            <div class="pm-chips">
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb7')">qb7 · Full DBMS (ER, BCNF, Triggers, ACID, Complex SQL)</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb1')">qb1 · Scheduling, First/Best-Fit, Deadlock, chmod</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb1-gap')">★ Windows ACL, RMS Scheduling, Bash Scripts</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb4-gap')">★ Firewall First-Match Rule Order</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb4-4')">qb4 · Ransomware 5-Step, Phishing, SQLi, Client-DB TLS</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb6-4')">qb6.4 &amp; 6.9 · Best Banking RAID, Inc vs Diff Backup, Task Mgr</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb5-gap')">★ Disk Pack Formatted Space Math</button>
+            </div>
+          </div>
+
+          <div class="pm-tier t2">
+            <div class="pm-tier-title">🟡 Priority 2 — নেটওয়ার্কিং, DSA ও টেস্টিং (৩৫%)</div>
+            <div class="pm-chips">
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb2-2')">qb2.2–2.3 · CIDR Subnetting (`192.168.1.0` ÷ 4), DNS</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb2-gap')">★ Active Directory &amp; Workgroup</button>
+              <button class="jump-chip gap" type="button" onclick="jumpToBank('qb11-gap-q2')">★ ATM PIN Verification Flowchart</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb11')">qb11 &amp; qb16 · Hashing, BST, DP Properties, MST, Catalan</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb14-4')">qb14.4 · Unit/Integration/System/UAT Testing</button>
+              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb19-1')">qb19.1 · DFA Valid Filename</button>
+            </div>
+          </div>
+
+          <ul class="pm-checklist" data-group="ada">
+            <li><input type="checkbox" id="chk-ada-1" onchange="togglePostCheck(this)"><label for="chk-ada-1">DBMS Deep Dive: BPL/Soccer ER Diagram, Weak vs Strong Entity, 3NF/BCNF, Triggers, ACID Case Study, Data Loss Recovery</label></li>
+            <li><input type="checkbox" id="chk-ada-2" onchange="togglePostCheck(this)"><label for="chk-ada-2">SQL Mastery: `CASE WHEN` Grading Query, `GROUP BY` Grade Count, `UPDATE` Salary/Rate, DDL Foreign Keys</label></li>
+            <li><input type="checkbox" id="chk-ada-3" onchange="togglePostCheck(this)"><label for="chk-ada-3">SysAdmin &amp; OS: `ls -a` Hidden Files, Read-Only Folder &amp; Copy Shell Script, RMS Real-Time Scheduling (`x=12.5 ms`), First/Best-Fit</label></li>
+            <li><input type="checkbox" id="chk-ada-4" onchange="togglePostCheck(this)"><label for="chk-ada-4">Storage &amp; Server: Best Banking RAID (RAID 10/5), Incremental vs Differential Backup, Server Buying Checklist, Task Manager Slow PC</label></li>
+            <li><input type="checkbox" id="chk-ada-5" onchange="togglePostCheck(this)"><label for="chk-ada-5">Security Scenarios: Firewall First-Match Rule Order (Port 443), 5-Step Ransomware Mitigation, Phishing Types, Client-DB Encryption</label></li>
+            <li><input type="checkbox" id="chk-ada-6" onchange="togglePostCheck(this)"><label for="chk-ada-6">DSA &amp; Misc: Hashing (`x mod 10`), BST Construction, Dynamic Programming Properties, ATM PIN Flowchart, 4 Testing Levels</label></li>
+          </ul>
+        </div>
+
+        <!-- ===== 3. 14 GAP QUESTIONS QUICK-JUMP INDEX ===== -->
+        <h3 class="sec" id="p4-gap-index">৩. নতুন যুক্ত ১৪টি Exam-Gap প্রশ্নের Quick-Jump তালিকা (২০২১–২০২৬ পরীক্ষায় এসেছে!)</h3>
+        <div class="trace-wrap">
+          <table class="mini">
+            <thead><tr><th>কোড</th><th>টপিক / প্রশ্ন</th><th>যে পরীক্ষায় এসেছে</th><th>ব্যাংক</th><th>১-ক্লিক জাম্প</th></tr></thead>
+            <tbody>
+              <tr><td><strong>G1</strong></td><td>Windows NTFS/ACL: Explicit Deny vs Explicit Allow Precedence</td><td>2026 BSCS AP</td><td>qb1 (OS)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb1-gap-q1')">পড়ুন →</button></td></tr>
+              <tr><td><strong>G2</strong></td><td>Periodic Real-Time CPU Scheduling Math (EDF `12.5 ms` &amp; RMS)</td><td>2021 ASA JBL</td><td>qb1 (OS)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb1-gap-q2')">পড়ুন →</button></td></tr>
+              <tr><td><strong>G3</strong></td><td>Producer-Consumer Bounded Buffer (Semaphores + Deadlock Trap)</td><td>2026 BSCS AP</td><td>qb1 (OS)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb1-gap-q3')">পড়ুন →</button></td></tr>
+              <tr><td><strong>G4</strong></td><td>Linux Hidden Files (`ls -a`), Read-Only Dir (`chmod 444/555`) &amp; Bash Script</td><td>2021 ASA, 2022 ADA</td><td>qb1 (OS)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb1-gap-q4')">পড়ুন →</button></td></tr>
+              <tr><td><strong>G5</strong></td><td>Active Directory (Forest/OU/GPO/LDAP/Kerberos) &amp; Domain vs Workgroup</td><td>2016 AP, 2024 SO IT</td><td>qb2 (Net)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb2-gap-q1')">পড়ুন →</button></td></tr>
+              <tr><td><strong>G6</strong></td><td>Firewall First-Match Rule Order (Port 89 / &lt;443 / 443) &amp; Rule Shadowing</td><td>2026 Sonali ADA</td><td>qb4 (Sec)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb4-gap-q1')">পড়ুন →</button></td></tr>
+              <tr><td><strong>G7</strong></td><td>Disk Pack Capacity, Sector Addressing Bits &amp; Formatted Space Math</td><td>2021 ANE/ASA, 2022 SO</td><td>qb5 (Arch)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb5-gap-q1')">পড়ুন →</button></td></tr>
+              <tr><td><strong>G8</strong></td><td>Multi-Tenant SaaS (Pool/Bridge/Silo) — Single vs Separate DB Decision</td><td>2024 BIBM SO IT</td><td>qb8 (Cloud)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb8-gap-q1')">পড়ুন →</button></td></tr>
+              <tr><td><strong>G9</strong></td><td>Reinforcement Learning vs Deep Learning vs Federated Learning (FedAvg)</td><td>2025 BIBM Officer IT</td><td>qb8 (AI)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb8-gap-q2')">পড়ুন →</button></td></tr>
+              <tr><td><strong>G10</strong></td><td>A* Heuristic Search vs Blind Search (BFS) &amp; Admissible Heuristic</td><td>2026 BSCS AP</td><td>qb8 (AI)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb8-gap-q3')">পড়ুন →</button></td></tr>
+              <tr><td><strong>G11</strong></td><td>Queue (FIFO) Implementation using Two Stacks (LIFO) — Amortized O(1)</td><td>2026 BSCS AP</td><td>qb11 (DSA)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb11-gap-q1')">পড়ুন →</button></td></tr>
+              <tr><td><strong>G12</strong></td><td>Flowchart Symbols + Largest of 3 (A, B, C) &amp; ATM PIN 3-Retry Lock</td><td>2026 AP &amp; Sonali ADA</td><td>qb11 (DSA)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb11-gap-q2')">পড়ুন →</button></td></tr>
+              <tr><td><strong>G13</strong></td><td>Git Version Control: `git commit` vs `git push`, 4-Area Flow, Fetch vs Pull</td><td>2026 BSCS AP</td><td>qb14 (SE)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb14-gap-q1')">পড়ুন →</button></td></tr>
+              <tr><td><strong>G14</strong></td><td>Software Effort Estimation: Function Points (`UFP × VAF = 39.15 PM`) &amp; COCOMO</td><td>2023 Officer IT</td><td>qb14 (SE)</td><td><button class="jump-chip gap" type="button" onclick="jumpToBank('qb14-gap-q2')">পড়ুন →</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ===== 4. EXAM-BODY STRATEGY ===== -->
+        <h3 class="sec" id="p4-bodies">৪. Exam-Body DNA ও উত্তর লেখার কৌশল (BUET vs DU vs BIBM/BSCS)</h3>
+        <div class="trace-wrap">
+          <table class="mini">
+            <thead><tr><th>বৈশিষ্ট্য</th><th>🔴 BUET (যেমন Petrobangla AP, BB AME 2019)</th><th>🔵 DU (যেমন BB AD ICT 2025, BB AP 2019)</th><th>🟢 BIBM / BSCS (Combined Bank 2022–2026)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>প্রশ্নের মূল ঝোঁক</strong></td><td>গভীর CSE/EEE ইঞ্জিনিয়ারিং, নিখুঁত কোড, ম্যাথ ডেরিভেশন, হার্ডওয়্যার/লজিক/পাইপলাইন, DFA।</td><td>সংক্ষিপ্ত + কনসেপচুয়াল মিক্স: CSE Core + Basic EE + Calculus/Probability + Banker's + SQL + Pointer Tracing।</td><td>বাস্তব ব্যাংকিং সিনারিও, Cloud/SaaS/DR/Audit, Firewall/ACL, Subnetting, SQL Analysis, UML/SDLC, AI/Privacy Focus।</td></tr>
+              <tr><td><strong>উত্তর কীভাবে লিখবেন?</strong></td><td>অযথা লম্বা রচনা লিখবেন না! <strong>সরাসরি ফর্মুলা, পরিষ্কার ডায়াগ্রাম, নির্ভুল কোড, Complexity ও স্টেপ-বাই-স্টেপ ক্যালকুলেশন</strong> লিখুন।</td><td>টু-দ্য-পয়েন্ট সংক্ষিপ্ত উত্তর + নিট টেবিল/ট্রেস + নির্ভুল ইউনিট (ns, ms, MB, bps) দিন।</td><td>বুলেট পয়েন্ট + <strong>ব্যাংকিং বাস্তব উদাহরণ</strong> (CBS, e-KYC, PCI DSS, BB ICT Guideline) + পরিষ্কার ডায়াগ্রাম দিন।</td></tr>
+              <tr><td><strong>সবচেয়ে বড় ফাঁদ</strong></td><td>এজ-কেস কোডিং বাগ, Cache/TLB বিট বিভ্রান্তি, RMS vs EDF, CMOS/Gate ড্রয়িং ভুল।</td><td>ক্যালকুলাস/প্রোবাবিলিটি ছেড়ে আসা, Zener/Parallel R ভুলে যাওয়া, SQL execution order ভুল।</td><td>গাইডবইয়ের পুরোনো মুখস্থ সংজ্ঞা লেখা (সিনারিওর মূল প্রশ্ন অ্যাড্রেস না করা), Focus Writing-এ সময় কম পড়া।</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ===== 5. 6 GUIDEBOOK ERROR ALERTS ===== -->
+        <h3 class="sec" id="p4-traps">৫. ⚠️ জরুরি সতর্কতা: পুরোনো গাইডবইয়ের ৬টি ভুল Answer Key (ভুলেও মুখস্থ করবেন না!)</h3>
+        <div class="warnbox">
+          <ol class="steps" style="margin:6px 0 0">
+            <li><strong>SMTP-এর পূর্ণরূপ (2011 BB AME):</strong> গাইডবইয়ে <em>"Simple Mail Transport Protocol"</em> দেওয়া থাকে — <strong>ভুল!</strong> সঠিক RFC 5321 পূর্ণরূপ: <strong>Simple Mail <u>Transfer</u> Protocol</strong>।</li>
+            <li><strong>Java Keywords List (2011 BB AP):</strong> <code>virtual</code> Java-র keyword <strong>নয়</strong> (C++-এর!), আর <code>constant</code>-ও নয় (Java-তে <code>const</code> ও <code>goto</code> reserved keyword)। তাই <code>(a) class, if, void, long, int, continue</code> ও <code>(b) goto, instanceof, native, finally, default, throws</code> — দুটোই শুদ্ধ Java keywords!</li>
+            <li><strong><code>O(n)</code> Sorting (2023 BB AP):</strong> গাইডে <em>"NP-class sorting"</em> ছাপার ভুল আছে — <code>O(n)</code> হয় <strong>Non-comparison / Linear-time sorting</strong> (Counting Sort, Radix Sort, Bucket Sort)!</li>
+            <li><strong>Coupling ও Cohesion (2023 BB AP):</strong> ভালো মডুলার ডিজাইন সবসময় <strong>Loosely Coupled &amp; Strongly (Highly) Cohesive</strong> হয় — কখনোই "Loosely Cohesive" নয়!</li>
+            <li><strong>Analog vs Digital Computer (2016 AD IT):</strong> Analog কম্পিউটার Digital-এর চেয়ে এগিয়ে থাকে <strong>Speed (continuous real-time)</strong>-এ — <em>Accuracy</em>-তে নয় (Digital-এর Accuracy অনেক বেশি)!</li>
+            <li><strong>Fastest Data Transfer Interface (2011 AME):</strong> আধুনিক উচ্চ-গতির ডেটা ট্রান্সফারে <strong>Serial Interface</strong> (PCIe, SATA, USB, SAS) Parallel-এর চেয়ে দ্রুত (কারণ উচ্চ ফ্রিকোয়েন্সিতে Parallel-এ Clock Skew ও Crosstalk হয়)।</li>
+          </ol>
+        </div>
+
+        <footer class="page-foot">
+          পোস্ট-ভিত্তিক রোডম্যাপ &nbsp;·&nbsp; Petrobangla AP (BUET) + BB/Combined Bank (AP, AD ICT, AME, SO IT, ADA/ASA) &nbsp;·&nbsp; ১-ক্লিক জাম্প সক্রিয়
+        </footer>
+      </section>
+
     </main>
   </div>
 
   <script>
     const tabs = document.querySelectorAll(".part-tab");
-    const parts = { 1: document.getElementById("part1"), 2: document.getElementById("part2"), 3: document.getElementById("part3") };
-    const sbs = { 1: document.getElementById("sb1"), 2: document.getElementById("sb2"), 3: document.getElementById("sb3") };
+    const parts = { 1: document.getElementById("part1"), 2: document.getElementById("part2"), 3: document.getElementById("part3"), 4: document.getElementById("part4") };
+    const sbs = { 1: document.getElementById("sb1"), 2: document.getElementById("sb2"), 3: document.getElementById("sb3"), 4: document.getElementById("sb4") };
 
-    function showPart(n) {
+    function showPart(n, skipScroll) {
       tabs.forEach(t => t.classList.toggle("active", t.dataset.part === String(n)));
       Object.keys(parts).forEach(k => {
-        parts[k].classList.toggle("active", k === String(n));
-        sbs[k].classList.toggle("active", k === String(n));
-        sbs[k].classList.remove("open");
+        if (parts[k]) parts[k].classList.toggle("active", k === String(n));
+        if (sbs[k]) {
+          sbs[k].classList.toggle("active", k === String(n));
+          sbs[k].classList.remove("open");
+        }
       });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    function jumpToBank(anchorId) {
+      showPart(3, true);
+      setTimeout(() => {
+        const target = document.getElementById(anchorId);
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.classList.remove("jump-pulse");
+        void target.offsetWidth;
+        target.classList.add("jump-pulse");
+        setTimeout(() => target.classList.remove("jump-pulse"), 1800);
+      }, 45);
+    }
+
+    function filterPostRoadmap(postKey, btn) {
+      document.querySelectorAll("#pmFilterBar .pm-pill").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.querySelectorAll("#part4 .pm-card").forEach(card => {
+        const show = postKey === "all" || card.dataset.post === postKey;
+        card.classList.toggle("pm-hidden", !show);
+      });
+      try { localStorage.setItem("ame_selected_post", postKey); } catch (_) {}
+    }
+
+    function updatePostProgress() {
+      document.querySelectorAll("#part4 .pm-checklist").forEach(list => {
+        const grp = list.dataset.group;
+        const boxes = list.querySelectorAll('input[type="checkbox"]');
+        let done = 0;
+        boxes.forEach(cb => {
+          cb.closest("li").classList.toggle("done", cb.checked);
+          if (cb.checked) done++;
+        });
+        const badge = document.querySelector(`[data-prog-for="${grp}"]`);
+        if (badge) badge.textContent = `${done}/${boxes.length} রিভিশন সম্পন্ন`;
+      });
+    }
+
+    function togglePostCheck(cb) {
+      try {
+        const map = JSON.parse(localStorage.getItem("ame_post_checks") || "{}");
+        map[cb.id] = cb.checked;
+        localStorage.setItem("ame_post_checks", JSON.stringify(map));
+      } catch (_) {}
+      updatePostProgress();
+    }
+
+    function resetPostChecks() {
+      document.querySelectorAll('#part4 .pm-checklist input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+      try { localStorage.removeItem("ame_post_checks"); } catch (_) {}
+      updatePostProgress();
+    }
+
+    (function restorePostRoadmap() {
+      try {
+        const map = JSON.parse(localStorage.getItem("ame_post_checks") || "{}");
+        Object.entries(map).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el) el.checked = !!val;
+        });
+      } catch (_) {}
+      updatePostProgress();
+      try {
+        const savedPost = localStorage.getItem("ame_selected_post");
+        if (savedPost && savedPost !== "all") {
+          const btn = document.querySelector(`#pmFilterBar .pm-pill[onclick*="'${savedPost}'"]`);
+          if (btn) filterPostRoadmap(savedPost, btn);
+        }
+      } catch (_) {}
+    })();
 
     tabs.forEach(t => t.addEventListener("click", () => showPart(t.dataset.part)));
 
