@@ -60835,24 +60835,1503 @@ netsh int ip reset</pre>
     </div>
   </div>
 </article>
-        <div class="q"><b>11.</b> A PC shows a blue screen. Explain RAM testing, chkdsk and driver checks.</div>
-        <div class="q"><b>12.</b> How do you recover data from a failing disk?</div>
-        <div class="q"><b>13.</b> A UPS beeps continuously or shows a battery fault. What are the causes?</div>
+<!-- ===== Q11 ===== -->
+<article class="qa" id="qb6-9-q11">
+  <div class="qa-head">
+    <span class="qn-badge">১১</span>
+    <h5>A PC shows a blue screen. Explain RAM testing, chkdsk and driver checks.</h5>
+  </div>
 
-        <h4 class="sub" id="qb6-10">৬.১০ Electrical</h4>
-        <div class="q"><b>1.</b> State Ohm’s law. A 2.4 kW heater runs on a 240 V single-phase supply. What is the minimum fuse current rating?</div>
-        <div class="q"><b>2.</b> What is the main disadvantage of a fuse compared to a circuit breaker?</div>
-        <div class="q"><b>3.</b> Differentiate fuse, MCB, MCCB, ELCB/RCCB and ACB.</div>
-        <div class="q"><b>4.</b> Differentiate single-phase and three-phase supply; line voltage and phase voltage.</div>
-        <div class="q"><b>5.</b> A 15 kW three-phase load at 400 V and power factor 0.8: find the line current.</div>
-        <div class="q"><b>6.</b> What is power factor? What are its effects and how is it corrected? Differentiate kW and kVA.</div>
-        <div class="q"><b>7.</b> Ten PCs of 300 W run 8 hours a day for 30 days. Find the energy consumed and the bill at Tk 8 per unit.</div>
-        <div class="q"><b>8.</b> Explain earthing: purpose, types (plate, pipe), maintenance and acceptable earth resistance.</div>
-        <div class="q"><b>9.</b> Explain transformer basics (step-up, step-down).</div>
-        <div class="q"><b>10.</b> Explain cable sizing and voltage drop.</div>
-        <div class="q"><b>11.</b> Explain electrical safety: lockout/tagout, PPE and arc flash.</div>
-        <div class="q"><b>12.</b> Find the equivalent resistance of 10 Ω, 20 Ω and 30 Ω in series and in parallel.</div>
-        <div class="q"><b>13.</b> Differentiate AC and DC; explain a rectifier; differentiate an inverter and a UPS.</div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Windows-এর <strong>Blue Screen (BSOD)</strong> হলো গাড়ির <strong>ইমার্জেন্সি ব্রেক</strong>—অপারেটিং সিস্টেম Kernel-এ মারাত্মক ভুল পেলে ডেটা নষ্ট হওয়া আটকাতে সাথে সাথে নিজেকে থামিয়ে দেয়! মূল ৩টি সন্দেহভাজন = <strong>RAM, Disk ও Driver</strong>।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>R-D-D + M</code> &rarr; <strong>R</strong>AM (<code>mdsched</code> / <code>MemTest86</code>), <strong>D</strong>isk (<code>chkdsk /f /r</code> + <code>sfc</code>), <strong>D</strong>rivers (<code>Safe Mode</code> / Rollback / <code>verifier.exe</code>) + <strong>M</strong>inidump (<code>WinDbg</code>).</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Stop Code &amp; Kernel Crash Dump</span>
+      <span class="kw">MemTest86 / mdsched.exe &amp; DIMM Isolation</span>
+      <span class="kw">chkdsk /f /r &amp; SMART</span>
+      <span class="kw">Safe Mode &amp; Driver Verifier (verifier.exe)</span>
+      <span class="kw">Event Viewer &amp; WinDbg Minidump</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ও বিস্তারিত ব্যাখ্যা)</span>
+    <p>ব্যাংকের ব্রাঞ্চ পিসি বা ওয়ার্কস্টেশনে হঠাৎ নীল স্ক্রিন বা <strong>BSOD (Blue Screen of Death / Stop Error)</strong> এলে বুঝতে হবে Windows Kernel-এ এমন একটি গুরুতর ত্রুটি ঘটেছে যা থেকে সিস্টেম নিরাপদে রিকভার করতে পারেনি। প্রথমেই স্ক্রিনের <strong>Stop Code</strong> (যেমন: <code>MEMORY_MANAGEMENT</code>, <code>IRQL_NOT_LESS_OR_EQUAL</code>, <code>NTFS_FILE_SYSTEM</code>) নোট করে নিচের ৩টি মূল পরীক্ষা চালাতে হয়:</p>
+
+    <ol class="steps">
+      <li><strong>১. RAM Testing (মেমোরি পরীক্ষা):</strong>
+        <ul>
+          <li><strong>কেন হয়:</strong> ত্রুটিপূর্ণ RAM চিপ, স্লটে ধুলো জমে কন্টাক্ট লুজ হওয়া বা ভুল XMP/ভোল্টেজের কারণে <code>MEMORY_MANAGEMENT</code> বা <code>PAGE_FAULT_IN_NONPAGED_AREA</code> BSOD আসে।</li>
+          <li><strong>পরীক্ষার ধাপ:</strong>
+            <ul>
+              <li><strong>Windows Memory Diagnostic (<code>mdsched.exe</code>):</strong> Run-এ <code>mdsched</code> লিখে পিসি রিস্টার্ট করলে বুটের আগেই RAM টেস্ট হয় এবং ফলাফল Event Viewer-এ দেখা যায়।</li>
+              <li><strong>MemTest86 (গোল্ড স্ট্যান্ডার্ড):</strong> বুটেবল USB থেকে <strong>MemTest86</strong> চালিয়ে একাধিক পাস (৪+ Pass) চেক করা; ১টি এরর এলেও RAM নষ্ট।</li>
+              <li><strong>হার্ডওয়্যার আইসোলেশন (Swap Test):</strong> পিসি বন্ধ করে পাওয়ার খুলে RAM স্লট পরিষ্কার (Reseat) করুন এবং একাধিক স্টিক থাকলে <strong>একটি একটি করে আলাদা স্লটে লাগিয়ে</strong> ত্রুটিপূর্ণ DIMM-টি চিহ্নিত করুন।</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><strong>২. <code>chkdsk</code> ও ডিস্ক স্বাস্থ্য পরীক্ষা (Disk &amp; File System Check):</strong>
+        <ul>
+          <li><strong>কেন হয়:</strong> হার্ডডিস্ক/SSD-তে Bad Sector বা NTFS ফাইল সিস্টেম করাপ্ট হলে <code>UNMOUNTABLE_BOOT_VOLUME</code> বা <code>CRITICAL_PROCESS_DIED</code> আসে।</li>
+          <li><strong>পরীক্ষার ধাপ:</strong>
+            <ul>
+              <li>Admin Command Prompt-এ চালান: <code>chkdsk C: /f /r</code> (<code>/f</code> লজিক্যাল ফাইল সিস্টেম এরর ঠিক করে, <code>/r</code> ফিজিক্যাল Bad Sector খুঁজে ডেটা উদ্ধার করে ও সেক্টরটিকে বাদ দেয়)। সিস্টেম ড্রাইভ হলে পরের রিস্টার্টে রান হবে।</li>
+              <li>পাশাপাশি <strong>SMART Status</strong> (<code>wmic diskdrive get status</code> / CrystalDiskInfo) দেখে নিন ডিস্কের ফিজিক্যাল আয়ু শেষ কি না, এবং Windows সিস্টেম ফাইল মেরামতে <code>sfc /scannow</code> ও <code>DISM /Online /Cleanup-Image /RestoreHealth</code> চালান।</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><strong>৩. Driver Checks (ড্রাইভার যাচাই ও রোলব্যাক):</strong>
+        <ul>
+          <li><strong>কেন হয়:</strong> প্রায় ৭০% BSOD-এর মূল কারণ ত্রুটিপূর্ণ বা অসামঞ্জস্যপূর্ণ <strong>Kernel-Mode Driver</strong> (যেমন গ্রাফিক্স, নেটওয়ার্ক, প্রিন্টার বা অ্যান্টিভাইরাস ড্রাইভার)। সাধারণ Stop Code: <code>IRQL_NOT_LESS_OR_EQUAL</code>, <code>SYSTEM_THREAD_EXCEPTION_NOT_HANDLED</code>।</li>
+          <li><strong>পরীক্ষার ধাপ:</strong>
+            <ul>
+              <li><strong>Safe Mode-এ বুট:</strong> Safe Mode-এ শুধু মৌলিক Microsoft ড্রাইভার লোড হয়। Safe Mode-এ BSOD না এলে নিশ্চিতভাবেই এটি থার্ড-পার্টি ড্রাইভারের সমস্যা!</li>
+              <li><strong>Minidump বিশ্লেষণ:</strong> <code>C:\Windows\Minidump\*.dmp</code> ফাইল <strong>WinDbg / BlueScreenView</strong> দিয়ে খুলে দেখুন ঠিক কোন <code>.sys</code> ড্রাইভার ফাইলটি ক্র্যাশ ঘটিয়েছে।</li>
+              <li><strong>Rollback / Update / Clean Install:</strong> <strong>Device Manager</strong> থেকে সম্প্রতি আপডেট করা ড্রাইভার <strong>Roll Back</strong> করুন বা ভেন্ডরের WHQL-সার্টিফাইড ড্রাইভার ইনস্টল করুন।</li>
+              <li><strong>Driver Verifier (<code>verifier.exe</code>):</strong> লুকানো বাগি ড্রাইভার ধরার জন্য Windows-এর বিল্ট-ইন <code>verifier.exe</code> দিয়ে নন-মাইক্রোসফট ড্রাইভার স্ট্রেস টেস্ট করা যায় (কাজ শেষে <code>verifier /reset</code> দিয়ে বন্ধ করতে হবে)।</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. Understanding a Blue Screen of Death (BSOD / Stop Error)</h6>
+    <p>A <strong>Blue Screen of Death (BSOD)</strong> occurs when the Windows operating system encounters a fatal, unrecoverable error in <strong>Kernel Mode (Ring 0)</strong>. Rather than allowing memory corruption or silent damage to banking/user data, the kernel halts execution, displays a <strong>Stop Code</strong> (e.g., <code>MEMORY_MANAGEMENT</code>, <code>IRQL_NOT_LESS_OR_EQUAL</code>, <code>NTFS_FILE_SYSTEM</code>), and writes diagnostic crash data to <code>C:\Windows\Minidump</code>. Systematic troubleshooting focuses on the three primary root causes: <strong>RAM</strong>, <strong>Storage (<code>chkdsk</code>)</strong>, and <strong>Kernel Drivers</strong>.</p>
+
+    <pre class="diagram">[ BSOD Crash + Stop Code ]
+          |
+          +---&gt; Step 1: Check Minidump (WinDbg) &amp; Event Viewer (System Log)
+          |
+          +---&gt; Pillar A: RAM Testing  ---&gt; mdsched.exe -&gt; MemTest86 (USB) -&gt; Single-DIMM Isolation
+          |
+          +---&gt; Pillar B: Disk Check   ---&gt; SMART Health -&gt; chkdsk C: /f /r -&gt; sfc /scannow &amp; DISM
+          |
+          +---&gt; Pillar C: Driver Check ---&gt; Boot Safe Mode -&gt; Rollback/WHQL Update -&gt; verifier.exe</pre>
+
+    <h6>2. Pillar 1: RAM Testing (Diagnosing Memory Faults)</h6>
+    <ol class="steps">
+      <li><strong>Windows Memory Diagnostic (<code>mdsched.exe</code>):</strong> Run <code>mdsched.exe</code> and choose <em>"Restart now and check for problems"</em> (press <code>F1</code> for Extended pass). Results are logged in <strong>Event Viewer &rarr; Windows Logs &rarr; System</strong> (Source: <code>MemoryDiagnostics-Results</code>).</li>
+      <li><strong>Bootable Exhaustive Test (<code>MemTest86</code>):</strong> Boot from a <strong>MemTest86</strong> USB drive outside the OS so the entire physical RAM range is tested using bit-pattern, walking-ones, and Rowhammer patterns over 4+ passes. Even a <strong>single bit error</strong> indicates faulty hardware or unstable BIOS timing.</li>
+      <li><strong>Physical DIMM Isolation &amp; Reseating:</strong> Disconnect AC power, discharge static (ESD wrist strap), clean gold contacts, reseat modules, disable overclocking/XMP in BIOS, and test <strong>one RAM stick at a time across individual DIMM slots</strong> to distinguish a bad stick from a faulty motherboard slot.</li>
+    </ol>
+
+    <h6>3. Pillar 2: Disk &amp; File-System Integrity (<code>chkdsk</code>, SMART &amp; SFC)</h6>
+    <ol class="steps">
+      <li><strong>Pre-Check SMART Health:</strong> Before running intensive repair scans, inspect drive SMART attributes (Reallocated/Pending Sectors) via vendor tools or PowerShell (<code>Get-PhysicalDisk</code>). If physical clicking is heard, back up/clone first.</li>
+      <li><strong>Running <code>chkdsk</code> (Check Disk):</strong> From an elevated Command Prompt (or Windows Recovery Environment WinRE), execute:
+        <div class="formula">chkdsk C: /f /r</div>
+        <ul>
+          <li><strong><code>/f</code> (Fix):</strong> Repairs logical NTFS metadata corruption, broken directory structures, and cross-linked files.</li>
+          <li><strong><code>/r</code> (Recover):</strong> Implies <code>/f</code>, performs a surface scan to locate physical <strong>bad sectors</strong>, attempts to recover readable data, and marks bad clusters unusable in the <code>$BadClus</code> table. (For SSDs, <code>chkdsk C: /f /scan</code> is preferred to avoid unnecessary wear.)</li>
+        </ul>
+      </li>
+      <li><strong>OS System File Repair:</strong> Follow disk repair with <code>DISM /Online /Cleanup-Image /RestoreHealth</code> and <code>sfc /scannow</code> to restore corrupted Windows kernel binaries.</li>
+    </ol>
+
+    <h6>4. Pillar 3: Driver Checks (Isolating Faulty Kernel Drivers)</h6>
+    <ol class="steps">
+      <li><strong>Safe Mode Isolation:</strong> Boot into <strong>Windows Safe Mode</strong>, which loads only minimal built-in Microsoft drivers. If the PC runs stably in Safe Mode, the BSOD is confirmed to be caused by a third-party kernel driver (GPU, NIC, storage controller, printer, or endpoint security agent).</li>
+      <li><strong>Minidump &amp; Event Viewer Analysis:</strong> Inspect <code>C:\Windows\Minidump\*.dmp</code> using <strong>WinDbg (<code>!analyze -v</code>)</strong> to pinpoint the exact faulting <code>.sys</code> module (e.g., <code>nvlddmkm.sys</code>, <code>iaStorA.sys</code>).</li>
+      <li><strong>Rollback, Clean Reinstall &amp; WHQL Updates:</strong> In <strong>Device Manager</strong> (<code>devmgmt.msc</code>), roll back recently updated drivers, uninstall unsigned/beta drivers, and install <strong>WHQL-signed</strong> vendor drivers alongside latest BIOS/chipset firmware.</li>
+      <li><strong>Driver Verifier (<code>verifier.exe</code>):</strong> For intermittent BSODs without a clear culprit, enable <strong>Driver Verifier</strong> on non-Microsoft drivers only to actively stress-test memory pool usage and IRQL handling, forcing the defective driver to surface immediately. Disable afterwards via <code>verifier /reset</code>.</li>
+    </ol>
+
+    <h6>5. Quick Diagnostic Reference Table</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Diagnostic Area</th><th>Typical BSOD Stop Codes</th><th>Primary Tools / Commands</th><th>Remediation</th></tr></thead>
+        <tbody>
+          <tr><td><strong>RAM</strong></td><td><code>MEMORY_MANAGEMENT</code>, <code>PFN_LIST_CORRUPT</code></td><td><code>mdsched.exe</code>, <code>MemTest86</code>, Single-DIMM test</td><td>Reseat/clean DIMMs, disable XMP, replace faulty module.</td></tr>
+          <tr><td><strong>Disk / FS</strong></td><td><code>NTFS_FILE_SYSTEM</code>, <code>INACCESSIBLE_BOOT_DEVICE</code></td><td><code>chkdsk C: /f /r</code>, SMART, <code>sfc /scannow</code>, <code>DISM</code></td><td>Repair NTFS metadata, replace failing HDD/SSD, check SATA/NVMe cable.</td></tr>
+          <tr><td><strong>Drivers</strong></td><td><code>IRQL_NOT_LESS_OR_EQUAL</code>, <code>DRIVER_VERIFIER_DETECTED_VIOLATION</code></td><td>Safe Mode, <code>WinDbg (!analyze -v)</code>, <code>verifier.exe</code></td><td>Roll back or cleanly install WHQL-signed driver &amp; BIOS updates.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q12 ===== -->
+<article class="qa" id="qb6-9-q12">
+  <div class="qa-head">
+    <span class="qn-badge">১২</span>
+    <h5>How do you recover data from a failing disk?</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> মুমূর্ষু রোগীর গায়ে সরাসরি অপারেশন নয়—প্রথমেই <strong>হুবহু ফটোকপি (Clone/Image)</strong> তুলে নিয়ে তারপর সেই কপি থেকে ডেটা উদ্ধার! আর ডিস্ক থেকে <em>"টিক-টিক / ঘষা"</em> শব্দ এলে সাথে সাথে পাওয়ার বন্ধ করে <strong>Cleanroom Lab</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>S-T-I-R-V</code> &rarr; <strong>S</strong>top Writes (No <code>chkdsk</code>!), <strong>T</strong>riage (Logical vs. Physical), <strong>I</strong>mage/Clone First (<code>ddrescue</code>), <strong>R</strong>ecover from Clone (<code>TestDisk</code>/<code>R-Studio</code>), <strong>V</strong>erify &amp; Sanitize Old Disk.</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Zero Writes &amp; Write Blocker</span>
+      <span class="kw">Sector-by-Sector Clone (GNU ddrescue)</span>
+      <span class="kw">Logical vs. Physical Head Crash</span>
+      <span class="kw">Cleanroom Data Recovery Lab</span>
+      <span class="kw">3-2-1 Backup / RAID &amp; Secure Disposal</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ও বিস্তারিত ব্যাখ্যা)</span>
+    <p>কোনো হার্ডডিস্ক বা SSD নষ্ট হতে শুরু করলে সবচেয়ে বড় বিপদ হলো <strong>ভুল পদক্ষেপ নিয়ে ডেটা চিরতরে হারিয়ে ফেলা</strong>। যেমন: ফিজিক্যালি নষ্ট হতে থাকা ডিস্কে সরাসরি <code>chkdsk</code> চালালে বা বারবার ফাইল কপি করতে গেলে রিড-রাইট হেড প্ল্যাটারে দাগ কেটে ডেটা ধ্বংস করে দেয়! তাই ধাপে ধাপে পেশাদার পদ্ধতি অনুসরণ করতে হয়:</p>
+
+    <ol class="steps">
+      <li><strong>ধাপ ১ — তাৎক্ষণিক ড্যামেজ কন্ট্রোল (Stop All Writes):</strong>
+        <ul>
+          <li>আক্রান্ত ডিস্কে কোনো নতুন ফাইল সেভ, সফটওয়্যার ইনস্টল, ডিফ্র্যাগমেন্ট বা সরাসরি <code>chkdsk /r</code> চালানো <strong>সম্পূর্ণ নিষেধ</strong>।</li>
+          <li>ব্যাংকের সার্ভার হলে আগে দেখুন <strong>RAID Array</strong> বা সর্বশেষ <strong>3-2-1 Backup</strong> থেকে সরাসরি রিস্টোর করা যায় কি না—ভ্যালিড ব্যাকআপ থাকলে ডিস্ক রিকভারির ঝুঁকি নেওয়ার দরকারই নেই।</li>
+        </ul>
+      </li>
+      <li><strong>ধাপ ২ — সমস্যার ধরন নির্ণয় (Triage: Logical বনাম Physical Failure):</strong>
+        <ul>
+          <li><strong>Physical Failure (যান্ত্রিক ত্রুটি):</strong> ডিস্ক থেকে <strong>ক্লিক-ক্লিক (Click of Death)</strong> বা ঘষার শব্দ হলে, মোটর না ঘুরলে বা পোড়া গন্ধ এলে <strong>সাথে সাথে পাওয়ার অফ করুন</strong>। কোনো সফটওয়্যার এটি সারাতে পারবে না—অবিলম্বে <strong>ISO Class 5 Cleanroom Lab</strong>-এ পাঠান।</li>
+          <li><strong>Logical / Soft Bad-Sector Failure:</strong> ডিস্ক BIOS-এ পাওয়া যাচ্ছে এবং কোনো অস্বাভাবিক শব্দ নেই, কিন্তু পার্টিশন RAW দেখাচ্ছে বা ধীরে পড়ছে—তাহলে সফটওয়্যার দিয়ে নিরাপদ রিকভারি সম্ভব।</li>
+        </ul>
+      </li>
+      <li><strong>ধাপ ৩ — আগে Sector-by-Sector ক্লোন/ইমেজ তৈরি করুন (Clone First, Recover Later!):</strong>
+        <ul>
+          <li>আক্রান্ত ডিস্কটিকে একটি সুস্থ Linux/Recovery মেশিনে <strong>Read-Only (বা Hardware Write Blocker)</strong> মোডে লাগান (USB-এর চেয়ে সরাসরি <strong>SATA</strong> পোর্ট ভালো)।</li>
+          <li><strong>GNU <code>ddrescue</code></strong> ব্যবহার করে সুস্থ ও বড় একটি টার্গেট ডিস্কে পুরো ডিস্কটির হুবহু ইমেজ (<code>disk.img</code>) এবং একটি <strong>Mapfile/Logfile</strong> তৈরি করুন। <code>ddrescue</code> প্রথমে সব ভালো সেক্টর দ্রুত তুলে নেয় এবং খারাপ সেক্টরগুলো পরে ধৈর্য ধরে (Reverse Read করে) উদ্ধারের চেষ্টা করে।</li>
+          <li>ক্লোন শেষ হওয়া মাত্রই আক্রান্ত ডিস্কটি খুলে নিরাপদে সরিয়ে রাখুন।</li>
+        </ul>
+      </li>
+      <li><strong>ধাপ ৪ — ক্লোন ইমেজ থেকে ফাইল উদ্ধার (Recovery on the Clone):</strong>
+        <ul>
+          <li>এবার মূল ডিস্কের বদলে <strong>ক্লোন ইমেজটির ওপর</strong> রিকভারি টুল চালান: হারানো পার্টিশন টেবিল ফেরাতে <strong><code>TestDisk</code></strong>, ফাইল কার্ভিং করতে <strong><code>PhotoRec / R-Studio / UFS Explorer</code></strong>। ডিস্ক BitLocker/LUKS এনক্রিপ্টেড হলে বৈধ <strong>Recovery Key</strong> দিয়ে ডিক্রিপ্ট করুন।</li>
+        </ul>
+      </li>
+      <li><strong>ধাপ ৫ — যাচাই ও নিরাপদ ধ্বংস (Verification &amp; Banking Security):</strong>
+        <ul>
+          <li>উদ্ধার করা গুরুত্বপূর্ণ ডেটাবেস/ডকুমেন্টের <strong>Checksum (<code>SHA-256</code>)</strong> ও ওপেন করে অখণ্ডতা (Integrity) যাচাই করুন।</li>
+          <li>ব্যাংকের নষ্ট ডিস্ক কখনোই সাধারণ ময়লায় ফেলা যাবে না—ডেটা রিকভারি শেষে <strong>PCI-DSS ও বাংলাদেশ ব্যাংক ICT গাইডলাইন</strong> অনুযায়ী <strong>Degaussing / Physical Shredding</strong> করে ধ্বংস ও লগ রাখতে হবে।</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. Core Principle of Failing-Disk Data Recovery</h6>
+    <p>When a hard disk drive (HDD) or SSD begins failing, every extra minute of spin time or write activity accelerates degradation and risks permanent data loss. The golden rule of professional data recovery is: <strong>preserve first, never write to the failing drive, and perform all recovery work exclusively on a sector-level clone/image</strong>—not on the dying media itself.</p>
+
+    <pre class="diagram">[ Failing Disk Detected ]
+          |
+          +---&gt; (Check Enterprise Backup / RAID first: if clean backup exists, restore instead!)
+          |
+          v
+  [ Step 1: Triage Failure Type ]
+     /                         \
+    / (Clicking / Grinding /    \ (Detected in BIOS, No Abnormal Noise,
+   /   Dead Motor / Burnt PCB)   \  SMART Warnings / RAW Partition)
+  v                               v
+[ PHYSICAL FAILURE ]         [ LOGICAL / BAD-SECTOR FAILURE ]
+- Power OFF Immediately!     - Connect via Direct SATA + Write Blocker (Read-Only)
+- Do NOT freeze or open      - Clone with GNU ddrescue (fast pass -&gt; retry bad sectors)
+- Escalate to ISO Class 5    - Disconnect failing drive once image is complete
+  Cleanroom Recovery Lab     - Run TestDisk / R-Studio / PhotoRec on the CLONE image
+                             - Verify recovered files (SHA-256) -&gt; Securely shred old disk</pre>
+
+    <h6>2. Step-by-Step Recovery Methodology</h6>
+    <ol class="steps">
+      <li><strong>Step 1 — Halt Writes &amp; Check Backups / RAID First:</strong>
+        <ul>
+          <li>Immediately unmount or power down the affected workstation/server to prevent the OS, swap file, TRIM (on SSDs), or antivirus from overwriting recoverable sectors.</li>
+          <li><strong>Never run <code>chkdsk /r</code> or defragmentation</strong> directly on a physically degrading disk—its aggressive writes can destroy partition metadata and trigger a fatal head crash.</li>
+          <li>In a bank server environment, first verify whether data can be restored cleanly from a recent verified <strong>3-2-1 Backup</strong> or hot-swapped within a healthy <strong>RAID 1/5/6/10</strong> array.</li>
+        </ul>
+      </li>
+      <li><strong>Step 2 — Triage (Physical vs. Logical Failure):</strong>
+        <ul>
+          <li><strong>Physical / Mechanical Failure Signs:</strong> Repetitive clicking (<em>Click of Death</em>), scraping/grinding noises, failure to spin up, burnt PCB smell, or invisible in BIOS/UEFI. <strong>Action:</strong> Power off immediately and ship to an accredited <strong>Cleanroom Data Recovery Laboratory</strong> (head-stack swap, platter transfer, or firmware/ROM transfer under HEPA-filtered Class 100/ISO 5 conditions).</li>
+          <li><strong>Logical / Media-Degradation Signs:</strong> Drive spins quietly and appears in BIOS/UEFI with correct capacity, but shows SMART warnings (<code>Reallocated_Sector_Ct</code>, <code>Current_Pending_Sector</code>), I/O timeouts, or a <code>RAW</code>/corrupted partition.</li>
+        </ul>
+      </li>
+      <li><strong>Step 3 — Sector-by-Sector Cloning (<code>GNU ddrescue</code>):</strong>
+        <ul>
+          <li>Attach the failing drive directly via <strong>SATA</strong> (avoid USB bridges that hang on bad-sector timeouts) to a Linux recovery host using a <strong>hardware/software write-blocker</strong>.</li>
+          <li>Create a raw image onto a larger healthy drive with a persistent mapfile so interrupted runs resume without re-reading damaged regions:
+            <div class="formula">ddrescue -f -n /dev/sdX /mnt/recovery/disk.img /mnt/recovery/rescue.map<br>ddrescue -d -f -r3 /dev/sdX /mnt/recovery/disk.img /mnt/recovery/rescue.map</div>
+            <em>(Pass 1 with <code>-n</code> skips slow bad sectors to rapidly rescue healthy data; Pass 2 with <code>-d -r3</code> uses direct I/O to retry unread sectors.)</em>
+          </li>
+          <li>For SSDs failing with firmware lockups, minimize power-on time and preserve <strong>TRIM-off</strong> read-only access immediately.</li>
+        </ul>
+      </li>
+      <li><strong>Step 4 — Logical Extraction from the Clone Image:</strong>
+        <ul>
+          <li>Disconnect and safely store the original failing disk. Mount or inspect a <strong>working copy of <code>disk.img</code></strong>.</li>
+          <li>Unlock full-disk encryption (<strong>BitLocker / LUKS / FileVault</strong>) using escrowed corporate recovery keys.</li>
+          <li>Use <strong><code>TestDisk</code></strong> to rebuild damaged GPT/MBR partition tables or NTFS/ext4 boot sectors; use <strong><code>R-Studio</code></strong>, <strong><code>UFS Explorer</code></strong>, or <strong><code>PhotoRec</code></strong> for deep file-signature carving if filesystem structures are destroyed.</li>
+        </ul>
+      </li>
+      <li><strong>Step 5 — Integrity Verification &amp; Banking Compliance Disposal:</strong>
+        <ul>
+          <li>Validate recovered databases/files by opening them and verifying cryptographic hashes (<code>SHA-256</code>) against known logs or backups.</li>
+          <li>For banking hardware holding sensitive customer/financial data, never discard or RMA a failed drive containing customer records—maintain a <strong>Chain-of-Custody</strong> log and execute certified <strong>Degaussing / Physical Shredding (NIST SP 800-88)</strong> before disposal.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h6>3. Recovery Strategy Matrix</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Failure Symptom</th><th>Root Cause</th><th>Correct Action</th><th>What NEVER to Do</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Clicking / Grinding noise</strong></td><td>Head crash / actuator failure</td><td>Power off immediately &rarr; Cleanroom Lab.</td><td>Never keep retrying, run <code>chkdsk</code>, open casing, or freeze drive.</td></tr>
+          <tr><td><strong>Slow I/O &amp; SMART Pending Sectors</strong></td><td>Weak/degrading magnetic sectors</td><td>Clone via <code>ddrescue</code> (multi-pass) &rarr; recover from image.</td><td>Never copy files manually via Windows Explorer first.</td></tr>
+          <tr><td><strong>RAW / Missing Partition</strong></td><td>Corrupted MBR/GPT or NTFS MFT</td><td>Clone first &rarr; repair partition table on clone with <code>TestDisk</code>.</td><td>Never format or initialize disk when Windows prompts.</td></tr>
+          <tr><td><strong>Deleted files on SSD</strong></td><td>Logical deletion (TRIM risk)</td><td>Power off immediately to stop TRIM garbage collection; image read-only.</td><td>Never keep OS running on the same SSD.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q13 ===== -->
+<article class="qa" id="qb6-9-q13">
+  <div class="qa-head">
+    <span class="qn-badge">১৩</span>
+    <h5>A UPS beeps continuously or shows a battery fault. What are the causes?</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ব্যাংকের ATM ও সার্ভারের <strong>ICU অক্সিজেন সিলিন্ডার হলো UPS</strong>। ধীর বিপ = কারেন্ট গেছে (ব্যাকআপে চলছে); আর <strong>টানা একটানা বিপ বা Battery Fault</strong> = হয় অক্সিজেন সিলিন্ডার <strong>ব্যাটারি বুড়ো/নষ্ট</strong>, নাহয় ক্ষমতার চেয়ে বেশি লোড (<strong>Overload</strong>) চাপানো হয়েছে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>B-O-C-T-I</code> &rarr; <strong>B</strong>attery End-of-Life/Sulfation, <strong>O</strong>verload (&gt;100% VA/W), <strong>C</strong>harger/Rectifier Fault, <strong>T</strong>emperature/Loose Terminal/DC Fuse, <strong>I</strong>nverter/Internal Fault.</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">VRLA/SMF Battery Aging &amp; Sulfation (3–5 yrs)</span>
+      <span class="kw">Load Overload (&gt;100% VA / Watts)</span>
+      <span class="kw">Rectifier / Charger Board Failure</span>
+      <span class="kw">Loose Inter-Cell Link &amp; Open DC Breaker</span>
+      <span class="kw">Thermal Runaway &amp; Maintenance Bypass</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ও বিস্তারিত ব্যাখ্যা)</span>
+    <p>ব্যাংকের ডেটা সেন্টার, ব্রাঞ্চ সার্ভার বা ATM বুথে <strong>UPS (Uninterruptible Power Supply)</strong> থেকে <strong>একটানা শব্দ (Continuous Tone)</strong> আসা অথবা <strong>Battery Fault LED/Alarm</strong> জ্বলে ওঠা একটি গুরুতর সতর্কবার্তা—এর মানে এখন হঠাৎ বিদ্যুৎ গেলে সার্ভার বা এটিএম সাথে সাথে বন্ধ হয়ে যেতে পারে!</p>
+
+    <h6>১. UPS বিপ শব্দের অর্থ (চেনার সহজ উপায়)</h6>
+    <ul>
+      <li><strong>ধীরে ধীরে বিপ (প্রতি ৪–১০ সেকেন্ডে):</strong> স্বাভাবিক ব্যাকআপ মোড (মেইন বিদ্যুৎ গেছে, ব্যাটারিতে চলছে)।</li>
+      <li><strong>দ্রুত বিপ (প্রতি ১ সেকেন্ডে):</strong> ব্যাটারির চার্জ প্রায় শেষ (Low Battery Warning — সার্ভার Graceful Shutdown করার সময়)।</li>
+      <li><strong>একটানা লম্বা বিপ (Continuous Beep) / Red Fault LED:</strong> <strong>Overload (অতিরিক্ত লোড)</strong>, <strong>Battery Fault (ব্যাটারি নষ্ট/সংযোগ বিচ্ছিন্ন)</strong> অথবা <strong>Internal Hardware Fault</strong>।</li>
+    </ul>
+
+    <h6>২. একটানা বিপ ও Battery Fault হওয়ার প্রধান ৬টি কারণ</h6>
+    <ol class="steps">
+      <li><strong>ব্যাটারির আয়ু শেষ বা Sulfation (সবচেয়ে সাধারণ কারণ):</strong> সাধারণ VRLA/SMF লিড-অ্যাসিড ব্যাটারির আয়ু <strong>৩–৫ বছর</strong>। পুরনো হলে ভেতরের প্লেটে সালফেট জমে, অভ্যন্তরীণ রোধ (Internal Resistance) বেড়ে যায় এবং সেল্ফ-টেস্টের সময় লোড নিলেই ভোল্টেজ হঠাৎ পড়ে গিয়ে <strong>Replace Battery / Battery Fault</strong> অ্যালার্ম দেয়।</li>
+      <li><strong>Overload (ক্ষমতার বেশি যন্ত্র লাগানো):</strong> UPS-এর নির্ধারিত VA/Watt সীমার চেয়ে বেশি লোড (যেমন অফিসের UPS-এ ভুল করে <strong>Laser Printer, হিটার বা অতিরিক্ত সার্ভার</strong> লাগানো) দিলে সাথে সাথে একটানা অ্যালার্ম বাজে এবং UPS Bypass মোডে চলে যায় বা শাটডাউন করে।</li>
+      <li><strong>Charger / Rectifier সার্কিট নষ্ট হওয়া:</strong> ব্যাটারি ভালো থাকলেও যদি UPS-এর ভেতরের <strong>Battery Charger/Rectifier</strong> নষ্ট হয়ে যায়, তবে ব্যাটারি চার্জ হয় না (Under-voltage) বা অতিরিক্ত চার্জ হয়ে (Over-charging) ব্যাটারি ফুলে নষ্ট হয়ে যায়।</li>
+      <li><strong>লুজ কানেকশন, কার্বন/জং বা DC ফিউজ/ব্রেকার ট্রিপ:</strong> ব্যাটারি ব্যাংকের একাধিক ব্যাটারি সিরিজে যুক্ত থাকে। কোনো একটি তার লুজ হলে, টার্মিনালে সালফেট/মরিচা জমলে বা <strong>DC Battery Breaker / Fuse</strong> কেটে গেলে UPS ব্যাটারি খুঁজে পায় না (Open Battery Circuit)।</li>
+      <li><strong>অতিরিক্ত তাপমাত্রা (Overheating ও Thermal Runaway):</strong> UPS ব্যাটারির আদর্শ তাপমাত্রা <strong>২০°–২৫°C</strong>। রুমের এসি নষ্ট হয়ে তাপমাত্রা ৩৫°C ছাড়ালে ব্যাটারির আয়ু অর্ধেক হয়ে যায়, ব্যাটারি ফুলে যায় (Swelling) এবং ওভার-টেম্পারেচার অ্যালার্ম বাজে।</li>
+      <li><strong>অভ্যন্তরীণ Inverter / Control Board ত্রুটি:</strong> ভেতরের IGBT/MOSFET ইনভার্টার, কুলিং ফ্যান বা সেন্সর বোর্ড নষ্ট হলেও একটানা ফল্ট অ্যালার্ম বাজে।</li>
+    </ol>
+
+    <h6>৩. তাৎক্ষণিক করণীয় (ব্যাংক ও ডেটা সেন্টারের নিয়ম)</h6>
+    <p>প্রথমেই LCD ডিসপ্লে বা SNMP/DCIM অ্যালার্ম কোড পড়ুন → Overload হলে অপ্রয়োজনীয় যন্ত্র (যেমন লেজার প্রিন্টার) খুলুন → মাল্টিমিটার দিয়ে ব্যাটারি ব্যাংকের <strong>Float Voltage ও Load Test</strong> করুন → ফোলা বা গরম ব্যাটারি থাকলে নিরাপদে <strong>Maintenance Bypass</strong>-এ নিয়ে (বা 2N রিডান্ড্যান্ট ফিড নিশ্চিত করে) পুরো ব্যাটারি সেট একসাথে পরিবর্তন করুন।</p>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. Overview: Interpreting Continuous UPS Alarms &amp; Battery Faults</h6>
+    <p>A <strong>UPS (Uninterruptible Power Supply)</strong> protects mission-critical banking infrastructure (Core Banking servers, network switches, ATMs) from utility outages and power anomalies. While intermittent beeps indicate normal battery discharge or low runtime, a <strong>continuous solid audible tone</strong> or illuminated <strong>Battery Fault LED</strong> signals a critical condition in which backup protection is degraded or lost, exposing IT equipment to an abrupt ungraceful shutdown.</p>
+
+    <pre class="diagram">[ UPS Continuous Beep / Battery Fault Alarm ]
+                      |
+    +-----------------+------------------+------------------+------------------+
+    |                 |                  |                  |                  |
+    v                 v                  v                  v                  v
+[1. Battery      [2. Output         [3. Charger /      [4. DC Circuit /   [5. Thermal /
+ End-of-Life]     Overload]          Rectifier Fault]   Loose Link]        Inverter Fault]
+- VRLA 3-5 yrs   - Load &gt; 100% VA   - No float charge  - Tripped DC MCB   - Ambient &gt; 25 C
+- Sulfation /    - Laser printer /  - Overcharging /   - Corroded lug     - Swollen cells
+  shorted cell     inrush spike       high ripple      - Bad 1 cell in    - Failed fan /
+- Failed test                                            series string      IGBT inverter</pre>
+
+    <h6>2. Detailed Causes of Continuous Beeping and Battery Faults</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Cause Category</th><th>Technical Mechanism</th><th>Diagnostic Indicator</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Battery Aging, Sulfation &amp; Dead Cell</strong></td>
+            <td>Standard <strong>VRLA/SMF lead-acid batteries</strong> degrade after <strong>3–5 years</strong> (or excessive deep discharge cycles). Lead-sulfate crystals raise internal impedance; a single shorted/open cell in a series string collapses bus voltage during periodic self-tests.</td>
+            <td><code>Replace Battery</code> / <code>Battery Test Failed</code> alert; sharp voltage sag under load; runtime drops to seconds.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Output Overload (&gt;100% Rating)</strong></td>
+            <td>Connected equipment exceeds the UPS's rated <strong>kVA or kW</strong> limit—commonly caused by plugging high-inrush devices (<strong>laser printers, heaters, extra servers</strong>) into UPS outlets, or a single UPS absorbing full load when its redundant partner fails.</td>
+            <td>Continuous solid tone + <code>Overload</code> LED (&gt;100% bar); UPS transfers to static bypass or shuts down to protect inverter.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Battery Charger / Rectifier Fault</strong></td>
+            <td>Failure of the internal AC-to-DC rectifier/charger prevents float charging (leaving batteries deeply depleted) or applies excessive float voltage, causing electrolyte dry-out and battery failure.</td>
+            <td><code>Charger Fault</code> / <code>DC Bus Under/Over-Voltage</code>; batteries remain uncharged despite normal utility AC input.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Open DC Circuit, Blown Fuse or Loose Inter-Cell Connections</strong></td>
+            <td>In multi-battery strings (e.g., 16&times;12 V = 192 V DC), a tripped <strong>DC battery breaker</strong>, blown internal DC fuse, loose Anderson connector, or corroded terminal breaks the battery path completely.</td>
+            <td><code>Battery Disconnected</code> / <code>No Battery Detected</code>; zero DC voltage at UPS terminals despite healthy individual blocks.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Overheating &amp; Thermal Runaway</strong></td>
+            <td>Battery lifespan halves for every <strong>8–10&deg;C above 25&deg;C</strong> (Arrhenius rule). Failed UPS cooling fans, dusty vents, or battery-room AC outage trigger thermal shutdown or dangerous battery swelling/venting.</td>
+            <td><code>Over-Temperature</code> alarm; hot or physically bulging battery casings; sulfurous odor.</td>
+          </tr>
+          <tr>
+            <td><strong>6. Internal Inverter, Relay or Control Board Fault</strong></td>
+            <td>Failed IGBT/MOSFET inverter bridge, welded transfer relay, or corrupted control firmware halts safe power conversion and locks the UPS into fault mode.</td>
+            <td>Continuous tone + Red <code>Fault</code> LED with vendor error code (e.g., <code>Inverter Fault</code> / <code>Bus Fault</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>3. Immediate Troubleshooting &amp; Safe Remediation (Banking Data Center Standard)</h6>
+    <ol class="steps">
+      <li><strong>Read LCD / SNMP / DCIM Event Logs:</strong> Identify the exact fault code before touching any breakers (distinguishing <em>Overload</em> from <em>Battery Fault</em> or <em>Inverter Fault</em>).</li>
+      <li><strong>If Overload:</strong> Immediately disconnect non-critical or forbidden inductive/thermal loads (e.g., laser printers) until utilization stays safely below <strong>70–80%</strong> (allowing N+1 failover headroom).</li>
+      <li><strong>Inspect Safely for Thermal Runaway:</strong> Check battery bank temperature and look for bulging, cracking, or leaking casings. If swelling/odor is present, isolate the DC battery breaker immediately using electrical PPE and ventilate the room.</li>
+      <li><strong>Verify DC Breaker, Connections &amp; Cell Voltage:</strong> Check that the external battery breaker is closed, torque loose lugs, and measure open-circuit and load-test voltages per block (a healthy 12 V VRLA block floats at <strong>~13.5–13.8 V</strong>; any cell sagging below <strong>10.5 V</strong> under load is defective).</li>
+      <li><strong>Replace Matched Battery Strings Under Bypass:</strong> Transfer load smoothly via the <strong>External Maintenance Bypass Switch</strong> (or rely on the redundant <strong>2N</strong> power feed), replace the <strong>entire matched battery string</strong> (never mix old and new batteries), calibrate runtime, and record the replacement date in the preventive maintenance log.</li>
+    </ol>
+  </div>
+</article>
+
+        <h4 class="sub" id="qb6-10">৬.১০ Electrical (ব্যাংকিং ডেটা সেন্টার ও রক্ষণাবেক্ষণ ইলেকট্রিক্যাল)</h4>
+
+<!-- ===== CONCEPT FOUNDATION (6.10) ===== -->
+<div class="concept-box">
+  <div class="cb-title">অংশ ১: মূল কনসেপ্টের সহজ বাংলা ব্যাখ্যা ও অংকের ফর্মুলা শিট (Foundational Concepts)</div>
+  <p style="margin-bottom:.6rem"><strong>Assistant Maintenance Engineer (AME) / AHE / AE (IT)</strong> পদে ব্যাংকের ডেটা সেন্টার, জেনারেটর, UPS, প্যানেল বোর্ড ও আর্থিং তদারকি করতে হয়। ২০২৬-B পরীক্ষাতেই এখান থেকে <strong>Fuse Rating (2.4 kW Heater)</strong> ও <strong>Fuse-এর অসুবিধা</strong> সরাসরি এসেছে! চলুন ৫টি সহজ উপমা ও ফর্মুলা দিয়ে পুরো অধ্যায়টি জলের মতো পরিষ্কার করি:</p>
+
+  <div class="concept-item">
+    <span class="badge-n">১</span>
+    <div>
+      <strong>Voltage (V), Current (I) ও Resistance (R) — পানির পাইপের গল্প:</strong>
+      <ul>
+        <li><strong>Voltage (V — ভোল্ট):</strong> পানির ট্যাংকের <strong>চাপ (Pressure)</strong>, যা ইলেকট্রনকে ধাক্কা দেয়।</li>
+        <li><strong>Current (I — অ্যাম্পিয়ার):</strong> পাইপের ভেতর দিয়ে প্রতি সেকেন্ডে কতটুকু পানি/বিদ্যুৎ প্রবাহিত হচ্ছে (<strong>Flow Rate</strong>)।</li>
+        <li><strong>Resistance (R — ওহম &Omega;):</strong> পাইপের ভেতরের <strong>বাধা বা সরু মুখ</strong>। চাপ বাড়ালে প্রবাহ বাড়ে, বাধা বাড়ালে প্রবাহ কমে: <strong><code>V = I &times; R</code></strong> (Ohm's Law)।</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="concept-item">
+    <span class="badge-n">২</span>
+    <div>
+      <strong>Power Factor, kW বনাম kVA — কোল্ড ড্রিংক্স / ফেনার গ্লাস উপমা:</strong>
+      <p>ধরুন এক গ্লাস কোল্ড ড্রিংক্সে নিচে আসল পানীয় আর ওপরে সাদা ফেনা আছে:</p>
+      <ul>
+        <li><strong>Real Power (<code>kW</code>):</strong> গ্লাসের <strong>আসল পানীয়</strong>—যেটা সত্যিই কাজ করে (সার্ভার, ফ্যান, এসি চালায়)।</li>
+        <li><strong>Reactive Power (<code>kVAR</code>):</strong> ওপরের <strong>ফেনা</strong>—কোনো আসল কাজ করে না, কিন্তু মোটর/ট্রান্সফরমারের চুম্বক ক্ষেত্র বানাতে গ্লাসে জায়গা দখল করে!</li>
+        <li><strong>Apparent Power (<code>kVA</code>):</strong> পানীয় + ফেনা মিলে <strong>পুরো গ্লাসের আয়তন</strong> (UPS ও জেনারেটরের রেটিং সবসময় <code>kVA</code>-তে হয়)।</li>
+        <li><strong>Power Factor (<code>cos &phi; = kW / kVA</code>):</strong> গ্লাসের কত শতাংশ আসল পানীয়! ফেনা কম হলে (<code>PF &rarr; 1.0</code>) বিদ্যুৎ বিল ও তারের অপচয় কমে।</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="concept-item">
+    <span class="badge-n">৩</span>
+    <div>
+      <strong>ব্যাংকের প্যানেল বোর্ডে প্রোটেকশন ডিভাইসের স্তর (Switchgear Hierarchy):</strong>
+      <p>বড় থেকে ছোট ধাপে: <strong><code>ACB</code></strong> (মেইন সাবস্টেশন/জেনারেটর ইনকামার: 800–6300 A) &rarr; <strong><code>MCCB</code></strong> (ডেটা সেন্টার ফ্লোর Sub-DB: 100–1600 A) &rarr; <strong><code>MCB</code></strong> (সার্ভার র‍্যাক/লাইট/এসি: 6–63 A) + <strong><code>RCCB/ELCB</code></strong> (মানুষকে শক থেকে বাঁচাতে 30 mA লিকেজ ডিটেক্টর)।</p>
+    </div>
+  </div>
+
+  <div class="concept-item">
+    <span class="badge-n">৪</span>
+    <div>
+      <strong>৬.১০ পরীক্ষার আগে দেখার ফর্মুলা শিট (No-Calculator Cheat Sheet):</strong>
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>বিষয়</th><th>সূত্র</th><th>গুরুত্বপূর্ণ মান / শর্টকাট</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ohm's Law</strong></td><td><code>V = I &times; R</code></td><td><code>I = V/R</code>, <code>R = V/I</code></td></tr>
+            <tr><td><strong>Single-Phase Power</strong></td><td><code>P = V &times; I &times; cos&phi;</code></td><td>Heater/Resistive লোডে <code>cos&phi; = 1</code> &rarr; <code>I = P / V</code></td></tr>
+            <tr><td><strong>Three-Phase Power</strong></td><td><code>P = &radic;3 &times; V<sub>L</sub> &times; I<sub>L</sub> &times; cos&phi;</code></td><td><code>&radic;3 &approx; 1.732</code>; Bangladesh: <code>V<sub>L</sub> = 400 V</code>, <code>V<sub>ph</sub> = 230 V</code></td></tr>
+            <tr><td><strong>Energy &amp; Electricity Bill</strong></td><td><code>Units (kWh) = (W &times; Hours &times; Days) / 1000</code></td><td><code>1 Unit = 1 kWh</code>; Bill = <code>Units &times; Rate</code></td></tr>
+            <tr><td><strong>Series / Parallel R</strong></td><td>Series: <code>R<sub>s</sub> = R<sub>1</sub>+R<sub>2</sub>+R<sub>3</sub></code> &nbsp;|&nbsp; Parallel: <code>1/R<sub>p</sub> = 1/R<sub>1</sub>+1/R<sub>2</sub>+1/R<sub>3</sub></code></td><td>Parallel-এ <code>R<sub>p</sub></code> সবসময় সবচেয়ে ছোট রেজিস্টরের চেয়েও ছোট!</td></tr>
+            <tr><td><strong>Earth Resistance Limit</strong></td><td>Data Center / Server: <strong><code>&lt; 1 &Omega;</code></strong></td><td>Substation: <code>&le; 2 &Omega;</code>; General Building: <code>&le; 5 &Omega;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Q1 ===== -->
+<article class="qa" id="qb6-10-q1">
+  <div class="qa-head">
+    <div class="meta-row">
+      <span class="qn-badge">১</span>
+      <span class="exam-tag">২০২৬-B-তে এসেছে</span>
+    </div>
+    <h5>State Ohm’s law. A 2.4 kW heater runs on a 240 V single-phase supply. What is the minimum fuse current rating?</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <code>V = I &times; R</code> (তাপমাত্রা স্থির থাকতে হবে!)। হিটার <strong>2400 W &divide; 240 V = 10 A</strong> টানে—তাই 10 A-এর চেয়ে ঠিক ওপরে স্ট্যান্ডার্ড ফিউজ (<strong>13 A</strong> ব্রিটিশ/বিডি প্লাগ বা <strong>15 A / 16 A</strong> IEC, 25% মার্জিনসহ = 12.5 A) লাগাতে হবে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>V = IR</code> + <code>I = P / V = 2400 / 240 = 10 A</code> &rarr; <code>Fuse &gt; 10 A (125% = 12.5 A &rarr; 13 A / 15 A)</code>.</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Constant Temperature &amp; Physical Conditions</span>
+      <span class="kw">V = I &times; R (Linear Ohmic Conductor)</span>
+      <span class="kw">Resistive Load (cos&phi; = 1)</span>
+      <span class="kw">Operating Current I = 10 A</span>
+      <span class="kw">125% Safety Margin &rarr; 13 A / 15 A Standard Fuse</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় কনসেপ্ট ও অংক)</span>
+    <p><strong>অংশ ১ — ওহমের সূত্র (Ohm's Law):</strong><br>
+    <strong>তাপমাত্রা এবং অন্যান্য ভৌত অবস্থা অপরিবর্তিত থাকলে</strong>, কোনো পরিবাহীর মধ্য দিয়ে প্রবাহিত তড়িৎ প্রবাহ (<strong>Current, I</strong>) ওই পরিবাহীর দুই প্রান্তের বিভব পার্থক্যের (<strong>Voltage, V</strong>) সমানুপাতিক।</p>
+    <div class="formula">V &prop; I &nbsp;&rArr;&nbsp; V = I &times; R &nbsp;&nbsp;(যেখানে R = পরিবাহীর রোধ বা Resistance, একক Ohm &Omega;)</div>
+    <p><em>(পরীক্ষায় "তাপমাত্রা স্থির থাকলে" কথাটি অবশ্যই লিখবেন—এটি বাদ দিলে নম্বর কাটা যায়!)</em></p>
+
+    <p><strong>অংশ ২ — 2.4 kW হিটারের ফিউজ রেটিং অংক (ক্যালকুলেটর ছাড়া):</strong></p>
+    <ol class="steps">
+      <li><strong>দেওয়া আছে:</strong> পাওয়ার <code>P = 2.4 kW = 2400 W</code>, ভোল্টেজ <code>V = 240 V</code> (Single-phase)। যেহেতু হিটার একটি বিশুদ্ধ Resistive Load, তাই Power Factor <code>cos&phi; = 1</code>।</li>
+      <li><strong>কারেন্ট নির্ণয়:</strong> <code>I = P / V = 2400 / 240 = <b>10 A</b></code>।</li>
+      <li><strong>ফিউজ রেটিং বাছাই (খুব গুরুত্বপূর্ণ ট্রিক!):</strong> ঠিক <code>10 A</code> ফিউজ লাগালে হিটার চালু করার সামান্য সার্জ বা ভোল্টেজ ওঠানামায় ফিউজ বারবার কেটে যাবে (Nuisance Blowing)। তাই ন্যূনতম ফিউজ রেটিং <strong><code>10 A</code>-এর ঠিক ওপরে</strong> হতে হবে:
+        <ul>
+          <li><strong>তাত্ত্বিক ন্যূনতম:</strong> <code>&gt; 10 A</code> (Continuous load-এর ২৫% সেফটি মার্জিন ধরে <code>10 &times; 1.25 = 12.5 A</code>)।</li>
+          <li><strong>স্ট্যান্ডার্ড বাজারজাত ফিউজ:</strong> <strong><code>13 A</code></strong> (বাংলাদেশ/UK BS 1362 3-pin প্লাগ স্ট্যান্ডার্ড) অথবা <strong><code>15 A / 16 A</code></strong> (IEC/সার্কিট ফিউজ স্ট্যান্ডার্ড)।</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>Part A: Statement of Ohm’s Law</h6>
+    <p><strong>Ohm’s Law</strong> states that, provided <strong>temperature and other physical conditions remain constant</strong>, the electric current (<i>I</i>) flowing through a metallic conductor between two points is directly proportional to the potential difference (voltage, <i>V</i>) across those two points:</p>
+    <div class="formula">I &prop; V &nbsp;&rArr;&nbsp; V = I &times; R &nbsp;&nbsp; (V in Volts, I in Amperes, R in Ohms &Omega;)</div>
+    <ul>
+      <li><strong>Resistance (<i>R</i>):</strong> The constant of proportionality representing opposition to current flow (<code>1 &Omega; = 1 V / 1 A</code>).</li>
+      <li><strong>Scope / Limitation:</strong> Strictly applies to linear, bilateral <strong>Ohmic conductors</strong> (e.g., copper wire, fixed resistors); does not hold linearly for non-ohmic devices such as diodes, transistors, or incandescent filaments whose resistance changes sharply with temperature.</li>
+    </ul>
+
+    <h6>Part B: Minimum Fuse Current Rating Calculation</h6>
+    <ul>
+      <li><strong>Given Data:</strong>
+        <ul>
+          <li>Heater Power, <code>P = 2.4 kW = 2,400 W</code></li>
+          <li>Single-Phase Supply Voltage, <code>V = 240 V</code></li>
+          <li>Power Factor of a pure resistive heating element, <code>cos&phi; = 1.0</code></li>
+        </ul>
+      </li>
+    </ul>
+    <ol class="steps">
+      <li><strong>Step 1 — Calculate Full-Load Operating Current (<i>I</i>):</strong>
+        <div class="formula">P = V &times; I &times; cos&phi; &nbsp;&rArr;&nbsp; I = P / (V &times; 1) = 2,400 W / 240 V = <b>10 A</b></div>
+      </li>
+      <li><strong>Step 2 — Determine Minimum Fuse Rating:</strong>
+        <ul>
+          <li><strong>Theoretical Minimum:</strong> The fuse must carry the full <code>10 A</code> operating current continuously without nuisance blowing; hence the rating must be <strong>strictly greater than 10 A</strong>.</li>
+          <li><strong>Engineering Safety Factor (125% Rule for Continuous Loads):</strong>
+            <div class="formula">I<sub>fuse, min</sub> = 1.25 &times; I<sub>load</sub> = 1.25 &times; 10 A = <b>12.5 A</b></div>
+          </li>
+          <li><strong>Selection of Next Standard Commercial Rating:</strong> Rounding up to the immediate next standard fuse size yields a <strong><code>13 A</code> fuse</strong> (standard BS 1362 plug fuse used in Bangladesh/UK) or a <strong><code>15 A / 16 A</code> fuse</strong> (standard IEC distribution circuit fuse).</li>
+        </ul>
+      </li>
+    </ol>
+    <p><strong>Final Answer:</strong> Operating current = <strong><code>10 A</code></strong>; Minimum continuous fuse rating = <strong><code>&gt; 10 A</code> (<code>12.5 A</code> with 25% safety margin)</strong> &rarr; select the next standard <strong><code>13 A</code></strong> (plug) or <strong><code>15 A / 16 A</code></strong> (circuit) fuse.</p>
+  </div>
+</article>
+
+<!-- ===== Q2 ===== -->
+<article class="qa" id="qb6-10-q2">
+  <div class="qa-head">
+    <div class="meta-row">
+      <span class="qn-badge">২</span>
+      <span class="exam-tag">২০২৬-B-তে এসেছে</span>
+    </div>
+    <h5>What is the main disadvantage of a fuse compared to a circuit breaker?</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Fuse</strong> হলো দিয়াশলাইয়ের কাঠি—একবার জ্বলে পুড়ে গেলে ফেলে দিয়ে নতুন কাঠি লাগাতে হয়! আর <strong>Circuit Breaker (MCB/MCCB)</strong> হলো সুইচ—সমস্যা ঠিক করে ১ সেকেন্ডে হাত দিয়ে <strong>ON (Reset)</strong> করলেই আবার চালু!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>O-D-S-N</code> &rarr; <strong>O</strong>ne-time sacrificial use (Must Replace), <strong>D</strong>owntime / High MTTR, <strong>S</strong>ingle-Phasing Risk in 3-phase, <strong>N</strong>o Remote/SCADA Monitoring.</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Single-Use Sacrificial Element</span>
+      <span class="kw">Physical Replacement &amp; Higher MTTR</span>
+      <span class="kw">Resettable Switch (Circuit Breaker)</span>
+      <span class="kw">Single-Phasing Hazard (3-Phase)</span>
+      <span class="kw">No Remote Trip / BMS Integration</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ও বিস্তারিত ব্যাখ্যা)</span>
+    <p><strong>মূল অসুবিধা (এক লাইনে সরাসরি উত্তর):</strong><br>
+    Circuit Breaker-এর তুলনায় <strong>Fuse-এর প্রধান অসুবিধা হলো এটি এককালীন ব্যবহারযোগ্য (Single-Use / Sacrificial Device)</strong>—একবার ওভারকারেন্ট বা শর্ট-সার্কিটে ফিউজের তার গলে (Blow) গেলে সেটিকে আর রিসেট করা যায় না; প্রতিবার ফিজিক্যালি খুলে নতুন ফিউজ লাগাতে হয়।</p>
+    <p><strong>ব্যাংক ও ডেটা সেন্টারের প্রেক্ষাপটে এর বাড়তি ৪টি সমস্যা:</strong></p>
+    <ol class="steps">
+      <li><strong>বেশি ডাউনটাইম (Higher MTTR):</strong> রাত ২টায় ব্যাংকের ATM বুথ বা ডেটা সেন্টারের ফিউজ কেটে গেলে ঠিক একই রেটিংয়ের স্পেয়ার ফিউজ খুঁজে এনে বদলাতে অনেক সময় নষ্ট হয়; কিন্তু Circuit Breaker ফল্ট মিটিয়ে সাথে সাথে <strong>Reset</strong> করা যায়।</li>
+      <li><strong>ভুল রেটিংয়ের ফিউজ বসানোর ঝুঁকি:</strong> স্পেয়ার ফিউজ না থাকলে অনেকে ভুলে বেশি অ্যাম্পিয়ারের তার (বা সাধারণ তামার তার) বেঁধে দেয়, যা ভয়াবহ বৈদ্যুতিক অগ্নিকাণ্ড ঘটায়!</li>
+      <li><strong>থ্রি-ফেজ সিস্টেমে Single-Phasing বিপদ:</strong> ৩-ফেজ এসি বা জেনারেটরে একটি ফেজের ফিউজ কাটলে বাকি দুই ফেজ চালু থেকে মোটর পুড়িয়ে ফেলতে পারে; কিন্তু ৩-পোল Circuit Breaker একসাথে সব ৩টি ফেজই ট্রিপ করে।</li>
+      <li><strong>ম্যানুয়াল সুইচিং ও অটোমেশনের অভাব:</strong> ফিউজকে সাধারণ ON/OFF সুইচ বা রিমোট <strong>BMS/DCIM</strong> মনিটরিংয়ের সাথে যুক্ত করা যায় না।</li>
+    </ol>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. Direct Answer: Primary Disadvantage</h6>
+    <p>The <strong>main disadvantage of a fuse compared to a circuit breaker</strong> is that a fuse is a <strong>one-time, sacrificial device</strong>: once its metallic element melts to clear an overcurrent or short-circuit fault, it is permanently destroyed and <strong>cannot be reset</strong>—it must be physically removed and replaced with a new fuse of identical rating before power can be restored. In contrast, a <strong>circuit breaker</strong> simply trips its mechanical switch open and can be safely <strong>reset immediately</strong> once the fault is cleared.</p>
+
+    <h6>2. Secondary Operational &amp; Safety Disadvantages (Banking Data Center Context)</h6>
+    <ol class="steps">
+      <li><strong>Increased Downtime &amp; Higher MTTR:</strong> Sourcing and physically replacing a blown HRC or cartridge fuse increases Mean Time To Repair (<code>MTTR</code>), directly hurting SLA availability for ATMs, branch networks, and data center PDUs.</li>
+      <li><strong>Single-Phasing Hazard in Three-Phase Systems:</strong> In a 3-phase CRAC unit or motor circuit, if one phase fuse blows, the other two phases remain energized, causing overheating and motor burnout. A 3-pole/4-pole circuit breaker mechanically trips <strong>all phases simultaneously</strong>.</li>
+      <li><strong>Risk of Improper Replacement (Fire Hazard):</strong> If an exact spare fuse is unavailable, unqualified personnel may substitute an oversized fuse or bare copper wire, defeating overcurrent protection entirely.</li>
+      <li><strong>Lack of Dual Switching, Adjustable Trip &amp; Remote Telemetry:</strong> Unlike circuit breakers, fuses cannot act as routine isolation switches, cannot be tripped remotely via shunt-trip coils / Emergency Power Off (<code>EPO</code>), and offer no native BMS/DCIM status contacts.</li>
+    </ol>
+
+    <h6>3. Compact Comparison: Fuse vs. Circuit Breaker</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Parameter</th><th>Fuse</th><th>Circuit Breaker (MCB / MCCB / ACB)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Reusability</strong></td><td><strong>Single-use (sacrificial)</strong> — must replace after every fault.</td><td><strong>Resettable</strong> — flip toggle/reset button after clearing fault.</td></tr>
+          <tr><td><strong>Restoration Time (MTTR)</strong></td><td>Slower (requires spare stock &amp; manual swap).</td><td>Instantaneous once fault is isolated.</td></tr>
+          <tr><td><strong>3-Phase Protection</strong></td><td>Individual phase blows &rarr; <strong>single-phasing risk</strong>.</td><td>Multi-pole linked mechanism trips all phases together.</td></tr>
+          <tr><td><strong>Operating Speed</strong></td><td>Faster on severe short-circuits (~0.002 s).</td><td>Slightly slower (~0.02–0.05 s), but adequate for most systems.</td></tr>
+          <tr><td><strong>Cost &amp; Maintenance</strong></td><td>Low upfront cost; ongoing spare replacement cost.</td><td>Higher upfront cost; long reusable lifespan + BMS/EPO integration.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q3 ===== -->
+<article class="qa" id="qb6-10-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Differentiate fuse, MCB, MCCB, ELCB/RCCB and ACB.</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ডেটা সেন্টারের বিদ্যুৎ প্রবাহ বড় গেট থেকে ছোট রুমে নামে: <strong>ACB</strong> (সদর দরজা: 6300 A) &rarr; <strong>MCCB</strong> (ফ্লোর বোর্ড: 1600 A) &rarr; <strong>MCB</strong> (র‍্যাক/লাইট: 63 A) + <strong>RCCB</strong> (মানুষের বডিগার্ড: 30 mA শক আটকায়!) + <strong>Fuse</strong> (ওয়ান-টাইম তার)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>A &gt; MC &gt; M</code> (Size: <code>ACB &gt; MCCB &gt; MCB</code>) + <code>RCCB = Human Life (30 mA Leakage)</code> + <code>Fuse = Disposable</code>.</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Breaking Capacity (kA)</span>
+      <span class="kw">Thermal-Magnetic Trip (Overload + Short Circuit)</span>
+      <span class="kw">Residual Current (30 mA Human Protection)</span>
+      <span class="kw">Adjustable Trip Settings (MCCB / ACB)</span>
+      <span class="kw">Banking Panel Hierarchy (Main LT &rarr; Sub-DB &rarr; Rack)</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ও বিস্তারিত ব্যাখ্যা)</span>
+    <p>ব্যাংকের সাবস্টেশন ও ডেটা সেন্টারে কোন জায়গায় কোন প্রোটেকশন ডিভাইস বসে তা সহজে মনে রাখুন:</p>
+    <ol class="steps">
+      <li><strong>Fuse (ফিউজ):</strong> সবচেয়ে সস্তা ও দ্রুত, কিন্তু একবার কাটলে বদলাতে হয়। শুধু ওভারলোড ও শর্ট-সার্কিট থেকে যন্ত্র বাঁচায়।</li>
+      <li><strong>MCB (Miniature Circuit Breaker):</strong> বাসাবাড়ি, অফিস ও সার্ভার র‍্যাকের ছোট সার্কিটে বসে (<strong>৬–৬৩ A</strong>, সর্বোচ্চ ১২৫ A)। রিসেট করা যায়, কিন্তু ট্রিপ কারেন্ট অ্যাডজাস্ট করা যায় না।</li>
+      <li><strong>MCCB (Moulded Case Circuit Breaker):</strong> MCB-র বড় ভাই! ডেটা সেন্টারের বড় Sub-DB, UPS ইনপুট ও CRAC এসিতে বসে (<strong>১০০–১৬০০ A</strong>)। এর ট্রিপ সেটিং <strong>অ্যাডজাস্ট করা যায়</strong> এবং শর্ট-সার্কিট সহ্য ক্ষমতা অনেক বেশি।</li>
+      <li><strong>ELCB / RCCB (Earth Leakage / Residual Current Circuit Breaker):</strong> বাকিগুলো শুধু যন্ত্রপাতি বাঁচায়, কিন্তু <strong>RCCB মানুষের প্রাণ বাঁচায়!</strong> ফেজ ও নিউট্রাল তারের কারেন্টে সামান্য পার্থক্য (মাত্র <strong><code>30 mA</code></strong> — অর্থাৎ কারো শরীরে শক লাগলে বা লিকেজ হলে) দেখলেই ০.০৩ সেকেন্ডে বিদ্যুৎ কেটে দেয়। <em>(মনে রাখবেন: সাধারণ RCCB শর্ট-সার্কিট বা ওভারলোড আটকায় না—তাই একে MCB-র সাথে জুড়ে বসানো হয়; দুটো একসাথে থাকলে তাকে <strong>RCBO</strong> বলে।)</em></li>
+      <li><strong>ACB (Air Circuit Breaker):</strong> সবচেয়ে শক্তিশালী জায়ান্ট ব্রেকার! ব্যাংকের মেইন ট্রান্সফরমার বা জেনারেটরের আউটপুট (<strong>Main LT Panel: ৮০০–৬৩০০ A</strong>)-এ বসে। এতে বাতাসের চাপে আর্ক নেভানো হয় এবং আধুনিক মাইক্রোপ্রসেসর রিলের মাধ্যমে রিমোট কন্ট্রোল করা যায়।</li>
+    </ol>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. Protection Hierarchy in a Banking Data Center</h6>
+    <pre class="diagram">[ 11 kV/400 V Transformer / Diesel Generator ]
+                    |
+                    v
+           [ 1. ACB (800 - 6300 A) ]         &lt;-- Main LT Panel Incomer (Adjustable + Remote BMS)
+                    |
+                    v
+           [ 2. MCCB (100 - 1600 A) ]        &lt;-- UPS Input, CRAC Units &amp; Floor Sub-DBs
+                    |
+        +-----------+-----------+
+        |                       |
+        v                       v
+[ 3. MCB (6 - 63 A) ]   [ 4. RCCB / ELCB ]   &lt;-- Rack PDUs, Branch Sockets (30 mA Shock Protection)
+        |
+        v
+[ 5. Fuse (Plug/Equipment Internal) ]        &lt;-- Sacrificial backup inside UPS/PSU/13A Plugs</pre>
+
+    <h6>2. Comprehensive Five-Way Comparison Matrix</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead>
+          <tr><th>Feature</th><th>Fuse</th><th>MCB</th><th>MCCB</th><th>ELCB / RCCB</th><th>ACB (Air Circuit Breaker)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Full Form</strong></td><td>Fusible Link / HRC Fuse</td><td>Miniature Circuit Breaker</td><td>Moulded Case Circuit Breaker</td><td>Earth Leakage / Residual Current CB</td><td>Air Circuit Breaker</td></tr>
+          <tr><td><strong>Protection Function</strong></td><td>Overload &amp; Short Circuit</td><td>Overload (Thermal) &amp; Short Circuit (Magnetic)</td><td>Overload &amp; Heavy Short Circuit</td><td><strong>Earth Leakage / Electric Shock ONLY</strong> (No overload/SC)</td><td>Heavy Overload, Short Circuit &amp; Earth Fault</td></tr>
+          <tr><td><strong>Current Rating</strong></td><td>1 A – 1,250 A (HRC)</td><td>0.5 A – 63 A (up to 125 A)</td><td>63 A – 1,600 A</td><td>16 A – 100 A (Sensitivity: <strong>30 mA</strong> human, 100–300 mA fire)</td><td><strong>800 A – 6,300 A</strong> (up to 10 kA)</td></tr>
+          <tr><td><strong>Breaking Capacity</strong></td><td>Very High (up to 80–120 kA for HRC)</td><td>Low–Medium (6 – 10 kA)</td><td>High (25 – 100 kA)</td><td>Low (must be backed by MCB/Fuse)</td><td>Very High (50 – 150 kA)</td></tr>
+          <tr><td><strong>Resettable?</strong></td><td><strong>No</strong> (Sacrificial; must replace)</td><td><strong>Yes</strong> (Manual toggle)</td><td><strong>Yes</strong> (Manual / Motorized)</td><td><strong>Yes</strong> (Manual + Test button)</td><td><strong>Yes</strong> (Manual / Motorized / Remote SCADA)</td></tr>
+          <tr><td><strong>Adjustable Trip?</strong></td><td>No (Fixed rating)</td><td>No (Fixed B/C/D curve)</td><td><strong>Yes</strong> (Adjustable Ir, Im)</td><td>Usually Fixed (30/100/300 mA)</td><td><strong>Yes</strong> (Microprocessor LSIG release)</td></tr>
+          <tr><td><strong>Typical Banking Use</strong></td><td>Equipment PSU, 13 A plugs, HRC backup</td><td>Server rack PDUs, lighting, branch PCs</td><td>UPS input/output, CRAC feeders, floor DBs</td><td>ATM booths, branch sockets, wet areas</td><td>Main LT incomer from Transformer &amp; Generator</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Exam Distinction (ELCB vs. RCCB):</strong> Legacy <strong>voltage-operated ELCBs</strong> required an earth wire to detect dangerous body voltage, whereas modern <strong>current-operated RCCBs</strong> use a Zero-Sequence Core Balance Current Transformer (CBCT) to compare Phase and Neutral currents directly—tripping within <code>&lt; 40 ms</code> if imbalance exceeds <code>30 mA</code> even without an earth path. Combining MCB + RCCB in one unit forms an <strong>RCBO</strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q4 ===== -->
+<article class="qa" id="qb6-10-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>Differentiate single-phase and three-phase supply; line voltage and phase voltage.</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Single-Phase</strong> = ১ পা দিয়ে সাইকেল চালানো (পাওয়ার ওঠানামা করে, হালকা লোড: <code>230 V</code>); <strong>Three-Phase</strong> = ৩ জন মিলে ১২০&deg; পর পর প্যাডেল মারা (মসৃণ ও বিশাল শক্তি: <code>400 V</code>, ডেটা সেন্টার/CRAC/UPS)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Star (Y): V<sub>L</sub> = &radic;3 &times; V<sub>ph</sub> (400 = 1.732 &times; 230), I<sub>L</sub> = I<sub>ph</sub></code> &nbsp;|&nbsp; <code>Delta (&Delta;): V<sub>L</sub> = V<sub>ph</sub>, I<sub>L</sub> = &radic;3 &times; I<sub>ph</sub></code>.</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">120&deg; Phase Displacement</span>
+      <span class="kw">Line Voltage V<sub>L</sub> (Phase-to-Phase: 400 V)</span>
+      <span class="kw">Phase Voltage V<sub>ph</sub> (Phase-to-Neutral: 230 V)</span>
+      <span class="kw">Star (Y) vs. Delta (&Delta;) Relations</span>
+      <span class="kw">Constant Power &amp; High Efficiency</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ও বিস্তারিত ব্যাখ্যা)</span>
+    <h6>১. Single-Phase বনাম Three-Phase Supply</h6>
+    <ul>
+      <li><strong>Single-Phase (১-ফেজ, ২ তার — Phase + Neutral):</strong> এতে একটি মাত্র AC ওয়েভ থাকে। বাংলাদেশে এর ভোল্টেজ <strong><code>220–230 V</code> (50 Hz)</strong>। বাসাবাড়ি, ব্যাংকের ব্রাঞ্চ পিসি, লাইট, ফ্যান ও ছোট ATM বুথে ব্যবহৃত হয়।</li>
+      <li><strong>Three-Phase (৩-ফেজ, ৩ বা ৪ তার — R, Y, B + Neutral):</strong> এতে তিনটি আলাদা AC ওয়েভ একে অপরের থেকে ঠিক <strong><code>120&deg;</code></strong> কোণে পিছিয়ে থাকে। ফলে পাওয়ার কখনোই শূন্য হয় না—মসৃণভাবে চলতে থাকে! বাংলাদেশে এর লাইন ভোল্টেজ <strong><code>400 V</code> (50 Hz)</strong>। ডেটা সেন্টারের বড় Online UPS, CRAC এসি, লিফট ও ডিজেল জেনারেটরে ব্যবহৃত হয়।</li>
+    </ul>
+
+    <h6>২. Line Voltage (V<sub>L</sub>) বনাম Phase Voltage (V<sub>ph</sub>)</h6>
+    <ul>
+      <li><strong>Phase Voltage (<code>V<sub>ph</sub></code>):</strong> যেকোনো <strong>১টি ফেজ (R/Y/B) এবং Neutral (N)</strong>-এর মধ্যকার ভোল্টেজ = বাংলাদেশে <strong><code>230 V</code></strong>।</li>
+      <li><strong>Line Voltage (<code>V<sub>L</sub></code>):</strong> যেকোনো <strong>২টি আলাদা ফেজ (যেমন R ও Y)</strong>-এর মধ্যকার ভোল্টেজ = বাংলাদেশে <strong><code>400 V</code></strong>।</li>
+      <li><strong>সম্পর্ক (Star / Wye কানেকশনে):</strong> <code>V<sub>L</sub> = &radic;3 &times; V<sub>ph</sub> &approx; 1.732 &times; 230 V &approx; <b>400 V</b></code>। (আর Delta কানেকশনে Neutral না থাকায় <code>V<sub>L</sub> = V<sub>ph</sub></code>)।</li>
+    </ul>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. Single-Phase vs. Three-Phase AC Power Supply</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Basis</th><th>Single-Phase (1-&phi;) Supply</th><th>Three-Phase (3-&phi;) Supply</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Conductors</strong></td><td>2 wires: 1 Phase (Live) + 1 Neutral (+ Earth).</td><td>3 wires (Delta: R, Y, B) or 4 wires (Star: R, Y, B + Neutral).</td></tr>
+          <tr><td><strong>Standard Voltage (BD/IEC)</strong></td><td><strong>230 V AC</strong>, 50 Hz.</td><td><strong>400 V AC</strong> (Line-to-Line), 230 V (Phase-to-Neutral), 50 Hz.</td></tr>
+          <tr><td><strong>Phase Angle</strong></td><td>Single alternating sinusoidal wave.</td><td>Three identical waves displaced by <strong>120&deg;</strong> electrically.</td></tr>
+          <tr><td><strong>Power Delivery</strong></td><td>Pulsating (drops to zero twice per cycle).</td><td><strong>Constant, ripple-free power</strong>; inherently creates rotating magnetic field.</td></tr>
+          <tr><td><strong>Power Formula</strong></td><td><code>P = V &times; I &times; cos&phi;</code></td><td><code>P = &radic;3 &times; V<sub>L</sub> &times; I<sub>L</sub> &times; cos&phi;</code></td></tr>
+          <tr><td><strong>Efficiency &amp; Copper</strong></td><td>Lower efficiency; more conductor copper per kW.</td><td>Higher efficiency; delivers ~1.732&times; power with less copper per kW.</td></tr>
+          <tr><td><strong>Banking Applications</strong></td><td>Branch PCs, printers, lighting, small ATMs.</td><td>Data Center UPS (&gt;10 kVA), CRAC precision chillers, generators, elevators.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. Line Voltage (V<sub>L</sub>) vs. Phase Voltage (V<sub>ph</sub>)</h6>
+    <pre class="diagram">        STAR (WYE / Y) 4-WIRE CONNECTION (Standard Distribution)
+                         R (Phase 1)
+                         |
+                 V_ph    | (230 V)         &lt;-- Line Voltage V_L (between R &amp; Y) = 400 V
+                (R to N) |                     Phase Voltage V_ph (between R &amp; N) = 230 V
+                         N (Neutral) ---&gt; Neutral Wire
+                        / \
+                230 V  /   \  230 V
+                      /     \
+              Y (Phase 2)   B (Phase 3)    &lt;-- V_L = sqrt(3) * V_ph = 1.732 * 230 V = 400 V</pre>
+
+    <svg class="clock-svg" viewBox="0 0 680 175" role="img" aria-label="Star and Delta Line vs Phase Voltage Relations" style="max-width:660px;margin:.6rem auto;display:block">
+      <rect x="0" y="0" width="680" height="175" rx="10" fill="#f7f4ee"/>
+      <text x="340" y="21" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700" fill="#0c1e33">3-Phase Connections: Line Voltage (V_L) vs. Phase Voltage (V_ph)</text>
+      <!-- Star -->
+      <rect x="20" y="34" width="305" height="126" rx="8" fill="#0c1e33" stroke="#c4a35a" stroke-width="1.5"/>
+      <text x="172" y="53" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700" fill="#c4a35a">Star (Y) Connection (4-Wire)</text>
+      <line x1="120" y1="100" x2="120" y2="64" stroke="#ef4444" stroke-width="3"/>
+      <line x1="120" y1="100" x2="86" y2="125" stroke="#eab308" stroke-width="3"/>
+      <line x1="120" y1="100" x2="154" y2="125" stroke="#3b82f6" stroke-width="3"/>
+      <circle cx="120" cy="100" r="4" fill="#ffffff"/>
+      <text x="120" y="61" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9" font-weight="700" fill="#fca5a5">R</text>
+      <text x="77" y="132" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9" font-weight="700" fill="#fde047">Y</text>
+      <text x="163" y="132" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9" font-weight="700" fill="#93c5fd">B</text>
+      <text x="131" y="103" font-family="IBM Plex Sans,sans-serif" font-size="8.5" fill="#ffffff">N</text>
+      <text x="240" y="84" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" font-weight="700" fill="#ffffff">V_L = √3 × V_ph</text>
+      <text x="240" y="102" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9.5" fill="#e5d5a7">400 V = 1.732 × 230 V</text>
+      <text x="240" y="122" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" font-weight="700" fill="#86efac">I_L = I_ph</text>
+      <text x="240" y="142" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="8.5" fill="#cbd5e1">Supplies both 400V &amp; 230V</text>
+      <!-- Delta -->
+      <rect x="355" y="34" width="305" height="126" rx="8" fill="#142d4c" stroke="#c4a35a" stroke-width="1.5"/>
+      <text x="507" y="53" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700" fill="#c4a35a">Delta (Δ) Connection (3-Wire)</text>
+      <polygon points="445,68 408,128 482,128" fill="none" stroke="#c4a35a" stroke-width="2.5"/>
+      <text x="445" y="64" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9" font-weight="700" fill="#fca5a5">R</text>
+      <text x="398" y="134" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9" font-weight="700" fill="#fde047">Y</text>
+      <text x="492" y="134" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9" font-weight="700" fill="#93c5fd">B</text>
+      <text x="578" y="84" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" font-weight="700" fill="#ffffff">V_L = V_ph</text>
+      <text x="578" y="102" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9.5" fill="#e5d5a7">(No Neutral Wire)</text>
+      <text x="578" y="122" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" font-weight="700" fill="#86efac">I_L = √3 × I_ph</text>
+      <text x="578" y="142" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="8.5" fill="#cbd5e1">Heavy Motors / Transformers</text>
+    </svg>
+
+    <ul>
+      <li><strong>Line Voltage (<code>V<sub>L</sub></code>):</strong> Potential difference measured between any <strong>two phase conductors</strong> (<code>R–Y</code>, <code>Y–B</code>, or <code>B–R</code>). In Bangladesh/IEC grids, <code>V<sub>L</sub> = 400 V</code>.</li>
+      <li><strong>Phase Voltage (<code>V<sub>ph</sub></code>):</strong> Potential difference measured across a <strong>single winding</strong> (or between any one phase conductor and the Neutral <code>N</code> in a Star system). In Bangladesh/IEC grids, <code>V<sub>ph</sub> = 230 V</code>.</li>
+      <li><strong>Mathematical Relationships:</strong>
+        <ul>
+          <li><strong>Star (Y) System:</strong> <code>V<sub>L</sub> = &radic;3 &times; V<sub>ph</sub></code> and <code>I<sub>L</sub> = I<sub>ph</sub></code> (used on the secondary of bank distribution transformers so racks can tap 230 V single-phase while CRAC/UPS tap 400 V three-phase).</li>
+          <li><strong>Delta (&Delta;) System:</strong> <code>V<sub>L</sub> = V<sub>ph</sub></code> and <code>I<sub>L</sub> = &radic;3 &times; I<sub>ph</sub></code> (used in high-torque 3-phase motors and primary distribution lines).</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q5 ===== -->
+<article class="qa" id="qb6-10-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>A 15 kW three-phase load at 400 V and power factor 0.8: find the line current.</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> থ্রি-ফেজ অংক মানেই সূত্রে <strong><code>&radic;3</code> (1.732)</strong> বসবে! <code>400 &times; 0.8 = 320</code> &rarr; <code>320 &times; 1.732 &approx; 554.24</code> &rarr; <code>15,000 &divide; 554.24 &approx; <b>27.06 A</b></code>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>I<sub>L</sub> = P / (&radic;3 &times; V<sub>L</sub> &times; cos&phi;) = 15000 / 554.26 = 27.06 A</code>.</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Three-Phase Active Power Formula</span>
+      <span class="kw">&radic;3 &approx; 1.732</span>
+      <span class="kw">Line Voltage V<sub>L</sub> = 400 V</span>
+      <span class="kw">Line Current I<sub>L</sub> = 27.06 A</span>
+      <span class="kw">Apparent Power S = 18.75 kVA</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (ক্যালকুলেটর ছাড়া সহজ সমাধান)</span>
+    <p><strong>দেওয়া আছে:</strong></p>
+    <ul>
+      <li>তিন-ফেজ লোডের অ্যাক্টিভ পাওয়ার, <code>P = 15 kW = 15,000 W</code></li>
+      <li>লাইন ভোল্টেজ, <code>V<sub>L</sub> = 400 V</code></li>
+      <li>পাওয়ার ফ্যাক্টর, <code>cos&phi; = 0.8</code></li>
+    </ul>
+    <p><strong>সূত্র:</strong></p>
+    <div class="formula">P = &radic;3 &times; V<sub>L</sub> &times; I<sub>L</sub> &times; cos&phi; &nbsp;&rArr;&nbsp; I<sub>L</sub> = P / (&radic;3 &times; V<sub>L</sub> &times; cos&phi;)</div>
+    <ol class="steps">
+      <li><strong>ক্যালকুলেটর ছাড়া নিচের গুণফল বের করুন:</strong>
+        <ul>
+          <li>আগে <code>400 &times; 0.8 = 320</code>।</li>
+          <li>এবার <code>320 &times; 1.732 = (300 &times; 1.732) + (20 &times; 1.732) = 519.6 + 34.64 = <b>554.24</b></code>।</li>
+        </ul>
+      </li>
+      <li><strong>ভাগ করুন:</strong> <code>I<sub>L</sub> = 15,000 / 554.24 &approx; <b>27.06 A</b></code>।</li>
+    </ol>
+    <p class="one-line"><strong>ব্যাংকিং প্রয়োগ:</strong> এই ১৫ kW লোডের জন্য (যেমন একটি ডেটা সেন্টার CRAC ইউনিট বা ছোট ৩-ফেজ UPS) 125% সেফটি মার্জিনে (<code>27.06 &times; 1.25 = 33.8 A</code>) কমপক্ষে একটি <strong>40 A 3-Pole/4-Pole MCB বা MCCB</strong> বেছে নিতে হবে!</p>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. Given Parameters</h6>
+    <ul>
+      <li>Active (Real) Power, <code>P = 15 kW = 15,000 W</code></li>
+      <li>Three-Phase Line-to-Line Voltage, <code>V<sub>L</sub> = 400 V</code></li>
+      <li>Power Factor, <code>cos&phi; = 0.8</code> (lagging)</li>
+      <li>Three-phase constant, <code>&radic;3 &approx; 1.73205</code></li>
+    </ul>
+
+    <h6>2. Formula &amp; Step-by-Step Calculation</h6>
+    <p>For a balanced three-phase AC system, real power is given by:</p>
+    <div class="formula">P = &radic;3 &times; V<sub>L</sub> &times; I<sub>L</sub> &times; cos&phi;</div>
+    <p>Rearranging for the line current (<code>I<sub>L</sub></code>):</p>
+    <div class="formula">I<sub>L</sub> = P / (&radic;3 &times; V<sub>L</sub> &times; cos&phi;)</div>
+    <ol class="steps">
+      <li><strong>Step 1 — Compute Denominator:</strong>
+        <div class="formula">&radic;3 &times; V<sub>L</sub> &times; cos&phi; = 1.73205 &times; 400 &times; 0.8 = 1.73205 &times; 320 = 554.256 V</div>
+      </li>
+      <li><strong>Step 2 — Compute Line Current (<code>I<sub>L</sub></code>):</strong>
+        <div class="formula">I<sub>L</sub> = 15,000 / 554.256 = <b>27.06 A</b></div>
+      </li>
+      <li><strong>Step 3 — Engineering Cross-Check via Apparent Power (<i>S</i>):</strong>
+        <div class="formula">S = P / cos&phi; = 15 kW / 0.8 = 18.75 kVA &nbsp;&rArr;&nbsp; I<sub>L</sub> = 18,750 / (1.73205 &times; 400) = <b>27.06 A</b> &checkmark;</div>
+      </li>
+    </ol>
+    <p><strong>Final Answer:</strong> The line current drawn by the 15 kW three-phase load is <strong><code>27.06 A</code></strong>. <em>(Practical Banking Engineering Note: Applying a 125% continuous-load breaker factor gives <code>33.83 A</code>, so a standard <strong>40 A 3-pole/4-pole MCCB/MCB</strong> is specified.)</em></p>
+  </div>
+</article>
+
+<!-- ===== Q6 ===== -->
+<article class="qa" id="qb6-10-q6">
+  <div class="qa-head">
+    <span class="qn-badge">৬</span>
+    <h5>What is power factor? What are its effects and how is it corrected? Differentiate kW and kVA.</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> কোল্ড ড্রিংক্সের গ্লাসে <strong>আসল পানীয় = <code>kW</code></strong>, <strong>ফেনা = <code>kVAR</code></strong>, আর <strong>পুরো গ্লাস = <code>kVA</code></strong>। <code>PF = kW / kVA</code>। পাওয়ার ফ্যাক্টর কম হলে কারেন্ট বাড়ে &rarr; তার গরম, ভোল্টেজ ড্রপ ও বিদ্যুৎ বিল জরিমানা! ঠিক করার ওষুধ = <strong>Capacitor Bank / APFC Panel</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Low PF = C-L-V-P-O</code> (High <strong>C</strong>urrent, Copper <strong>L</strong>oss <code>I&sup2;R</code>, <strong>V</strong>oltage Drop, Utility <strong>P</strong>enalty, <strong>O</strong>versized Equipment) &rarr; Fix with <strong>APFC Capacitor Bank</strong>.</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Power Triangle (kW, kVAR, kVA)</span>
+      <span class="kw">cos&phi; = Real Power / Apparent Power</span>
+      <span class="kw">I&sup2;R Copper Loss &amp; Utility Penalty</span>
+      <span class="kw">Shunt Capacitor Bank / APFC Panel</span>
+      <span class="kw">Synchronous Condenser &amp; Active PFC</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ও বিস্তারিত ব্যাখ্যা)</span>
+    <h6>১. Power Factor (PF) কী?</h6>
+    <p>AC সার্কিটে ভোল্টেজ ও কারেন্টের মধ্যকার ফেজ কোণ <code>&phi;</code>-এর কোসাইন (<strong><code>cos&phi;</code></strong>) অথবা <strong>অ্যাক্টিভ পাওয়ার (<code>kW</code>) ও অ্যাপারেন্ট পাওয়ার (<code>kVA</code>)-এর অনুপাতকে Power Factor</strong> বলে। এর মান <code>0</code> থেকে <code>1</code> (বা <code>0%</code> থেকে <code>100%</code>)-এর মধ্যে থাকে। আদর্শ মান <code>&ge; 0.95</code>।</p>
+    <div class="formula">Power Factor (PF) = cos&phi; = Real Power (kW) / Apparent Power (kVA)</div>
+
+    <h6>২. Low Power Factor (যেমন 0.65)-এর ক্ষতিকর প্রভাব কী?</h6>
+    <p>সূত্র <code>I = P / (V &times; cos&phi;)</code> অনুযায়ী <code>cos&phi;</code> কমলে একই পাওয়ার দিতে <strong>কারেন্ট (<code>I</code>) অনেক বেড়ে যায়</strong>। এর ৫টি ক্ষতি:</p>
+    <ol class="steps">
+      <li><strong>বেশি কারেন্ট ও বড় যন্ত্রপাতি:</strong> একই ১৫ kW লোড চালাতে বড় সাইজের ট্রান্সফরমার, জেনারেটর, UPS ও মোটা ক্যাবল কিনতে হয় (মূলধন খরচ বাড়ে)।</li>
+      <li><strong>বেশি Copper Loss (<code>I&sup2;R</code>):</strong> কারেন্ট বাড়লে তারের ভেতর তাপ অপচয় বর্গাকারে বেড়ে যায়।</li>
+      <li><strong>ভোল্টেজ ড্রপ (Poor Voltage Regulation):</strong> ক্যাবলে ভোল্টেজ ড্রপ বেড়ে সার্ভার/মোটর ঠিকমতো ভোল্টেজ পায় না।</li>
+      <li><strong>বিদ্যুৎ বিলে জরিমানা (Utility Penalty):</strong> বাংলাদেশের DESCO / DPDC / BPDB বাণিজ্যিক গ্রাহকদের Power Factor <strong><code>0.95</code>-এর নিচে</strong> নামলে বাড়তি সারচার্জ/জরিমানা করে!</li>
+      <li><strong>সিস্টেম ক্যাপাসিটি নষ্ট হওয়া:</strong> UPS ও জেনারেটরের kVA ক্যাপাসিটি অকাজের Reactive Power-এ আটকে যায়।</li>
+    </ol>
+
+    <h6>৩. Power Factor কীভাবে উন্নত (Correct) করা হয়?</h6>
+    <ul>
+      <li><strong>Shunt Capacitor Bank ও APFC (Automatic Power Factor Correction) Panel:</strong> ইন্ডাকটিভ লোড (মোটর, CRAC কম্প্রেসার, ট্রান্সফরমার) Lagging Reactive Power টানে; প্যারালালে <strong>Capacitor Bank</strong> বসালে এটি Leading Reactive Power সরবরাহ করে ল্যাগিং কারেন্টকে কাটাকাটি করে দেয়! আধুনিক ব্যাংক ভবনে <strong>APFC Panel</strong> অটোমেটিক PF <code>0.98</code> ধরে রাখে।</li>
+      <li><strong>Synchronous Condenser:</strong> বড় ইন্ডাস্ট্রিতে ওভার-এক্সাইটেড সিনক্রোনাস মোটর ব্যবহার করা হয়।</li>
+      <li><strong>Active PFC SMPS:</strong> আধুনিক সার্ভার পাওয়ার সাপ্লাই (80 PLUS Platinum/Titanium) ও IGBT Online UPS-এ বিল্ট-ইন <strong>Active PFC</strong> থাকে যা ইনপুট PF <code>&ge; 0.99</code> রাখে।</li>
+    </ul>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. Definition of Power Factor &amp; The Power Triangle</h6>
+    <p><strong>Power Factor (<code>PF</code>)</strong> is the ratio of <strong>Real (Active) Power (<code>P</code> in kW)</strong> that performs useful work to <strong>Apparent Power (<code>S</code> in kVA)</strong> supplied by the source; equivalently, for sinusoidal waveforms, it is the cosine of the phase angle (<code>&phi;</code>) between voltage and current:</p>
+    <div class="formula">PF = cos&phi; = P (kW) / S (kVA), &nbsp;&nbsp; where &nbsp; S&sup2; = P&sup2; + Q&sup2; &nbsp;(Q = Reactive Power in kVAR)</div>
+
+    <svg class="clock-svg" viewBox="0 0 640 165" role="img" aria-label="AC Power Triangle kW kVAR kVA" style="max-width:600px;margin:.6rem auto;display:block">
+      <rect x="0" y="0" width="640" height="165" rx="10" fill="#f7f4ee"/>
+      <text x="320" y="21" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700" fill="#0c1e33">AC Power Triangle &amp; Capacitor Power Factor Correction</text>
+      <polygon points="75,135 335,135 335,42" fill="#0c1e33" fill-opacity="0.1" stroke="#0c1e33" stroke-width="2.5"/>
+      <line x1="75" y1="135" x2="335" y2="100" stroke="#1e6b4a" stroke-width="2.5" stroke-dasharray="5,3"/>
+      <line x1="348" y1="44" x2="348" y2="98" stroke="#b91c1c" stroke-width="2.2"/>
+      <polygon points="343,96 348,104 353,96" fill="#b91c1c"/>
+      <text x="205" y="152" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10.5" font-weight="700" fill="#0c1e33">Real Power P (kW) — Useful Work</text>
+      <text x="175" y="79" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" font-weight="700" fill="#142d4c" transform="rotate(-19 175 79)">Apparent Power S (kVA)</text>
+      <text x="230" y="124" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9" font-weight="700" fill="#1e6b4a">Corrected S' (PF → 0.98)</text>
+      <text x="108" y="131" font-family="IBM Plex Sans,sans-serif" font-size="10" font-weight="700" fill="#0c1e33">φ</text>
+      <text x="495" y="64" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" font-weight="700" fill="#b91c1c">Capacitor Bank cancels Q (kVAR)</text>
+      <text x="495" y="84" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9.5" fill="#1c2430">• Reduces angle φ → smaller kVA</text>
+      <text x="495" y="102" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9.5" fill="#1c2430">• Lowers line current I &amp; I²R loss</text>
+      <text x="495" y="120" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9.5" fill="#1c2430">• Eliminates DPDC/DESCO PF penalty</text>
+      <text x="495" y="138" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9.5" fill="#1c2430">• Frees UPS &amp; Generator capacity</text>
+    </svg>
+
+    <h6>2. Adverse Effects of Low Power Factor</h6>
+    <ol class="steps">
+      <li><strong>Higher Line Current:</strong> Since <code>I = P / (&radic;3 &times; V<sub>L</sub> &times; cos&phi;)</code>, lowering PF from <code>1.0</code> to <code>0.7</code> increases line current by <strong>43%</strong> for the exact same kW load.</li>
+      <li><strong>Increased Copper (<code>I&sup2;R</code>) Losses &amp; Heating:</strong> Doubling current quadruples conductor heat losses across cables, switchgear, and transformers.</li>
+      <li><strong>Poor Voltage Regulation:</strong> Higher current causes larger <code>I &times; Z</code> voltage drops, risking brownouts for sensitive banking equipment.</li>
+      <li><strong>Oversized Infrastructure (High CAPEX):</strong> Transformers, diesel generators, and UPS units are rated in <code>kVA</code>; poor PF forces purchasing oversized equipment.</li>
+      <li><strong>Utility Tariffs &amp; Penalties:</strong> Electric utilities (e.g., DPDC/DESCO) impose financial penalties when commercial facility PF drops below <strong>0.95</strong>.</li>
+    </ol>
+
+    <h6>3. Methods of Power Factor Correction (PFC)</h6>
+    <ul>
+      <li><strong>Static Shunt Capacitor Banks &amp; APFC Panels:</strong> Inductive loads (CRAC compressors, motors, chokes) draw lagging reactive current; capacitors draw leading reactive current, locally supplying <code>kVAR</code> so the utility/generator supplies mainly real <code>kW</code>. Banking buildings use <strong>APFC (Automatic Power Factor Correction)</strong> panels that switch capacitor steps automatically to maintain <code>PF &approx; 0.98</code>.</li>
+      <li><strong>Active PFC in IT Power Supplies &amp; IGBT UPS:</strong> Modern enterprise server PSUs (80 PLUS Platinum) and IGBT-rectifier Online UPS systems incorporate active electronic PFC circuits keeping input PF at <strong><code>0.99</code></strong> with low harmonic distortion (<code>THDi &lt; 3%</code>).</li>
+      <li><strong>Synchronous Condensers:</strong> Over-excited synchronous motors running at no load used in large industrial substations for smooth, continuous reactive power compensation.</li>
+    </ul>
+
+    <h6>4. Comparison: kW vs. kVA</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Dimension</th><th>kW (Kilowatt — Real / Active Power)</th><th>kVA (Kilovolt-Ampere — Apparent Power)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Physical Meaning</strong></td><td>Actual working power converted into computing, cooling, light, or mechanical output.</td><td>Total vector sum of Real Power (<code>kW</code>) and Reactive Power (<code>kVAR</code>) delivered by the source.</td></tr>
+          <tr><td><strong>Formula (3-&phi;)</strong></td><td><code>kW = (&radic;3 &times; V<sub>L</sub> &times; I<sub>L</sub> &times; cos&phi;) / 1000</code></td><td><code>kVA = (&radic;3 &times; V<sub>L</sub> &times; I<sub>L</sub>) / 1000</code></td></tr>
+          <tr><td><strong>Relationship</strong></td><td><code>kW = kVA &times; Power Factor</code></td><td><code>kVA = kW / Power Factor</code></td></tr>
+          <tr><td><strong>Equipment Rated In</strong></td><td>Heaters, IT server loads, motors (output), utility energy bills (<code>kWh</code>).</td><td><strong>Transformers, Diesel Generators, and UPS systems</strong> (since insulation/copper limits depend on V &amp; I regardless of PF).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q7 ===== -->
+<article class="qa" id="qb6-10-q7">
+  <div class="qa-head">
+    <span class="qn-badge">৭</span>
+    <h5>Ten PCs of 300 W run 8 hours a day for 30 days. Find the energy consumed and the bill at Tk 8 per unit.</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১টি পিসি <code>300 W</code> &rarr; ১০টি পিসি = <code>3000 W = <b>3 kW</b></code>! প্রতিদিন ৮ ঘণ্টা = <code>3 &times; 8 = 24</code> ইউনিট; ৩০ দিনে = <code>24 &times; 30 = <b>720 ইউনিট (kWh)</b></code> &rarr; ৮ টাকা দরে বিল = <code>720 &times; 8 = <b>Tk 5,760</b></code>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>1 Unit = 1 kWh = 1000 Wh</code> &rarr; <code>3 kW &times; 8 h &times; 30 d = 720 kWh &times; Tk 8 = Tk 5,760</code>.</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">1 Electrical Unit = 1 kWh</span>
+      <span class="kw">Total Load P = 3 kW</span>
+      <span class="kw">Daily Energy = 24 kWh</span>
+      <span class="kw">Monthly Energy = 720 kWh (Units)</span>
+      <span class="kw">Total Electricity Bill = Tk 5,760</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (ক্যালকুলেটর ছাড়া ৩ ধাপে সমাধান)</span>
+    <ol class="steps">
+      <li><strong>মোট পাওয়ার (kW-এ রূপান্তর):</strong><br>
+        ১০টি PC-এর মোট পাওয়ার = <code>10 &times; 300 W = 3,000 W = 3,000 / 1,000 = <b>3 kW</b></code>।</li>
+      <li><strong>মোট ব্যয়িত শক্তি (Energy in kWh / Units):</strong><br>
+        আমরা জানি, <code>1 Unit = 1 kWh</code>।<br>
+        মোট সময় = <code>8 ঘণ্টা/দিন &times; 30 দিন = 240 ঘণ্টা</code>।<br>
+        মোট শক্তি = <code>3 kW &times; 240 ঘণ্টা = <b>720 kWh (720 Units)</b></code>।</li>
+      <li><strong>মোট বিদ্যুৎ বিল (প্রতি ইউনিট ৮ টাকা):</strong><br>
+        বিল = <code>720 &times; 8 = (700 &times; 8) + (20 &times; 8) = 5,600 + 160 = <b>5,760 টাকা (Tk 5,760)</b></code>।</li>
+    </ol>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. Given Data</h6>
+    <ul>
+      <li>Number of PCs, <code>N = 10</code></li>
+      <li>Power rating per PC, <code>P<sub>each</sub> = 300 W</code></li>
+      <li>Daily operating duration, <code>t<sub>day</sub> = 8 hours/day</code></li>
+      <li>Total operating days, <code>D = 30 days</code></li>
+      <li>Electricity tariff rate = <code>Tk 8 per unit</code> (where <code>1 Unit = 1 kWh</code>)</li>
+    </ul>
+
+    <h6>2. Step-by-Step Calculation</h6>
+    <ol class="steps">
+      <li><strong>Step 1 — Total Power Consumption (<i>P</i><sub>total</sub>):</strong>
+        <div class="formula">P<sub>total</sub> = N &times; P<sub>each</sub> = 10 &times; 300 W = 3,000 W = 3,000 / 1,000 = <b>3 kW</b></div>
+      </li>
+      <li><strong>Step 2 — Total Operating Time (<i>T</i>):</strong>
+        <div class="formula">T = 8 hours/day &times; 30 days = <b>240 hours</b></div>
+      </li>
+      <li><strong>Step 3 — Total Electrical Energy Consumed (<i>E</i>):</strong>
+        <div class="formula">E = P<sub>total</sub> &times; T = 3 kW &times; 240 hours = <b>720 kWh (720 Units)</b></div>
+      </li>
+      <li><strong>Step 4 — Total Electricity Bill:</strong>
+        <div class="formula">Total Bill = Energy (Units) &times; Tariff Rate = 720 &times; Tk 8 = <b>Tk 5,760</b></div>
+      </li>
+    </ol>
+    <p><strong>Final Answer:</strong> Total energy consumed = <strong><code>720 kWh (720 units)</code></strong>; Total electricity bill = <strong><code>Tk 5,760</code></strong>.</p>
+  </div>
+</article>
+<!-- ===== Q8 ===== -->
+<article class="qa" id="qb6-10-q8">
+  <div class="qa-head">
+    <span class="qn-badge">৮</span>
+    <h5>Explain earthing: purpose, types (plate, pipe), maintenance and acceptable earth resistance.</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Earthing</strong> হলো মাটির নিচে তৈরি <strong>"ফল্ট কারেন্টের জরুরি নর্দমা (Low-Resistance Drain)"</strong>—সার্ভারের বডিতে বিদ্যুৎ লিক করলে মানুষের শরীরের বদলে সহজ পথ দিয়ে মাটিতে চলে যায়! ডেটা সেন্টারের জন্য জাদুর সংখ্যা: <strong><code>&lt; 1 &Omega;</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>P-P + C-S-W + 1-2-5</code> &rarr; <strong>P</strong>late &amp; <strong>P</strong>ipe Earthing; <strong>C</strong>harcoal + <strong>S</strong>alt + <strong>W</strong>atering; Earth Resistance: <strong>&lt;1 &Omega;</strong> (Data Center/Server), <strong>&le;2 &Omega;</strong> (Substation), <strong>&le;5 &Omega;</strong> (General Building).</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Low-Resistance Fault Current Path</span>
+      <span class="kw">Plate Earthing vs. Pipe Earthing</span>
+      <span class="kw">Charcoal, Salt &amp; Periodic Watering</span>
+      <span class="kw">Data Center Earth Resistance (&lt; 1 &Omega;)</span>
+      <span class="kw">Earth Megger (Fall-of-Potential Test)</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ও বিস্তারিত ব্যাখ্যা)</span>
+    <h6>১. Earthing (আর্থিং) কী এবং এর উদ্দেশ্য (Purpose)?</h6>
+    <p>কোনো বৈদ্যুতিক যন্ত্রের (সার্ভার র‍্যাক, UPS, জেনারেটর, ATM) ধাতব বডি (Non-current-carrying metallic frame)-কে একটি অতি-নিম্ন রোধের তারের মাধ্যমে সরাসরি মাটির গভীরে যুক্ত করাকে <strong>Earthing (Grounding)</strong> বলে। এর ৪টি প্রধান উদ্দেশ্য:</p>
+    <ol class="steps">
+      <li><strong>মানুষকে বৈদ্যুতিক শক থেকে বাঁচানো:</strong> ইনসুলেশন নষ্ট হয়ে বডিতে কারেন্ট লিক হলে আর্থিং দিয়ে মাটিতে চলে যায় এবং সাথে সাথে MCB/RCCB ট্রিপ করে।</li>
+      <li><strong>সার্ভার ও ডেটা সেন্টারের যন্ত্রপাতি সুরক্ষা:</strong> লিকেজ কারেন্ট, <strong>ESD (Static Electricity)</strong> এবং বজ্রপাতের (Lightning Surge) অতিরিক্ত ভোল্টেজ মাটিতে পাঠিয়ে সার্ভার মাদারবোর্ড বাঁচায়।</li>
+      <li><strong>নিউট্রাল ভোল্টেজ স্থির রাখা:</strong> থ্রি-ফেজ সিস্টেমে নিউট্রাল-টু-আর্থ ভোল্টেজ (<code>N-E Voltage</code>) <strong><code>&lt; 1–2 V</code></strong>-এর মধ্যে স্থির রাখে, যাতে সার্ভার ও নেটওয়ার্ক সুইচে Noise/EMI না হয়।</li>
+      <li><strong>বৈদ্যুতিক অগ্নিকাণ্ড প্রতিরোধ:</strong> শর্ট-সার্কিট/আর্থ ফল্ট দ্রুত ক্লিয়ার করে আগুন লাগা আটকায়।</li>
+    </ol>
+
+    <h6>২. আর্থিংয়ের প্রধান দুটি ধরন (Plate বনাম Pipe Earthing)</h6>
+    <ul>
+      <li><strong>Plate Earthing:</strong> মাটির ২–৩ মিটার গভীরে একটি <strong>তামার প্লেট (Copper: 60&times;60&times;0.315 cm)</strong> বা GI প্লেট খাড়াভাবে বসিয়ে তার চারপাশে স্তরে স্তরে <strong>কাঠকয়লা (Charcoal) ও লবণ (Salt)</strong> দেওয়া হয় এবং ওপর থেকে পানি ঢালার জন্য ফানেল-পাইপ রাখা হয়। ডেটা সেন্টার ও ব্যাংকের সাবস্টেশনে এটিই সেরা।</li>
+      <li><strong>Pipe Earthing (সবচেয়ে প্রচলিত ও সাশ্রয়ী):</strong> মাটির ২.৫–৩.৭৫ মিটার গভীরে ছিদ্রযুক্ত <strong>GI পাইপ (ব্যাস ৩৮–৫০ mm)</strong> বা কপার-বন্ডেড রড পুঁতে চারপাশে কয়লা-লবণ ভরে দেওয়া হয়। বসানো ও রক্ষণাবেক্ষণ সহজ।</li>
+    </ul>
+
+    <h6>৩. রক্ষণাবেক্ষণ (Maintenance) ও গ্রহণযোগ্য Earth Resistance</h6>
+    <ul>
+      <li><strong>রক্ষণাবেক্ষণ:</strong> শুষ্ক মৌসুমে আর্থ পিটের ফানেল দিয়ে নিয়মিত <strong>পানি ও লবণ-পানি</strong> ঢেলে মাটি আর্দ্র রাখা, কপার স্ট্রিপ ও বোল্টের জং পরিষ্কার করে টাইট দেওয়া, এবং প্রতি ৬ মাসে <strong>Digital Earth Tester (Megger)</strong> দিয়ে রোধ মাপা।</li>
+      <li><strong>গ্রহণযোগ্য Earth Resistance মান:</strong>
+        <ul>
+          <li><strong>ব্যাংকের ডেটা সেন্টার / সার্ভার রুম / টেলিকম:</strong> <strong><code>&lt; 1 &Omega;</code></strong> (আদর্শ Dedicated Clean Earth)।</li>
+          <li><strong>বড় পাওয়ার সাবস্টেশন:</strong> <code>&le; 1–2 &Omega;</code>।</li>
+          <li><strong>সাধারণ অফিস / বাসাবাড়ি:</strong> <code>&le; 5 &Omega;</code>।</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. Definition &amp; Core Purposes of Earthing</h6>
+    <p><strong>Earthing (Grounding)</strong> is the deliberate connection of non-current-carrying metallic enclosures of electrical equipment (server racks, UPS cabinets, generators, transformers) and system neutrals to the general mass of the Earth via a low-impedance conductor.</p>
+    <ol class="steps">
+      <li><strong>Human Safety (Shock Prevention):</strong> Provides a path of least resistance for fault currents, keeping exposed chassis potential near 0 V and ensuring immediate tripping of MCBs/MCCBs/RCCBs.</li>
+      <li><strong>Equipment &amp; Surge Protection:</strong> Safely dissipates lightning surges, switching transients, and Electrostatic Discharge (<code>ESD</code>) away from sensitive banking servers and switches.</li>
+      <li><strong>Voltage Stabilization &amp; EMI Reduction:</strong> Maintains a stable reference potential and keeps <strong>Neutral-to-Earth voltage (<code>V<sub>N-E</sub></code>) &lt; 1–2 V</strong>, preventing data corruption and PSU instability.</li>
+      <li><strong>Fire Prevention:</strong> Prevents sustained arcing or localized heating caused by high-impedance earth leakage faults.</li>
+    </ol>
+
+    <h6>2. Types of Earthing: Plate Earthing vs. Pipe Earthing</h6>
+    <pre class="diagram">          PIPE EARTHING                                  PLATE EARTHING
+     [ Funnel + Watering Cap ]                     [ Funnel + Inspection Chamber ]
+               |                                                |
+     ======+===+===+====== Ground Level               ======+===+===+====== Ground Level
+           |  [GI  |                                        |  19mm |
+           |  Pipe |  &lt;-- Alternate Layers                  |  Pipe |  &lt;-- Copper/GI Strip
+           | 38mm  |      of Charcoal &amp; Salt                |       |      to Earth Busbar
+           |  with |      (retains moisture                 |  +----+----+
+           | Holes |       &amp; lowers soil                    |  | 60x60cm | &lt;-- Copper (3.15mm)
+           | 2.5-  |       resistivity)                     |  |  Plate  |     or GI (6.3mm)
+           | 3.75m |                                        |  +---------+     in Charcoal+Salt
+           +-------+                                        (Depth: 2.5 - 3 m)</pre>
+
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Feature</th><th>Plate Earthing</th><th>Pipe Earthing</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Electrode</strong></td><td>Copper plate (<code>60&times;60&times;0.315 cm</code>) or GI plate (<code>60&times;60&times;0.63 cm</code>) buried vertically at 2.5–3 m depth.</td><td>Perforated GI pipe (<code>38–50 mm</code> dia, <code>2.5–3.75 m</code> long) or Copper-bonded rod driven vertically.</td></tr>
+          <tr><td><strong>Soil Treatment</strong></td><td>Surrounded by 15 cm alternate layers of wood charcoal and common salt (or Bentonite/GEM compound).</td><td>Surrounded by alternate charcoal and salt layers with watering funnel at top.</td></tr>
+          <tr><td><strong>Performance &amp; Cost</strong></td><td>Larger surface area &rarr; very low earth resistance; higher excavation &amp; material cost.</td><td>Most economical, easy installation &amp; inspection; easily paralleled in a grid to lower resistance.</td></tr>
+          <tr><td><strong>Banking Use</strong></td><td>Primary Data Center Clean Earth, Main LT Substation &amp; Diesel Generator neutral/body earthing.</td><td>Bank branches, ATM booths, lightning arresters, and supplemental earth pits.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>3. Maintenance Procedures &amp; Acceptable Earth Resistance Limits</h6>
+    <ul>
+      <li><strong>Preventive Maintenance:</strong> Periodically pour water into the watering funnel during dry seasons; inspect and tighten bolted copper busbar/lug joints (apply anti-oxidant paste); verify pit covers are sealed and clearly labeled; conduct semi-annual testing using a <strong>3-Point Fall-of-Potential Earth Tester (Earth Megger)</strong> or clamp-on earth tester; interconnect multiple pits in parallel if resistance rises.</li>
+      <li><strong>Acceptable Earth Resistance Values (IEC / IEEE / BNBC Standards):</strong>
+        <div class="trace-wrap">
+          <table class="mini">
+            <thead><tr><th>Facility / Application</th><th>Maximum Acceptable Earth Resistance</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Banking Data Center / Server Room / Telecom (Clean Electronic Earth)</strong></td><td><strong><code>&lt; 1.0 &Omega;</code></strong> (Dedicated isolated pit/grid)</td></tr>
+              <tr><td><strong>Major Power Stations &amp; Large Substations</strong></td><td><code>&le; 0.5 – 1.0 &Omega;</code></td></tr>
+              <tr><td><strong>Commercial Substations / Transformer Neutral &amp; Body</strong></td><td><code>&le; 2.0 &Omega;</code></td></tr>
+              <tr><td><strong>General Branch Buildings / Domestic Wiring</strong></td><td><code>&le; 5.0 &Omega;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q9 ===== -->
+<article class="qa" id="qb6-10-q9">
+  <div class="qa-head">
+    <span class="qn-badge">৯</span>
+    <h5>Explain transformer basics (step-up, step-down).</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Transformer</strong> হলো বিদ্যুতের <strong>গিয়ার বক্স</strong>—কোনো ঘূর্ণায়মান অংশ ছাড়াই (Static Device) চুম্বক আবেশে (Mutual Induction) <strong>ফ্রিকোয়েন্সি (50 Hz) ও পাওয়ার স্থির রেখে</strong> শুধু ভোল্টেজ বাড়ায় বা কমায়! <em>(মনে রাখুন: Transformer কখনোই DC-তে কাজ করে না!)</em></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>V<sub>s</sub> / V<sub>p</sub> = N<sub>s</sub> / N<sub>p</sub> = I<sub>p</sub> / I<sub>s</sub> = K</code> &rarr; <code>N<sub>s</sub> &gt; N<sub>p</sub></code> (Step-Up: V&uarr;, I&darr;) | <code>N<sub>s</sub> &lt; N<sub>p</sub></code> (Step-Down: V&darr;, I&uarr;).</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Faraday’s Law of Mutual Induction</span>
+      <span class="kw">Turns Ratio (V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub> = I<sub>p</sub>/I<sub>s</sub>)</span>
+      <span class="kw">Constant Frequency &amp; AC Only</span>
+      <span class="kw">Core Loss (Iron) vs. Copper Loss (I&sup2;R)</span>
+      <span class="kw">11 kV / 400 V Step-Down &amp; Isolation Transformer</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ও বিস্তারিত ব্যাখ্যা)</span>
+    <h6>১. Transformer কী এবং কীভাবে কাজ করে?</h6>
+    <p><strong>Transformer</strong> হলো একটি স্থির (Static — কোনো ঘূর্ণায়মান অংশ নেই) তড়িৎ-চুম্বকীয় যন্ত্র, যা <strong>ফ্যারাডের মিউচুয়াল ইন্ডাকশন (Mutual Electromagnetic Induction)</strong> নীতিতে কাজ করে <strong>ফ্রিকোয়েন্সি (50 Hz) অপরিবর্তিত রেখে</strong> এক সার্কিট থেকে অন্য সার্কিটে AC পাওয়ার স্থানান্তর করে এবং ভোল্টেজ বাড়ায় বা কমায়।</p>
+    <ul>
+      <li><strong>গঠন:</strong> একটি ল্যামিনেটেড সিলিকন স্টিল কোর (Core) এবং তার ওপর পেঁচানো দুটি তামার কয়েল—ইনপুট পাশে <strong>Primary Winding (<code>N<sub>p</sub></code>)</strong> এবং আউটপুট পাশে <strong>Secondary Winding (<code>N<sub>s</sub></code>)</strong>।</li>
+      <li><strong>কেন শুধু AC-তে কাজ করে (DC-তে নয়)?</strong> কারণ কয়েলে ভোল্টেজ তৈরি হতে হলে চুম্বক ফ্লাক্স প্রতিনিয়ত বদলাতে হয় (<code>d&Phi;/dt</code>)। DC-তে ফ্লাক্স স্থির থাকে—তাই DC দিলে কোনো ভোল্টেজ ইন্ডাকশন হয় না, বরং প্রাইমারি কয়েল পুড়ে যায়!</li>
+      <li><strong>মূল সূত্র (Transformation Ratio):</strong>
+        <div class="formula">V<sub>s</sub> / V<sub>p</sub> = N<sub>s</sub> / N<sub>p</sub> = I<sub>p</sub> / I<sub>s</sub> = K &nbsp;&nbsp;(ভোল্টেজ বাড়লে কারেন্ট ঠিক তত গুণ কমে, যাতে পাওয়ার V&times;I সমান থাকে!)</div>
+      </li>
+    </ul>
+
+    <h6>২. Step-Up বনাম Step-Down Transformer</h6>
+    <ul>
+      <li><strong>Step-Up Transformer (<code>N<sub>s</sub> &gt; N<sub>p</sub></code>):</strong> সেকেন্ডারিতে প্যাঁচ বেশি &rarr; ভোল্টেজ <strong>বাড়ায়</strong>, কারেন্ট কমায়। <em>ব্যবহার:</em> বিদ্যুৎ কেন্দ্র থেকে দূরের শহরে হাই-ভোল্টেজ (যেমন 11 kV &rarr; 132 kV / 230 kV) পাঠাতে, যাতে তারে <code>I&sup2;R</code> লস কম হয়।</li>
+      <li><strong>Step-Down Transformer (<code>N<sub>s</sub> &lt; N<sub>p</sub></code>):</strong> সেকেন্ডারিতে প্যাঁচ কম &rarr; ভোল্টেজ <strong>কমায়</strong>, কারেন্ট বাড়ায়। <em>ব্যবহার:</em> ব্যাংকের সাবস্টেশনে <strong><code>11 kV &rarr; 400 V / 230 V</code></strong> নামিয়ে ডেটা সেন্টার ও অফিস চালানো, এবং মোবাইল/ল্যাপটপ অ্যাডাপ্টারে।</li>
+      <li><strong>Isolation Transformer (<code>N<sub>s</sub> = N<sub>p</sub></code>, 1:1):</strong> ভোল্টেজ না বদলে ডেটা সেন্টারের UPS-এ গ্রাউন্ড লুপ ও বৈদ্যুতিক নয়েজ বিচ্ছিন্ন করতে ব্যবহৃত হয়।</li>
+    </ul>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. Definition, Construction &amp; Operating Principle</h6>
+    <p>A <strong>Transformer</strong> is a static electromagnetic machine that transfers AC electrical energy between two electrically isolated circuits at the <strong>same frequency (50/60 Hz)</strong> while stepping voltage levels up or down. It consists of two insulated copper coils—the <strong>Primary Winding (<code>N<sub>p</sub></code> turns)</strong> and <strong>Secondary Winding (<code>N<sub>s</sub></code> turns)</strong>—wound on a common <strong>laminated silicon-steel core</strong> (laminated to minimize eddy-current losses).</p>
+    <p><strong>Working Principle (Faraday’s Law of Mutual Induction):</strong> Applying an alternating voltage <code>V<sub>p</sub></code> to the primary creates a time-varying magnetic flux <code>&Phi;</code> in the core. This changing flux links the secondary winding and induces an EMF proportional to the number of turns (<code>E = 4.44 &times; f &times; N &times; &Phi;<sub>m</sub></code>). Because constant DC produces zero rate of change of flux (<code>d&Phi;/dt = 0</code>), a transformer <strong>works strictly on AC</strong>.</p>
+
+    <pre class="diagram">               Laminated Silicon-Steel Core (Magnetic Flux Φ)
+             +===============================================+
+             ||         ----&gt;    Φ(t)    ----&gt;              ||
+             ||                                             ||
+     AC   +--++--+                                       +--++--+   AC
+   Input  |  ||  |  Primary (N_p)      Secondary (N_s)   |  ||  | Output
+   (V_p)  |  ||  |  Current I_p          Current I_s     |  ||  | (V_s)
+          +--++--+                                       +--++--+
+             ||         &lt;----    Φ(t)    &lt;----              ||
+             +===============================================+
+             Ideal Law:  V_s / V_p = N_s / N_p = I_p / I_s   (Power V_p*I_p = V_s*I_s)</pre>
+
+    <h6>2. Comparison: Step-Up vs. Step-Down Transformer</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Feature</th><th>Step-Up Transformer</th><th>Step-Down Transformer</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Turns Ratio (<i>K</i> = <i>N</i><sub>s</sub>/<i>N</i><sub>p</sub>)</strong></td><td><code>N<sub>s</sub> &gt; N<sub>p</sub></code> (<code>K &gt; 1</code>)</td><td><code>N<sub>s</sub> &lt; N<sub>p</sub></code> (<code>K &lt; 1</code>)</td></tr>
+          <tr><td><strong>Voltage &amp; Current Effect</strong></td><td><strong>Increases voltage</strong> (<code>V<sub>s</sub> &gt; V<sub>p</sub></code>); decreases current (<code>I<sub>s</sub> &lt; I<sub>p</sub></code>).</td><td><strong>Decreases voltage</strong> (<code>V<sub>s</sub> &lt; V<sub>p</sub></code>); increases current (<code>I<sub>s</sub> &gt; I<sub>p</sub></code>).</td></tr>
+          <tr><td><strong>Conductor Thickness</strong></td><td>Primary thicker (high current); secondary thinner (high voltage).</td><td>Primary thinner (high voltage); secondary thicker (high current).</td></tr>
+          <tr><td><strong>Typical Applications</strong></td><td>Power plants (e.g., <code>11 kV &rarr; 132 kV / 230 kV</code>) to minimize long-distance <code>I&sup2;R</code> line losses.</td><td><strong>Bank Substations (<code>11 kV &rarr; 400 V / 230 V</code>)</strong>, UPS units, chargers, and electronic PSUs.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>3. Transformer Losses, Rating &amp; Banking Relevance</h6>
+    <ul>
+      <li><strong>Core / Iron Losses (Constant):</strong> <em>Hysteresis loss</em> (reduced by silicon steel) + <em>Eddy-current loss</em> (reduced by thin insulated laminations).</li>
+      <li><strong>Copper Losses (Variable, <code>I&sup2;R</code>):</strong> Heating in primary and secondary windings; proportional to load squared. Typical efficiency exceeds <strong>97–99%</strong>.</li>
+      <li><strong>Banking Substation Application:</strong> Banks use oil-immersed or dry-type <strong>11 kV / 400 V Step-Down Transformers</strong> (rated in <strong>kVA</strong>, often in <code>N+1</code> redundancy) alongside <strong>1:1 Isolation Transformers</strong> inside Online UPS systems to eliminate common-mode noise and ground loops.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q10 ===== -->
+<article class="qa" id="qb6-10-q10">
+  <div class="qa-head">
+    <span class="qn-badge">১০</span>
+    <h5>Explain cable sizing and voltage drop.</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> সরু পানির পাইপ অনেক লম্বা হলে শেষ মাথায় পানির চাপ কমে যায়! তেমনি সরু বৈদ্যুতিক তার (<strong>কম Cross-Section <code>A</code></strong>) লম্বা হলে (<strong>বেশি <code>L</code></strong>) পথে ভোল্টেজ নষ্ট হয় (<strong>Voltage Drop</strong>) এবং তার গরম হয়ে আগুন ধরে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>4 Criteria = A-V-S-D</code> (<strong>A</strong>mpacity, <strong>V</strong>oltage Drop &le; 3%/5%, <strong>S</strong>hort-Circuit Withstand, <strong>D</strong>erating Factors) + <code>&Delta;V = (2 &times; I &times; L &times; &rho;) / A</code> (1-&phi;).</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Current-Carrying Capacity (Ampacity)</span>
+      <span class="kw">Derating Factors (Temp &amp; Grouping)</span>
+      <span class="kw">Voltage Drop Limit (&le; 3% Lighting / &le; 5% Power)</span>
+      <span class="kw">Conductor Cross-Section (mm&sup2;) &amp; Length</span>
+      <span class="kw">XLPE / NYY Copper Cable &amp; Short-Circuit Rating</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ও বিস্তারিত ব্যাখ্যা)</span>
+    <h6>১. Cable Sizing (সঠিক মাপের ক্যাবল নির্বাচন) কী এবং কেন জরুরি?</h6>
+    <p>কোনো লোডের (যেমন ডেটা সেন্টারের UPS থেকে সার্ভার র‍্যাক বা জেনারেটর থেকে LT প্যানেল) জন্য সবচেয়ে নিরাপদ ও উপযোগী <strong>তামা বা অ্যালুমিনিয়াম তারের প্রস্থচ্ছেদ (Cross-sectional Area, <code>mm&sup2;</code>)</strong> নির্ণয় করাকে <strong>Cable Sizing</strong> বলে। তার প্রয়োজনের চেয়ে চিকন হলে অতিরিক্ত গরম হয়ে ইনসুলেশন গলে আগুন লাগবে, আর অতিরিক্ত মোটা হলে অযথা খরচ বাড়বে।</p>
+    <p><strong>ক্যাবল সাইজিংয়ের ৪টি ধাপ:</strong></p>
+    <ol class="steps">
+      <li><strong>Full-Load Current (<code>I<sub>b</sub></code>) বের করা:</strong> লোডের kW/kVA থেকে কারেন্ট বের করে 125% সেফটি মার্জিনে ব্রেকার রেটিং ঠিক করা।</li>
+      <li><strong>Derating Factor (তাপমাত্রা ও গ্রুপিং ফ্যাক্টর) প্রয়োগ:</strong> ক্যাবলের ক্যাটালগে যে কারেন্ট ক্ষমতা (<strong>Ampacity</strong>) লেখা থাকে তা আদর্শ ৩০&deg;C-এ ১টি ক্যাবলের জন্য। ডেটা সেন্টারের ক্যাবল ট্রে-তে অনেক তার একসাথে থাকলে বা গরম বেশি হলে তাপ বের হতে পারে না—তাই Derating Factor (<code>K<sub>t</sub> &times; K<sub>g</sub></code>) দিয়ে ভাগ করে বড় মাপের ক্যাবল নিতে হয়।</li>
+      <li><strong>Voltage Drop যাচাই (সবচেয়ে বেশি ভুল হয় এখানে!):</strong> তার অনেক লম্বা হলে (যেমন বেজমেন্টের জেনারেটর থেকে ৫ তলার ডেটা সেন্টার) কারেন্ট ঠিক থাকলেও ভোল্টেজ ড্রপ বেড়ে যায়—তাই বড় <code>mm&sup2;</code> তার নিতে হয়।</li>
+      <li><strong>Short-Circuit Withstand (<code>I&sup2;t</code>):</strong> শর্ট-সার্কিটের মুহূর্তে ব্রেকার ট্রিপ করার আগে ক্যাবলটি যেন পুড়ে না যায় তা নিশ্চিত করা।</li>
+    </ol>
+
+    <h6>২. Voltage Drop (ভোল্টেজ ড্রপ) কী ও সীমা কত?</h6>
+    <p>প্রতিটি তামার তারেরই সামান্য রোধ (<code>R = &rho;L/A</code>) আছে। কারেন্ট যাওয়ার সময় সেই রোধের কারণে উৎস (Source) থেকে লোড (Load) পর্যন্ত ভোল্টেজ কিছুটা কমে যায়—একে <strong>Voltage Drop (<code>&Delta;V</code>)</strong> বলে।</p>
+    <div class="formula">1-&phi;: &Delta;V = 2 &times; I &times; L &times; (&rho; / A) &nbsp;&nbsp;|&nbsp;&nbsp; 3-&phi;: &Delta;V = &radic;3 &times; I &times; L &times; (R&middot;cos&phi; + X&middot;sin&phi;)</div>
+    <ul>
+      <li><strong>গ্রহণযোগ্য সীমা (IEC 60364 / BNBC):</strong> লাইটিং সার্কিটে <strong><code>&le; 3%</code></strong> এবং সাধারণ পাওয়ার/IT লোডে <strong><code>&le; 5%</code></strong> (যেমন 230 V-এ সর্বোচ্চ ~11.5 V, আর 400 V-এ সর্বোচ্চ 20 V)। ডেটা সেন্টারের UPS থেকে র‍্যাক PDU-তে সাধারণত <strong><code>&le; 2–3%</code></strong> রাখা হয়।</li>
+    </ul>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. What is Cable Sizing? (Four Mandatory Engineering Criteria)</h6>
+    <p><strong>Cable Sizing</strong> is the process of selecting the minimum standard conductor cross-sectional area (<code>mm&sup2;</code> or AWG) and insulation type (e.g., <strong>XLPE/PVC Copper</strong>, rated 90&deg;C/70&deg;C) that safely delivers electrical power from source to load under both normal and fault conditions without overheating or excessive voltage loss.</p>
+    <ol class="steps">
+      <li><strong>Current-Carrying Capacity (Ampacity):</strong> Select a cable whose rated ampacity (<code>I<sub>z</sub></code>) exceeds the circuit breaker rating (<code>I<sub>n</sub></code>) and full-load design current (<code>I<sub>b</sub></code>): <code>I<sub>b</sub> &le; I<sub>n</sub> &le; I<sub>z</sub></code>.</li>
+      <li><strong>Installation Derating Factors:</strong> Real-world installations dissipate less heat than lab ratings. Required catalog ampacity must be adjusted by ambient temperature (<code>C<sub>a</sub></code>), cable grouping/bunching in trays (<code>C<sub>g</sub></code>), and soil thermal resistivity (<code>C<sub>s</sub></code>):
+        <div class="formula">I<sub>catalog, required</sub> = I<sub>n</sub> / (C<sub>a</sub> &times; C<sub>g</sub> &times; C<sub>s</sub>)</div>
+      </li>
+      <li><strong>Voltage Drop Compliance:</strong> Verify that voltage drop over the actual cable run length stays within regulatory limits (often the governing factor on long runs from basement generators/UPS to upper-floor data centers).</li>
+      <li><strong>Short-Circuit Thermal Withstand (Adiabatic Check):</strong> Confirm the conductor survives prospective fault current until the upstream breaker clears it: <code>A<sub>min</sub> = (I<sub>sc</sub> &times; &radic;t) / k</code>.</li>
+    </ol>
+
+    <h6>2. Voltage Drop: Formula, Limits &amp; Mitigation</h6>
+    <p><strong>Voltage Drop (<code>&Delta;V</code>)</strong> is the reduction in voltage between the supply source and the load terminals caused by conductor impedance (<code>R = &rho;L/A</code> and reactance <code>X</code>). Excessive voltage drop causes motor/CRAC overheating, server PSU brownouts, and nuisance breaker tripping.</p>
+    <div class="formula">Single-Phase (Go + Return): &Delta;V = 2 &times; I &times; L &times; (R&middot;cos&phi; + X&middot;sin&phi;) &approx; (2 &times; I &times; L &times; &rho;) / A<br>Three-Phase Balanced: &Delta;V = &radic;3 &times; I &times; L &times; (R&middot;cos&phi; + X&middot;sin&phi;) &nbsp;&nbsp;|&nbsp;&nbsp; %VD = (&Delta;V / V<sub>nominal</sub>) &times; 100%</div>
+
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Circuit Type (IEC 60364 / BNBC)</th><th>Max Permissible Voltage Drop</th><th>Ways to Reduce Excessive Voltage Drop</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Lighting Circuits</strong></td><td><strong><code>&le; 3%</code></strong> (max 6.9 V at 230 V)</td><td>1. Increase conductor cross-section (<code>A</code>, e.g., 6 mm&sup2; &rarr; 10 mm&sup2;).</td></tr>
+          <tr><td><strong>Power &amp; General IT Loads</strong></td><td><strong><code>&le; 5%</code></strong> (max 11.5 V at 230 V / 20 V at 400 V)</td><td>2. Shorten cable route (<code>L</code>) or place Sub-DB/UPS closer to server racks.</td></tr>
+          <tr><td><strong>Banking Data Center UPS &rarr; Rack PDU</strong></td><td><strong><code>&le; 2–3%</code></strong> (best practice)</td><td>3. Use <strong>Copper</strong> over Aluminum (&rho;<sub>Cu</sub> &approx; 0.0172 vs &rho;<sub>Al</sub> &approx; 0.0282 &Omega;&middot;mm&sup2;/m), balance 3-phase loads, and improve PF.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q11 ===== -->
+<article class="qa" id="qb6-10-q11">
+  <div class="qa-head">
+    <span class="qn-badge">১১</span>
+    <h5>Explain electrical safety: lockout/tagout, PPE and arc flash.</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> মেইন প্যানেলে কাজ করার সময় অন্য কেউ যেন ভুল করে সুইচ ON না করে—তাই <strong>তালা ও নাম-ট্যাগ (LOTO)</strong> লাগানো; নিজের শরীরে <strong>আর্মার (PPE)</strong> পরা; আর শর্ট-সার্কিটে সূর্যের চেয়েও গরম (<strong>19,000&deg;C</strong>) আগুনের বিস্ফোরণ হলো <strong>Arc Flash</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>LOTO = N-S-I-L-V-W</code> (<strong>N</strong>otify, <strong>S</strong>hut down, <strong>I</strong>solate, <strong>L</strong>ock/Tag, <strong>V</strong>erify Zero Energy ["Test-Before-Touch"], <strong>W</strong>ork) + <code>Arc Flash = NFPA 70E</code>.</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">LOTO (Lockout / Tagout — OSHA 1910.147)</span>
+      <span class="kw">Zero-Energy Verification (Test-Before-Touch)</span>
+      <span class="kw">Arc-Rated PPE &amp; Insulated Gloves</span>
+      <span class="kw">Arc Flash (~19,000&deg;C Plasma &amp; Blast)</span>
+      <span class="kw">NFPA 70E &amp; Approach Boundaries</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ও বিস্তারিত ব্যাখ্যা)</span>
+    <p>ব্যাংকের ডেটা সেন্টারের সাবস্টেশন, LT প্যানেল, জেনারেটর বা বড় UPS-এ রক্ষণাবেক্ষণ কাজ করার সময় ইঞ্জিনিয়ারের জীবন বাঁচানোর তিনটি আন্তর্জাতিক নিরাপত্তা স্তম্ভ হলো <strong>LOTO</strong>, <strong>PPE</strong> এবং <strong>Arc Flash সুরক্ষা</strong>:</p>
+    <ol class="steps">
+      <li><strong>Lockout / Tagout (LOTO — তালা ও সতর্কবার্তা লাগানো):</strong>
+        <ul>
+          <li><strong>কেন দরকার:</strong> আপনি একটি ব্রেকার অফ করে ভেতরে কাজ করছেন, কিন্তু আরেক টেকনিশিয়ান না জেনেই সুইচটা ON করে দিল—তাৎক্ষণিক মৃত্যু!</li>
+          <li><strong>৬ ধাপের নিয়ম:</strong> (১) সংশ্লিষ্টদের জানানো &rarr; (২) যন্ত্র শাটডাউন করা &rarr; (৩) মেইন ব্রেকার/আইসোলেটর ও ব্যাকআপ (UPS/Generator/Capacitor) বিচ্ছিন্ন করা &rarr; (৪) ব্রেকারে নিজের <strong>ব্যক্তিগত তালা (Padlock — চাবি শুধু নিজের পকেটে!) ও নাম-সময় লেখা লাল ট্যাগ (Tag)</strong> লাগানো &rarr; (৫) <strong>Test-Before-Touch</strong> (ভোল্টেজ টেস্টার দিয়ে শূন্য ভোল্টেজ নিশ্চিত করা) &rarr; (৬) কাজ শেষে শুধু যে তালা লাগিয়েছে সেই তালা খুলবে।</li>
+        </ul>
+      </li>
+      <li><strong>Electrical PPE (Personal Protective Equipment — ব্যক্তিগত সুরক্ষা সরঞ্জাম):</strong>
+        <ul>
+          <li>ভোল্টেজ রেটিং অনুযায়ী <strong>Insulated Rubber Gloves (Class 00–4)</strong>, <strong>Arc-Rated Flame-Resistant (FR) কাপড়</strong> (কখনোই সাধারণ সিন্থেটিক/নাইলন পোশাক নয়, কারণ আগুনে গলে চামড়ায় লেগে যায়!), <strong>Arc-Rated Face Shield ও Safety Helmet</strong>, <strong>Dielectric Safety Boots</strong>, <strong>Insulating Rubber Mat</strong> (প্যানেলের সামনে বিছানো), এবং <strong>1000 V Insulated Hand Tools</strong>।</li>
+        </ul>
+      </li>
+      <li><strong>Arc Flash (বৈদ্যুতিক আর্ক ফ্ল্যাশ বিস্ফোরণ):</strong>
+        <ul>
+          <li><strong>কী এটি:</strong> হাই-কারেন্ট প্যানেলে (যেমন ACB/MCCB বাসবার) ধুলো, লুজ কানেকশন বা দুর্ঘটনাবশত স্ক্রু-ড্রাইভার পড়ে শর্ট-সার্কিট হলে বাতাসের মধ্য দিয়ে ভয়াবহ বৈদ্যুতিক বিস্ফোরণ ঘটে—তাপমাত্রা হতে পারে <strong>১৯,০০০&deg;C</strong> (সূর্যের পৃষ্ঠের চেয়েও ৩ গুণ বেশি!)। এতে তামা বাষ্পীভূত হয়ে <strong>ভয়াবহ আগুন, শকওয়েভ (Arc Blast), অন্ধ করা আলো ও গলিত ধাতুর ছিটকা</strong> তৈরি হয়।</li>
+          <li><strong>প্রতিরোধ (NFPA 70E):</strong> সম্ভব হলে সর্বদা বিদ্যুৎ বন্ধ করে (De-energized + LOTO) কাজ করা, প্যানেলে <strong>Arc Flash Warning Label</strong> (Incident Energy <code>cal/cm&sup2;</code> ও সীমা) লাগানো, <strong>Approach Boundaries</strong> মেনে চলা এবং রিমোট র‍্যাকিং/ইনফ্রারেড থার্মোগ্রাফি উইন্ডো ব্যবহার করা।</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. Lockout / Tagout (LOTO — OSHA 29 CFR 1910.147)</h6>
+    <p><strong>Lockout/Tagout (LOTO)</strong> is a formal safety procedure that physically prevents unexpected energization or startup of electrical panels, UPS banks, or generators while maintenance engineers are servicing them.</p>
+    <ol class="steps">
+      <li><strong>Preparation &amp; Notification:</strong> Identify all energy sources (utility, generator, UPS DC battery bus, capacitor banks) and notify affected operations/DCIM teams.</li>
+      <li><strong>Controlled Shutdown:</strong> Transfer loads via Maintenance Bypass / 2N path and shut down the target unit cleanly.</li>
+      <li><strong>Isolation:</strong> Open upstream disconnect switches/breakers and discharge stored energy (capacitors/inductors).</li>
+      <li><strong>Apply Lock &amp; Tag:</strong> Attach a <strong>personal padlock</strong> (key retained solely by the worker) using a multi-lock hasp plus a durable danger <strong>Tag</strong> stating name, date, and reason.</li>
+      <li><strong>Verify Zero Energy (<em>Live-Dead-Live</em> / <em>Test-Before-Touch</em>):</strong> Test a calibrated multimeter on a known live source, verify <code>0 V</code> phase-to-phase and phase-to-ground on the isolated circuit, then re-test the meter on the live source.</li>
+      <li><strong>Safe Restoration:</strong> Only the individual who placed a lock may remove it after clearing tools, guards, and personnel.</li>
+    </ol>
+
+    <h6>2. Electrical Personal Protective Equipment (PPE)</h6>
+    <p>PPE acts as the last line of defense (after elimination, engineering controls, and LOTO). Key electrical PPE includes:</p>
+    <ul>
+      <li><strong>Voltage-Rated Insulating Gloves (Class 00 to 4)</strong> with leather protectors (inspected &amp; dielectric-tested every 6 months).</li>
+      <li><strong>Arc-Rated Flame-Resistant (<code>AR/FR</code>) Clothing</strong> rated to match or exceed panel incident energy (synthetic fabrics like polyester/nylon are strictly prohibited as they melt onto skin).</li>
+      <li><strong>Arc-Rated Face Shield / Balaclava, Class E Hard Hat &amp; Hearing Protection</strong> against UV flash, molten copper spray, and acoustic blast (&gt;140 dB).</li>
+      <li><strong>Dielectric (EH-Rated) Footwear, Insulating Rubber Floor Mats</strong> (in front of LT/UPS switchgear), and <strong>VDE 1000 V Insulated Hand Tools</strong>.</li>
+    </ul>
+
+    <h6>3. Arc Flash Hazards &amp; NFPA 70E Protection</h6>
+    <p>An <strong>Arc Flash</strong> is an explosive release of thermal, radiant, and acoustic energy caused by a low-impedance electrical fault through ionized air between phase conductors or ground inside switchgear/busbars (e.g., dropped tool, insulation breakdown, dust/vermin). Temperatures reach up to <strong>19,400&deg;C (35,000&deg;F)</strong>, vaporizing copper conductors into an expanding plasma fireball and high-pressure <strong>Arc Blast</strong> shockwave.</p>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Safety Boundary (NFPA 70E)</th><th>Meaning &amp; Required Protection</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Arc Flash Boundary</strong></td><td>Distance where incident energy drops to <code>1.2 cal/cm&sup2;</code> (threshold of a 2nd-degree burn). Entering requires full Arc-Rated PPE.</td></tr>
+          <tr><td><strong>Limited Approach Boundary</strong></td><td>Shock boundary crossed only by qualified electrical personnel (unqualified staff must be escorted).</td></tr>
+          <tr><td><strong>Restricted Approach Boundary</strong></td><td>High shock/arc-over zone requiring voltage-rated insulated gloves, insulated tools, and energized-work permit.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Banking Data Center Mitigation:</strong> Enforce <em>de-energized work by default</em>, conduct an <strong>Arc Flash Risk Assessment</strong> labeling every LT/UPS panel with Incident Energy (<code>cal/cm&sup2;</code>) and PPE Category (1–4), install <strong>IR inspection windows</strong> for safe thermography, and use current-limiting breakers / arc-flash relays.</p>
+  </div>
+</article>
+
+<!-- ===== Q12 ===== -->
+<article class="qa" id="qb6-10-q12">
+  <div class="qa-head">
+    <span class="qn-badge">১২</span>
+    <h5>Find the equivalent resistance of 10 Ω, 20 Ω and 30 Ω in series and in parallel.</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Series</strong> মানে এক লাইনে ৩টি স্পিড-ব্রেকার (সব বাধা যোগ হয়: <code>10 + 20 + 30 = <b>60 &Omega;</b></code>)। <strong>Parallel</strong> মানে ৩টি আলাদা বাইপাস রাস্তা (বাধা অনেক কমে সবচেয়ে ছোটটির চেয়েও কম হয়: <code>60 / 11 &approx; <b>5.45 &Omega;</b> &lt; 10 &Omega;</code>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Series = Sum (60 &Omega;)</code> &nbsp;|&nbsp; <code>Parallel = LCM 60 &rarr; (6+3+2)/60 = 11/60 &rarr; Flip = 60/11 = 5.45 &Omega;</code>.</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Series Formula R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></span>
+      <span class="kw">Parallel Formula 1/R<sub>p</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub></span>
+      <span class="kw">Series Result = 60 &Omega;</span>
+      <span class="kw">Parallel Result = 60/11 &approx; 5.45 &Omega;</span>
+      <span class="kw">Sanity Check: R<sub>p</sub> &lt; R<sub>min</sub> (5.45 &lt; 10)</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (ক্যালকুলেটর ছাড়া সহজ সমাধান)</span>
+    <p><strong>দেওয়া আছে:</strong> তিনটি রেজিস্টর <code>R<sub>1</sub> = 10 &Omega;</code>, <code>R<sub>2</sub> = 20 &Omega;</code>, এবং <code>R<sub>3</sub> = 30 &Omega;</code>।</p>
+    <ol class="steps">
+      <li><strong>Case 1 — Series (শ্রেণি সমবায়ে তুল্য রোধ, <code>R<sub>s</sub></code>):</strong><br>
+        সিরিজে সবগুলো রোধ সরাসরি যোগ হয়:
+        <div class="formula">R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = 10 + 20 + 30 = <b>60 &Omega;</b></div>
+      </li>
+      <li><strong>Case 2 — Parallel (সমান্তরাল সমবায়ে তুল্য রোধ, <code>R<sub>p</sub></code>):</strong><br>
+        প্যারালালে বিপরীত ভগ্নাংশ যোগ করে শেষে <strong>উল্টে দিতে (Flip)</strong> ভুলবেন না! (১০, ২০, ৩০-এর ল.সা.গু = <strong>60</strong>):
+        <div class="formula">1/R<sub>p</sub> = 1/10 + 1/20 + 1/30 = (6 + 3 + 2) / 60 = 11 / 60<br>&rArr; R<sub>p</sub> = 60 / 11 = <b>5.45 &Omega;</b> (সঠিক ভগ্নাংশ: 5 <sup>5</sup>/<sub>11</sub> &Omega;)</div>
+      </li>
+    </ol>
+    <p class="one-line"><strong>উত্তর যাচাইয়ের জাদু:</strong> প্যারালাল তুল্য রোধ সবসময় সবচেয়ে ছোট রেজিস্টরের (<code>10 &Omega;</code>) চেয়েও ছোট হবে—এখানে <code>5.45 &Omega; &lt; 10 &Omega;</code>, তাই অংক ১০০% সঠিক! (উল্টাতে ভুলে গেলে <code>11/60 = 0.183</code> লিখে ফেলেন অনেকে—সাবধান!)</p>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>1. Given Resistors &amp; Circuit Diagrams</h6>
+    <p>Given: <code>R<sub>1</sub> = 10 &Omega;</code>, <code>R<sub>2</sub> = 20 &Omega;</code>, and <code>R<sub>3</sub> = 30 &Omega;</code>.</p>
+    <pre class="diagram">  (A) SERIES CONNECTION:                        (B) PARALLEL CONNECTION:
+                                                         +---[ R1 = 10 Ω ]---+
+  A ----[ 10 Ω ]----[ 20 Ω ]----[ 30 Ω ]---- B     A ----+---[ R2 = 20 Ω ]---+---- B
+         (Same current I through all)                    +---[ R3 = 30 Ω ]---+
+                                                         (Same voltage V across all)</pre>
+
+    <h6>2. Case A: Equivalent Resistance in Series (<code>R<sub>s</sub></code>)</h6>
+    <p>In a series circuit, the same current flows sequentially through all resistors, so the total equivalent resistance is the algebraic sum of individual resistances:</p>
+    <div class="formula">R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = 10 &Omega; + 20 &Omega; + 30 &Omega; = <b>60 &Omega;</b></div>
+
+    <h6>3. Case B: Equivalent Resistance in Parallel (<code>R<sub>p</sub></code>)</h6>
+    <p>In a parallel circuit, all resistors share the same voltage across them, and total conductance equals the sum of individual conductances:</p>
+    <div class="formula">1 / R<sub>p</sub> = (1 / R<sub>1</sub>) + (1 / R<sub>2</sub>) + (1 / R<sub>3</sub>)</div>
+    <ol class="steps">
+      <li><strong>Substitute values and take LCM of (10, 20, 30) = 60:</strong>
+        <div class="formula">1 / R<sub>p</sub> = 1/10 + 1/20 + 1/30 = (6 + 3 + 2) / 60 = 11 / 60 &Omega;<sup>&minus;1</sup></div>
+      </li>
+      <li><strong>Take the reciprocal to obtain <code>R<sub>p</sub></code>:</strong>
+        <div class="formula">R<sub>p</sub> = 60 / 11 &Omega; = <b>5.4545... &Omega; &approx; 5.45 &Omega;</b></div>
+      </li>
+      <li><strong>Sanity Check:</strong> <code>R<sub>s</sub> = 60 &Omega; &gt; R<sub>max</sub> (30 &Omega;)</code> and <code>R<sub>p</sub> = 5.45 &Omega; &lt; R<sub>min</sub> (10 &Omega;)</code> &checkmark;</li>
+    </ol>
+    <p><strong>Final Answer:</strong> Series equivalent resistance = <strong><code>60 &Omega;</code></strong>; Parallel equivalent resistance = <strong><code>60/11 &Omega; &approx; 5.45 &Omega;</code></strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q13 ===== -->
+<article class="qa" id="qb6-10-q13">
+  <div class="qa-head">
+    <span class="qn-badge">১৩</span>
+    <h5>Differentiate AC and DC; explain a rectifier; differentiate an inverter and a UPS.</h5>
+  </div>
+
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Rectifier</strong> = <code>AC &rarr; DC</code> (ডায়োডের একমুখী গেট); <strong>Inverter</strong> = <code>DC &rarr; AC</code> (কারেন্ট গেলে <code>15–500 ms</code> বিরতি দিয়ে লাইট/ফ্যান চালায়); আর <strong>Online UPS</strong> = <code>AC &rarr; DC &rarr; AC</code> (বিরতি <strong><code>0 ms</code></strong> — ব্যাংকের সার্ভার এক মিলিসেকেন্ডও বন্ধ হয় না!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Rectifier (AC&rarr;DC)</code> + <code>Inverter (DC&rarr;AC, Slow Switchover)</code> vs. <code>UPS (0–4 ms Switchover + Surge/AVR for IT)</code>.</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Alternating (50 Hz) vs. Unidirectional DC</span>
+      <span class="kw">Full-Wave Bridge Rectifier &amp; Filter Capacitor</span>
+      <span class="kw">Transfer Time (0 ms Online UPS vs. ~500 ms Inverter)</span>
+      <span class="kw">Double-Conversion (AC &rarr; DC &rarr; AC)</span>
+      <span class="kw">Pure Sine Wave &amp; Power Conditioning</span>
+    </div>
+  </div>
+
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ও বিস্তারিত ব্যাখ্যা)</span>
+    <h6>১. AC বনাম DC (Alternating Current vs. Direct Current)</h6>
+    <ul>
+      <li><strong>AC (Alternating Current):</strong> এর দিক ও মান নির্দিষ্ট সময় পর পর বদলায় (সাইন ওয়েভ; বাংলাদেশে <strong><code>50 Hz</code></strong>, অর্থাৎ সেকেন্ডে ৫০ বার চক্র সম্পূর্ণ করে)। ট্রান্সফরমার দিয়ে সহজেই ভোল্টেজ বাড়িয়ে দূরের শহরে পাঠানো যায়।</li>
+      <li><strong>DC (Direct Current):</strong> এটি সবসময় একই দিকে স্থিরভাবে প্রবাহিত হয় (ফ্রিকোয়েন্সি <strong><code>0 Hz</code></strong>)। ব্যাটারি, সোলার প্যানেল এবং কম্পিউটার/সার্ভারের ভেতরের মাদারবোর্ড ও CPU কেবল DC-তে (<code>+12V, +5V, +3.3V</code>) চলে!</li>
+    </ul>
+
+    <h6>২. Rectifier (রেক্টিফায়ার) কী এবং কীভাবে কাজ করে?</h6>
+    <p>যে ইলেকট্রনিক সার্কিট <strong>AC-কে DC-তে রূপান্তর</strong> করে, তাকে <strong>Rectifier</strong> বলে। এর মূল যন্ত্র হলো <strong>PN-Junction Diode</strong> (যা কারেন্টকে শুধু একদিকে যেতে দেয়—পানির চেক-ভাল্ভের মতো)।</p>
+    <ul>
+      <li><strong>ধরন:</strong> (ক) <em>Half-Wave Rectifier</em> (১টি ডায়োড — শুধু পজিটিভ অর্ধ-চক্র নেয়, দক্ষতা কম), (খ) <em>Full-Wave Bridge Rectifier</em> (৪টি ডায়োড — AC-এর পজিটিভ ও নেগেটিভ দুই অর্ধ-চক্রকেই একমুখী Pulsating DC বানায়)।</li>
+      <li>এরপর একটি <strong>Filter Capacitor</strong> ঢেউ (Ripple) কমিয়ে মসৃণ করে এবং <strong>Voltage Regulator</strong> একদম স্থির DC আউটপুট দেয় (যেমন কম্পিউটারের SMPS ও UPS-এর চার্জার)।</li>
+    </ul>
+
+    <h6>৩. Inverter (IPS) বনাম UPS — ব্যাংকের সার্ভারে কেন IPS চলে না?</h6>
+    <ul>
+      <li><strong>Inverter / IPS (বাসাবাড়ির জন্য):</strong> বিদ্যুৎ গেলে মেইন লাইন থেকে ব্যাটারিতে যেতে <strong><code>15–500 ms</code></strong> সময় নেয় (Switchover Delay)। লাইট-ফ্যানে এই সামান্য বিরতি বোঝা যায় না, কিন্তু কম্পিউটার বা ব্যাংকের সার্ভার সাথে সাথে <strong>Restart / Crash</strong> হয়ে যাবে!</li>
+      <li><strong>UPS (Uninterruptible Power Supply — ব্যাংক ও IT-র জন্য):</strong> বিদ্যুৎ যাওয়া মাত্রই <strong><code>0 ms</code> (Online Double-Conversion UPS)</strong> বা <code>&lt; 4–8 ms</code> (Line-Interactive)-এ ব্যাকআপ দেয়—সার্ভার টেরই পায় না! পাশাপাশি এটি <strong>Pure Sine Wave</strong>, <strong>AVR (Voltage Regulation)</strong> ও <strong>Surge/Noise Filtering</strong> দিয়ে ব্যাংকের কোর সার্ভার ও ATM-কে সুরক্ষা দেয়।</li>
+    </ul>
+  </div>
+
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+
+    <h6>Part A: Comparison Between AC and DC</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Feature</th><th>AC (Alternating Current)</th><th>DC (Direct Current)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Direction &amp; Waveform</strong></td><td>Periodically reverses direction (Sinusoidal wave).</td><td>Flows in one constant direction (Straight line).</td></tr>
+          <tr><td><strong>Frequency</strong></td><td><strong>50 Hz</strong> (Bangladesh/Europe) or 60 Hz (USA).</td><td><strong>0 Hz</strong> (Zero frequency).</td></tr>
+          <tr><td><strong>Voltage Transformation</strong></td><td>Easily stepped up/down via <strong>Transformers</strong> &rarr; ideal for long-distance transmission.</td><td>Cannot use ordinary transformers (requires DC-DC converters).</td></tr>
+          <tr><td><strong>Storage</strong></td><td>Cannot be stored directly (must convert to DC first).</td><td>Directly stored in <strong>Batteries</strong> &amp; supercapacitors.</td></tr>
+          <tr><td><strong>Sources &amp; Applications</strong></td><td>Utility grid, alternators, generators; CRAC units, motors, general power.</td><td>Batteries, solar PV, rectifiers; <strong>Server motherboards, CPUs, telecom racks</strong>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>Part B: Explanation of a Rectifier (AC &rarr; DC Conversion)</h6>
+    <p>A <strong>Rectifier</strong> is a power electronic circuit using unidirectional semiconductor <strong>diodes</strong> (or controlled thyristors/IGBTs) to convert bidirectional <strong>AC into unidirectional DC</strong>. The most widely used circuit in IT power supplies (SMPS) and UPS battery chargers is the <strong>4-Diode Full-Wave Bridge Rectifier</strong>:</p>
+    <pre class="diagram">  AC Input         [ Step-Down ]     [ Full-Wave Bridge ]     [ Capacitor ]     [ Voltage   ]     Pure DC
+ (230V 50Hz) ----&gt; [Transformer] --&gt; [Rectifier (4 Diodes)] -&gt; [  Filter   ] --&gt; [ Regulator ] --&gt; Output
+   ~/\~/\~                           /\/\/\ (Pulsating DC)    ~~~~~~~~ (Low     ___________     (12V/5V/
+                                                                Ripple)          Flat DC)       DC Bus)</pre>
+    <ul>
+      <li><strong>Half-Wave Rectifier (1 Diode):</strong> Conducts only during the positive half-cycle (low efficiency ~40.6%, high ripple).</li>
+      <li><strong>Full-Wave Bridge Rectifier (4 Diodes):</strong> Two diagonally opposite diodes conduct during the positive half-cycle and the other two during the negative half-cycle, routing current in the same direction through the load (efficiency ~81.2%, double ripple frequency <code>2f = 100 Hz</code>, easily smoothed by a filter capacitor).</li>
+    </ul>
+
+    <h6>Part C: Comparison Between Inverter (IPS) and UPS</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Feature</th><th>Inverter / IPS (Home / General Backup)</th><th>UPS (Uninterruptible Power Supply — IT / Banking)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Transfer / Switchover Time</strong></td><td>Slow: <strong><code>15 – 500 ms</code></strong> (causes PCs/servers to reboot or crash).</td><td>Ultra-fast: <strong><code>0 ms</code></strong> (Online Double-Conversion) or <code>2–8 ms</code> (Offline/Line-Interactive).</td></tr>
+          <tr><td><strong>Primary Purpose</strong></td><td>Long-duration backup (2–8 hours) for lights, fans, and non-sensitive appliances.</td><td>Instantaneous seamless bridge (10–30 min) to diesel generator start or graceful server shutdown.</td></tr>
+          <tr><td><strong>Power Conditioning &amp; AVR</strong></td><td>Minimal/basic voltage regulation; passes utility sags/surges during mains mode.</td><td><strong>Full Power Conditioning:</strong> Online UPS continuously regenerates clean <strong>Pure Sine Wave</strong> (<code>AC &rarr; DC &rarr; AC</code>), blocking surges, sags, spikes, and frequency drift.</td></tr>
+          <tr><td><strong>Output Waveform</strong></td><td>Often Square or Modified Sine Wave (cheaper units); some Pure Sine Wave models.</td><td>Enterprise IT/Data Center UPS strictly outputs <strong>Pure Sine Wave</strong> (<code>THD &lt; 3%</code>).</td></tr>
+          <tr><td><strong>Management &amp; Cost</strong></td><td>Lower cost; no IT shutdown integration.</td><td>Higher cost; includes <strong>SNMP / DCIM monitoring</strong> and automated OS graceful shutdown agents.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
 
   <h3 class="sec" id="qb7">প্রশ্নব্যাংক ৭: DBMS</h3>
 
