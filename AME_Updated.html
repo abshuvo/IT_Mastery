@@ -81660,36 +81660,1469 @@ public class CylinderCalculator {
         <!-- ==================== প্রশ্নব্যাংক ১৮ ==================== -->
         <h3 class="sec" id="qb18">প্রশ্নব্যাংক ১৮: Engineering Math (Calculus, Discrete Math) ও Analytical Puzzles (ধারা ১৬.১৮)</h3>
 
+<div class="concept-box">
+  <div class="cb-title">📘 কনসেপ্ট ফাউন্ডেশন ১ — Calculus, Discrete Logic ও Conditional Probability এক নজরে!</div>
+  <p><strong>Bangladesh Bank AD (ICT) [DU Pattern]</strong> ও <strong>Petrobangla AP [BUET]</strong> পরীক্ষায় ক্যালকুলাস, লজিক আর প্রোবাবিলিটির প্রশ্নগুলো দেখতে কঠিন মনে হলেও আসলে মাত্র ৪টি মাস্টার সূত্র জানলেই ৩–৫ মিনিটে ১০০% নম্বর তোলা যায়:</p>
+  <ol class="steps">
+    <li><strong>Calculus মাস্টার চিটশিট:</strong> Power Rule: <code>d/dx(xⁿ) = n·xⁿ⁻¹</code> ও <code>∫ xⁿ dx = xⁿ⁺¹/(n+1)</code> (<code>n ≠ −1</code>); Product Rule: <code>(uv)' = u'v + uv'</code>; Integration by Parts (<strong>LIATE</strong>): <code>∫ u dv = uv − ∫ v du</code>; আর Min/Max বের করতে <code>f'(x) = 0</code> সমাধান করে <code>f''(x) &gt; 0</code> ⇒ <strong>Minimum</strong>, <code>f''(x) &lt; 0</code> ⇒ <strong>Maximum</strong>!</li>
+    <li><strong>Propositional Logic গোল্ডেন রুল:</strong> <code>P → Q</code> শুধু <strong>একটিমাত্র ক্ষেত্রে False</strong> হয় (যখন <code>P = T, Q = F</code>), বাকি সব ক্ষেত্রে <strong>True</strong>! আর <code>P → Q</code> এবং এর <strong>Contrapositive (<code>¬Q → ¬P</code>)</strong> সবসময় হুবহু সমতুল্য!</li>
+    <li><strong>Base Conversion ২-সেকেন্ড সেলফ-চেক:</strong> Decimal → Base <code>b</code> করতে ক্রমাগত <code>÷ b</code> করে <strong>নিচ থেকে ওপরে</strong> ভাগশেষ পড়ো। আর Octal (3-bit) ↔ Binary ↔ Hex (4-bit) মিলিয়ে নিলেই উত্তর ১০০% নির্ভুল নিশ্চিত!</li>
+    <li><strong>Probability ৩টি গোল্ডেন সূত্র:</strong> Conditional: <code>P(A|B) = P(A∩B)/P(B)</code>; "At least one" শর্টকাট = <code>1 − P(none)</code>; আর Bayes' Theorem = <code>P(F|+) = P(F)·P(+|F) / [P(F)·P(+|F) + P(¬F)·P(+|¬F)]</code>!</li>
+  </ol>
+</div>
+
         <h4 class="sub" id="qb18-1">১৮.১ Calculus (Differentiation ও Integration)</h4>
-        <div class="q"><b>1.</b> Evaluate the definite integral: ∫ (2x² + 3x) dx from x = 0 to x = 2.</div>
-        <div class="q"><b>2.</b> Evaluate the definite integrals: (a) ∫ x·e^x dx from 0 to 1, (b) ∫ (ln x / x) dx from 1 to e, and (c) ∫ sin(x)cos(x) dx from 0 to π/2.</div>
-        <div class="q"><b>3.</b> Find the derivative dy/dx of y = x³·ln(2x) + e^(−2x).</div>
-        <div class="q"><b>4.</b> The operating cost of a server cluster is given by C(x) = 2x² − 40x + 500, where x is the number of active worker nodes. Find the number of nodes x that minimizes the cost and calculate the minimum cost.</div>
+
+<!-- ===== Q18.1-1 ===== -->
+<article class="qa" id="qb18-1-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>Evaluate the definite integral: ∫ (2x² + 3x) dx from x = 0 to x = 2.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Power Rule-এর উল্টো ধাপ — ঘাত ১ বাড়াও, সেই নতুন ঘাত দিয়ে ভাগ করো, তারপর <strong>[Upper Limit (2) − Lower Limit (0)]</strong> বসাও! <code>2x² → (2/3)x³</code>, <code>3x → (3/2)x²</code> → <code>x = 2</code> বসালে <code>16/3 + 6 = 34/3 ≈ 11.33</code>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Power +1, Divide by New Power → Plug Top − Plug Bottom = 16/3 + 6 = 34/3!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Power Rule for Integration</span>
+      <span class="kw">Antiderivative F(x)</span>
+      <span class="kw">Fundamental Theorem of Calculus</span>
+      <span class="kw">Upper &amp; Lower Limits [0, 2]</span>
+      <span class="kw">Exact Value 34/3 (≈ 11.33)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ধাপে নির্দিষ্ট সমাকলন + MCQ ট্র্যাপ)</span>
+    <p>কোনো <strong>Definite Integral</strong> (নির্দিষ্ট সমাকলন) <code>∫ₐᵇ f(x) dx</code> মানে হলো <code>x = a</code> থেকে <code>x = b</code> পর্যন্ত কার্ভের নিচের <strong>ক্ষেত্রফল (Area under the curve)</strong> বের করা। এটি মাত্র ৩ ধাপে করা যায়:</p>
+    <ol class="steps">
+      <li><strong>ধাপ ১ — প্রতিটি পদের Antiderivative (সমাকলন) বের করি:</strong><br>
+        Power Rule: <code>∫ xⁿ dx = xⁿ⁺¹ / (n + 1)</code> ব্যবহার করে পাই:
+        <ul>
+          <li><code>∫ 2x² dx = 2 · (x²⁺¹ / 3) = (2/3)x³</code></li>
+          <li><code>∫ 3x¹ dx = 3 · (x¹⁺¹ / 2) = (3/2)x²</code></li>
+        </ul>
+      </li>
+      <li><strong>ধাপ ২ — Fundamental Theorem of Calculus (<code>F(b) − F(a)</code>) বসাই:</strong><br>
+        <code>I = [ (2/3)x³ + (3/2)x² ]₀²</code><br>
+        Upper limit (<code>x = 2</code>) বসাই: <code>(2/3)(2³) + (3/2)(2²) = (2/3)(8) + (3/2)(4) = 16/3 + 6</code><br>
+        Lower limit (<code>x = 0</code>) বসাই: <code>(2/3)(0) + (3/2)(0) = 0</code></li>
+      <li><strong>ধাপ ৩ — বিয়োগ ও সরলীকরণ:</strong><br>
+        <code>I = (16/3 + 6) − 0 = (16 + 18) / 3 = 34/3 = 11⅓ ≈ 11.333</code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Definite Integral</strong>-এ ধ্রুবক <code>+ C</code> বসে <strong>না</strong> (কারণ <code>(F(b)+C) − (F(a)+C)</code>-এ <code>C</code> কেটে যায়!), কিন্তু Indefinite Integral-এ <code>+ C</code> বাধ্যতামূলক! ② Power Rule <code>n = −1</code>-এ কাজ করে না: <code>∫ (1/x) dx = ln|x| + C</code>! ③ <code>∫ₐᵃ f(x) dx = 0</code> এবং লিমিট উল্টে দিলে চিহ্ন উল্টে যায়: <code>∫ₐᵇ f(x) dx = −∫ᵇₐ f(x) dx</code>! ④ (2025 BB AD ICT DU-তে হুবহু এই প্রশ্নটি এসেছিল — ভগ্নাংশ <code>34/3</code> এবং দশমিক <code>11.33</code> দুটোই লিখবে!)</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Evaluation of Definite Integral <code>I = ∫₀² (2x² + 3x) dx</code></h6>
+    <pre class="diagram">  Given:  I = ∫₀² (2x² + 3x) dx
+
+  Step 1 (Linearity &amp; Power Rule: ∫ xⁿ dx = xⁿ⁺¹ / (n + 1)):
+          I = 2 ∫₀² x² dx  +  3 ∫₀² x dx
+            = [ 2 · (x³ / 3)  +  3 · (x² / 2) ]₀²
+            = [ (2/3)x³  +  (3/2)x² ]₀²
+
+  Step 2 (Apply Fundamental Theorem of Calculus: F(2) − F(0)):
+          I = [ (2/3)(2)³ + (3/2)(2)² ]  −  [ (2/3)(0)³ + (3/2)(0)² ]
+            = [ (2/3)(8)  + (3/2)(4)  ]  −  0
+            = 16/3 + 6
+            = (16 + 18) / 3
+            = 34/3  (or 11.3333...)</pre>
+    <p><strong>Final Answer:</strong> <strong><code>34/3</code></strong> (approximately <strong><code>11.33</code></strong>).</p>
+  </div>
+</article>
+
+<!-- ===== Q18.1-2 ===== -->
+<article class="qa" id="qb18-1-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Evaluate the definite integrals: (a) ∫ x·e^x dx from 0 to 1, (b) ∫ (ln x / x) dx from 1 to e, and (c) ∫ sin(x)cos(x) dx from 0 to π/2.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> তিনটি ক্লাসিক কৌশল — (a) <strong>By Parts (LIATE)</strong>: <code>∫₀¹ x·eˣ dx = [eˣ(x−1)]₀¹ = 1</code>; (b) <strong>u-Substitution (<code>u = ln x</code>)</strong>: <code>∫₀¹ u du = 1/2</code>; (c) <strong>u-Substitution (<code>u = sin x</code>)</strong>: <code>∫₀¹ u du = 1/2</code>! উত্তর ৩টি মনে রাখা জলের মতো সহজ: <strong><code>1, 1/2, 1/2</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>LIATE (Log-Inv-Alg-Trig-Exp) → Answers: (a) 1, (b) 1/2, (c) 1/2!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Integration by Parts (∫ u dv = uv − ∫ v du)</span>
+      <span class="kw">LIATE Priority Rule</span>
+      <span class="kw">u-Substitution &amp; Limit Change</span>
+      <span class="kw">Double-Angle Identity (½ sin 2x)</span>
+      <span class="kw">Results: 1, 1/2, 1/2</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় By Parts ও u-Substitution কৌশল + MCQ ট্র্যাপ)</span>
+    <p>পরীক্ষায় কঠিন ইন্টিগ্রালগুলো মূলত দুটি ম্যাজিক কৌশলে ভাঙে — <strong>Integration by Parts</strong> (দুটি আলাদা ধরনের ফাংশন গুণ থাকলে) এবং <strong>u-Substitution</strong> (ভেতরের একটি অংশের ডেরিভেটিভ পাশেই গুণ থাকলে):</p>
+    <ol class="steps">
+      <li><strong>(a) <code>∫₀¹ x·eˣ dx</code> — Integration by Parts (<code>∫ u dv = uv − ∫ v du</code>):</strong><br>
+        <strong>LIATE</strong> নিয়ম অনুযায়ী Algebraic (<code>x</code>) আগে ও Exponential (<code>eˣ</code>) শেষে থাকে, তাই ধরি <code>u = x</code> (⇒ <code>du = dx</code>) এবং <code>dv = eˣ dx</code> (⇒ <code>v = eˣ</code>)।<br>
+        <code>Iₐ = [x·eˣ]₀¹ − ∫₀¹ eˣ dx = (1·e¹ − 0) − [eˣ]₀¹ = e − (e¹ − e⁰) = e − e + 1 = 1</code>!</li>
+      <li><strong>(b) <code>∫₁ᵉ (ln x / x) dx</code> — u-Substitution:</strong><br>
+        লক্ষ্য করো, <code>ln x</code>-এর ডেরিভেটিভ <code>1/x</code> পাশেই আছে! তাই ধরি <code>u = ln x</code> ⇒ <code>du = (1/x) dx</code>।<br>
+        লিমিট বদলাই: যখন <code>x = 1</code> তখন <code>u = ln(1) = 0</code>; যখন <code>x = e</code> তখন <code>u = ln(e) = 1</code>।<br>
+        <code>I_b = ∫₀¹ u du = [u² / 2]₀¹ = (1² / 2) − 0 = 1/2 = 0.5</code>!</li>
+      <li><strong>(c) <code>∫₀^(π/2) sin(x)cos(x) dx</code> — u-Substitution (অথবা <code>½ sin 2x</code>):</strong><br>
+        <code>sin x</code>-এর ডেরিভেটিভ <code>cos x</code> পাশেই আছে! তাই ধরি <code>u = sin x</code> ⇒ <code>du = cos(x) dx</code>।<br>
+        লিমিট বদলাই: <code>x = 0 ⇒ u = sin(0) = 0</code>; <code>x = π/2 ⇒ u = sin(π/2) = 1</code>।<br>
+        <code>I_c = ∫₀¹ u du = [u² / 2]₀¹ = 1/2 = 0.5</code>!<br>
+        <em>(বিকল্প উপায়: <code>sin(x)cos(x) = ½ sin(2x)</code> বসিয়ে <code>½ [−cos(2x)/2]₀^(π/2) = −¼(−1 − 1) = 1/2</code>!)</em></li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>LIATE</strong> ক্রম: <strong>L</strong>og → <strong>I</strong>nverse Trig → <strong>A</strong>lgebraic → <strong>T</strong>rig → <strong>E</strong>xponential (যেটা বামে, সেটাই <code>u</code>!)। ② <code>u</code>-Substitution করলে <strong>লিমিটগুলোও <code>u</code>-এর মানে বদলে নিতে ভুলো না</strong> (নইলে শেষে আবার <code>x</code> বসিয়ে মূল লিমিট বসাতে হবে!)। ③ <code>e⁰ = 1</code>, <code>ln(1) = 0</code>, <code>ln(e) = 1</code>, <code>cos(π) = −1</code>, <code>cos(0) = 1</code>। ④ <code>∫ sin(x) dx = −cos(x) + C</code> (মাইনাস চিহ্ন!) আর <code>∫ cos(x) dx = +sin(x) + C</code>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>(a) Evaluation of <code>∫₀¹ x·eˣ dx</code> (Integration by Parts)</h6>
+    <pre class="diagram">  Using LIATE: let u = x  ⇒ du = dx,   and   dv = eˣ dx  ⇒ v = eˣ
+  Formula: ∫ u dv = [u·v] − ∫ v du
+
+  ∫₀¹ x·eˣ dx = [x·eˣ]₀¹ − ∫₀¹ eˣ dx
+              = (1·e¹ − 0·e⁰) − [eˣ]₀¹
+              = e − (e¹ − e⁰)
+              = e − e + 1 = 1</pre>
+    <h6>(b) Evaluation of <code>∫₁ᵉ (ln x / x) dx</code> (u-Substitution)</h6>
+    <pre class="diagram">  Let u = ln x  ⇒  du = (1/x) dx
+  Change of limits: x = 1 ⇒ u = ln(1) = 0;   x = e ⇒ u = ln(e) = 1
+
+  ∫₁ᵉ (ln x / x) dx = ∫₀¹ u du = [u² / 2]₀¹ = 1/2 − 0 = 1/2  (0.5)</pre>
+    <h6>(c) Evaluation of <code>∫₀^(π/2) sin(x)cos(x) dx</code> (u-Substitution / Double-Angle)</h6>
+    <pre class="diagram">  Method 1 (Substitution): Let u = sin x  ⇒  du = cos(x) dx
+  Limits: x = 0 ⇒ u = sin(0) = 0;   x = π/2 ⇒ u = sin(π/2) = 1
+  ∫₀^(π/2) sin(x)cos(x) dx = ∫₀¹ u du = [u² / 2]₀¹ = 1/2  (0.5)
+
+  Method 2 (Identity: sin x cos x = ½ sin 2x):
+  ½ ∫₀^(π/2) sin(2x) dx = ½ [−cos(2x)/2]₀^(π/2) = −¼(cos π − cos 0) = −¼(−1 − 1) = 1/2</pre>
+    <p><strong>Final Answers:</strong> (a) <strong><code>1</code></strong>, &nbsp;(b) <strong><code>1/2</code></strong>, &nbsp;(c) <strong><code>1/2</code></strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q18.1-3 ===== -->
+<article class="qa" id="qb18-1-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Find the derivative dy/dx of y = x³·ln(2x) + e^(−2x).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> দুটি অংশ আলাদা করে ডেরিভেটিভ করো — প্রথম অংশ <code>x³·ln(2x)</code>-এ <strong>Product Rule</strong> (<code>(uv)' = u'v + uv'</code>) যেখানে <code>d/dx[ln(2x)] = 1/x</code> (ধ্রুবক <code>2</code> কেটে যায়!), আর দ্বিতীয় অংশ <code>e⁻²ˣ</code>-এ <strong>Chain Rule</strong> দিয়ে <code>−2</code> সামনে নেমে আসে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>d/dx[ln(kx)] = 1/x (k cancels!) · d/dx[e^(kx)] = k·e^(kx) → 3x²ln(2x) + x² − 2e^(−2x)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Product Rule (u'v + uv')</span>
+      <span class="kw">Chain Rule (f'(g(x))·g'(x))</span>
+      <span class="kw">Logarithmic Derivative (d/dx ln(2x) = 1/x)</span>
+      <span class="kw">Exponential Derivative (−2e^(−2x))</span>
+      <span class="kw">Factored Form x²(3 ln(2x) + 1) − 2e^(−2x)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় Product Rule + Chain Rule + MCQ ফাঁদ)</span>
+    <p>এখানে <code>y</code>-এর মধ্যে দুটি পদ যোগ আছে, তাই দুটির আলাদা আলাদা অন্তরজ (Derivative) বের করে যোগ করলেই হয়ে যাবে:</p>
+    <ol class="steps">
+      <li><strong>প্রথম পদ <code>x³·ln(2x)</code> — Product Rule (<code>(uv)' = u'v + uv'</code>):</strong>
+        <ul>
+          <li>ধরি <code>u = x³</code> ⇒ <code>u' = 3x²</code>।</li>
+          <li>ধরি <code>v = ln(2x)</code> ⇒ Chain Rule বসিয়ে: <code>v' = (1 / 2x) · d/dx(2x) = (1 / 2x) · 2 = 1/x</code>!
+            <br><em>(স্মার্ট শর্টকাট: লগের নিয়মে <code>ln(2x) = ln 2 + ln x</code>; যেহেতু <code>ln 2</code> একটি ধ্রুবক, এর ডেরিভেটিভ <code>0</code>, তাই সরাসরি <code>0 + 1/x = 1/x</code>!)</em></li>
+          <li>এখন <code>u'v + uv' = 3x²·ln(2x) + x³·(1/x) = 3x²·ln(2x) + x²</code>।</li>
+        </ul>
+      </li>
+      <li><strong>দ্বিতীয় পদ <code>e⁻²ˣ</code> — Chain Rule:</strong><br>
+        <code>d/dx[e^(g(x))] = e^(g(x)) · g'(x)</code> ব্যবহার করে পাই:<br>
+        <code>d/dx[e⁻²ˣ] = e⁻²ˣ · d/dx(−2x) = −2e⁻²ˣ</code>।</li>
+      <li><strong>উভয় পদ একসাথে যুক্ত করি:</strong><br>
+        <code>dy/dx = 3x²·ln(2x) + x² − 2e⁻²ˣ = x²(3 ln(2x) + 1) − 2e⁻²ˣ</code> (যেখানে <code>x &gt; 0</code>)।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>ক্লাসিক ফাঁদ:</strong> <code>d/dx[ln(5x)]</code> কত? → <strong><code>1/x</code></strong> (ভুলেও <code>5/x</code> নয় — যেকোনো ধ্রুবক <code>k &gt; 0</code>-এর জন্য <code>d/dx[ln(kx)] = 1/x</code>!)। ② কিন্তু <code>d/dx[ln(x²)] = 2/x</code> (কারণ <code>2 ln x</code>)! ③ যদি base <code>e</code> না হয়ে <code>a</code> হয়: <code>d/dx[aˣ] = aˣ · ln(a)</code> (যেমন <code>d/dx(2ˣ) = 2ˣ ln 2</code>)! ④ Quotient Rule: <code>d/dx(u/v) = (u'v − uv') / v²</code> (মাঝে মাইনাস!)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Derivative of <code>y = x³·ln(2x) + e⁻²ˣ</code></h6>
+    <pre class="diagram">  Given:  y = x³·ln(2x) + e⁻²ˣ    (domain: x &gt; 0)
+
+  Differentiate term-by-term using Sum Rule:
+    dy/dx = d/dx [ x³·ln(2x) ]  +  d/dx [ e⁻²ˣ ]
+
+  1. First Term — Product Rule (u'v + uv') &amp; Chain Rule:
+     Let u = x³ ⇒ u' = 3x²
+     Let v = ln(2x) ⇒ v' = (1 / 2x) · d/dx(2x) = 2 / (2x) = 1/x
+     (Alternatively: ln(2x) = ln 2 + ln x  ⇒  d/dx = 0 + 1/x = 1/x)
+
+     d/dx [ x³·ln(2x) ] = (3x²)·ln(2x) + x³·(1/x)
+                        = 3x²·ln(2x) + x²
+
+  2. Second Term — Chain Rule (d/dx [e^(kx)] = k·e^(kx)):
+     d/dx [ e⁻²ˣ ] = e⁻²ˣ · (−2) = −2e⁻²ˣ
+
+  Combine both results:
+     dy/dx = 3x²·ln(2x) + x² − 2e⁻²ˣ
+           = x²(3 ln(2x) + 1) − 2e⁻²ˣ</pre>
+    <p><strong>Final Answer:</strong> <strong><code>dy/dx = 3x²·ln(2x) + x² − 2e⁻²ˣ</code></strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q18.1-4 ===== -->
+<article class="qa" id="qb18-1-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>The operating cost of a server cluster is given by C(x) = 2x² − 40x + 500, where x is the number of active worker nodes. Find the number of nodes x that minimizes the cost and calculate the minimum cost.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> একটি U-আকৃতির উপত্যকার (Parabola) একদম তলায় ঢাল (slope) শূন্য! তাই প্রথম ডেরিভেটিভ শূন্য ধরো: <code>C'(x) = 4x − 40 = 0 ⇒ x = 10</code>! তারপর ২য় ডেরিভেটিভ <code>C''(x) = +4 &gt; 0</code> (হাসিমুখ ∪ = Minimum নিশ্চিত!) ⇒ <code>C(10) = 200 − 400 + 500 = 300</code>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>C'(x) = 0 → x = 10 · C''(x) = +4 &gt; 0 (Min!) · C(10) = 300!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">First Derivative Test (C'(x) = 0)</span>
+      <span class="kw">Critical Point (x = 10 Nodes)</span>
+      <span class="kw">Second Derivative Test (C''(x) = 4 &gt; 0)</span>
+      <span class="kw">Concave Upward / Global Minimum</span>
+      <span class="kw">Minimum Cost C(10) = 300</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় Optimization / Minima নির্ণয় + MCQ শর্টকাট)</span>
+    <p>কোনো ফাংশনের সর্বনিম্ন (Minimum) বা সর্বোচ্চ (Maximum) মান বের করার ক্যালকুলাস পদ্ধতিকে <strong>Optimization</strong> বলে। মাত্র ৩টি সহজ ধাপে এটি সমাধান হয়:</p>
+    <ol class="steps">
+      <li><strong>ধাপ ১ — প্রথম ডেরিভেটিভ বের করে শূন্য ধরি (Critical Point):</strong><br>
+        <code>C(x) = 2x² − 40x + 500</code><br>
+        <code>C'(x) = dC/dx = 4x − 40</code><br>
+        সর্বনিম্ন মানের শর্ত: <code>C'(x) = 0 ⇒ 4x − 40 = 0 ⇒ 4x = 40 ⇒ x = 10</code> (অর্থাৎ ১০টি ওয়ার্কার নোড!)।</li>
+      <li><strong>ধাপ ২ — দ্বিতীয় ডেরিভেটিভ টেস্ট (সত্যিই কি Minimum?):</strong><br>
+        <code>C''(x) = d²C/dx² = 4</code>।<br>
+        যেহেতু <code>C''(10) = 4 &gt; 0</code> (ধনাত্মক), তাই কার্ভটি ওপরের দিকে খোলা (Concave Upward ∪) — অর্থাৎ <code>x = 10</code> বিন্দুতে খরচ অবশ্যই <strong>সর্বনিম্ন (Strict Global Minimum)</strong> হবে! <em>(লিখিত পরীক্ষায় ২য় ডেরিভেটিভ টেস্ট না দেখালে ১–২ নম্বর কাটা যায়!)</em></li>
+      <li><strong>ধাপ ৩ — সর্বনিম্ন খরচ (Minimum Cost) নির্ণয়:</strong><br>
+        <code>C(10) = 2(10)² − 40(10) + 500 = 2(100) − 400 + 500 = 200 − 400 + 500 = 300</code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>৩-সেকেন্ড দ্বিঘাত শর্টকাট:</strong> যেকোনো <code>ax² + bx + c</code>-এর শীর্ষবিন্দু (Vertex) সবসময় <strong><code>x* = −b / (2a)</code></strong>! এখানে <code>−(−40)/(2×2) = 40/4 = 10</code>! ② <code>a &gt; 0</code> হলে সর্বনিম্ন মান থাকে; <code>a &lt; 0</code> হলে সর্বোচ্চ মান থাকে! ③ <strong>Second Derivative Test:</strong> <code>f''(x*) &gt; 0</code> ⇒ <strong>Minimum</strong>; <code>f''(x*) &lt; 0</code> ⇒ <strong>Maximum</strong>; <code>f''(x*) = 0</code> ⇒ পরীক্ষা ব্যর্থ (Inflection Point হতে পারে — যেমন <code>y = x³</code> এ <code>x = 0</code>)! ④ পূর্ণবর্গ যাচাই: <code>C(x) = 2(x − 10)² + 300 ≥ 300</code>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Cost Minimization Using First &amp; Second Derivative Tests</h6>
+    <pre class="diagram">  Given Cost Function:  C(x) = 2x² − 40x + 500
+
+  Step 1 — Critical Point (Set C'(x) = 0):
+           C'(x) = d/dx (2x² − 40x + 500) = 4x − 40
+           4x − 40 = 0  ⇒  4x = 40  ⇒  x = 10 active worker nodes
+
+  Step 2 — Second Derivative Test (Confirm Minimum):
+           C''(x) = d²C/dx² = 4 &gt; 0  (for all x)
+           Since C''(10) &gt; 0, C(x) is strictly concave upward (convex),
+           confirming a global minimum at x = 10.
+
+  Step 3 — Minimum Operating Cost:
+           C_min = C(10) = 2(10)² − 40(10) + 500
+                 = 200 − 400 + 500
+                 = 300
+
+  Algebraic Cross-Check (Completing the Square):
+           C(x) = 2(x² − 20x + 100) + 300 = 2(x − 10)² + 300 ≥ 300</pre>
+    <p><strong>Final Answer:</strong> Optimal number of active worker nodes = <strong><code>10</code></strong>; Minimum operating cost = <strong><code>300</code></strong> units.</p>
+  </div>
+</article>
 
         <h4 class="sub" id="qb18-2">১৮.২ Discrete Mathematics ও Propositional Logic</h4>
-        <div class="q"><b>1.</b> Prove that the propositional statement [(A → B) ∧ A] → B (and [(A → B) ∧ A] → A) is a tautology using a truth table.</div>
-        <div class="q"><b>2.</b> Define Tautology, Contradiction and Contingency. Write the Converse, Inverse and Contrapositive of the conditional statement P → Q.</div>
-        <div class="q"><b>3.</b> For Boolean variables A, B, C, write the complete truth table for the expression Y = AB·(A + B)·C.</div>
-        <div class="q"><b>4.</b> Convert (12345)10 to base 8 (octal) and base 16 (hexadecimal).</div>
-        <div class="q"><b>5.</b> You have created a file containing 1 million characters. If you save the file in standard ASCII format, how much memory space (in MB) is needed to store the file?</div>
+
+<!-- ===== Q18.2-1 ===== -->
+<article class="qa" id="qb18-2-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>Prove that the propositional statement [(A → B) ∧ A] → B (and [(A → B) ∧ A] → A) is a tautology using a truth table.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <code>A → B</code> কেবল <strong><code>T → F</code> হলেই <code>F</code></strong> হয়, বাকি সব ক্ষেত্রে <code>T</code>! ৪ সারির ট্রুথ টেবিলে <code>(A → B) ∧ A</code> শুধু প্রথম সারিতেই (<code>A=T, B=T</code>) <code>T</code> হয় — আর তখন <code>A</code> ও <code>B</code> দুটোই <code>T</code>! তাই শেষ কলামের <strong>সব ৪টি সারিই <code>T</code></strong> ⇒ প্রমাণিত Tautology!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>[(A→B) ∧ A] → B = Modus Ponens · Only T→F is False → All 4 rows = T (Tautology)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Tautology (All Rows True)</span>
+      <span class="kw">Modus Ponens ([(A→B)∧A]→B)</span>
+      <span class="kw">Simplification ([(A→B)∧A]→A)</span>
+      <span class="kw">Conditional Implication (T→F is F)</span>
+      <span class="kw">2² = 4-Row Truth Table</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় Truth Table প্রমাণ — Modus Ponens ও ২০১৬ BB AP সংস্করণসহ)</span>
+    <p>যে যৌগিক উক্তির Truth Table-এর শেষ কলামের <strong>সবগুলো সারি True (T)</strong> হয়, তাকে <strong>Tautology</strong> বলে। এখানে দুটি ভেরিয়েবল (<code>A, B</code>) আছে, তাই সারি হবে <code>2² = 4</code>টি।</p>
+    <ol class="steps">
+      <li><strong>গোল্ডেন রুল (মনে রাখলেই টেবিল বানাতে ৩০ সেকেন্ড লাগে):</strong>
+        <ul>
+          <li><code>A → B</code> (Implication): কেবল <code>A = T, B = F</code> হলে <strong><code>F</code></strong>; বাকি ৩ ক্ষেত্রেই <strong><code>T</code></strong>!</li>
+          <li><code>∧</code> (AND): উভয়ই <code>T</code> হলেই কেবল <strong><code>T</code></strong>; না হলে <strong><code>F</code></strong>!</li>
+        </ul>
+      </li>
+      <li><strong>দুটি বিবৃতির একত্রে Truth Table (প্রথমটি ক্লাসিক <em>Modus Ponens</em>, দ্বিতীয়টি <em>২০১৬ BB AP</em>-এ আসা হুবহু প্রশ্ন!):</strong>
+        <ul>
+          <li>সারি ১ (<code>T, T</code>): <code>A→B = T</code>, <code>(A→B)∧A = T</code> ⇒ <code>T→T = T</code> (উভয় ক্ষেত্রেই <strong>T</strong>!)</li>
+          <li>সারি ২ (<code>T, F</code>): <code>A→B = F</code>, <code>(A→B)∧A = F</code> ⇒ <code>F→F = T</code> এবং <code>F→T = T</code> (উভয় ক্ষেত্রেই <strong>T</strong>!)</li>
+          <li>সারি ৩ (<code>F, T</code>): <code>A→B = T</code>, <code>(A→B)∧A = F</code> ⇒ <code>F→T = T</code> এবং <code>F→F = T</code> (উভয় ক্ষেত্রেই <strong>T</strong>!)</li>
+          <li>সারি ৪ (<code>F, F</code>): <code>A→B = T</code>, <code>(A→B)∧A = F</code> ⇒ <code>F→F = T</code> (উভয় ক্ষেত্রেই <strong>T</strong>!)</li>
+        </ul>
+      </li>
+      <li><strong>সিদ্ধান্ত:</strong> যেহেতু শেষের উভয় কলামের প্রতিটি সারিই <strong>T</strong>, তাই <code>[(A → B) ∧ A] → B</code> এবং <code>[(A → B) ∧ A] → A</code> উভয়ই <strong>Tautology</strong> (প্রমাণিত)!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>[(A → B) ∧ A] → B</code> যুক্তিবিদ্যার কোন সূত্র? → <strong>Modus Ponens</strong> (Law of Detachment)! ② <code>[(A → B) ∧ ¬B] → ¬A</code> কোন সূত্র? → <strong>Modus Tollens</strong>! ③ <code>[(A → B) ∧ (B → C)] → (A → C)</code> → <strong>Hypothetical Syllogism</strong>! ④ <code>A → B</code>-এর সমতুল্য রূপ: <strong><code>¬A ∨ B</code></strong> (খুব আসে!)। ⑤ যদি পূর্বশর্ত False হয় (<code>F → anything</code>), তবে Implication সবসময় <strong>True</strong> হয় — একে <strong>Vacuous Truth</strong> বলে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Truth Table Proof of Tautology</h6>
+    <p>A compound proposition is a <strong>tautology</strong> if it evaluates to <strong>True (T)</strong> under every possible truth assignment of its variables. For 2 variables (<code>A, B</code>), there are <code>2² = 4</code> rows:</p>
+    <table class="tbl">
+      <thead>
+        <tr><th>A</th><th>B</th><th>A → B</th><th>(A → B) ∧ A</th><th>[(A → B) ∧ A] → B<br>(Modus Ponens)</th><th>[(A → B) ∧ A] → A<br>(2016 BB AP)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>T</td><td>T</td><td>T</td><td>T</td><td><strong>T</strong></td><td><strong>T</strong></td></tr>
+        <tr><td>T</td><td>F</td><td>F</td><td>F</td><td><strong>T</strong></td><td><strong>T</strong></td></tr>
+        <tr><td>F</td><td>T</td><td>T</td><td>F</td><td><strong>T</strong></td><td><strong>T</strong></td></tr>
+        <tr><td>F</td><td>F</td><td>T</td><td>F</td><td><strong>T</strong></td><td><strong>T</strong></td></tr>
+      </tbody>
+    </table>
+    <p><strong>Conclusion:</strong> Since every entry in both final columns is <strong>T</strong> across all 4 truth assignments, both <code>[(A → B) ∧ A] → B</code> (Modus Ponens) and <code>[(A → B) ∧ A] → A</code> (Simplification) are <strong>tautologies</strong>. <em>(Q.E.D.)</em></p>
+    <h6>Bonus Algebraic Verification (Using Logical Equivalences)</h6>
+    <pre class="diagram">  [(A → B) ∧ A] → B
+  ≡ ¬[(¬A ∨ B) ∧ A] ∨ B            (Implication Law: P → Q ≡ ¬P ∨ Q)
+  ≡ ¬[(¬A ∧ A) ∨ (B ∧ A)] ∨ B      (Distributive Law)
+  ≡ ¬[F ∨ (A ∧ B)] ∨ B             (Complement Law: ¬A ∧ A ≡ F)
+  ≡ ¬(A ∧ B) ∨ B                   (Identity Law)
+  ≡ (¬A ∨ ¬B) ∨ B                  (De Morgan's Law)
+  ≡ ¬A ∨ (¬B ∨ B) ≡ ¬A ∨ T ≡ T     (Associative, Complement &amp; Domination Laws)</pre>
+  </div>
+</article>
+
+<!-- ===== Q18.2-2 ===== -->
+<article class="qa" id="qb18-2-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Define Tautology, Contradiction and Contingency. Write the Converse, Inverse and Contrapositive of the conditional statement P → Q.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Tautology</strong> = সবসময় <code>T</code> (যেমন <code>P ∨ ¬P</code>); <strong>Contradiction</strong> = সবসময় <code>F</code> (যেমন <code>P ∧ ¬P</code>); <strong>Contingency</strong> = মিশ্র <code>T/F</code>! আর <code>P → Q</code>-এর ৩ ভাই: <strong>Converse</strong> = জায়গা বদল (<code>Q → P</code>), <strong>Inverse</strong> = দুটোতেই NOT (<code>¬P → ¬Q</code>), <strong>Contrapositive</strong> = জায়গা বদল + NOT (<code>¬Q → ¬P</code> — মূল বিবৃতির হুবহু সমতুল্য!)</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Converse = Flip (Q→P) · Inverse = Negate (¬P→¬Q) · Contrapositive = Flip+Negate (¬Q→¬P ≡ P→Q)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Tautology (Always True)</span>
+      <span class="kw">Contradiction / Fallacy (Always False)</span>
+      <span class="kw">Contingency (Neither / Mixed)</span>
+      <span class="kw">Converse (Q→P) &amp; Inverse (¬P→¬Q)</span>
+      <span class="kw">Contrapositive (¬Q→¬P ≡ P→Q)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (বাস্তব উদাহরণসহ Tautology/Contradiction/Contingency ও ৩ রূপান্তর + MCQ)</span>
+    <ol class="steps">
+      <li><strong>৩টি লজিক্যাল শ্রেণিবিভাগ:</strong>
+        <ul>
+          <li><strong>Tautology (সর্বসত্য):</strong> ভেরিয়েবলের যেকোনো মানের জন্যই যার ফলাফল <strong>সবসময় True (T)</strong>। উদাহরণ: <code>P ∨ ¬P</code> ("আজ বৃষ্টি হবে অথবা হবে না")।</li>
+          <li><strong>Contradiction / Fallacy (স্ববিরোধী):</strong> ভেরিয়েবলের যেকোনো মানের জন্যই যার ফলাফল <strong>সবসময় False (F)</strong>। উদাহরণ: <code>P ∧ ¬P</code> ("আজ বৃষ্টি হবে এবং হবে না")।</li>
+          <li><strong>Contingency (সম্ভাব্য/মিশ্র):</strong> যা Tautology-ও নয়, Contradiction-ও নয় — অর্থাৎ কোনো ক্ষেত্রে <strong>True</strong> এবং কোনো ক্ষেত্রে <strong>False</strong>। উদাহরণ: <code>P ∧ Q</code>, <code>P → Q</code>।</li>
+        </ul>
+      </li>
+      <li><strong><code>P → Q</code>-এর ৩টি রূপান্তর (উদাহরণ: <code>P</code> = "বৃষ্টি হচ্ছে", <code>Q</code> = "রাস্তা ভিজবে"):</strong>
+        <ul>
+          <li><strong>Original (<code>P → Q</code>):</strong> "যদি বৃষ্টি হয়, তবে রাস্তা ভিজবে।"</li>
+          <li><strong>Converse (<code>Q → P</code> — শুধু উল্টে দাও):</strong> "যদি রাস্তা ভেজে, তবে বৃষ্টি হয়েছে।" <em>(সবসময় সত্য নয় — পাইপ ফাটলেও ভিজতে পারে!)</em></li>
+          <li><strong>Inverse (<code>¬P → ¬Q</code> — উভয় পাশে NOT বসাও):</strong> "যদি বৃষ্টি না হয়, তবে রাস্তা ভিজবে না।"</li>
+          <li><strong>Contrapositive (<code>¬Q → ¬P</code> — উল্টে দিয়ে NOT বসাও):</strong> "যদি রাস্তা না ভেজে, তবে বৃষ্টি হয়নি।" <strong>(মূল উক্তির সাথে ১০০% সমতুল্য!)</strong></li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>গোল্ডেন সমতুল্যতা জোড়া:</strong> <code>Original (P→Q) ≡ Contrapositive (¬Q→¬P)</code> এবং <code>Converse (Q→P) ≡ Inverse (¬P→¬Q)</code>! ② <code>P → Q</code>-এর Negation (বিপরীত) কী? → <strong><code>P ∧ ¬Q</code></strong> (ভুলেও <code>¬P → ¬Q</code> নয়!)। ③ Tautology-এর Negation সবসময় <strong>Contradiction</strong> হয়, আর Contradiction-এর Negation সবসময় <strong>Tautology</strong> হয়! ④ Satisfiable বলতে বোঝায় অন্তত একটি সারিতে <code>T</code> (অর্থাৎ Tautology বা Contingency — Contradiction হলো Unsatisfiable)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Definitions</h6>
+    <ul>
+      <li><strong>Tautology:</strong> A compound proposition that is <em>always True (T)</em> regardless of the truth values of its constituent variables (e.g., <code>P ∨ ¬P</code>).</li>
+      <li><strong>Contradiction (Fallacy):</strong> A compound proposition that is <em>always False (F)</em> under all possible truth assignments (e.g., <code>P ∧ ¬P</code>).</li>
+      <li><strong>Contingency:</strong> A compound proposition that is neither a tautology nor a contradiction—it evaluates to <em>T for some assignments and F for others</em> (e.g., <code>P → Q</code>).</li>
+    </ul>
+    <h6>2. Forms Related to Conditional Statement <code>P → Q</code> &amp; Equivalence Proof</h6>
+    <table class="tbl">
+      <thead>
+        <tr><th>Form</th><th>Symbolic Expression</th><th>Logical Equivalence</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Original (Implication)</strong></td><td><code>P → Q</code></td><td>Equivalent to <strong>Contrapositive</strong></td></tr>
+        <tr><td><strong>Converse</strong></td><td><code>Q → P</code></td><td>Equivalent to <strong>Inverse</strong></td></tr>
+        <tr><td><strong>Inverse</strong></td><td><code>¬P → ¬Q</code></td><td>Equivalent to <strong>Converse</strong></td></tr>
+        <tr><td><strong>Contrapositive</strong></td><td><code>¬Q → ¬P</code></td><td>Equivalent to <strong>Original (<code>P → Q</code>)</strong></td></tr>
+      </tbody>
+    </table>
+    <table class="tbl">
+      <thead>
+        <tr><th>P</th><th>Q</th><th>Original (P → Q)</th><th>Contrapositive (¬Q → ¬P)</th><th>Converse (Q → P)</th><th>Inverse (¬P → ¬Q)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>T</td><td>T</td><td><strong>T</strong></td><td><strong>T</strong></td><td>T</td><td>T</td></tr>
+        <tr><td>T</td><td>F</td><td><strong>F</strong></td><td><strong>F</strong></td><td>T</td><td>T</td></tr>
+        <tr><td>F</td><td>T</td><td><strong>T</strong></td><td><strong>T</strong></td><td>F</td><td>F</td></tr>
+        <tr><td>F</td><td>F</td><td><strong>T</strong></td><td><strong>T</strong></td><td>T</td><td>T</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ===== Q18.2-3 ===== -->
+<article class="qa" id="qb18-2-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>For Boolean variables A, B, C, write the complete truth table for the expression Y = AB·(A + B)·C.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> বুলিয়ান অ্যালজেব্রায় <code>AB·(A + B) = AAB + ABB = AB + AB = AB</code>! তাই পুরো এক্সপ্রেশনটি কমে দাঁড়ায় মাত্র <strong><code>Y = ABC</code></strong>! অর্থাৎ ৮ সারির ট্রুথ টেবিলে <strong>কেবল শেষ সারিতে (<code>A=1, B=1, C=1</code>) আউটপুট <code>1</code></strong>, বাকি ৭ সারিতেই <code>0</code>! <em>(আর ২০২৫ BB AD ভ্যারিয়েন্ট <code>A'B(A+B)C = A'BC</code>-এ কেবল <code>011</code> সারিতে <code>1</code>!)</em></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>AB(A+B)C = ABC → Only row 111 (m₇) is 1! (2025 Variant A'B(A+B)C = A'BC → row 011 / m₃!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">2³ = 8-Row Complete Truth Table</span>
+      <span class="kw">Idempotent Law (A·A = A, X+X = X)</span>
+      <span class="kw">Simplified Form Y = ABC</span>
+      <span class="kw">Unique Minterm m₇ (1, 1, 1)</span>
+      <span class="kw">DU Variant A'B(A+B)C = A'BC</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় ৮-সারির ট্রুথ টেবিল + বুলিয়ান সরলীকরণ + DU ভ্যারিয়েন্ট)</span>
+    <p>৩টি বুলিয়ান ভেরিয়েবল (<code>A, B, C</code>) থাকায় মোট ইনপুট কম্বিনেশন হবে <code>2³ = 8</code>টি (বাইনারি <code>000</code> থেকে <code>111</code> পর্যন্ত)।</p>
+    <ol class="steps">
+      <li><strong>বুলিয়ান সরলীকরণ (যাচাইয়ের সুপার ট্রিক):</strong><br>
+        <code>Y = AB·(A + B)·C</code><br>
+        <code>= (A·A·B + A·B·B)·C</code> <em>(Distributive Law)</em><br>
+        <code>= (AB + AB)·C</code> <em>(Idempotent Law: <code>A·A = A</code>, <code>B·B = B</code>)</em><br>
+        <code>= AB·C = ABC</code> <em>(Idempotent Law: <code>X + X = X</code>)</em>!</li>
+      <li><strong>এর মানে কী?</strong> যেহেতু <code>Y = ABC</code> (৩টির AND), তাই <code>A=1, B=1, C=1</code> হলেই কেবল <strong><code>Y = 1</code></strong> হবে; বাকি ৭টি সারিতে <strong><code>Y = 0</code></strong>!</li>
+      <li><strong>⚠️ গুরুত্বপূর্ণ পরীক্ষার ভ্যারিয়েন্ট (2025 BB AD ICT DU):</strong> প্রশ্নে অনেক সময় <code>A</code>-এর ওপর প্রাইম দিয়ে <strong><code>Y₂ = A'B·(A + B)·C</code></strong> থাকে! সেক্ষেত্রে:<br>
+        <code>Y₂ = (A'AB + A'BB)·C = (0 + A'B)·C = A'BC</code> (কারণ <code>A'A = 0</code>!) → তখন কেবল <strong><code>(A=0, B=1, C=1)</code></strong> সারিতে <code>1</code> হবে! নিচের টেবিলে মূল উত্তর (<code>Y</code>) এবং বোনাস ভ্যারিয়েন্ট (<code>Y₂</code>) দুটোই দেওয়া হলো।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>n</code> ভেরিয়েবলের Truth Table-এ সারি সংখ্যা = <strong><code>2ⁿ</code></strong>, কিন্তু মোট সম্ভাব্য স্বতন্ত্র বুলিয়ান ফাংশন = <strong><code>2^(2ⁿ)</code></strong> (<code>n=3</code> হলে <code>2⁸ = 256</code>টি)! ② <strong>Absorption Laws:</strong> <code>A + AB = A</code> এবং <code>A(A + B) = A</code>! ③ <strong>De Morgan's Laws:</strong> <code>(AB)' = A' + B'</code> এবং <code>(A + B)' = A'B'</code>! ④ <code>Y = ABC</code> বাস্তবায়ন করতে ন্যূনতম মাত্র <strong>১টি 3-input AND gate</strong> লাগে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Algebraic Simplification &amp; Complete 8-Row Truth Table</h6>
+    <p><strong>Boolean Simplification:</strong> <code>Y = AB·(A + B)·C = (A·A·B + A·B·B)·C = (AB + AB)·C = ABC</code> (by Distributive &amp; Idempotent Laws). Thus, <code>Y = 1</code> if and only if <code>A = B = C = 1</code> (minterm <code>m₇</code>).</p>
+    <table class="tbl">
+      <thead>
+        <tr><th>Row</th><th>A</th><th>B</th><th>C</th><th>AB</th><th>A + B</th><th>AB·(A + B)</th><th><strong>Y = AB·(A + B)·C</strong></th><th><em>Variant: A'B(A+B)C</em></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>m₀</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td><td>0</td></tr>
+        <tr><td>m₁</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td><td>0</td></tr>
+        <tr><td>m₂</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td><strong>0</strong></td><td>0</td></tr>
+        <tr><td>m₃</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td><strong>0</strong></td><td><em><strong>1</strong></em></td></tr>
+        <tr><td>m₄</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td><strong>0</strong></td><td>0</td></tr>
+        <tr><td>m₅</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td><strong>0</strong></td><td>0</td></tr>
+        <tr><td>m₆</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td><strong>0</strong></td><td>0</td></tr>
+        <tr><td>m₇</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td><strong>1</strong></td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Result:</strong> Canonical SOP form is <code>Y = ∑m(7) = ABC</code>. <em>(Note: If the expression is printed with a complement on A as <code>A'B(A + B)C</code> [2025 BB AD ICT variant], it simplifies to <code>A'BC = ∑m(3)</code>, which is <code>1</code> only at row <code>011</code>.)</em></p>
+  </div>
+</article>
+
+<!-- ===== Q18.2-4 ===== -->
+<article class="qa" id="qb18-2-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>Convert (12345)10 to base 8 (octal) and base 16 (hexadecimal).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Decimal থেকে যেকোনো Base <code>b</code>-তে যেতে ক্রমাগত <strong><code>÷ b</code> করে ভাগশেষগুলো নিচ থেকে ওপরে (Bottom → Top)</strong> পড়ো! <code>12345 ÷ 8</code> দিলে পাই <strong><code>(30071)₈</code></strong>; আর <code>÷ 16</code> দিলে পাই <strong><code>(3039)₁₆</code></strong>! দুটোরই ৩-বিট/৪-বিট বাইনারি মিলিয়ে নিলে উত্তর ১০০% গ্যারান্টিড!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>(12345)₁₀ = (30071)₈ = (3039)₁₆ · Binary Bridge: 011 000 000 111 001 = 0011 0000 0011 1001!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Repeated Division by Base (8 &amp; 16)</span>
+      <span class="kw">Remainders Read Bottom-to-Top (MSB→LSB)</span>
+      <span class="kw">Octal Result (30071)₈</span>
+      <span class="kw">Hexadecimal Result (3039)₁₆</span>
+      <span class="kw">3-Bit / 4-Bit Binary Cross-Check</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাগ পদ্ধতি + বাইনারি ব্রিজ দিয়ে ০% ভুল সেলফ-চেক + MCQ)</span>
+    <p>কোনো দশমিক (Base 10) পূর্ণসংখ্যাকে Base 8 বা Base 16-এ রূপান্তর করতে সংখ্যাটিকে বারবার সেই বেস দিয়ে ভাগ করে ভাগফল শূন্য না হওয়া পর্যন্ত ভাগশেষগুলো লিখতে হয়, তারপর <strong>নিচ থেকে ওপরে (MSB → LSB)</strong> পড়তে হয়:</p>
+    <ol class="steps">
+      <li><strong>১. Decimal → Octal (Base 8) — বারবার ৮ দিয়ে ভাগ:</strong>
+        <ul>
+          <li><code>12345 ÷ 8 = 1543</code>, ভাগশেষ = <strong><code>1</code></strong> (LSB)</li>
+          <li><code>1543 ÷ 8 = 192</code>, ভাগশেষ = <strong><code>7</code></strong></li>
+          <li><code>192 ÷ 8 = 24</code>, ভাগশেষ = <strong><code>0</code></strong></li>
+          <li><code>24 ÷ 8 = 3</code>, ভাগশেষ = <strong><code>0</code></strong></li>
+          <li><code>3 ÷ 8 = 0</code>, ভাগশেষ = <strong><code>3</code></strong> (MSB)</li>
+          <li>নিচ থেকে ওপরে পড়ে পাই: <strong><code>(12345)₁₀ = (30071)₈</code></strong>!</li>
+        </ul>
+      </li>
+      <li><strong>২. Decimal → Hexadecimal (Base 16) — বারবার ১৬ দিয়ে ভাগ:</strong>
+        <ul>
+          <li><code>12345 ÷ 16 = 771</code>, ভাগশেষ = <strong><code>9</code></strong> (LSB)</li>
+          <li><code>771 ÷ 16 = 48</code>, ভাগশেষ = <strong><code>3</code></strong></li>
+          <li><code>48 ÷ 16 = 3</code>, ভাগশেষ = <strong><code>0</code></strong></li>
+          <li><code>3 ÷ 16 = 0</code>, ভাগশেষ = <strong><code>3</code></strong> (MSB)</li>
+          <li>নিচ থেকে ওপরে পড়ে পাই: <strong><code>(12345)₁₀ = (3039)₁₆</code></strong>!</li>
+        </ul>
+      </li>
+      <li><strong>৩. ২-সেকেন্ড বাইনারি ব্রিজ সেলফ-চেক (পরীক্ষার হলে ভুল ধরা!):</strong><br>
+        <code>(30071)₈</code>-এর প্রতিটি অঙ্ককে ৩-বিটে লিখি: <code>011 | 000 | 000 | 111 | 001</code><br>
+        এবার ডান দিক থেকে ৪-বিট করে সাজাই: <code>0011 | 0000 | 0011 | 1001</code> = <strong><code>3 0 3 9₁₆</code></strong>! হুবহু মিলে গেছে — অর্থাৎ উত্তর ১০০% নির্ভুল!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Hex-এ ১০–১৫ লেখা হয় <strong><code>A=10, B=11, C=12, D=13, E=14, F=15</code></strong> দিয়ে! ② Octal সংখ্যায় কেবল <code>0–7</code> থাকে — অপশনে <code>8</code> বা <code>9</code> থাকলে সেটি <strong>অবৈধ Octal</strong>! ③ প্রতিটি Octal অঙ্ক = <strong>3 bits</strong> (<code>2³=8</code>), প্রতিটি Hex অঙ্ক = <strong>4 bits</strong> (<code>2⁴=16</code>)! ④ <strong>ভগ্নাংশ (Fraction) রূপান্তর:</strong> পূর্ণাংশের উল্টো — বেস দিয়ে বারবার <strong>গুণ</strong> করে পূর্ণাংশগুলো <strong>ওপর থেকে নিচে</strong> পড়তে হয়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Conversion to Octal (Base 8) — Repeated Division by 8</h6>
+    <pre class="diagram">  Division         Quotient    Remainder
+  12345 ÷ 8   =      1543          1   (LSB)
+   1543 ÷ 8   =       192          7
+    192 ÷ 8   =        24          0
+     24 ÷ 8   =         3          0
+      3 ÷ 8   =         0          3   (MSB)  ▲ Read bottom-to-top
+
+  ⇒ (12345)₁₀ = (30071)₈
+  Verification: 3×8⁴ + 0×8³ + 0×8² + 7×8¹ + 1×8⁰ = 12288 + 56 + 1 = 12345 ✓</pre>
+    <h6>2. Conversion to Hexadecimal (Base 16) — Repeated Division by 16</h6>
+    <pre class="diagram">  Division          Quotient    Remainder
+  12345 ÷ 16   =       771          9   (LSB)
+    771 ÷ 16   =        48          3
+     48 ÷ 16   =         3          0
+      3 ÷ 16   =         0          3   (MSB)  ▲ Read bottom-to-top
+
+  ⇒ (12345)₁₀ = (3039)₁₆
+  Verification: 3×16³ + 0×16² + 3×16¹ + 9×16⁰ = 12288 + 48 + 9 = 12345 ✓
+
+  Binary Bridge Check:
+  (30071)₈  =  011 000 000 111 001₂  =  0011 0000 0011 1001₂  =  (3039)₁₆ ✓</pre>
+    <p><strong>Final Answer:</strong> Octal = <strong><code>(30071)₈</code></strong>; Hexadecimal = <strong><code>(3039)₁₆</code></strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q18.2-5 ===== -->
+<article class="qa" id="qb18-2-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>You have created a file containing 1 million characters. If you save the file in standard ASCII format, how much memory space (in MB) is needed to store the file?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Standard ASCII মূলত <strong>7-bit</strong> কোড হলেও আধুনিক কম্পিউটারের Byte-Addressable মেমোরিতে প্রতিটি অক্ষর <strong>1 Byte (8 bits)</strong> জায়গা নেয়! তাই <code>1,000,000</code> অক্ষর = <strong><code>1,000,000 Bytes</code></strong> ⇒ SI দশমিক এককে <strong><code>1 MB</code></strong> (<code>10⁶ B</code>) আর Binary IEC এককে <strong><code>0.9537 MiB</code></strong> (<code>10⁶ / 2²⁰</code>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>1M chars × 1 Byte = 1,000,000 B → 1.00 MB (SI 10⁶) or 0.9537 MiB (Binary 2²⁰)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">1 Byte (8 Bits) per ASCII Character</span>
+      <span class="kw">1,000,000 Bytes Total Storage</span>
+      <span class="kw">SI Decimal MB (10⁶ B = 1.00 MB)</span>
+      <span class="kw">Binary MiB (2²⁰ B ≈ 0.9537 MiB)</span>
+      <span class="kw">7-Bit Packed Note (0.875 MB / 0.834 MiB)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় SI বনাম Binary MB পার্থক্য ও ৭-বিট নোট + MCQ)</span>
+    <p>এই প্রশ্নটিতে (2016 BB AME) সবচেয়ে বুদ্ধিমানের কাজ হলো <strong>Decimal MB (10⁶)</strong> এবং <strong>Binary MiB (2²⁰)</strong> — দুটো মানই স্পষ্ট করে লিখে দেওয়া, যাতে পরীক্ষক যে কনভেনশনই ধরুন না কেন ফুল মার্কস পাওয়া যায়:</p>
+    <ol class="steps">
+      <li><strong>ধাপ ১ — প্রতিটি ASCII ক্যারেক্টারের জায়গা:</strong><br>
+        Standard ASCII মূলত <strong>7-bit</strong> (<code>0–127</code>) কোড হলেও আধুনিক সব কম্পিউটার <strong>Byte-Addressable</strong> হওয়ায় ফাইলে সংরক্ষণের সময় প্রতিটি অক্ষরের জন্য <strong>1 Byte = 8 bits</strong> (৭টি ডেটা বিট + ১টি লিডিং 0 বা প্যারিটি বিট) বরাদ্দ হয়।</li>
+      <li><strong>ধাপ ২ — মোট বাইট হিসাব:</strong><br>
+        <code>1 million characters = 1,000,000 × 1 Byte = 1,000,000 Bytes</code>।</li>
+      <li><strong>ধাপ ৩ — Megabyte (MB)-এ রূপান্তর:</strong>
+        <ul>
+          <li><strong>Binary / OS কনভেনশন (<code>1 MB / MiB = 1024 × 1024 = 1,048,576 Bytes</code>):</strong><br>
+            <code>1,000,000 / 1,048,576 ≈ 0.9537 MB (MiB)</code> (কম্পিউটার সায়েন্স ও ব্যাংক পরীক্ষায় এটিই স্ট্যান্ডার্ড!)</li>
+          <li><strong>Decimal / SI কনভেনশন (<code>1 MB = 1,000 × 1,000 = 1,000,000 Bytes</code>):</strong><br>
+            <code>1,000,000 / 1,000,000 = 1.00 MB</code> (হার্ড ডিস্ক ও স্টোরেজ ম্যানুফ্যাকচারার কনভেনশন)।</li>
+        </ul>
+      </li>
+      <li><strong>বোনাস নোট (বিশুদ্ধ 7-bit packed বিট-স্ট্রিমে):</strong> কোনো প্যাডিং ছাড়া তাত্ত্বিকভাবে ৭ বিট ধরলে <code>7,000,000 bits = 875,000 Bytes = 0.875 MB (SI) ≈ 0.8345 MiB (Binary)</code>।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Standard ASCII = <strong>7 bits</strong> (<code>2⁷ = 128</code> ক্যারেক্টার), Extended ASCII = <strong>8 bits</strong> (<code>2⁸ = 256</code> ক্যারেক্টার), কিন্তু ফাইল সিস্টেমে স্টোর হয় <strong>1 Byte</strong> করে! ② অতি জনপ্রিয় ASCII মান: <code>'0' = 48</code>, <code>'A' = 65</code>, <code>'a' = 97</code>, <code>Space = 32</code> (<code>'a' − 'A' = 32</code>)! ③ <code>1 KB = 2¹⁰ = 1024 B</code>, <code>1 MB = 2²⁰ = 1,048,576 B</code>, <code>1 GB = 2³⁰ B</code>! ④ Unicode UTF-8 (ASCII-এর জন্য ১ বাইট, বাংলার জন্য ৩ বাইট); UTF-16 = ২ বা ৪ বাইট!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Memory Space Calculation for 1 Million Standard ASCII Characters</h6>
+    <pre class="diagram">  Given:  Number of characters = 1,000,000 (10⁶)
+          Format               = Standard ASCII
+
+  Storage per character:
+    Although Standard ASCII defines 7-bit codes (128 symbols: 0–127),
+    byte-addressable computer systems store each character in 1 byte
+    (8 bits: 7 data bits + 1 leading 0 / parity bit).
+
+  Total Bytes Required:
+    Total Size = 1,000,000 characters × 1 byte/character
+               = 1,000,000 bytes
+
+  Conversion to Megabytes (MB):
+    1. Binary / IEC Convention (1 MiB = 2²⁰ = 1,048,576 bytes):
+       Size = 1,000,000 / 1,048,576  ≈  0.9537 MB (MiB)
+
+    2. Decimal / SI Convention (1 MB = 10⁶ = 1,000,000 bytes):
+       Size = 1,000,000 / 1,000,000  =  1.00 MB
+
+  (Theoretical 7-bit Packed Note: Without byte padding,
+   10⁶ × 7 bits = 7,000,000 bits = 875,000 bytes = 0.875 MB SI / 0.8345 MiB.)</pre>
+    <p><strong>Final Answer:</strong> <strong><code>0.9537 MB (MiB)</code></strong> in binary memory convention (or <strong><code>1 MB</code></strong> in SI decimal convention).</p>
+  </div>
+</article>
 
         <h4 class="sub" id="qb18-3">১৮.৩ Conditional Probability ও Binary Probability</h4>
-        <div class="q"><b>1.</b> In Bangladesh Bank, there are 6 Assistant Directors (ADs) and 4 Deputy Directors (DDs). Each AD brings a bag, while only half of the DDs bring a bag. If a bag is selected at random from all the bags, what is the probability that the chosen bag belongs to a DD?</div>
-        <div class="q"><b>2.</b> A 10-bit binary number is taken at random. Find the probability that: (a) all the bits are 1, (b) at least one bit is 0, and (c) exactly 8 bits are 1.</div>
-        <div class="q"><b>3.</b> A bank’s fraud detection system correctly flags 95% of fraudulent transactions, but also falsely flags 2% of legitimate transactions. If 1% of all transactions are fraudulent and a transaction is flagged, find the probability that it is actually fraudulent.</div>
+
+<!-- ===== Q18.3-1 ===== -->
+<article class="qa" id="qb18-3-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>In Bangladesh Bank, there are 6 Assistant Directors (ADs) and 4 Deputy Directors (DDs). Each AD brings a bag, while only half of the DDs bring a bag. If a bag is selected at random from all the bags, what is the probability that the chosen bag belongs to a DD?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> রুমের সব ব্যাগ টেবিলে সাজিয়ে রাখো — ৬ জন AD-এর প্রত্যেকের ১টি করে = <strong>৬টি ব্যাগ</strong>, আর ৪ জন DD-এর অর্ধেক = <strong>২টি ব্যাগ</strong>! মোট ব্যাগ = <code>6 + 2 = 8</code>টি। তার মধ্যে DD-এর ব্যাগ ২টি ⇒ <strong><code>2 / 8 = 1/4 = 0.25 (25%)</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>AD Bags = 6 · DD Bags = 2 · Total = 8 → P(DD | Bag) = 2/8 = 1/4 = 25%!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Conditional Probability P(DD | Bag)</span>
+      <span class="kw">Reduced Sample Space (8 Total Bags)</span>
+      <span class="kw">Law of Total Probability</span>
+      <span class="kw">Bayes' Theorem Verification</span>
+      <span class="kw">Result = 1/4 = 0.25 (25%)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (৫-সেকেন্ড সরাসরি গণনা + Bayes সূত্র প্রমাণ + MCQ)</span>
+    <p>এটি <strong>2025 Bangladesh Bank AD (ICT) [DU]</strong> পরীক্ষায় আসা চমৎকার একটি Conditional Probability প্রশ্ন। এটি দুটি উপায়ে করা যায়:</p>
+    <ol class="steps">
+      <li><strong>পদ্ধতি ১ — সরাসরি গণনা (সবচেয়ে সহজ, ৫ সেকেন্ডে উত্তর!):</strong>
+        <ul>
+          <li>AD-দের আনা ব্যাগ সংখ্যা = <code>6 × 1 = 6</code>টি।</li>
+          <li>DD-দের আনা ব্যাগ সংখ্যা = <code>4 × (1/2) = 2</code>টি।</li>
+          <li>মোট ব্যাগ (নতুন Sample Space) = <code>6 + 2 = 8</code>টি।</li>
+          <li>অতএব, একটি ব্যাগ দৈবচয়নে তুললে সেটি DD-এর হওয়ার সম্ভাবনা = <strong><code>2 / 8 = 1/4 = 0.25 (25%)</code></strong>!</li>
+        </ul>
+      </li>
+      <li><strong>পদ্ধতি ২ — আনুষ্ঠানিক Bayes' Theorem (লিখিত পরীক্ষায় ফুল মার্কস নিশ্চিত করতে):</strong>
+        <ul>
+          <li>মোট কর্মকর্তা = <code>6 + 4 = 10</code> জন ⇒ <code>P(AD) = 6/10 = 0.6</code>, <code>P(DD) = 4/10 = 0.4</code>।</li>
+          <li><code>P(Bag | AD) = 1</code>, <code>P(Bag | DD) = 0.5</code>।</li>
+          <li><code>P(Bag) = P(AD)·P(Bag|AD) + P(DD)·P(Bag|DD) = (0.6)(1) + (0.4)(0.5) = 0.6 + 0.2 = 0.8</code>।</li>
+          <li><code>P(DD | Bag) = [P(DD)·P(Bag|DD)] / P(Bag) = 0.2 / 0.8 = 1/4 = 0.25 (25%)</code>!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>ফাঁদ এড়াও:</strong> প্রশ্নটা <em>"একজন অফিসার বেছে নিলে সে DD হওয়ার সম্ভাবনা"</em> (<code>4/10 = 40%</code>) নয়, বরং <em>"ব্যাগগুলোর মধ্য থেকে বেছে নিলে"</em> (<code>2/8 = 25%</code>)! ② Conditional Probability-তে শর্তের (<code>| B</code>) পরের অংশটিই নতুন হর (Denominator) হয়ে যায়: <code>P(A|B) = P(A∩B)/P(B)</code>! ③ স্বাধীন (Independent) ঘটনার জন্য <code>P(A|B) = P(A)</code> এবং <code>P(A∩B) = P(A)·P(B)</code>; আর পরস্পর বিচ্ছিন্ন (Mutually Exclusive) ঘটনার জন্য <code>P(A∩B) = 0</code>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Method 1 — Direct Counting (Reduced Sample Space)</h6>
+    <ul>
+      <li>Number of bags brought by ADs = <code>6 × 1 = 6</code></li>
+      <li>Number of bags brought by DDs = <code>4 × (1/2) = 2</code></li>
+      <li>Total number of bags = <code>6 + 2 = 8</code></li>
+      <li><code>P(DD | Bag) = (Bags belonging to DDs) / (Total bags) = 2 / 8 = 1/4 = 0.25 (25%)</code></li>
+    </ul>
+    <h6>Method 2 — Formal Bayes' Theorem</h6>
+    <pre class="diagram">  Total Officers = 6 + 4 = 10
+  P(AD) = 6/10 = 0.6,          P(DD) = 4/10 = 0.4
+  P(Bag | AD) = 1.0,           P(Bag | DD) = 0.5
+
+  By Law of Total Probability:
+    P(Bag) = P(AD)·P(Bag | AD) + P(DD)·P(Bag | DD)
+           = (0.6)(1.0) + (0.4)(0.5) = 0.6 + 0.2 = 0.8
+
+  By Bayes' Theorem:
+    P(DD | Bag) = [ P(DD) · P(Bag | DD) ] / P(Bag)
+                = (0.4 × 0.5) / 0.8 = 0.2 / 0.8 = 1/4 = 0.25 (25%)</pre>
+    <p><strong>Final Answer:</strong> <strong><code>1/4</code></strong> (or <strong><code>0.25</code> / <code>25%</code></strong>).</p>
+  </div>
+</article>
+
+<!-- ===== Q18.3-2 ===== -->
+<article class="qa" id="qb18-3-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>A 10-bit binary number is taken at random. Find the probability that: (a) all the bits are 1, (b) at least one bit is 0, and (c) exactly 8 bits are 1.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১০টি বিটের প্রতিটি <code>0</code> বা <code>1</code> হতে পারে ⇒ মোট সম্ভাব্য সংখ্যা <strong><code>2¹⁰ = 1024</code></strong>! (a) সব ১ (<code>1111111111</code>) = মাত্র <strong><code>1/1024</code></strong>; (b) অন্তত একটি ০ = <code>1 − সব ১</code> = <strong><code>1023/1024</code></strong>; (c) ঠিক ৮টি ১ = <code>C(10, 8) = C(10, 2) = 45</code> ⇒ <strong><code>45/1024</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Total = 2¹⁰ = 1024 → (a) 1/1024 · (b) 1023/1024 · (c) C(10,2)/1024 = 45/1024!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Sample Space 2¹⁰ = 1024</span>
+      <span class="kw">Complement Rule (1 − P(all 1s))</span>
+      <span class="kw">Binomial Combination C(10, 8) = 45</span>
+      <span class="kw">Independent Equally Likely Bits (p = 1/2)</span>
+      <span class="kw">Results: 1/1024, 1023/1024, 45/1024</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় ১০-বিট বাইনারি প্রোবাবিলিটি + কম্বিনেশন শর্টকাট + MCQ)</span>
+    <p>এটি <strong>2019 Bangladesh Bank AP (DU)</strong>-এর বিখ্যাত প্রশ্ন! একটি 10-bit বাইনারি স্ট্রিংয়ের প্রতিটি বিট স্বাধীনভাবে <code>0</code> বা <code>1</code> (২টি অপশন) হতে পারে। তাই মোট সম্ভাব্য ১০-বিট সংখ্যা <code>n(S) = 2¹⁰ = 1024</code>টি।</p>
+    <ol class="steps">
+      <li><strong>(a) সবগুলো বিট 1 হওয়ার সম্ভাবনা:</strong><br>
+        সবগুলো বিট <code>1</code> এমন সংখ্যা আছে মাত্র <strong>১টি</strong> (<code>1111111111</code>)।<br>
+        অতএব, <code>P(all 1s) = 1 / 1024 ≈ 0.000977</code> (অথবা <code>(1/2)¹⁰ = 1/1024</code>)।</li>
+      <li><strong>(b) অন্তত একটি বিট 0 হওয়ার সম্ভাবনা ("At least one" শর্টকাট!):</strong><br>
+        "অন্তত একটি <code>0</code>"-এর ঠিক বিপরীত (Complement) ঘটনা হলো "কোনো <code>0</code> নেই = সবগুলোই <code>1</code>"!<br>
+        অতএব, <code>P(at least one 0) = 1 − P(all 1s) = 1 − 1/1024 = 1023 / 1024 ≈ 0.999023 (99.90%)</code>!</li>
+      <li><strong>(c) ঠিক ৮টি বিট 1 হওয়ার সম্ভাবনা (Binomial Combination):</strong><br>
+        ১০টি জায়গার মধ্য থেকে ঠিক ৮টি জায়গায় <code>1</code> বসানোর উপায় = <code>C(10, 8)</code>।<br>
+        স্মার্ট শর্টকাট: <code>C(10, 8) = C(10, 10 − 8) = C(10, 2) = (10 × 9) / (2 × 1) = 45</code>টি উপায়!<br>
+        অতএব, <code>P(exactly eight 1s) = 45 / 1024 ≈ 0.043945 (4.39%)</code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>সুপার টাইম-সেভার:</strong> <code>C(n, r) = C(n, n − r)</code> — তাই <code>C(10, 8)</code> গুনতে যেয়ো না, সরাসরি <code>C(10, 2) = 45</code> বের করো! ② প্রশ্নে <strong>"At least one"</strong> দেখলেই চোখ বন্ধ করে <strong><code>1 − P(none)</code></strong> সূত্র বসাবে! ③ যদি <strong>n-bit</strong> সংখ্যাটির সর্বোচ্চ মান চায় (unsigned), তবে উত্তর <code>2ⁿ − 1</code> (১০ বিটে <code>1023</code>), আর মোট স্বতন্ত্র সংখ্যা <code>2ⁿ</code> (<code>1024</code>)! ④ একটি নিরপেক্ষ কয়েন <code>n</code> বার টস করা আর <code>n</code>-bit র‍্যান্ডম বাইনারি সংখ্যা বেছে নেওয়া গাণিতিকভাবে <strong>হুবহু একই</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Probability Analysis of a Random 10-Bit Binary String</h6>
+    <p>Each of the 10 bit positions can independently take <code>0</code> or <code>1</code> with equal probability <code>p = 1/2</code>. Therefore, the total sample space size is <code>|S| = 2¹⁰ = 1024</code>.</p>
+    <pre class="diagram">  (a) All bits are 1 (1111111111):
+      Favorable outcomes = 1
+      P(all 1s) = 1 / 2¹⁰ = 1 / 1024 ≈ 0.000977 (0.098%)
+
+  (b) At least one bit is 0 (Complement of "all bits are 1"):
+      P(at least one 0) = 1 − P(no 0s) = 1 − P(all 1s)
+                        = 1 − 1/1024 = 1023 / 1024 ≈ 0.999023 (99.90%)
+
+  (c) Exactly 8 bits are 1 (and 2 bits are 0 — Binomial Distribution):
+      Favorable outcomes = C(10, 8) = C(10, 2) = (10 × 9) / 2 = 45
+      P(exactly 8 ones)  = C(10, 8) · (1/2)⁸ · (1/2)²
+                         = 45 / 1024 ≈ 0.043945 (4.39%)</pre>
+    <p><strong>Final Answers:</strong> (a) <strong><code>1/1024</code></strong>, &nbsp;(b) <strong><code>1023/1024</code></strong>, &nbsp;(c) <strong><code>45/1024</code></strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q18.3-3 ===== -->
+<article class="qa" id="qb18-3-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>A bank’s fraud detection system correctly flags 95% of fraudulent transactions, but also falsely flags 2% of legitimate transactions. If 1% of all transactions are fraudulent and a transaction is flagged, find the probability that it is actually fraudulent.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১০,০০০ লেনদেন কল্পনা করো! এর ১% = <strong>১০০টি ফ্রড</strong> (৯৫% ধরা পড়ল = <strong>৯৫টি TP</strong>); আর ৯৯% = <strong>৯,৯০০টি আসল</strong> (২% ভুল অ্যালার্ট = <strong>১৯৮টি FP</strong>)! মোট অ্যালার্ট = <code>95 + 198 = 293</code>টি! তার মধ্যে আসল ফ্রড মাত্র <strong><code>95 / 293 ≈ 32.42%</code></strong>! (৯৫% সঠিকতা সত্ত্বেও ৩২.৪২% — এটাই <strong>Base-Rate Fallacy</strong>!)</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>10,000 Txns → 95 True Fraud + 198 False Alarms = 293 Flagged → 95/293 ≈ 32.42%!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Bayes' Theorem P(F | Flag)</span>
+      <span class="kw">Law of Total Probability P(Flag) = 0.0293</span>
+      <span class="kw">True Positive vs False Positive</span>
+      <span class="kw">Base-Rate Fallacy (Class Imbalance)</span>
+      <span class="kw">Precision / PPV = 95/293 ≈ 32.42%</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (১০,০০০ লেনদেন ট্রিক + Bayes' Theorem + ML Confusion Matrix লিংক)</span>
+    <p>একজন মানুষ প্রথম দেখাতেই ভাবতে পারে—সিস্টেম যেহেতু ৯৫% সঠিক, উত্তর নিশ্চয়ই ৯০%+-এর কাছাকাছি হবে! কিন্তু <strong>Bayes' Theorem</strong> প্রমাণ করে উত্তর মাত্র <strong>৩২.৪২%</strong>! কেন? সহজে দেখো:</p>
+    <ol class="steps">
+      <li><strong>সুপার-সহজ ১০,০০০ লেনদেন মডেল (মাথায় গেঁথে যাবে!):</strong>
+        <ul>
+          <li>মোট লেনদেন = <code>10,000</code>টি।</li>
+          <li><strong>আসল ফ্রড (১%)</strong> = <code>100</code>টি → সিস্টেম ৯৫% ফ্ল্যাগ করে = <strong><code>95</code>টি True Positive (TP)</strong> (৫টি মিস করে = FN)।</li>
+          <li><strong>বৈধ লেনদেন (৯৯%)</strong> = <code>9,900</code>টি → সিস্টেম ২% ভুল ফ্ল্যাগ করে = <strong><code>198</code>টি False Positive (FP)</strong>।</li>
+          <li>মোট ফ্ল্যাগড অ্যালার্ট = <code>95 + 198 = 293</code>টি।</li>
+          <li>অ্যালার্টগুলোর মধ্যে আসল ফ্রডের সম্ভাবনা = <strong><code>95 / 293 ≈ 0.32423 = 32.42%</code></strong>!</li>
+        </ul>
+      </li>
+      <li><strong>Bayes' Theorem দিয়ে আনুষ্ঠানিক সমাধান:</strong><br>
+        ধরি <code>F</code> = Fraudulent, <code>¬F</code> = Legitimate, <code>+</code> = Flagged।<br>
+        দেওয়া আছে: <code>P(F) = 0.01</code>, <code>P(¬F) = 0.99</code>, <code>P(+|F) = 0.95</code>, <code>P(+|¬F) = 0.02</code>।<br>
+        <code>P(+) = P(F)·P(+|F) + P(¬F)·P(+|¬F) = (0.01)(0.95) + (0.99)(0.02) = 0.0095 + 0.0198 = 0.0293</code>।<br>
+        <code>P(F | +) = 0.0095 / 0.0293 = 95 / 293 ≈ 32.42%</code>!</li>
+      <li><strong>কেন এত কম হলো?</strong> কারণ আসল ফ্রড খুব বিরল (মাত্র ১%) — ফলে ৯৯% বৈধ লেনদেনের ওপর ২% ভুল অ্যালার্টই (১৯৮) আসল ফ্রডের (৯৫) দ্বিগুণের বেশি হয়ে গেছে! একে <strong>Base-Rate Fallacy (Class Imbalance Paradox)</strong> বলে।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① ML/AI কনফিউশন ম্যাট্রিক্সের সাথে দারুণ মিল: <code>P(+|F) = 95%</code> হলো <strong>Recall / Sensitivity (TPR)</strong>; <code>P(+|¬F) = 2%</code> হলো <strong>False Positive Rate (FPR)</strong>; <code>P(−|¬F) = 98%</code> হলো <strong>Specificity (TNR)</strong>; আর আমাদের উত্তর <code>P(F|+) = 32.42%</code> হলো <strong>Precision / Positive Predictive Value (PPV)</strong>! ② Imbalanced ডেটাসেটে (যেমন ফ্রড/ক্যান্সার ডিটেকশন) <strong>Accuracy</strong> বিভ্রান্তিকর — সেখানে <strong>Precision, Recall ও F1-Score</strong> দেখতে হয়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Bayes' Theorem Derivation for Fraud Detection</h6>
+    <p>Let <code>F</code> denote a fraudulent transaction, <code>¬F</code> a legitimate transaction, and <code>+</code> the event that the system flags the transaction.</p>
+    <pre class="diagram">  Given Probabilities:
+    Prior (Base Rate):      P(F)    = 0.01,   P(¬F)   = 0.99
+    True Positive Rate:     P(+|F)  = 0.95    (Sensitivity / Recall)
+    False Positive Rate:    P(+|¬F) = 0.02    (1 − Specificity)
+
+  Step 1 — Law of Total Probability P(+):
+    P(+) = P(F)·P(+|F) + P(¬F)·P(+|¬F)
+         = (0.01)(0.95) + (0.99)(0.02)
+         = 0.0095 + 0.0198
+         = 0.0293  (2.93% of all transactions are flagged)
+
+  Step 2 — Bayes' Theorem (Posterior / Precision):
+    P(F | +) = [ P(F) · P(+|F) ] / P(+)
+             = 0.0095 / 0.0293
+             = 95 / 293
+             ≈ 0.32423  (32.42%)</pre>
+    <h6>Intuitive 10,000-Transaction Confusion Breakdown</h6>
+    <table class="tbl">
+      <thead>
+        <tr><th>Actual Class</th><th>Count (of 10,000)</th><th>Flagged (+)</th><th>Not Flagged (−)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Fraudulent (1%)</strong></td><td>100</td><td><strong>95 (TP)</strong></td><td>5 (FN)</td></tr>
+        <tr><td><strong>Legitimate (99%)</strong></td><td>9,900</td><td><strong>198 (FP)</strong></td><td>9,702 (TN)</td></tr>
+        <tr><td><strong>Total</strong></td><td>10,000</td><td><strong>293</strong></td><td>9,707</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Final Answer:</strong> <strong><code>95/293</code></strong> (approximately <strong><code>32.42%</code></strong>). <em>(Despite 95% sensitivity, the low 1% base rate causes false positives to outnumber true positives—a classic example of the Base-Rate Fallacy.)</em></p>
+  </div>
+</article>
+
+
+<div class="concept-box">
+  <div class="cb-title">📘 কনসেপ্ট ফাউন্ডেশন ২ — Analytical Puzzles ও Bank Quantitative Word Math সুপার শর্টকাট!</div>
+  <p><strong>BB AD (ICT), BB AP ও BB AME</strong> পরীক্ষায় নিচের ৫টি শর্টকাট মাথায় রাখলে বিশাল অঙ্ক ৩০ সেকেন্ডে করে উত্তর যাচাই করে ফেলতে পারবে:</p>
+  <ol class="steps">
+    <li><strong>Balance Scale ভারী বল সূত্র:</strong> দাঁড়িপাল্লার ৩টি ফলাফল (বাম ভারী / ডান ভারী / সমান) ⇒ <strong>৩ ভাগ (Ternary Split)</strong> করো! ন্যূনতম মাপ = <strong><code>⌈log₃(N)⌉</code></strong> (<code>N=8,9 ⇒ 2</code>; <code>N=10..27 ⇒ 3</code>)!</li>
+    <li><strong>দিক ও সরলরৈখিক দূরত্ব (Pythagoras):</strong> <code>Net N/S = |North − South|</code>, <code>Net E/W = |East − West|</code> ⇒ সরলরৈখিক দূরত্ব = <strong><code>√((Δx)² + (Δy)²)</code></strong>!</li>
+    <li><strong>লাভ-ক্ষতি ও শতকরা জাদু:</strong> <code>SP₁</code>-এ <code>%Profit = SP₂</code>-এ <code>%Loss</code> হলে <strong><code>CP = (SP₁ + SP₂) / 2</code></strong>! আর ২D ক্ষেত্রফলে পরপর <code>x%</code> ও <code>y%</code> পরিবর্তনে মোট পরিবর্তন = <strong><code>x + y + (xy)/100</code></strong>!</li>
+    <li><strong>২ বছরের CI বনাম SI শর্টকাট:</strong> <code>SI(2 yrs) = 2r%</code>, কিন্তু <code>CI(2 yrs) = (2r + r²/100)%</code>! যেমন <code>8% CI</code> ২ বছরে = <code>16.64%</code>, আর <code>10% SI</code> ২ বছরে = <code>20%</code>!</li>
+    <li><strong>Algebra ও Surds ট্রিক:</strong> <code>(x − 1/x)² = (x + 1/x)² − 4</code>; আর হরে <code>(√a − √b)</code> থাকলে লব-হরকে <strong><code>(√a + √b)</code></strong> দিয়ে গুণ করে হরকে <code>(a − b)</code> বানাও!</li>
+  </ol>
+</div>
 
         <h4 class="sub" id="qb18-4">১৮.৪ Analytical Reasoning, Geometry ও Word Problems</h4>
-        <div class="q"><b>1.</b> There are 8 balls, and one of them is heavier than the other 7 (which have identical weight). How many minimum weighings on a balance scale are required to guarantee finding the heavier ball? Compare binary splitting (log2(8) = 3) and ternary splitting (⌈log3(8)⌉ = 2).</div>
-        <div class="q"><b>2.</b> Person A went 5 meters North, then 3 meters East, then 2 meters South. What is the straight-line distance from A's starting point to his final position?</div>
-        <div class="q"><b>3.</b> Mr. X uses 30% of his salary for one expense, 20% for another, and 10% for another. His remaining amount is 12,000 Taka. What is his total salary?</div>
-        <div class="q"><b>4.</b> The father's age is 36 and the son's age is 16. How many years ago was the father's age three times the son's age?</div>
-        <div class="q"><b>5.</b> Students of a class are made to stand in rows. If 3 students are extra in each row, there would be 2 rows less; if 4 students are less in each row, there would be 4 more rows. What is the total number of students in the class?</div>
-        <div class="q"><b>6.</b> A basketball team has won 15 games and lost 9. If these games represent 16% of the games to be played, then how many more games must the team win to average 75% wins for the season?</div>
-        <div class="q"><b>7.</b> If x is an integer and x + 1/x = 2, then what is the value of x − 1/x?</div>
-        <div class="q"><b>8.</b> Simplify: 4(√6 + √2)/(√6 − √2) − (2 + √3)/(2 − √3).</div>
-        <div class="q"><b>9.</b> A father has divided his property of Taka 25,000 between his two sons A and B. A invests his amount at 8% p.a. compound profit; B invests his amount at 10% p.a. simple profit. At the end of 2 years, the profit received by B is Taka 1,336 more than the profit received by A. Find A's share.</div>
-        <div class="q"><b>10.</b> The percentage profit earned by selling an article for Tk. 1,920 is equal to the percentage loss incurred by selling the same article for Tk. 1,280. At what price should the article be sold to make a 25% profit?</div>
-        <div class="q"><b>11.</b> If the radius of a circle is increased by 100%, by what percentage will the area of the circle be increased?</div>
+
+<!-- ===== Q18.4-1 ===== -->
+<article class="qa" id="qb18-4-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>There are 8 balls, and one of them is heavier than the other 7 (which have identical weight). How many minimum weighings on a balance scale are required to guarantee finding the heavier ball? Compare binary splitting (log2(8) = 3) and ternary splitting (⌈log3(8)⌉ = 2).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> দাঁড়িপাল্লা (Balance Scale) ২-আউটকাম নয়, <strong>৩-আউটকাম</strong> যন্ত্র (বাম ভারী / ডান ভারী / সমান)! তাই ৮ বলকে <code>4 vs 4</code> নয়, <strong><code>3 vs 3</code> (বাকি <code>2</code> বাইরে)</strong> ভাগ করো → মাত্র <strong>২ বার</strong> মাপলেই ভারী বল ১০০% ধরা পড়বে (<code>⌈log₃(8)⌉ = 2</code>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Balance Scale = 3 Outcomes → Split (3, 3, 2) → ⌈log₃(8)⌉ = 2 Weighings (beats Binary log₂(8) = 3)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Minimum 2 Weighings</span>
+      <span class="kw">3-Way Ternary Splitting (3 vs 3, 2 aside)</span>
+      <span class="kw">3 Scale Outcomes (Left / Right / Equal)</span>
+      <span class="kw">Information-Theoretic Bound ⌈log₃(N)⌉</span>
+      <span class="kw">Binary (3) vs Ternary (2) Comparison</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ধাপে 3-3-2 কৌশল + Binary বনাম Ternary তুলনা + MCQ)</span>
+    <p>এই পাজলটি (<strong>2025 BB AD ICT</strong>) অনেকেই ভুল করে <code>4 vs 4 → 2 vs 2 → 1 vs 1</code> (৩ বার) বলে ফেলেন! কিন্তু দাঁড়িপাল্লায় ৩টি তথ্য পাওয়া যায়—তাই <strong>মাত্র ২ বারেই</strong> উত্তর বের করা যায়:</p>
+    <ol class="steps">
+      <li><strong>১ম মাপ (Weighing 1) — ৮টি বলকে ৩ ভাগে ভাগ করি: <code>{1,2,3}</code>, <code>{4,5,6}</code> এবং বাইরে <code>{7,8}</code>:</strong><br>
+        দাঁড়িপাল্লার বাম পাল্লায় <code>{1,2,3}</code> এবং ডান পাল্লায় <code>{4,5,6}</code> রাখি।
+        <ul>
+          <li><strong>কেস A (দুই পাল্লা সমান):</strong> ভারী বল অবশ্যই বাইরের <code>{7,8}</code>-এর মধ্যে! → <strong>২য় মাপে</strong> <code>7 vs 8</code> মাপলেই যে পাল্লা নিচে নামবে সেটাই ভারী বল!</li>
+          <li><strong>কেস B (একটি পাল্লা ভারী, ধরো <code>{1,2,3}</code> ভারী):</strong> তাহলে <code>{4,5,6,7,8}</code> সব বাতিল! → <strong>২য় মাপে</strong> <code>1 vs 2</code> মাপি (<code>3</code> বাইরে রাখি): যদি <code>1</code> বা <code>2</code> ভারী হয় সেটাই উত্তর; আর যদি সমান হয় তবে বাইরের <strong><code>3</code></strong> হলো ভারী বল!</li>
+        </ul>
+      </li>
+      <li><strong>কেন Ternary (২ বার) Binary (৩ বার)-এর চেয়ে সেরা?</strong>
+        <ul>
+          <li><strong>Binary Splitting (<code>4 vs 4</code>):</strong> প্রতিবার শুধু ২টি ভাগ (বাম ভারী বা ডান ভারী) কাজে লাগায় — "সমান" (Equal) ফলাফলটি নষ্ট করে! তাই <code>log₂(8) = 3</code> বার লাগে।</li>
+          <li><strong>Ternary Splitting (<code>3 vs 3</code>, <code>2</code> বাইরে):</strong> দাঁড়িপাল্লার <strong>তিনটি সম্ভাব্য আউটকামই</strong> (Left Heavy, Right Heavy, Equal) কাজে লাগায় — প্রতিটি মাপে <code>log₂(3) ≈ 1.585 bits</code> তথ্য পাওয়া যায় ⇒ <code>⌈log₃(8)⌉ = 2</code> বার!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <code>N</code>টি বলের মধ্যে ১টি ভারী (জানা আছে যে ভারী) বের করতে ন্যূনতম মাপ = <strong><code>⌈log₃(N)⌉</code></strong>! ② <code>N = 3</code> ⇒ 1 বার; <code>N = 4..9</code> ⇒ <strong>2 বার</strong> (৯টি বল হলেও ২ বার: <code>3 vs 3, 3 aside</code>!); <code>N = 10..27</code> ⇒ <strong>3 বার</strong>! ③ <code>k</code> বার মাপলে সর্বোচ্চ <strong><code>3ᵏ</code></strong> বল থেকে ভারী বল বের করা যায়! ④ <strong>সতর্কতা:</strong> যদি বলটি <em>ভারী নাকি হালকা তা অজানা</em> থাকে, তবে <code>k</code> বারে সর্বোচ্চ <code>(3ᵏ − 3)/2</code> বল সমাধান করা যায় (বিখ্যাত <strong>12-ball puzzle</strong> → <code>k = 3</code> বার)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Minimum Weighings = 2 (Ternary Decision Tree)</h6>
+    <pre class="diagram">  Divide 8 balls into 3 groups:  Group A = {1,2,3},  Group B = {4,5,6},  Group C = {7,8}
+
+  WEIGHING 1:  Place Group A {1,2,3}  vs.  Group B {4,5,6}
+       │
+       ├──► Equal (A = B) ──► Heavier ball is in C = {7,8}
+       │                      WEIGHING 2: Weigh 7 vs. 8 → Heavier pan wins!
+       │
+       ├──► A &gt; B ──────────► Heavier ball is in A = {1,2,3}
+       │                      WEIGHING 2: Weigh 1 vs. 2 (leave 3 aside)
+       │                        • 1 &gt; 2 ⇒ Ball 1  |  2 &gt; 1 ⇒ Ball 2  |  1 = 2 ⇒ Ball 3
+       │
+       └──► B &gt; A ──────────► Heavier ball is in B = {4,5,6}
+                              WEIGHING 2: Weigh 4 vs. 5 (leave 6 aside)
+                                • 4 &gt; 5 ⇒ Ball 4  |  5 &gt; 4 ⇒ Ball 5  |  4 = 5 ⇒ Ball 6</pre>
+    <h6>Binary Splitting vs. Ternary Splitting Comparison</h6>
+    <table class="tbl">
+      <thead>
+        <tr><th>Criteria</th><th>Binary Splitting (4 vs 4)</th><th>Ternary Splitting (3 vs 3, 2 aside)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Scale Outcomes Exploited</strong></td><td>2 (Left Heavy, Right Heavy — wastes Equal)</td><td><strong>3 (Left Heavy, Right Heavy, Equal)</strong></td></tr>
+        <tr><td><strong>Max Balls in <code>k</code> Weighings</strong></td><td><code>2ᵏ</code></td><td><strong><code>3ᵏ</code></strong> (up to 9 balls in 2 weighings!)</td></tr>
+        <tr><td><strong>Worst-Case Weighings for <code>N = 8</code></strong></td><td><code>⌈log₂(8)⌉ = 3</code></td><td><strong><code>⌈log₃(8)⌉ = 2</code> (Optimal)</strong></td></tr>
+        <tr><td><strong>Information Gain per Weighing</strong></td><td><code>1 bit</code></td><td><code>log₂(3) ≈ 1.585 bits</code></td></tr>
+      </tbody>
+    </table>
+    <p><strong>Final Answer:</strong> Minimum <strong><code>2</code></strong> weighings via <strong>ternary splitting</strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q18.4-2 ===== -->
+<article class="qa" id="qb18-4-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Person A went 5 meters North, then 3 meters East, then 2 meters South. What is the straight-line distance from A's starting point to his final position?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ৫ মিটার উত্তরে গিয়ে ২ মিটার দক্ষিণে ফিরে এলো ⇒ নিট উত্তর = <code>5 − 2 = 3m</code>, আর পূর্বে = <code>3m</code>! তাহলে <code>3 × 3</code> সমকোণী ত্রিভুজের অতিভুজ = <code>√(3² + 3²) = √18 = 3√2 ≈ 4.24 m</code>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Net N = 5 − 2 = 3 · Net E = 3 → Distance = √(3² + 3²) = 3√2 ≈ 4.24 m (North-East)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Coordinate Displacement (Δx, Δy)</span>
+      <span class="kw">Net North 3m &amp; Net East 3m</span>
+      <span class="kw">Pythagorean Theorem √(Δx² + Δy²)</span>
+      <span class="kw">Exact Value 3√2 m (≈ 4.24 m)</span>
+      <span class="kw">Direction North-East (45°)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ স্থানাঙ্ক পদ্ধতিতে সরলরৈখিক দূরত্ব নির্ণয় + MCQ ফাঁদ)</span>
+    <p>দিকনির্দেশনার (Direction Sense) যেকোনো অঙ্কে শুরুর বিন্দুকে <code>(0, 0)</code> ধরলে কখনোই ভুল হয় না (উত্তর = <code>+y</code>, দক্ষিণ = <code>−y</code>, পূর্ব = <code>+x</code>, পশ্চিম = <code>−x</code>):</p>
+    <ol class="steps">
+      <li><strong>ধাপ ১ — ধাপে ধাপে অবস্থান পরিবর্তন:</strong>
+        <ul>
+          <li>শুরু: <code>(0, 0)</code></li>
+          <li>৫ মিটার উত্তর (North): <code>(0, 5)</code></li>
+          <li>৩ মিটার পূর্ব (East): <code>(3, 5)</code></li>
+          <li>২ মিটার দক্ষিণ (South): <code>(3, 5 − 2) = (3, 3)</code>!</li>
+        </ul>
+      </li>
+      <li><strong>ধাপ ২ — পিথাগোরাসের উপপাদ্য দিয়ে সরলরৈখিক দূরত্ব (Displacement):</strong><br>
+        <code>d = √[(3 − 0)² + (3 − 0)²] = √(9 + 9) = √18 = √(9 × 2) = 3√2 ≈ 4.24 meters</code> (উত্তর-পূর্ব দিকে, <code>45°</code> কোণে)!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>ক্লাসিক ফাঁদ:</strong> প্রশ্নে যদি <em>Total distance walked (মোট অতিক্রান্ত পথ)</em> চায়, তবে উত্তর <code>5 + 3 + 2 = 10 m</code>; কিন্তু <em>Straight-line / Shortest distance (সরণ)</em> চাইলে উত্তর <strong><code>3√2 ≈ 4.24 m</code></strong>! ② পরীক্ষার কমন পিথাগোরিয়ান ট্রিপলেট মুখস্থ রাখো: <code>(3, 4, 5)</code>, <code>(5, 12, 13)</code>, <code>(6, 8, 10)</code>, <code>(8, 15, 17)</code>, আর সমদ্বিবাহু <code>(a, a, a√2)</code> যেখানে <code>√2 ≈ 1.4142</code>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Coordinate &amp; Pythagorean Calculation</h6>
+    <pre class="diagram">          (0,5) ────3m E────► (3,5)
+            ▲                   │
+            │ 5m N              │ 2m S
+            │                   ▼
+            │                 (3,3)  ◄── Final Position
+            │                 ╱ │
+            │          d=?  ╱   │ 3m
+            │             ╱     │
+          (0,0) ────────╱───────┘
+          Start          3m
+
+  Net Vertical (North-South) Displacement:  Δy = 5 − 2 = 3 m (North)
+  Net Horizontal (East-West) Displacement:  Δx = 3 m (East)
+
+  Straight-Line Distance (Pythagorean Theorem):
+    d = √(Δx² + Δy²) = √(3² + 3²) = √(9 + 9) = √18 = 3√2 ≈ 4.2426 m</pre>
+    <p><strong>Final Answer:</strong> <strong><code>3√2 meters</code></strong> (approximately <strong><code>4.24 meters</code></strong>, North-East of the starting point).</p>
+  </div>
+</article>
+
+<!-- ===== Q18.4-3 ===== -->
+<article class="qa" id="qb18-4-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Mr. X uses 30% of his salary for one expense, 20% for another, and 10% for another. His remaining amount is 12,000 Taka. What is his total salary?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> মোট খরচ = <code>30% + 20% + 10% = 60%</code> → তাহলে হাতে বাকি আছে <code>100% − 60% = 40%</code>! আর সেই <code>40% = 12,000 Tk</code> ⇒ <code>10% = 3,000 Tk</code> ⇒ <code>100%</code> = <strong><code>30,000 Tk</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Spent 60% → Remaining 40% = 12,000 → Total = 12,000 / 0.40 = 30,000 Taka!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Total Expense = 60%</span>
+      <span class="kw">Remaining Share = 40%</span>
+      <span class="kw">Linear Equation 0.40S = 12,000</span>
+      <span class="kw">Total Salary = Tk 30,000</span>
+      <span class="kw">Direct vs Successive Remainder Distinction</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (১০-সেকেন্ড শতকরা সমাধান + "of the remaining" ফাঁদ সতর্কতা)</span>
+    <p>এখানে কোথাও <em>"of the remaining (অবশিষ্টের)"</em> কথাটি বলা নেই — অর্থাৎ তিনটি খরচই মোট বেতনের ওপর হিসাব করা হয়েছে:</p>
+    <ol class="steps">
+      <li><strong>ধাপ ১ — মোট খরচের শতকরা হার:</strong><br>
+        <code>30% + 20% + 10% = 60%</code>।</li>
+      <li><strong>ধাপ ২ — অবশিষ্ট টাকার শতকরা হার:</strong><br>
+        <code>100% − 60% = 40%</code>।</li>
+      <li><strong>ধাপ ৩ — ঐকিক নিয়ম (Unitary Method):</strong><br>
+        <code>40%</code> বেতন = <code>12,000</code> টাকা<br>
+        <code>1%</code> বেতন = <code>12,000 / 40 = 300</code> টাকা<br>
+        <code>100%</code> (মোট বেতন) = <code>300 × 100 = 30,000</code> টাকা!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>সাবধান — "of the remaining" (অবশিষ্টের) ফাঁদ!</strong> প্রশ্নে যদি লেখা থাকত "30% খরচ করে, <em>বাকিটুকুর</em> 20%, তারপর <em>বাকিটুকুর</em> 10%", তখন যোগ না করে গুণ করতে হতো: <code>Remaining = S × 0.70 × 0.80 × 0.90 = 0.504·S</code>! কিন্তু এখানে সরাসরি মোট বেতনের % বলায় <code>Remaining = 40%</code>! ② যাচাই: <code>30% of 30k = 9k</code>, <code>20% = 6k</code>, <code>10% = 3k</code> → খরচ <code>18k</code>, বাকি <code>30k − 18k = 12,000 Tk</code> ✓!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Percentage Equation Solution</h6>
+    <pre class="diagram">  Let Mr. X's total salary be S.
+
+  Total percentage spent = 30% + 20% + 10% = 60%
+  Remaining percentage   = 100% − 60% = 40%
+
+  Given:  40% of S = 12,000
+          0.40 × S = 12,000
+          S = 12,000 / 0.40 = 12,000 × (100 / 40) = 30,000 Taka
+
+  Verification: 9,000 (30%) + 6,000 (20%) + 3,000 (10%) = 18,000 spent;
+                30,000 − 18,000 = 12,000 Taka remaining ✓</pre>
+    <p><strong>Final Answer:</strong> Mr. X's total salary is <strong><code>30,000 Taka</code></strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q18.4-4 ===== -->
+<article class="qa" id="qb18-4-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>The father's age is 36 and the son's age is 16. How many years ago was the father's age three times the son's age?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> বাবা-ছেলের বয়সের পার্থক্য <strong>চিরকাল ধ্রুবক</strong> (<code>36 − 16 = 20 বছর</code>)! যখন বাবার বয়স ছেলের ৩ গুণ (<code>3 : 1</code>), তখন পার্থক্য <code>2 ভাগ = 20 ⇒ 1 ভাগ = 10</code> (তখন ছেলের বয়স ১০, বাবার ৩০)! এখন ছেলের বয়স ১৬ ⇒ <strong><code>16 − 10 = 6 বছর আগে</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>36 − y = 3(16 − y) ⇒ 2y = 12 ⇒ y = 6 Years Ago (30 vs 10)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Age Equation 36 − y = 3(16 − y)</span>
+      <span class="kw">Constant Age Difference (20 Years)</span>
+      <span class="kw">Ratio 3:1 ⇒ Ages 30 &amp; 10</span>
+      <span class="kw">Solution y = 6 Years Ago</span>
+      <span class="kw">Direct Verification (30 = 3 × 10)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সমীকরণ + ৫-সেকেন্ড পার্থক্য শর্টকাট + MCQ)</span>
+    <ol class="steps">
+      <li><strong>পদ্ধতি ১ — সমীকরণ (লিখিত পরীক্ষার জন্য আদর্শ):</strong><br>
+        ধরি <code>y</code> বছর আগে বাবার বয়স ছেলের বয়সের ৩ গুণ ছিল।<br>
+        তখন বাবার বয়স ছিল <code>(36 − y)</code> এবং ছেলের বয়স ছিল <code>(16 − y)</code>।<br>
+        শর্তমতে: <code>36 − y = 3(16 − y)</code><br>
+        <code>⇒ 36 − y = 48 − 3y</code><br>
+        <code>⇒ 3y − y = 48 − 36</code><br>
+        <code>⇒ 2y = 12 ⇒ y = 6 বছর আগে</code>!</li>
+      <li><strong>পদ্ধতি ২ — ৫-সেকেন্ড MCQ শর্টকাট (পার্থক্য চিরকাল সমান!):</strong><br>
+        বাবা ও ছেলের বয়সের পার্থক্য সবসময় <code>36 − 16 = 20 বছর</code>।<br>
+        যখন অনুপাত <code>3 : 1</code> ছিল, তখন পার্থক্য = <code>3 − 1 = 2 ইউনিট = 20 বছর</code> ⇒ <code>1 ইউনিট (ছেলের বয়স) = 10 বছর</code>।<br>
+        বর্তমানে ছেলের বয়স ১৬ ⇒ অতএব <code>16 − 10 = 6 বছর আগে</code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>চিহ্নের ভুল এড়াও:</strong> <em>"ago (আগে)"</em> বললে উভয়ের বয়স থেকে <strong>বিয়োগ (<code>−y</code>)</strong> করবে, আর <em>"hence / after (পরে)"</em> বললে <strong>যোগ (<code>+y</code>)</strong> করবে! ② আরেকটি সাধারণ প্রশ্ন: "কত বছর পরে বাবার বয়স ছেলের ২ গুণ হবে?" → পার্থক্য <code>20 = 1 ইউনিট</code> ⇒ ছেলের বয়স হবে ২০ ⇒ <code>20 − 16 = 4 বছর পরে</code> (৪০ বনাম ২০)! ③ যাচাই: <code>36 − 6 = 30</code>, <code>16 − 6 = 10</code>, এবং <code>30 = 3 × 10</code> ✓!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Algebraic Solution</h6>
+    <pre class="diagram">  Let y be the number of years ago when the father's age was 3 times the son's age.
+
+  Father's age y years ago = 36 − y
+  Son's age y years ago    = 16 − y
+
+  Condition:
+    36 − y = 3(16 − y)
+    36 − y = 48 − 3y
+    3y − y = 48 − 36
+    2y     = 12
+    y      = 6 years
+
+  Verification: 6 years ago, Father = 36 − 6 = 30; Son = 16 − 6 = 10; 30 = 3 × 10 ✓</pre>
+    <p><strong>Final Answer:</strong> <strong><code>6 years ago</code></strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q18.4-5 ===== -->
+<article class="qa" id="qb18-4-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>Students of a class are made to stand in rows. If 3 students are extra in each row, there would be 2 rows less; if 4 students are less in each row, there would be 4 more rows. What is the total number of students in the class?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> সারি = <code>r</code>, প্রতি সারিতে ছাত্র = <code>s</code>, মোট ছাত্র = <code>rs</code>! গুণ করে <code>rs</code> কাটলেই ২টি সহজ সরল সমীকরণ: ① <code>3r − 2s = 6</code> এবং ② <code>s − r = 4</code> ⇒ <code>r = 14</code>, <code>s = 18</code> ⇒ মোট ছাত্র = <strong><code>14 × 18 = 252</code></strong>! <em>(আর ২০২৩ BB AP-এর "4 extra, 2 less" ভ্যারিয়েন্টে <code>r = 8, s = 12 ⇒ 96</code>!)</em></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>(s+3)(r−2) = rs &amp; (s−4)(r+4) = rs → r=14, s=18 ⇒ 252! (4-extra variant ⇒ 96!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Total Students N = r × s</span>
+      <span class="kw">Eq 1: 3r − 2s = 6</span>
+      <span class="kw">Eq 2: s − r = 4</span>
+      <span class="kw">Rows = 14, Per Row = 18 ⇒ 252</span>
+      <span class="kw">2023 BB AP Variant (4 Extra ⇒ 96)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ২-সমীকরণ সমাধান + ২০২৩ BB AP-এর 96 ভ্যারিয়েন্ট বক্সসহ!)</span>
+    <p>ধরি মোট সারির সংখ্যা = <code>r</code> এবং প্রতি সারিতে ছাত্রসংখ্যা = <code>s</code>। তাহলে শ্রেণির মোট ছাত্রসংখ্যা = <strong><code>N = r × s</code></strong>।</p>
+    <ol class="steps">
+      <li><strong>শর্ত ১ (প্রতি সারিতে ৩ জন বেশি হলে ২টি সারি কম লাগে):</strong><br>
+        <code>(s + 3)(r − 2) = rs</code><br>
+        <code>⇒ rs − 2s + 3r − 6 = rs</code> (উভয় পাশ থেকে <code>rs</code> বাদ দিয়ে)<br>
+        <code>⇒ 3r − 2s = 6</code> &nbsp;--- (সমীকরণ ১)</li>
+      <li><strong>শর্ত ২ (প্রতি সারিতে ৪ জন কম হলে ৪টি সারি বেশি লাগে):</strong><br>
+        <code>(s − 4)(r + 4) = rs</code><br>
+        <code>⇒ rs + 4s − 4r − 16 = rs</code><br>
+        <code>⇒ 4s − 4r = 16 ⇒ s − r = 4 ⇒ s = r + 4</code> &nbsp;--- (সমীকরণ ২)</li>
+      <li><strong>সমাধান ও মোট ছাত্র নির্ণয়:</strong><br>
+        সমীকরণ ২-এর মান (<code>s = r + 4</code>) সমীকরণ ১-এ বসাই:<br>
+        <code>3r − 2(r + 4) = 6 ⇒ 3r − 2r − 8 = 6 ⇒ r = 14</code>টি সারি!<br>
+        তাহলে <code>s = 14 + 4 = 18</code> জন/সারি।<br>
+        মোট ছাত্রসংখ্যা = <strong><code>14 × 18 = 252 জন</code></strong>!<br>
+        <em>যাচাই:</em> ৩ জন বেশি হলে <code>21 × 12 = 252</code> ✓; ৪ জন কম হলে <code>14 × 18 = 252</code> ✓!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps &amp; 2023 BB AP Variant:</strong> ① <strong>সুপার জরুরি ভ্যারিয়েন্ট নোট (2023 BB AP):</strong> বিখ্যাত ব্যাংক প্রশ্নটিতে সংখ্যাটি ছিল <em>"4 students extra → 2 rows less; 4 less → 4 rows more"</em>! তখন Eq 1 হয় <code>4r − 2s = 8 ⇒ 2r − s = 4</code> এবং Eq 2 <code>s − r = 4</code> ⇒ <code>r = 8, s = 12</code> ⇒ মোট ছাত্র = <strong><code>96 জন</code></strong>! (আরেকটি NCERT ভ্যারিয়েন্ট: <em>"3 extra → 1 row less; 3 less → 2 rows more"</em> ⇒ <code>r = 4, s = 9 ⇒ 36 জন</code>!) তাই পরীক্ষার হলে সংখ্যাগুলো মুখস্থ না বসিয়ে ৩ লাইনে সমীকরণ বসিয়ে বের করবে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Simultaneous Linear Equations Solution</h6>
+    <pre class="diagram">  Let r = number of rows,  s = number of students per row,  Total N = r·s
+
+  Condition 1 (3 extra per row ⇒ 2 fewer rows):
+    (s + 3)(r − 2) = rs
+    rs − 2s + 3r − 6 = rs  ⇒  3r − 2s = 6            ... (i)
+
+  Condition 2 (4 fewer per row ⇒ 4 more rows):
+    (s − 4)(r + 4) = rs
+    rs + 4s − 4r − 16 = rs ⇒  4s − 4r = 16
+                           ⇒  s − r = 4  ⇒  s = r + 4 ... (ii)
+
+  Substitute (ii) into (i):
+    3r − 2(r + 4) = 6  ⇒  r − 8 = 6  ⇒  r = 14 rows
+    s = 14 + 4 = 18 students per row
+
+  Total Students N = r × s = 14 × 18 = 252 students.
+
+  Check: (18 + 3)(14 − 2) = 21 × 12 = 252 ✓
+         (18 − 4)(14 + 4) = 14 × 18 = 252 ✓</pre>
+    <p><strong>Final Answer:</strong> <strong><code>252 students</code></strong>. <em>(Exam Note: In the 2023 BB AP variant where the first condition is "4 extra → 2 rows less", Eq (i) becomes <code>2r − s = 4</code>, giving <code>r = 8, s = 12 ⇒ 96 students</code>.)</em></p>
+  </div>
+</article>
+
+<!-- ===== Q18.4-6 ===== -->
+<article class="qa" id="qb18-4-q6">
+  <div class="qa-head">
+    <span class="qn-badge">৬</span>
+    <h5>A basketball team has won 15 games and lost 9. If these games represent 16% of the games to be played, then how many more games must the team win to average 75% wins for the season?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> খেলা হয়েছে = <code>15 + 9 = 24</code> ম্যাচ! যদি <code>16% = 24</code> হয়, তবে মোট ম্যাচ = <code>24 / 0.16 = 150</code> ⇒ ৭৫% জয় = <code>112.5</code> ⇒ আরও জিততে হবে <strong><code>98টি ম্যাচ</code></strong> (গাণিতিক <code>97.5</code>)! আর ক্লাসিক <strong>2023 BB AP ভ্যারিয়েন্ট <code>16⅔% (1/6)</code></strong> হলে মোট = <code>144</code> ⇒ ৭৫% = <code>108</code> ⇒ আরও <strong><code>93 ম্যাচ</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Played 24 → At 16%: Total 150 → 75%=112.5 → Need 98! · At 16⅔% (1/6): Total 144 → 75%=108 → Need 93!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Games Played = 15 + 9 = 24</span>
+      <span class="kw">Season Total = 24 / 0.16 = 150</span>
+      <span class="kw">75% Target = 112.5 ⇒ 113 Wins</span>
+      <span class="kw">Additional Wins Needed = 98 (Exact 97.5)</span>
+      <span class="kw">Classic 16⅔% Variant ⇒ 93 Wins</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (হুবহু 16% সমাধান + বিখ্যাত 16⅔% = 93 পরীক্ষার ভ্যারিয়েন্ট!)</span>
+    <p>এই অঙ্কটি অত্যন্ত গুরুত্বপূর্ণ, কারণ অনেক গাইডবই ও প্রশ্নপত্রে মূল <code>16⅔%</code>-এর ভগ্নাংশ <code>⅔</code> বাদ পড়ে <code>16%</code> ছাপা হয়! তাই পরীক্ষায় ফুল মার্কস পেতে দুটোই পরিষ্কার বোঝো:</p>
+    <ol class="steps">
+      <li><strong>মূল ছাপা প্রশ্ন অনুযায়ী (যখন <code>16%</code> দেওয়া আছে):</strong>
+        <ul>
+          <li>মোট খেলা হয়েছে = <code>15 (জয়) + 9 (হার) = 24</code>টি ম্যাচ।</li>
+          <li>শর্তমতে, <code>16% × মোট ম্যাচ = 24</code> ⇒ মোট ম্যাচ = <code>24 / 0.16 = 2400 / 16 = 150</code>টি।</li>
+          <li>সিজনে ৭৫% জয়ের লক্ষ্য = <code>75% of 150 = (3/4) × 150 = 112.5</code>টি ম্যাচ।</li>
+          <li>ইতোমধ্যে জিতেছে <code>15</code>টি ⇒ আরও জিততে হবে = <code>112.5 − 15 = 97.5</code>টি। যেহেতু ম্যাচের সংখ্যা ভগ্নাংশ হতে পারে না, তাই অন্তত ৭৫% জয় নিশ্চিত করতে আরও <strong><code>98টি ম্যাচ</code></strong> জিততে হবে (তখন <code>113/150 = 75.33%</code>; বাকি থাকা <code>126</code>টি ম্যাচের মধ্যে যা সম্ভব!)।</li>
+        </ul>
+      </li>
+      <li><strong>বিখ্যাত 2023 BB AP / GRE মূল ভ্যারিয়েন্ট (যখন <code>16⅔% = 1/6</code> দেওয়া থাকে):</strong>
+        <ul>
+          <li><code>16⅔% = 50/3% = 1/6</code> ⇒ মোট ম্যাচ = <code>24 × 6 = 144</code>টি।</li>
+          <li>৭৫% জয়ের লক্ষ্য = <code>(3/4) × 144 = 108</code>টি (পূর্ণসংখ্যা!)।</li>
+          <li>আরও জিততে হবে = <code>108 − 15 = 93টি ম্যাচ</code>!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>সবচেয়ে বড় পরীক্ষার টিপস:</strong> MCQ অপশনে যদি <strong><code>93</code></strong> থাকে (আর প্রশ্ন <code>16⅔%</code> বা ছাপার ভুলে <code>16%</code> থাকে), বুঝবে প্রশ্নকর্তা <code>16⅔% = 1/6</code> ধরেই <strong><code>93</code></strong> উত্তর সেট করেছেন! আর লিখিত পরীক্ষায় <code>16%</code> থাকলে <code>97.5 → 98</code> বের করে শেষে ১ লাইনে <code>16⅔% → 93</code> নোট জুড়ে দেবে — পরীক্ষক মুগ্ধ হয়ে ফুল মার্কস দেবেন! ② জনপ্রিয় ভগ্নাংশ-শতকরা মান: <code>16⅔% = 1/6</code>, <code>33⅓% = 1/3</code>, <code>12.5% = 1/8</code>, <code>37.5% = 3/8</code>, <code>75% = 3/4</code>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Solution for Exact Printed Value (16% of Season)</h6>
+    <pre class="diagram">  Games played so far = 15 wins + 9 losses = 24 games
+
+  Let T = total games in the season:
+    16% of T = 24  ⇒  0.16 × T = 24  ⇒  T = 24 / 0.16 = 150 games
+
+  Target wins for 75% win rate:
+    75% of 150 = (3/4) × 150 = 112.5 wins
+
+  Additional wins required:
+    112.5 − 15 = 97.5 wins
+    Since games must be whole numbers, the team must win at least 98 more games
+    (out of 150 − 24 = 126 remaining games) to achieve ≥ 75% (113/150 = 75.33%).</pre>
+    <h6>Note on Standard Exam Variant (<code>16⅔% = 1/6</code> of Season — Exact Integer)</h6>
+    <pre class="diagram">  If "16%" is a print truncation of 16⅔% (= 1/6):
+    T = 24 × 6 = 144 games  ⇒  75% of 144 = 108 wins
+    Additional wins needed = 108 − 15 = 93 games (exact integer).</pre>
+    <p><strong>Final Answer:</strong> <strong><code>98 more games</code></strong> (exact algebraic <code>97.5</code> for literal <code>16%</code>; <strong><code>93 more games</code></strong> for the classic <code>16⅔%</code> variant).</p>
+  </div>
+</article>
+
+<!-- ===== Q18.4-7 ===== -->
+<article class="qa" id="qb18-4-q7">
+  <div class="qa-head">
+    <span class="qn-badge">৭</span>
+    <h5>If x is an integer and x + 1/x = 2, then what is the value of x − 1/x?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ম্যাজিক সূত্র <strong><code>(x − 1/x)² = (x + 1/x)² − 4</code></strong>! এখানে <code>2² − 4 = 0 ⇒ x − 1/x = 0</code>! আরও সহজ: <code>x + 1/x = 2</code> হলে একমাত্র সমাধান <strong><code>x = 1</code></strong> ⇒ <code>1 − 1 = 0</code>! <em>(আর ২০২৩ BB AP-এর <code>x + 1/x = 17/4</code> হলে <code>x = 4 ⇒ x − 1/x = 15/4</code>!)</em></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>x + 1/x = 2 ⇒ x = 1 ⇒ x − 1/x = 0! (Bonus: (a−b)² = (a+b)² − 4ab!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Identity (x − 1/x)² = (x + 1/x)² − 4</span>
+      <span class="kw">Quadratic Factor (x − 1)² = 0</span>
+      <span class="kw">Unique Integer Solution x = 1</span>
+      <span class="kw">Result x − 1/x = 0</span>
+      <span class="kw">Bonus Variant 17/4 ⇒ 15/4</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (৩-সেকেন্ড দুটি পদ্ধতি + ২০২৩ BB AP-এর 17/4 ভ্যারিয়েন্ট + MCQ)</span>
+    <ol class="steps">
+      <li><strong>পদ্ধতি ১ — বীজগণিতের সূত্র দিয়ে (সবচেয়ে দ্রুত):</strong><br>
+        আমরা জানি, <code>(a − b)² = (a + b)² − 4ab</code>। এখানে <code>a = x</code>, <code>b = 1/x</code> বসিয়ে পাই:<br>
+        <code>(x − 1/x)² = (x + 1/x)² − 4(x)(1/x) = 2² − 4 = 4 − 4 = 0</code><br>
+        ⇒ <strong><code>x − 1/x = 0</code></strong>!</li>
+      <li><strong>পদ্ধতি ২ — সরাসরি <code>x</code>-এর মান বের করে:</strong><br>
+        <code>x + 1/x = 2 ⇒ x² + 1 = 2x ⇒ x² − 2x + 1 = 0 ⇒ (x − 1)² = 0 ⇒ x = 1</code> (পূর্ণসংখ্যা ✓)।<br>
+        অতএব, <code>x − 1/x = 1 − 1/1 = 0</code>!</li>
+      <li><strong>বোনাস 2023 BB AP ভ্যারিয়েন্ট (<code>x + 1/x = 17/4</code>, যেখানে <code>x</code> পূর্ণসংখ্যা):</strong><br>
+        <code>17/4 = 4 + 1/4</code> ⇒ সরাসরি দেখেই বোঝা যায় পূর্ণসংখ্যা <strong><code>x = 4</code></strong>! (কারণ <code>1/4</code> পূর্ণসংখ্যা নয়।)<br>
+        তাই <code>x − 1/x = 4 − 1/4 = 15/4 = 3.75</code>! <em>(সূত্রেও মেলে: <code>√((17/4)² − 4) = √(225/16) = 15/4</code>!)</em></li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>সুপার ম্যাজিক রুল:</strong> <code>x + 1/x = 2</code> হলে <code>x = 1</code> — তাই <code>x⁹⁹ + 1/x⁹⁹ = 2</code> এবং <code>x⁹⁹ − 1/x⁹⁹ = 0</code> (যেকোনো ঘাতের জন্যই!)। ② আর <code>x + 1/x = −2</code> হলে <code>x = −1</code>! ③ সাধারণ সূত্র মনে রাখো: <code>x + 1/x = k</code> হলে <code>x² + 1/x² = k² − 2</code>, <code>x³ + 1/x³ = k³ − 3k</code>, আর <code>x − 1/x = ±√(k² − 4)</code>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Method 1 — Algebraic Identity</h6>
+    <pre class="diagram">  Using (a − b)² = (a + b)² − 4ab  with a = x, b = 1/x:
+    (x − 1/x)² = (x + 1/x)² − 4(x)(1/x)
+               = (2)² − 4
+               = 4 − 4 = 0
+    ⇒ x − 1/x = 0</pre>
+    <h6>Method 2 — Direct Root Finding</h6>
+    <pre class="diagram">  x + 1/x = 2  ⇒  x² − 2x + 1 = 0  ⇒  (x − 1)² = 0  ⇒  x = 1 (integer ✓)
+  Therefore,  x − 1/x = 1 − 1/1 = 0</pre>
+    <p><strong>Final Answer:</strong> <strong><code>0</code></strong>. <em>(Bonus 2023 BB AP variant: if <code>x + 1/x = 17/4</code> with integer <code>x</code>, then <code>x = 4</code> and <code>x − 1/x = 4 − 1/4 = 15/4</code>.)</em></p>
+  </div>
+</article>
+
+<!-- ===== Q18.4-8 ===== -->
+<article class="qa" id="qb18-4-q8">
+  <div class="qa-head">
+    <span class="qn-badge">৮</span>
+    <h5>Simplify: 4(√6 + √2)/(√6 − √2) − (2 + √3)/(2 − √3).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> দুটো ভগ্নাংশেরই হরের <strong>Conjugate (বিপরীত চিহ্ন)</strong> দিয়ে লব-হর গুণ করো! ১ম ভগ্নাংশের নিচে <code>6 − 2 = 4</code> বাইরের <code>4</code>-কে কেটে দেয় ⇒ বাকি থাকে <code>(√6+√2)² = 8 + 4√3</code>! ২য় ভগ্নাংশের নিচে <code>4 − 3 = 1</code> ⇒ বাকি থাকে <code>(2+√3)² = 7 + 4√3</code>! বিয়োগ করলেই <code>4√3</code> কেটে <strong><code>8 − 7 = 1</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>(8 + 4√3) − (7 + 4√3) = 1! (4 cancels 6−2; 4−3 = 1!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Rationalizing the Denominator</span>
+      <span class="kw">Conjugate Pair (a − b)(a + b) = a² − b²</span>
+      <span class="kw">First Term Simplifies to 8 + 4√3</span>
+      <span class="kw">Second Term Simplifies to 7 + 4√3</span>
+      <span class="kw">Exact Simplified Value = 1</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় হর নিরসন / Rationalization পদ্ধতি + MCQ ফাঁদ)</span>
+    <p>বর্গমূলযুক্ত ভগ্নাংশ সরল করার সোজা নিয়ম হলো <strong>হরের বিপরীত চিহ্ন (Conjugate)</strong> দিয়ে লব ও হর উভয়কে গুণ করা (<code>(a − b)(a + b) = a² − b²</code>):</p>
+    <ol class="steps">
+      <li><strong>১ম পদ সরল করি — <code>4(√6 + √2) / (√6 − √2)</code>:</strong><br>
+        লব ও হরকে <code>(√6 + √2)</code> দিয়ে গুণ করি:<br>
+        <code>= 4(√6 + √2)² / [(√6)² − (√2)²]</code><br>
+        <code>= 4(6 + 2√12 + 2) / (6 − 2)</code><br>
+        <code>= 4(8 + 4√3) / 4</code> &nbsp;<em>(কারণ <code>√12 = √(4×3) = 2√3</code> ⇒ <code>2√12 = 4√3</code>, আর <code>4</code> ও <code>4</code> কাটা গেল!)</em><br>
+        <code>= 8 + 4√3</code>।</li>
+      <li><strong>২য় পদ সরল করি — <code>(2 + √3) / (2 − √3)</code>:</strong><br>
+        লব ও হরকে <code>(2 + √3)</code> দিয়ে গুণ করি:<br>
+        <code>= (2 + √3)² / [2² − (√3)²]</code><br>
+        <code>= (4 + 4√3 + 3) / (4 − 3)</code><br>
+        <code>= (7 + 4√3) / 1 = 7 + 4√3</code>।</li>
+      <li><strong>চূড়ান্ত বিয়োগ:</strong><br>
+        <code>(8 + 4√3) − (7 + 4√3) = 8 + 4√3 − 7 − 4√3 = 1</code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>সাইন-এর ফাঁদ:</strong> মাঝের মাইনাস চিহ্নটি ২য় পদের পুরো ব্র্যাকেটের ওপর পড়বে — অনেকেই ভুল করে <code>8 + 4√3 − 7 + 4√3 = 1 + 8√3</code> লিখে ফেলে! ② স্মার্ট শর্টকাট: <code>√6 + √2 = √2(√3 + 1)</code> এবং <code>√6 − √2 = √2(√3 − 1)</code> → <code>√2</code> শুরুতেই কেটে <code>(√3+1)/(√3−1) = 2 + √3</code>! তাই <code>4(2 + √3) − (7 + 4√3) = 1</code>! ③ এই প্রশ্নটি <strong>2023 BB AME</strong>-এ এসেছিল!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Step-by-Step Rationalization</h6>
+    <pre class="diagram">  Expression:  E = 4(√6 + √2)/(√6 − √2)  −  (2 + √3)/(2 − √3)
+
+  Term 1 (Multiply numerator &amp; denominator by conjugate √6 + √2):
+    T₁ = 4(√6 + √2)² / [ (√6)² − (√2)² ]
+       = 4(6 + 2√12 + 2) / (6 − 2)
+       = 4(8 + 4√3) / 4            [since √12 = 2√3]
+       = 8 + 4√3
+
+  Term 2 (Multiply numerator &amp; denominator by conjugate 2 + √3):
+    T₂ = (2 + √3)² / [ 2² − (√3)² ]
+       = (4 + 4√3 + 3) / (4 − 3)
+       = 7 + 4√3
+
+  Final Subtraction:
+    E = T₁ − T₂ = (8 + 4√3) − (7 + 4√3) = 8 − 7 = 1</pre>
+    <p><strong>Final Answer:</strong> <strong><code>1</code></strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q18.4-9 ===== -->
+<article class="qa" id="qb18-4-q9">
+  <div class="qa-head">
+    <span class="qn-badge">৯</span>
+    <h5>A father has divided his property of Taka 25,000 between his two sons A and B. A invests his amount at 8% p.a. compound profit; B invests his amount at 10% p.a. simple profit. At the end of 2 years, the profit received by B is Taka 1,336 more than the profit received by A. Find A's share.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ২ বছরে <strong>A (8% CI)</strong> পায় <code>(1.08² − 1) = 16.64% = 0.1664x</code>; আর <strong>B (10% SI)</strong> পায় <code>20% = 0.20(25000 − x) = 5000 − 0.20x</code>! পার্থক্য <code>5000 − 0.3664x = 1336 ⇒ 0.3664x = 3664</code> (একদম ম্যাজিক কাটাকাটি!) ⇒ <strong><code>x = Tk 10,000</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>CI 8%(2yr) = 16.64% · SI 10%(2yr) = 20% → 0.3664x = 3664 ⇒ A = Tk 10,000 (B = 15,000)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Compound Profit P[(1+r)ⁿ − 1]</span>
+      <span class="kw">Effective 2-Yr CI Rate = 16.64%</span>
+      <span class="kw">Simple Profit P·r·t (20%)</span>
+      <span class="kw">Linear Equation 0.3664x = 3,664</span>
+      <span class="kw">A's Share = Tk 10,000</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (সহজ ভাষায় CI বনাম SI সমীকরণ + 3664 কাটাকাটি ম্যাজিক + MCQ)</span>
+    <p>এটি <strong>2023 Bangladesh Bank AME</strong>-এর অসাধারণ একটি অঙ্ক — হিসাবটি দেখতে দশমিক মনে হলেও শেষে দারুণভাবে কাটাকাটি হয়ে যায়:</p>
+    <ol class="steps">
+      <li><strong>ধাপ ১ — A ও B-এর মূলধন ধরি:</strong><br>
+        ধরি A-এর অংশ = <code>x</code> টাকা ⇒ তাহলে B-এর অংশ = <code>(25,000 − x)</code> টাকা।</li>
+      <li><strong>ধাপ ২ — ২ বছর পর A-এর চক্রবৃদ্ধি মুনাফা (8% Compound Profit):</strong><br>
+        <code>Profit_A = x · [(1 + 0.08)² − 1] = x · (1.1664 − 1) = 0.1664x</code>।<br>
+        <em>(শর্টকাট: ২ বছরের <code>r%</code> CI = <code>2r + r²/100 = 16 + 0.64 = 16.64%</code>!)</em></li>
+      <li><strong>ধাপ ৩ — ২ বছর পর B-এর সরল মুনাফা (10% Simple Profit):</strong><br>
+        <code>Profit_B = (25,000 − x) × 0.10 × 2 = 0.20(25,000 − x) = 5,000 − 0.20x</code>।</li>
+      <li><strong>ধাপ ৪ — শর্ত বসিয়ে সমাধান (<code>Profit_B − Profit_A = 1,336</code>):</strong><br>
+        <code>(5,000 − 0.20x) − 0.1664x = 1,336</code><br>
+        <code>⇒ 5,000 − 0.3664x = 1,336</code><br>
+        <code>⇒ 0.3664x = 5,000 − 1,336 = 3,664</code><br>
+        <code>⇒ x = 3,664 / 0.3664 = 10,000 টাকা</code>!</li>
+      <li><strong>তাৎক্ষণিক যাচাই:</strong> A = <code>10,000</code> টাকা ⇒ <code>Profit_A = 1,664</code> টাকা; B = <code>15,000</code> টাকা ⇒ <code>Profit_B = 3,000</code> টাকা; পার্থক্য = <code>3,000 − 1,664 = 1,336</code> টাকা ✓!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>গুরুত্বপূর্ণ সূত্র:</strong> একই মূলধন <code>P</code>-এর ওপর ২ বছরের <code>CI − SI = P·(r/100)²</code> (যেমন ১০,০০০ টাকায় ৮% হারে ২ বছরে CI−SI = <code>10000 × 0.0064 = 64</code> টাকা)! ② প্রশ্নে <strong>"Profit (মুনাফা)"</strong> চাইলে <code>P[(1+r)ⁿ − 1]</code>, আর <strong>"Amount (সুদ-আসল)"</strong> চাইলে <code>P(1+r)ⁿ</code> — এই দুটো গুলিয়ে ফেলো না! ③ শেষে B-এর অংশ চায় নাকি A-এর অংশ চায়, উত্তর লেখার আগে অবশ্যই শেষ লাইনটি আরেকবার পড়ে নেবে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Compound vs. Simple Profit Equation</h6>
+    <pre class="diagram">  Let A's share = x Taka.   Then B's share = (25,000 − x) Taka.
+
+  1. A's Compound Profit (8% p.a., n = 2 years):
+     Profit_A = x [ (1 + 8/100)² − 1 ]
+              = x [ (1.08)² − 1 ]
+              = x (1.1664 − 1) = 0.1664x
+
+  2. B's Simple Profit (10% p.a., t = 2 years):
+     Profit_B = (25,000 − x) × (10/100) × 2
+              = 0.20 (25,000 − x) = 5,000 − 0.20x
+
+  3. Given Condition:  Profit_B − Profit_A = 1,336
+     (5,000 − 0.20x) − 0.1664x = 1,336
+     5,000 − 0.3664x = 1,336
+     0.3664x = 5,000 − 1,336 = 3,664
+     x = 3,664 / 0.3664 = 10,000 Taka
+
+  Verification: A's Profit = 10,000 × 0.1664 = 1,664;
+                B's Profit = 15,000 × 0.20   = 3,000;
+                Difference = 3,000 − 1,664   = 1,336 ✓</pre>
+    <p><strong>Final Answer:</strong> A's share is <strong><code>Taka 10,000</code></strong> (and B's share is Taka 15,000).</p>
+  </div>
+</article>
+
+<!-- ===== Q18.4-10 ===== -->
+<article class="qa" id="qb18-4-q10">
+  <div class="qa-head">
+    <span class="qn-badge">১০</span>
+    <h5>The percentage profit earned by selling an article for Tk. 1,920 is equal to the percentage loss incurred by selling the same article for Tk. 1,280. At what price should the article be sold to make a 25% profit?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> লাভের % আর ক্ষতির % সমান ⇒ ক্রয়মূল্য (CP) ঠিক দুটির <strong>মাঝখানে (গড়)</strong>! <code>CP = (1920 + 1280) / 2 = 3200 / 2 = 1,600 Tk</code>! এবার ২৫% (<code>1/4</code>) লাভে বিক্রয়মূল্য = <code>1600 + 400</code> = <strong><code>Tk 2,000</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>%Profit = %Loss ⇒ CP = (SP₁ + SP₂)/2 = 1,600 → +25% (×5/4) = Tk 2,000!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Equal % Profit and % Loss</span>
+      <span class="kw">Midpoint Cost Price CP = (SP₁+SP₂)/2</span>
+      <span class="kw">Cost Price = Tk 1,600</span>
+      <span class="kw">25% Markup (1.25 × CP)</span>
+      <span class="kw">Required Selling Price = Tk 2,000</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (৫-সেকেন্ড গড় শর্টকাট + পূর্ণাঙ্গ প্রমাণ + MCQ ফাঁদ)</span>
+    <p>যখন একই পণ্যের একটি বিক্রয়মূল্যে (<code>SP₁</code>) যে শতকরা লাভ হয়, অন্য বিক্রয়মূল্যে (<code>SP₂</code>) ঠিক সেই শতকরা ক্ষতি হয়, তখন যেহেতু উভয় ক্ষেত্রেই হর (<code>CP</code>) এক, তাই আসল লাভ = আসল ক্ষতি হয়:</p>
+    <ol class="steps">
+      <li><strong>ধাপ ১ — ক্রয়মূল্য (Cost Price, CP) নির্ণয়:</strong><br>
+        <code>[(1920 − CP) / CP] × 100 = [(CP − 1280) / CP] × 100</code><br>
+        উভয় পাশ থেকে <code>100 / CP</code> বাদ দিয়ে পাই:<br>
+        <code>1920 − CP = CP − 1280</code><br>
+        <code>⇒ 2·CP = 1920 + 1280 = 3,200 ⇒ CP = 1,600 টাকা</code>!</li>
+      <li><strong>ধাপ ২ — ২৫% লাভে বিক্রয়মূল্য (Selling Price):</strong><br>
+        <code>SP = CP × (1 + 25/100) = 1,600 × 1.25 = 1,600 × (5/4) = 2,000 টাকা</code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>সুপার ফর্মুলা:</strong> <code>%Profit at SP₁ = %Loss at SP₂</code> (অথবা <code>Profit = Loss</code>) দেখলেই সরাসরি <strong><code>CP = (SP₁ + SP₂) / 2</code></strong>! ② <strong>কঠিন ভ্যারিয়েন্ট:</strong> যদি বলে <em>"লাভ ক্ষতির ২ গুণ"</em>, তবে <code>(SP₁ − CP) = 2(CP − SP₂)</code> বসাবে! ③ লাভ বা ক্ষতির % সবসময় <strong>Cost Price (CP)</strong>-এর ওপর হিসাব হয় (বিক্রয়মূল্যের ওপর নয়)! ④ যাচাই: <code>CP = 1600</code> হলে <code>1920</code>-এ লাভ = <code>320 (20%)</code>, আর <code>1280</code>-এ ক্ষতি = <code>320 (20%)</code> ✓!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Cost Price &amp; Target Selling Price Calculation</h6>
+    <pre class="diagram">  Let the Cost Price of the article be CP.
+
+  Step 1 — Equate Percentage Profit and Percentage Loss:
+    [ (1,920 − CP) / CP ] × 100  =  [ (CP − 1,280) / CP ] × 100
+
+    Since CP &gt; 0, cancel (100 / CP) from both sides:
+    1,920 − CP = CP − 1,280
+    2 · CP     = 1,920 + 1,280 = 3,200
+    CP         = 3,200 / 2 = Tk. 1,600
+
+  Step 2 — Selling Price for 25% Profit:
+    SP = CP × (1 + 25/100)
+       = 1,600 × 1.25
+       = 1,600 × (5/4)
+       = Tk. 2,000
+
+  Check: At 1,920 → Profit = 320 (20%); At 1,280 → Loss = 320 (20%) ✓</pre>
+    <p><strong>Final Answer:</strong> The article should be sold for <strong><code>Tk. 2,000</code></strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q18.4-11 ===== -->
+<article class="qa" id="qb18-4-q11">
+  <div class="qa-head">
+    <span class="qn-badge">১১</span>
+    <h5>If the radius of a circle is increased by 100%, by what percentage will the area of the circle be increased?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ব্যাসার্ধ ১০০% বাড়ানো মানে <strong>দ্বিগুণ (<code>r → 2r</code>)</strong> করা! ক্ষেত্রফল বর্গের সমানুপাতিক (<code>πr²</code>) ⇒ নতুন ক্ষেত্রফল হবে <code>2² = 4 গুণ (400%)</code> ⇒ অর্থাৎ <strong>বৃদ্ধি (Increase)</strong> পাবে <code>400% − 100%</code> = <strong><code>300%</code></strong>! (ভুলেও ৪০০% দাগাবে না!)</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>x + y + xy/100 = 100 + 100 + 100 = 300% Increase! (New Area = 400%, Increase = 300%!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Area Formula A = πr²</span>
+      <span class="kw">Doubled Radius (r' = 2r)</span>
+      <span class="kw">New Area A' = 4A (Quadrupled)</span>
+      <span class="kw">Percentage Increase = 300%</span>
+      <span class="kw">Successive Formula x + y + xy/100</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (৫-সেকেন্ড সমাধান + ৪০০% বনাম ৩০০% ক্লাসিক ফাঁদ সতর্কতা!)</span>
+    <p>ব্যাংক পরীক্ষার অন্যতম জনপ্রিয় প্রশ্ন (<strong>2023 BB AP</strong>) — আর সবচেয়ে বেশি পরীক্ষার্থী এখানে ৪০০% দাগিয়ে ১ নম্বর হারান!</p>
+    <ol class="steps">
+      <li><strong>পদ্ধতি ১ — সূত্র দিয়ে প্রমাণ:</strong>
+        <ul>
+          <li>ধরি মূল ব্যাসার্ধ = <code>r</code> ⇒ মূল ক্ষেত্রফল <code>A₁ = πr²</code>।</li>
+          <li>ব্যাসার্ধ ১০০% বাড়ালে নতুন ব্যাসার্ধ = <code>r + 100% of r = r + r = 2r</code>।</li>
+          <li>নতুন ক্ষেত্রফল <code>A₂ = π(2r)² = 4πr² = 4A₁</code>।</li>
+          <li>ক্ষেত্রফল বৃদ্ধি = <code>A₂ − A₁ = 4A₁ − A₁ = 3A₁</code>।</li>
+          <li>শতকরা বৃদ্ধি = <code>(3A₁ / A₁) × 100% = 300%</code>!</li>
+        </ul>
+      </li>
+      <li><strong>পদ্ধতি ২ — ২-সেকেন্ড শর্টকাট (<code>x + y + xy/100</code>):</strong><br>
+        যেহেতু <code>A = π·r·r</code> (<code>r</code> দুইবার গুণ), তাই <code>x = 100</code>, <code>y = 100</code> বসিয়ে পাই:<br>
+        <code>100 + 100 + (100 × 100) / 100 = 100 + 100 + 100 = 300%</code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>১ নম্বর বাঁচানোর সতর্কতা:</strong> নতুন ক্ষেত্রফল মূল ক্ষেত্রফলের <strong>৪০০% (৪ গুণ)</strong> হয়, কিন্তু <strong>বৃদ্ধি (Increased BY)</strong> হয় <strong><code>300%</code></strong>! ② একই শর্টকাট সব ২D আকারে (বর্গ, বৃত্ত, সমবাহু ত্রিভুজ) খাটে: বাহু/ব্যাসার্ধ <code>+10% ⇒ Area +21%</code>; <code>+20% ⇒ +44%</code>; <code>+50% ⇒ +125%</code>; <code>−10% ⇒ −19%</code>! ③ কিন্তু <strong>পরিধি (Circumference = 2πr, 1D)</strong> বৃদ্ধি পাবে ঠিক <strong><code>100%</code></strong>! আর <strong>গোলকের আয়তন (Volume ∝ r³, 3D)</strong> হলে <code>2³ = 8 গুণ ⇒ বৃদ্ধি 700%</code>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Exact Derivation &amp; Percentage Formula</h6>
+    <pre class="diagram">  Let original radius = r.
+  Original Area:  A₁ = πr²
+
+  After 100% increase, new radius:
+    r' = r + (100/100)·r = 2r
+
+  New Area:
+    A₂ = π(r')² = π(2r)² = 4πr² = 4A₁
+
+  Increase in Area:
+    ΔA = A₂ − A₁ = 4A₁ − A₁ = 3A₁
+
+  Percentage Increase:
+    % Increase = (ΔA / A₁) × 100% = (3A₁ / A₁) × 100% = 300%
+
+  Shortcut Verification (Successive % Change: x + y + xy/100):
+    100 + 100 + (100 × 100)/100 = 300%</pre>
+    <p><strong>Final Answer:</strong> The area of the circle will be increased by <strong><code>300%</code></strong>.</p>
+  </div>
+</article>
+
 
                 <!-- ==================== প্রশ্নব্যাংক ১৯ ==================== -->
         <h3 class="sec" id="qb19">প্রশ্নব্যাংক ১৯: নতুন ও আনকমন সম্ভাব্য টপিক (Future-Proof Topics 2026) (ধারা ১৬.১৯)</h3>
@@ -82844,7 +84277,7 @@ function isValidBDMobile(phone) {
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb15')">qb15 · Code Tracing</button></td><td>✅ 22/22</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb16')">qb16 · Adv DSA &amp; Coding</button></td><td>✅ 21/21</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb17')">qb17 · Electronics/Comm</button></td><td>⏳ 0/17</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td><td class="pm-dot-hi">🔴 Must (DU!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td></tr>
-              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb18')">qb18 · Calculus/Discrete</button></td><td>⏳ 0/23</td><td class="pm-dot-hi">🔴 Must (BUET!)</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must (DU!)</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-lo">⚪ Light</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb18')">qb18 · Calculus/Discrete</button></td><td>✅ 23/23</td><td class="pm-dot-hi">🔴 Must (BUET!)</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must (DU!)</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-lo">⚪ Light</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb19')">qb19 · TOC/DFA/2026 Tech</button></td><td>✅ 19/19</td><td class="pm-dot-hi">🔴 Must (19.1 DFA!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-lo">⚪ Light</td></tr>
             </tbody>
           </table>
@@ -82899,7 +84332,7 @@ function isValidBDMobile(phone) {
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb14-gap')">★ Git Commit vs Push &amp; UFP</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb4-2')">qb4.2 &amp; 4.4 · RSA Math, SQLi, XSS</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb8-gap-q3')">★ A* Heuristic vs BFS</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb18')">qb18 · Tautology, Probability, Calculus</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb18')">qb18 · Tautology, Probability, Calculus</button>
             </div>
           </div>
 
@@ -82996,7 +84429,7 @@ function isValidBDMobile(phone) {
             <div class="pm-tier-title">🟡 Priority 2 — DU-এর স্পেশাল EE, Math ও Non-Tech বোনাস</div>
             <div class="pm-chips">
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb17-1')">qb17.1 &amp; 17.3 · Zener, Rectifier, Parallel R, Inductance</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb18-1')">qb18.1 &amp; 18.3 · Definite Integral &amp; Conditional Prob.</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb18-1')">qb18.1 &amp; 18.3 · Definite Integral &amp; Conditional Prob.</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb10')">qb10 · BB ICT Guideline &amp; Banking Tech</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb8-5')">qb8.5 · AI/ML in Cyber Defense Short Note</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb12')">qb12 · Quant Word Math, Translation, GK</button>
