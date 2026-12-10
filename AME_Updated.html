@@ -77563,42 +77563,1414 @@ INNER JOIN Branches b ON a.branch_id = b.branch_id;</pre>
                 <!-- ==================== প্রশ্নব্যাংক ১৪ ==================== -->
         <h3 class="sec" id="qb14">প্রশ্নব্যাংক ১৪: Software Engineering, System Design ও Testing (ধারা ১৬.১৪)</h3>
 
+<div class="concept-box">
+  <div class="cb-title">📘 কনসেপ্ট ফাউন্ডেশন ১ — Software Engineering, SDLC ও System Architecture এক নজরে!</div>
+  <p>সফটওয়্যার ইঞ্জিনিয়ারিংয়ের মূল লক্ষ্য হলো <strong>কম খরচে, নির্দিষ্ট সময়ে, বাগ-মুক্ত এবং সহজে বদলানো যায় এমন সফটওয়্যার বানানো</strong>। নিচের ৪টি মূল সূত্র মনে রাখলে <code>১৪.১</code> ও <code>১৪.২</code> একদম সহজ হয়ে যাবে:</p>
+  <ol class="steps">
+    <li><strong>SDLC মডেলের মূল পার্থক্য:</strong> <strong>Waterfall</strong> = একমুখী ঝরনা (আগে সব ঠিক থাকলে ভালো, পরে বদলানো কঠিন!); <strong>Spiral</strong> = ঝুঁকি-কেন্দ্রিক (Risk-Driven) ঘূর্ণি; <strong>Prototype</strong> = আগে ডেমো দেখিয়ে চাহিদা বোঝা; <strong>Agile/Scrum</strong> = ছোট ছোট ২–৪ সপ্তাহের Sprint-এ ধাপে ধাপে ডেলিভারি (চাহিদা বদলালেও সমস্যা নেই!)।</li>
+    <li><strong>Requirements ২ প্রকার:</strong> <strong>Functional</strong> = সফটওয়্যার <em>কী কাজ করবে</em> (যেমন Fund Transfer); <strong>Non-Functional</strong> = সফটওয়্যার <em>কতটা ভালোভাবে করবে</em> (যেমন ২ সেকেন্ডে রেসপন্স, ৯৯.৯৯% আপটাইম, TLS সিকিউরিটি)।</li>
+    <li><strong>ভালো ডিজাইনের গোল্ডেন রুল:</strong> <strong>Low (Loose) Coupling</strong> (এক মডিউল অন্য মডিউলের ওপর কম নির্ভরশীল) + <strong>High (Strong) Cohesion</strong> (প্রতিটি মডিউল শুধু নিজের একটাই নির্দিষ্ট কাজ নিখুঁতভাবে করবে)!</li>
+    <li><strong>Monolith বনাম Microservices:</strong> Monolith = পুরো ব্যাংক অ্যাপ ১টা বিশাল কোডবেস (শুরু করা সহজ, স্কেল করা কঠিন); Microservices = Login, Loan, Card, Transfer আলাদা ছোট ছোট স্বাধীন সার্ভিস (আলাদা স্কেল ও ডিপ্লয় করা যায়, কিন্তু নেটওয়ার্ক/ডেটাবেস জটিলতা বেশি)।</li>
+  </ol>
+</div>
+
         <h4 class="sub" id="qb14-1">১৪.১ SDLC Models ও Agile Methodology</h4>
-        <div class="q"><b>1.</b> What is the major drawback of the Waterfall Model? Why is it unsuitable for projects with frequently changing requirements?</div>
-        <div class="q"><b>2.</b> List the phases of the Waterfall model in order. In which type of banking project is Waterfall still acceptable?</div>
-        <div class="q"><b>3.</b> Compare the Waterfall, Spiral, Prototype and Agile models. Why is the Spiral model called a risk-driven model?</div>
-        <div class="q"><b>4.</b> Explain the Agile manifesto. How does Scrum work (Sprint, Product Backlog, Sprint Backlog, Daily Standup, Retrospective)?</div>
-        <div class="q"><b>5.</b> Differentiate Scrum and Kanban.</div>
-        <div class="q"><b>6.</b> What is DevOps? Explain the CI/CD (Continuous Integration and Continuous Deployment) pipeline for a banking application update.</div>
-        <div class="q"><b>7.</b> What are functional and non-functional requirements? Give three examples of each for a mobile banking app.</div>
+
+<!-- ===== Q14.1-1 ===== -->
+<article class="qa" id="qb14-1-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>What is the major drawback of the Waterfall Model? Why is it unsuitable for projects with frequently changing requirements? <em>[2025 BB AD ICT (DU), 2026 BSCS AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> পাহাড়ের <strong>জলপ্রপাত (Waterfall)</strong>—পানি শুধু উপর থেকে নিচেই নামে, <strong>কখনো উল্টো উপরের দিকে ওঠে না!</strong> ঠিক তেমনি Waterfall মডেলে একবার Design বা Coding-এ চলে গেলে পেছনে ফিরে Requirement বদলানো প্রায় অসম্ভব ও ভয়ানক ব্যয়বহুল (<strong>Inflexible / Rigid</strong>)! আর গ্রাহক একদম শেষে গিয়ে প্রথমবার সফটওয়্যার দেখতে পায়!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Waterfall Drawbacks = Rigid/Inflexible · Late Testing · Late Working Software · High Change Cost!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Inflexible &amp; Rigid Sequential Flow</span>
+      <span class="kw">No Backtracking to Earlier Phases</span>
+      <span class="kw">Late Discovery of Defects (Testing at End)</span>
+      <span class="kw">No Early Working Prototype</span>
+      <span class="kw">Agile Iterative Mitigation</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কারণ + Agile কীভাবে সমাধান করে + MCQ ফ্যাক্টস)</span>
+    <p><strong>প্রধান দুর্বলতা (২০২৫ BB AD ICT MCQ!):</strong> <strong>"It is inflexible and not suitable for changing requirements."</strong></p>
+    <ol class="steps">
+      <li><strong>১. কেন ঘনঘন বদলানো Requirement-এ Waterfall ব্যর্থ হয়?</strong>
+        <ul>
+          <li><strong>একমুখী ও অনমনীয় (Linear &amp; Rigid):</strong> প্রতিটি ধাপ ১০০% শেষ করে সাইন-অফ না করা পর্যন্ত পরের ধাপে যাওয়া যায় না এবং পেছনের ধাপে ফেরা (Backtracking) অত্যন্ত কঠিন।</li>
+          <li><strong>প্রজেক্টের একদম শেষে টেস্টিং ও ডেলিভারি:</strong> পুরো কোডিং শেষ না হওয়া পর্যন্ত গ্রাহক কোনো Working Software দেখতে পায় না! ততদিনে বাজার বা বাংলাদেশ ব্যাংকের নিয়ম বদলে গেলে পুরো পরিশ্রম নষ্ট হয়!</li>
+          <li><strong>দেরিতে ভুল ধরা পড়লে বিপুল খরচ:</strong> Requirement ধাপের একটা ছোট ভুল যদি Testing ধাপে ধরা পড়ে, তবে Design, Coding ও Testing সব নতুন করে করতে হয় (খরচ ১০×–১০০× বেড়ে যায়!)।</li>
+          <li><strong>উচ্চ ঝুঁকি ও অনিশ্চয়তা:</strong> এতে কোনো আলাদা Risk Analysis ধাপ নেই।</li>
+        </ul>
+      </li>
+      <li><strong>২. Agile কীভাবে এই সমস্যা দূর করে? (২০২৬ BSCS AP!):</strong> Agile পুরো প্রজেক্টকে ২–৪ সপ্তাহের ছোট ছোট <strong>Sprint</strong>-এ ভাগ করে প্রতি স্প্রিন্টে একটি কার্যকর সফটওয়্যার গ্রাহককে দেখায়, সাথে সাথে ফিডব্যাক নেয় এবং Product Backlog-এ যেকোনো সময় নতুন পরিবর্তন স্বাগত জানায়!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Waterfall মডেলের সবচেয়ে বড় দুর্বলতা = <strong>Inflexibility to changing requirements</strong> (2025 BB AD ICT!)। ② Waterfall মডেলটি প্রস্তাব করেন <strong>Winston W. Royce (1970)</strong>। ③ Waterfall-এ সবচেয়ে বেশি সময় ও খরচ কোন ধাপে যায়? → <strong>Maintenance Phase</strong> (পুরো লাইফসাইকেলের ৬০–৭০%!)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Major Drawback of the Waterfall Model</h6>
+    <p>The primary drawback of the <strong>Waterfall Model</strong> is its <strong>strict linear rigidity (inflexibility)</strong>—it assumes all requirements are completely known, frozen, and unambiguous upfront before design or coding begins, making it unsuitable for dynamic projects.</p>
+    <h6>2. Why It Fails Under Changing Requirements</h6>
+    <ol class="steps">
+      <li><strong>No Backward Feedback Loop:</strong> Once a phase (e.g., Requirements or Design) is signed off, revisiting it to incorporate mid-project changes requires cascading rework across documentation, architecture, code, and tests.</li>
+      <li><strong>Late Working Software &amp; Customer Validation:</strong> No executable software is delivered until late in the lifecycle, so misunderstood requirements or market/regulatory shifts are discovered far too late.</li>
+      <li><strong>Late Defect Detection (High Cost of Change):</strong> Testing occurs only after full implementation, multiplying defect-remediation costs exponentially.</li>
+      <li><strong>Absence of Explicit Risk Management:</strong> High-risk technical or business assumptions remain untested until integration. <em>(Agile solves all four via short iterative Sprints, continuous customer demos, and adaptive backlogs.)</em></li>
+    </ol>
+  </div>
+</article>
+
+<!-- ===== Q14.1-2 ===== -->
+<article class="qa" id="qb14-1-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>List the phases of the Waterfall model in order. In which type of banking project is Waterfall still acceptable? <em>[2023 BB AME]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Waterfall-এর ৭টি ধাপ (২০২৩ BB AME MCQ = <strong>৭ ধাপ!</strong>): <strong>F-R-D-I-T-D-M</strong> = <em>"<strong>F</strong>irst <strong>R</strong>ead <strong>D</strong>esign, <strong>I</strong>mplement, <strong>T</strong>est, <strong>D</strong>eploy, <strong>M</strong>aintain!"</em> — আর যেখানে নিয়মকানুন একদম স্থির ও কঠোর ডকুমেন্টেশন দরকার (যেমন <strong>বাংলাদেশ ব্যাংকের Regulatory Reporting / CIB / Fixed-Spec Hardware Upgrade</strong>), সেখানে Waterfall এখনো দারুণ চলে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>7 Steps = Feasibility → Requirement → Design → Implementation (Coding) → Testing → Deployment → Maintenance</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">7 Sequential SDLC Phases</span>
+      <span class="kw">SRS (Software Requirements Specification)</span>
+      <span class="kw">Fixed &amp; Stable Regulatory Requirements</span>
+      <span class="kw">Heavy Audit Documentation &amp; Sign-Off</span>
+      <span class="kw">CIB / RTGS / Payroll Compliance Projects</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ক্রমানুযায়ী ৭টি ধাপ + কোন ব্যাংক প্রজেক্টে উপযুক্ত + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. Waterfall মডেলের ৭টি ধাপ (সঠিক ক্রমে — ২০২৩ BB AME MCQ: ৭টি ধাপ!):</strong>
+        <pre class="diagram">  [1. Feasibility Study / Planning] -&gt; [2. Requirement Analysis (SRS)] -&gt; [3. System Design (HLD/LLD)]
+       -&gt; [4. Implementation (Coding)] -&gt; [5. Testing (QA)] -&gt; [6. Deployment] -&gt; [7. Maintenance]</pre>
+        <ul>
+          <li><strong>১. Feasibility Study / Planning:</strong> প্রযুক্তিগত, অর্থনৈতিক ও সময়সীমার সম্ভাব্যতা যাচাই।</li>
+          <li><strong>২. Requirement Analysis:</strong> গ্রাহকের সব চাহিদা সংগ্রহ করে <strong>SRS (Software Requirements Specification)</strong> দলিল তৈরি।</li>
+          <li><strong>৩. System Design:</strong> ডেটাবেস স্কিমা (ERD), আর্কিটেকচার (HLD) ও মডিউল ডিজাইন (LLD)।</li>
+          <li><strong>৪. Implementation (Coding):</strong> প্রোগ্রামাররা ডিজাইন দেখে কোড লেখেন।</li>
+          <li><strong>৫. Testing:</strong> Unit, Integration, System ও UAT চালিয়ে বাগ মুক্ত করা।</li>
+          <li><strong>৬. Deployment:</strong> লাইভ প্রোডাকশন সার্ভারে রিলিজ করা।</li>
+          <li><strong>৭. Maintenance:</strong> রিলিজের পর বাগ ফিক্স, সিকিউরিটি প্যাচ ও ছোট আপডেট দেওয়া।</li>
+        </ul>
+      </li>
+      <li><strong>২. কোন ধরনের ব্যাংকিং প্রজেক্টে Waterfall এখনো গ্রহণযোগ্য?</strong>
+        <ul>
+          <li>যেসব প্রজেক্টের চাহিদা <strong>শুরুতেই ১০০% স্থির (Fixed &amp; Well-Understood)</strong>, আইনি/নিয়ন্ত্রক ডকুমেন্টেশন ও ধাপে ধাপে অডিট সাইন-অফ বাধ্যতামূলক এবং মাঝপথে বদলানোর সম্ভাবনা নেই!</li>
+          <li><strong>উদাহরণ:</strong> (ক) বাংলাদেশ ব্যাংকের নির্ধারিত ফরম্যাটে <strong>Regulatory / CIB / Tax / Payroll Reporting</strong> মডিউল, (খ) ফিক্সড-স্পেসিফিকেশন <strong>ATM Firmware / ISO-8583 / RTGS</strong> স্ট্যান্ডার্ড ইন্টিগ্রেশন, (গ) ফিক্সড-প্রাইস সরকারি টেন্ডারভিত্তিক লিগ্যাসি মাইগ্রেশন।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① ২০২৩ BB AME MCQ: <em>"How many steps in Waterfall model?"</em> → উত্তর: <strong>7</strong> (কিছু পুরোনো বইয়ে Feasibility বাদ দিয়ে ৬টি দেখায়, কিন্তু BIBM-এর অফিশিয়াল উত্তর <strong>7</strong>!)। ② Requirement Analysis ধাপের মূল আউটপুট দলিল কী? → <strong>SRS (Software Requirements Specification)</strong>! ③ ডিজাইনের ২টি স্তর: <strong>HLD (High-Level / Architectural Design)</strong> ও <strong>LLD (Low-Level / Detailed Design)</strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Seven Phases of the Waterfall Model in Order</h6>
+    <ol class="steps">
+      <li><strong>Feasibility Study &amp; Planning:</strong> Evaluates technical, economic, legal, and schedule viability.</li>
+      <li><strong>Requirement Analysis &amp; Specification:</strong> Captures complete functional/non-functional needs into a frozen <strong>SRS</strong> document.</li>
+      <li><strong>System &amp; Software Design:</strong> Produces High-Level Design (architecture, ERD, interfaces) and Low-Level Design (algorithms, classes).</li>
+      <li><strong>Implementation (Coding):</strong> Translates design blueprints into executable source code modules.</li>
+      <li><strong>Verification &amp; Testing:</strong> Executes unit, integration, system, and user acceptance testing against the SRS.</li>
+      <li><strong>Deployment (Release):</strong> Installs and cuts over the verified software into production.</li>
+      <li><strong>Operations &amp; Maintenance:</strong> Provides corrective, adaptive, perfective, and preventive support post-launch.</li>
+    </ol>
+    <h6>2. Banking Projects Where Waterfall Remains Acceptable</h6>
+    <p>Waterfall is still appropriate when requirements are <strong>fixed, stable, unambiguous, and heavily regulated</strong>, demanding formal phase-gate audit trails—such as: (1) <strong>Central Bank Statutory Reporting / CIB / SWIFT ISO-20022 compliance modules</strong> with rigid regulatory specs, (2) <strong>Fixed-budget public-sector bank tenders</strong>, and (3) <strong>Well-defined legacy data migrations or ATM protocol upgrades</strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q14.1-3 ===== -->
+<article class="qa" id="qb14-1-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Compare Waterfall, Spiral, Prototype, and Agile models. Why is the Spiral model called a risk-driven model? <em>[2022 ANE, 2023 Officer IT, 2024 SO IT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ৪টি মডেল = ৪ জন স্থপতি! <strong>Waterfall</strong> = সব নকশা আগে ফাইনাল করে একটানা বানানো; <strong>Prototype</strong> = আগে কাগজের ডামি মডেল (Mockup) দেখিয়ে পছন্দ ঠিক করা; <strong>Spiral (Barry Boehm)</strong> = প্রতিটি চক্রে <strong>ঝুঁকি (Risk) খুঁজে আগে প্রোটোটাইপ দিয়ে ঝুঁকি কমানো</strong>; <strong>Agile</strong> = ২ সপ্তাহ পরপর আসল ফ্লোর ডেলিভারি দিয়ে ফিডব্যাক নেওয়া!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Spiral 4 Quadrants = 1. Objectives → 2. Risk Analysis (★) → 3. Engineering/Dev → 4. Review &amp; Next Plan!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Spiral = Iterative + Risk-Driven (Barry Boehm)</span>
+      <span class="kw">4 Spiral Quadrants (Risk Analysis Core)</span>
+      <span class="kw">Prototype (Unclear UI/Requirements)</span>
+      <span class="kw">Agile (Short Sprints &amp; High Adaptability)</span>
+      <span class="kw">Waterfall vs Spiral Preference</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৪ মডেলের তুলনা + Spiral কেন Risk-Driven + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. কেন Spiral Model-কে Risk-Driven (ঝুঁকি-চালিত) মডেল বলে? (Barry Boehm, 1986):</strong>
+        <ul>
+          <li>অন্য কোনো মডেলে আলাদা ঝুঁকি বিশ্লেষণের ধাপ নেই, কিন্তু <strong>Spiral মডেলের প্রতিটি ঘূর্ণন (Loop/Iteration)-এর ২য় কোয়াড্র্যান্টই হলো "Risk Identification &amp; Mitigation"!</strong></li>
+          <li>প্রতিটি চক্রে (৪টি কোয়াড্র্যান্ট): ① লক্ষ্য নির্ধারণ (Objectives), ② <strong>ঝুঁকি শনাক্ত ও প্রোটোটাইপ দিয়ে সমাধান (Risk Analysis)</strong>, ③ কোডিং ও টেস্টিং (Engineering), ④ গ্রাহকের রিভিউ ও পরের চক্রের প্ল্যান!</li>
+          <li>এটি Waterfall-এর নিয়মতান্ত্রিক কন্ট্রোল + Prototyping-এর নমনীয়তাকে একসাথে মেলায়—তাই বড়, ব্যয়বহুল ও উচ্চ-ঝুঁকির প্রজেক্টে (যেমন নতুন <strong>Core Banking System, Defense/Aerospace</strong>) Spiral অত্যন্ত নির্ভরযোগ্য! (তবে ছোট প্রজেক্টের জন্য এটি ব্যয়বহুল এবং দক্ষ Risk Expert লাগে।)</li>
+        </ul>
+      </li>
+      <li><strong>২. কোন মডেল কখন বেছে নেবেন?</strong> চাহিদা স্থির + ছোট = <strong>Waterfall</strong>; চাহিদা অস্পষ্ট (বিশেষ করে UI/UX) = <strong>Prototype</strong>; বিশাল + উচ্চ ঝুঁকি = <strong>Spiral</strong>; দ্রুত মার্কেটে নামা + চাহিদা ঘনঘন বদলায় (Mobile Banking / Fintech App) = <strong>Agile!</strong></li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Spiral Model</strong> উদ্ভাবন করেন <strong>Barry Boehm (1986)</strong> — এর মূল বৈশিষ্ট্য = <strong>Risk Analysis / Risk-Driven</strong>! ② Spiral-এর ব্যাসার্ধ (Radius) নির্দেশ করে <strong>ক্রমবর্ধমান খরচ (Cumulative Cost)</strong> এবং কৌণিক অগ্রগতি নির্দেশ করে <strong>কাজের অগ্রগতি (Progress)</strong>! ③ <strong>Prototype Model</strong> সবচেয়ে ভালো যখন গ্রাহক নিজেই স্পষ্ট করে বলতে পারে না সে কী চায়! ④ <strong>Incremental Model</strong> (2024 SO IT): দ্রুত প্রাথমিক ভার্সন রিলিজ করে একে একে নতুন মডিউল (Increment) যোগ করা হয়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Comprehensive Comparison of Four SDLC Models</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Waterfall</th><th>Prototype</th><th>Spiral</th><th>Agile</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Core Style</strong></td><td>Linear sequential</td><td>Quick throwaway/evolutionary demo</td><td>Iterative + <strong>Risk-driven</strong></td><td>Iterative &amp; Incremental (Sprints)</td></tr>
+          <tr><td><strong>Requirement Changes</strong></td><td>Very difficult / costly</td><td>Easy during early demo loops</td><td>Accommodated per spiral loop</td><td><strong>Welcomed anytime</strong></td></tr>
+          <tr><td><strong>Risk Handling</strong></td><td>Poor (risks found late)</td><td>Moderate (reduces requirement risk)</td><td><strong>Excellent (explicit per-loop analysis)</strong></td><td>High (fast feedback &amp; small batches)</td></tr>
+          <tr><td><strong>Customer Involvement</strong></td><td>Start &amp; end only</td><td>High during prototype reviews</td><td>At the end of every loop</td><td><strong>Continuous</strong> (every Sprint)</td></tr>
+          <tr><td><strong>Cost &amp; Best Fit</strong></td><td>Low; small/fixed compliance apps</td><td>Moderate; unclear UI/UX apps</td><td>High; large mission-critical CBS/ERP</td><td>Flexible; dynamic digital banking apps</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h6>2. Why the Spiral Model Is Called a Risk-Driven Model</h6>
+    <pre class="diagram">     Q1: Determine Objectives &amp; Constraints  |  Q2: Identify &amp; Resolve RISKS (Prototyping)
+     ----------------------------------------+--------------------------------------------
+     Q4: Customer Evaluation &amp; Plan Next     |  Q3: Develop, Verify &amp; Test Next Product</pre>
+    <p>Proposed by <strong>Barry Boehm</strong>, every spiral iteration explicitly dedicates Quadrant 2 to identifying technical, security, schedule, and cost risks and neutralizing them early via prototypes or simulations <em>before</em> committing full development effort—making risk assessment the driving force behind every engineering decision.</p>
+  </div>
+</article>
+
+<!-- ===== Q14.1-4 ===== -->
+<article class="qa" id="qb14-1-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>Explain the Agile Manifesto (4 Core Values). How does Scrum work (Roles, Sprint, Product Backlog, Sprint Backlog, Daily Standup, Sprint Review, Retrospective)?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Scrum = <strong>রাগবি খেলার টিম!</strong> <strong>৩ জন রোল:</strong> Product Owner (কী বানাব — ক্যাপ্টেন), Scrum Master (বাধা সরানো — কোচ), Dev Team (বানানো — খেলোয়াড়)। <strong>৩টি তালিকা (Artifacts):</strong> Product Backlog (পুরো লিস্ট), Sprint Backlog (এই ২ সপ্তাহের লিস্ট), Increment (রেডি সফটওয়্যার)। <strong>৪টি মিটিং:</strong> Sprint Planning → Daily Standup (১৫ মি.) → Sprint Review (প্রোডাক্ট ডেমো) → Sprint Retrospective (প্রসেস উন্নতি)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> Scrum = <code>3 Roles · 3 Artifacts · 4 Ceremonies</code> | Agile 4 Values = <code>People · Working SW · Customer · Change!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Agile Manifesto (4 Values, 12 Principles)</span>
+      <span class="kw">Product Owner / Scrum Master / Dev Team</span>
+      <span class="kw">Time-Boxed Sprint (1–4 Weeks)</span>
+      <span class="kw">Product Backlog vs Sprint Backlog</span>
+      <span class="kw">Daily Standup, Review &amp; Retrospective</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Agile Manifesto + Scrum কাজের চক্র + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. Agile Manifesto-এর ৪টি মূল মূল্যবোধ (২০০১ সালে ১৭ জন ইঞ্জিনিয়ার তৈরি করেন):</strong>
+        <ul>
+          <li><strong>Individuals &amp; Interactions</strong> over processes and tools (মানুষ ও যোগাযোগ আগে)</li>
+          <li><strong>Working Software</strong> over comprehensive documentation (বস্তা-ভর্তি কাগজের চেয়ে চলমান সফটওয়্যার আগে)</li>
+          <li><strong>Customer Collaboration</strong> over contract negotiation (গ্রাহকের সাথে একত্রে কাজ আগে)</li>
+          <li><strong>Responding to Change</strong> over following a plan (অনমনীয় প্ল্যানের চেয়ে পরিবর্তনে সাড়া দেওয়া আগে)</li>
+        </ul>
+      </li>
+      <li><strong>২. Scrum কীভাবে কাজ করে? (সবচেয়ে জনপ্রিয় Agile ফ্রেমওয়ার্ক):</strong>
+        <ul>
+          <li><strong>Sprint:</strong> ১ থেকে ৪ সপ্তাহের (সাধারণত ২ সপ্তাহ) ফিক্সড-সময় (Time-boxed) চক্র, যার শেষে একটি চলমান সফটওয়্যার ভার্সন (<strong>Increment</strong>) তৈরি হয়।</li>
+          <li><strong>Product Backlog:</strong> পুরো প্রজেক্টের সব ফিচার/বাগের অগ্রাধিকারভিত্তিক মাস্টার লিস্ট (মালিক: <strong>Product Owner</strong>)।</li>
+          <li><strong>Sprint Backlog:</strong> শুধু চলতি স্প্রিন্টে টিম যে কাজগুলো করার প্রতিশ্রুতি দিয়েছে তার সাবসেট লিস্ট।</li>
+          <li><strong>Daily Standup (Daily Scrum):</strong> প্রতিদিন মাত্র <strong>১৫ মিনিট</strong> দাঁড়িয়ে ৩টি প্রশ্ন: (১) গতকাল কী করেছি? (২) আজ কী করব? (৩) কোনো বাধা (Blocker) আছে কি?</li>
+          <li><strong>Sprint Review vs Retrospective (অনেকে গুলিয়ে ফেলেন!):</strong> <strong>Review</strong> = গ্রাহককে <em>প্রোডাক্ট ডেমো</em> দেখানো ("কী বানালাম?"); আর <strong>Retrospective</strong> = টিমের নিজেদের অভ্যন্তরীণ মিটিং ("আমাদের কাজের প্রক্রিয়া পরের স্প্রিন্টে কীভাবে আরও ভালো করব?")!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Agile Manifesto-তে কয়টি Value ও কয়টি Principle আছে? → <strong>৪টি Value এবং ১২টি Principle</strong>! ② <strong>Product Backlog</strong>-এর অগ্রাধিকার ঠিক করেন কে? → <strong>Product Owner</strong> (Scrum Master নয়!)। ③ <strong>Scrum Master</strong>-এর মূল কাজ কী? → টিমের বাধা (Impediments) দূর করা ও Scrum নিয়ম নিশ্চিত করা (Servant Leader — প্রজেক্ট ম্যানেজার বা বস নয়!)। ④ Daily Standup-এর সর্বোচ্চ সময়সীমা = <strong>১৫ মিনিট</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. The Agile Manifesto (4 Core Values)</h6>
+    <ul>
+      <li><strong>Individuals and interactions</strong> over processes and tools</li>
+      <li><strong>Working software</strong> over comprehensive documentation</li>
+      <li><strong>Customer collaboration</strong> over contract negotiation</li>
+      <li><strong>Responding to change</strong> over following a plan</li>
+    </ul>
+    <h6>2. Scrum Framework Mechanics</h6>
+    <pre class="diagram">  [Product Backlog] --(Sprint Planning)--&gt; [Sprint Backlog] ==&gt; [ 2-Week SPRINT + 15-min Daily Standup ]
+                                                                          |
+                                                                          v
+                                           [Potentially Shippable Increment] -&gt; [Review (Demo)] -&gt; [Retrospective]</pre>
+    <ul>
+      <li><strong>3 Roles:</strong> <em>Product Owner</em> (maximizes product value &amp; owns Product Backlog), <em>Scrum Master</em> (servant-leader removing blockers &amp; coaching Scrum), <em>Developers</em> (cross-functional builders).</li>
+      <li><strong>Key Elements:</strong> <strong>Sprint</strong> (fixed 1–4 week time-box), <strong>Product Backlog</strong> (prioritized master requirements), <strong>Sprint Backlog</strong> (committed sprint tasks), <strong>Daily Standup</strong> (15-min sync), <strong>Sprint Review</strong> (stakeholder product demo), and <strong>Sprint Retrospective</strong> (team process improvement).</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q14.1-5 ===== -->
+<article class="qa" id="qb14-1-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>Differentiate Scrum and Kanban.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Scrum</strong> হলো <strong>সময়-বাঁধা রকেট লঞ্চ</strong> (প্রতি ২ সপ্তাহে ফিক্সড স্প্রিন্টে নতুন রিলিজ, নির্দিষ্ট রোল ও মিটিং আছে!)। আর <strong>Kanban</strong> হলো <strong>বিরামহীন কনভেয়ার বেল্ট / ভিজ্যুয়াল বোর্ড</strong> (<code>To-Do → In-Progress → Done</code>)—কোনো স্প্রিন্ট নেই, শুধু একসাথে কয়টা কাজ চলবে তার সীমা (<strong>WIP Limit</strong>) থাকে! আইটি সাপোর্ট / বাগ ফিক্স টিমের জন্য Kanban সেরা!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Scrum = Time-Boxed Sprints + Fixed Roles + Velocity</code> vs <code>Kanban = Continuous Flow + WIP Limits + Cycle Time!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Time-Boxed Sprints vs Continuous Flow</span>
+      <span class="kw">Work-In-Progress (WIP) Limits</span>
+      <span class="kw">Prescribed Roles vs No Mandatory Roles</span>
+      <span class="kw">Sprint Velocity vs Lead/Cycle Time</span>
+      <span class="kw">Feature Dev vs Support/Ops Teams</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Scrum বনাম Kanban পার্থক্য + MCQ)</span>
+    <p>Scrum এবং Kanban দুটোই Agile-এর জনপ্রিয় পদ্ধতি, কিন্তু কাজের প্রবাহ (Workflow) আলাদা:</p>
+    <ol class="steps">
+      <li><strong>Scrum (নির্দিষ্ট সময়-বক্সড স্প্রিন্ট):</strong> প্রতি ২ সপ্তাহের Sprint-এর শুরুতে কাজ লক করা হয়—মাঝপথে হঠাৎ নতুন কাজ ঢোকানো নিষেধ! নির্দিষ্ট ৩টি রোল (PO, Scrum Master, Dev) আছে এবং পারফরম্যান্স মাপা হয় <strong>Velocity</strong> (প্রতি স্প্রিন্টে কত Story Points শেষ হলো) দিয়ে। নতুন ফিচার ডেভেলপমেন্টে সেরা।</li>
+      <li><strong>Kanban (নিরবচ্ছিন্ন প্রবাহ + WIP Limit):</strong> কোনো স্প্রিন্ট নেই! বোর্ডে কার্ডগুলো (<code>Backlog → Doing → Review → Done</code>) সারাক্ষণ চলতেই থাকে এবং যেকোনো মুহূর্তে জরুরি টাস্ক ঢোকানো যায়! জটলা ঠেকাতে প্রতিটি কলামে সর্বোচ্চ কাজের সীমা (<strong>WIP = Work-In-Progress Limit</strong>, যেমন <code>Doing ≤ 3</code>) বেঁধে দেওয়া হয়। পারফরম্যান্স মাপা হয় <strong>Cycle Time &amp; Lead Time</strong> দিয়ে। ব্যাংকের <strong>IT Support / Incident / DevOps টিমে</strong> Kanban সেরা!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Kanban</strong> শব্দের জাপানি অর্থ = <strong>Visual Signal / Billboard</strong> (উদ্ভাবক: Toyota Production System)। ② <strong>WIP (Work-In-Progress) Limit</strong> হলো <strong>Kanban</strong>-এর মূল হাতিয়ার; <strong>Sprint Velocity &amp; Burndown Chart</strong> হলো <strong>Scrum</strong>-এর! ③ দুটো মেলালে যে হাইব্রিড পদ্ধতি হয় তার নাম <strong>Scrumban</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Comparison: Scrum vs. Kanban</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Scrum</th><th>Kanban</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Cadence / Flow</strong></td><td>Fixed <strong>time-boxed Sprints</strong> (1–4 weeks).</td><td><strong>Continuous flow</strong> (no fixed iterations).</td></tr>
+          <tr><td><strong>Roles</strong></td><td>Mandatory: Product Owner, Scrum Master, Developers.</td><td>No prescribed roles; keeps existing team structure.</td></tr>
+          <tr><td><strong>Change Policy</strong></td><td>Changes discouraged mid-Sprint once committed.</td><td>Changes can be reprioritized at any time.</td></tr>
+          <tr><td><strong>Bottleneck Control</strong></td><td>Sprint capacity / commitment box.</td><td>Explicit <strong>WIP (Work-In-Progress) Limits</strong> per board column.</td></tr>
+          <tr><td><strong>Key Metrics</strong></td><td><strong>Velocity</strong> (story points/sprint), Sprint Burndown.</td><td><strong>Lead Time</strong>, <strong>Cycle Time</strong>, Throughput, CFD.</td></tr>
+          <tr><td><strong>Best Banking Fit</strong></td><td>Building new mobile/core banking features.</td><td>24×7 IT Support, NOC, SOC incident response, maintenance.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q14.1-6 ===== -->
+<article class="qa" id="qb14-1-q6">
+  <div class="qa-head">
+    <span class="qn-badge">৬</span>
+    <h5>What is DevOps? Explain the CI/CD (Continuous Integration and Continuous Deployment/Delivery) pipeline for a banking application update.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> আগে <strong>Dev (বানায়)</strong> আর <strong>Ops (সার্ভারে চালায়)</strong> দু'দল ঝগড়া করত—<em>"আমার পিসিতে তো ঠিকই চলছিল!"</em> <strong>DevOps</strong> দু'দলের দেয়াল ভেঙে দেয়! আর <strong>CI/CD</strong> হলো স্বয়ংক্রিয় <strong>অ্যাসেম্বলি লাইন</strong>: কোড <code>git push</code> করলেই অটো Build → Unit Test → Security Scan → Staging UAT → Zero-Downtime <strong>Blue-Green / Canary Deploy</strong> → Live Monitoring!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>CI = Auto Build + Auto Test on Every Commit</code> | <code>CD (Delivery = Manual Gate Approval; Deployment = Fully Auto Live!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Dev + Ops Culture &amp; Automation</span>
+      <span class="kw">Continuous Integration (Auto Build/Test)</span>
+      <span class="kw">Continuous Delivery vs Deployment</span>
+      <span class="kw">SAST/DAST &amp; CAB Approval Gate</span>
+      <span class="kw">Blue-Green / Canary Rollback</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় DevOps + ব্যাংকিং CI/CD পাইপলাইন + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. DevOps কী?</strong> <strong>Development (Dev) + Operations (Ops)</strong>-এর সমন্বিত সংস্কৃতি ও অটোমেশন প্রক্রিয়া—যাতে সফটওয়্যার দ্রুত, নিরাপদ, বাগ-মুক্ত এবং জিরো-ডাউনটাইমে সার্ভারে রিলিজ করা যায় (টুলস: Git, Jenkins/GitHub Actions, Docker, Kubernetes, Terraform, Prometheus)।</li>
+      <li><strong>২. একটি ব্যাংকিং অ্যাপ আপডেটের জন্য ৬-ধাপের CI/CD পাইপলাইন:</strong>
+        <ul>
+          <li><strong>ধাপ ১ — Code &amp; Commit:</strong> ডেভেলপার Git-এ কোড <code>push</code> ও Pull Request (Peer Code Review) করেন।</li>
+          <li><strong>ধাপ ২ — Continuous Integration (CI):</strong> Jenkins/GitLab CI অটোমেটিক কোড কম্পাইল করে (Maven/Gradle), শত শত <strong>Automated Unit Tests</strong> ও <strong>SAST (SonarQube)</strong> সিকিউরিটি স্ক্যান চালায়—কোনো টেস্ট ফেল করলে সাথে সাথেই Build লাল (Fail) হয়ে থেমে যায়!</li>
+          <li><strong>ধাপ ৩ — Artifact &amp; Container Build:</strong> পাস করলে একটি অপরিবর্তনীয় <strong>Docker Image</strong> বানিয়ে প্রাইভেট রেজিস্ট্রিতে সাইন করে রাখা হয় (Dependency/CVE স্ক্যানসহ)।</li>
+          <li><strong>ধাপ ৪ — Staging / UAT + DAST:</strong> টেস্ট সার্ভারে ডিপ্লয় করে Integration, Performance ও DAST (OWASP ZAP) টেস্ট চালানো হয়।</li>
+          <li><strong>ধাপ ৫ — Approval Gate (Continuous Delivery — ব্যাংকিং কমপ্লায়েন্স!):</strong> ব্যাংকে <strong>Maker–Checker / CAB</strong> অনুমোদনের পরই প্রোডাকশনে পুশ করা হয়!</li>
+          <li><strong>ধাপ ৬ — Zero-Downtime Deployment &amp; Monitoring:</strong> <strong>Blue-Green</strong> (পুরোনো ও নতুন সার্ভার একসাথে রেখে ট্রাফিক সুইচ) বা <strong>Canary</strong> (আগে ৫% গ্রাহকে টেস্ট) পদ্ধতিতে রিলিজ + Prometheus/Grafana/SIEM মনিটরিং—বাগ পেলে ১ ক্লিকে Instant Rollback!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Continuous Delivery</strong> = Staging পর্যন্ত অটো, প্রোডাকশনে যেতে <strong>১ ক্লিক Manual Approval</strong> লাগে (ব্যাংকে এটাই ব্যবহৃত হয়!); <strong>Continuous Deployment</strong> = কোনো হিউম্যান অ্যাপ্রুভাল ছাড়াই সরাসরি প্রোডাকশনে লাইভ হয়! ② <strong>IaC (Infrastructure as Code)</strong> টুলস = <strong>Terraform, Ansible</strong>; CI/CD টুলস = <strong>Jenkins, GitHub Actions, GitLab CI</strong>! ③ Security-কে CI/CD-তে শুরু থেকেই ঢোকালে তাকে বলে <strong>DevSecOps ("Shift-Left Security")</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. DevOps Definition</h6>
+    <p><strong>DevOps</strong> is a collaborative engineering culture and automated toolchain unifying <em>Software Development (Dev)</em> and <em>IT Operations (Ops)</em> to shorten release cycles, eliminate manual deployment errors, and improve reliability through automation, Infrastructure-as-Code (IaC), and continuous monitoring.</p>
+    <h6>2. Banking CI/CD Pipeline Architecture</h6>
+    <pre class="diagram">  [Git Push/PR] -&gt; [CI: Build + Unit Tests + SAST] -&gt; [Docker Image + CVE Scan]
+         -&gt; [Staging/UAT + DAST] -&gt; [Maker-Checker/CAB Approval Gate]
+         -&gt; [Blue-Green / Canary Prod Deploy] -&gt; [SIEM/APM Monitor + Auto Rollback]</pre>
+    <ul>
+      <li><strong>Continuous Integration (CI):</strong> Developers merge small commits frequently into a shared repository; automated pipelines immediately compile, run unit tests, and execute static security analysis (SAST) to catch integration bugs within minutes.</li>
+      <li><strong>Continuous Delivery vs. Deployment (CD):</strong> <em>Continuous Delivery</em> keeps every passing build ready in Staging awaiting a formal human/CAB release gate (mandatory under banking Maker–Checker &amp; Bangladesh Bank audit rules), whereas <em>Continuous Deployment</em> pushes passing builds straight to production automatically.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q14.1-7 ===== -->
+<article class="qa" id="qb14-1-q7">
+  <div class="qa-head">
+    <span class="qn-badge">৭</span>
+    <h5>What are Functional and Non-Functional Requirements? Give three banking mobile app examples of each, and explain Requirement Validation. <em>[2026 BSCS Sonali &amp; Janata Bank AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> গাড়ি কেনা! <strong>Functional (WHAT)</strong> = গাড়িটা চলবে, ব্রেক করবে, হর্ন বাজবে (কাজ/ফিচার কী?)। <strong>Non-Functional (HOW WELL)</strong> = ঘণ্টায় ১৫০ কিমি গতি, ২৫ কিমি/লিটার মাইলেজ, এয়ারব্যাগ নিরাপত্তা (মান/দক্ষতা কেমন?)! আর <strong>Requirement Validation</strong> = বানানোর আগে গ্রাহককে SRS দেখিয়ে নিশ্চিত করা: <em>"আমরা কি ঠিক আপনি যা চেয়েছেন সেটাই লিখেছি?"</em></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Functional = WHAT the system does (Features)</code> | <code>Non-Functional = HOW WELL it performs (FURPS: Security, Performance, Availability!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Functional (System Features / Behaviors)</span>
+      <span class="kw">Non-Functional (Quality Attributes / SLAs)</span>
+      <span class="kw">Performance, Security, Availability</span>
+      <span class="kw">Requirement Validation (Right System)</span>
+      <span class="kw">Reviews, Prototyping &amp; Acceptance Criteria</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় পার্থক্য + মোবাইল ব্যাংকিং উদাহরণ + Validation + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. Functional Requirements ("সিস্টেম কী কাজ করবে?" — Mandatory):</strong>
+        <ul>
+          <li>সফটওয়্যারের নির্দিষ্ট ফিচার, ইনপুট-আউটপুট এবং বিজনেস লজিক। এগুলো না থাকলে সফটওয়্যার অচল!</li>
+          <li><strong>মোবাইল ব্যাংকিং অ্যাপের ৩টি উদাহরণ:</strong> ① গ্রাহক OTP দিয়ে লগইন করে অ্যাকাউন্ট ব্যালেন্স ও মিনি-স্টেটমেন্ট দেখতে পারবেন; ② গ্রাহক BEFTN/NPSB/RTGS দিয়ে অন্য ব্যাংকে টাকা ট্রান্সফার করতে পারবেন; ③ গ্রাহক বিদ্যুৎ/গ্যাস বিল পেমেন্ট করে ডিজিটাল রসিদ (PDF) ডাউনলোড করতে পারবেন।</li>
+        </ul>
+      </li>
+      <li><strong>২. Non-Functional Requirements ("সিস্টেম কতটা দ্রুত, নিরাপদ ও নির্ভরযোগ্যভাবে কাজ করবে?" — Quality Attributes):</strong>
+        <ul>
+          <li><strong>মোবাইল ব্যাংকিং অ্যাপের ৩টি উদাহরণ:</strong> ① <strong>Performance:</strong> যেকোনো ব্যালেন্স চেক বা ফান্ড ট্রান্সফার সর্বোচ্চ <strong>২ সেকেন্ডের</strong> মধ্যে সম্পন্ন হতে হবে এবং একসাথে ৫০,০০০ ইউজার সামলাতে হবে (Scalability); ② <strong>Security:</strong> সব ডেটা TLS 1.3 + AES-256 এনক্রিপ্টেড হতে হবে এবং ৩ বার ভুল PIN দিলে অ্যাকাউন্ট লক হবে; ③ <strong>Availability / Reliability:</strong> সিস্টেম বছরে অন্তত <strong>৯৯.৯৫%</strong> সময় সচল থাকবে (Uptime)!</li>
+        </ul>
+      </li>
+      <li><strong>৩. Requirement Validation কী? (২০২৬ BSCS AP!):</strong> কোডিং শুরু করার আগেই SRS দলিলটি যাচাই করে নিশ্চিত করা যে লেখা শর্তগুলো গ্রাহকের আসল চাহিদার সাথে মিলেছে এবং সেগুলো <strong>Complete (পূর্ণাঙ্গ), Consistent (পরস্পরবিরোধী নয়), Unambiguous (দ্ব্যর্থহীন), ও Testable</strong>! কৌশল: Stakeholder Reviews, Prototypes/Mockups, এবং Test-Case Generation।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Functional</strong> = "What" (Use Cases দিয়ে মাপা হয়); <strong>Non-Functional</strong> = "How well" (Performance, Security, Usability, Scalability, Portability — সংক্ষেপে <strong>"-ilities"</strong>!)। ② Non-Functional Requirement সবসময় <strong>পরিমাপযোগ্য (Measurable)</strong> হতে হয় — "App must be fast" ভুল; "Response time ≤ 2 sec for 99% requests" সঠিক!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Functional vs. Non-Functional Requirements (Mobile Banking Examples)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Type</th><th>Definition</th><th>3 Mobile Banking App Examples</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Functional Requirements</strong></td><td>Specify <strong>what</strong> the system must do—core business features, inputs, workflows, and outputs.</td><td>1. Authenticate users via Biometrics/PIN + OTP.<br>2. Execute real-time NPSB/BEFTN fund transfers with balance checks.<br>3. Generate downloadable monthly PDF account statements.</td></tr>
+          <tr><td><strong>Non-Functional Requirements</strong></td><td>Specify <strong>how well</strong> the system operates—quality attributes, performance, security, and regulatory constraints.</td><td>1. <strong>Performance:</strong> 99% of transactions respond within <code>≤ 2 seconds</code> under 20,000 concurrent users.<br>2. <strong>Security:</strong> TLS 1.3 in transit, AES-256 at rest, 3-attempt PIN lockout.<br>3. <strong>Availability:</strong> <code>99.95%</code> annual uptime with automated DR failover (RTO &lt; 15 min).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h6>2. Requirement Validation</h6>
+    <p><strong>Requirement Validation</strong> is the process of checking that the documented requirements accurately reflect the stakeholders' real business needs ("Are we building the <em>right</em> system?") before design/coding begins. It checks for <em>validity, consistency, completeness, realism, and verifiability</em> using techniques such as formal SRS reviews/inspections, UI prototyping, and acceptance test-case drafting.</p>
+  </div>
+</article>
 
         <h4 class="sub" id="qb14-2">১৪.২ System Design, Coupling, Cohesion ও Architecture</h4>
-        <div class="q"><b>1.</b> Define Coupling and Cohesion. Why does good software design aim for "loosely coupled and strongly cohesive" modules?</div>
-        <div class="q"><b>2.</b> Under what specific condition (such as high-speed real-time processing) might a strongly coupled system be used, and what are its maintenance risks?</div>
-        <div class="q"><b>3.</b> Differentiate Structure Chart, Data Flow Diagram (DFD - Level 0 and Level 1) and Entity-Relationship Diagram (ERD).</div>
-        <div class="q"><b>4.</b> Explain Software Design Patterns. Briefly describe the Singleton, Factory and Observer patterns with banking use cases.</div>
-        <div class="q"><b>5.</b> Discuss the necessity of using an application framework (such as Spring Boot, ASP.NET, Django, Laravel or Angular) in modern web application development.</div>
-        <div class="q"><b>6.</b> Compare Monolithic architecture and Microservices architecture for a Core Banking System (CBS).</div>
+
+<!-- ===== Q14.2-1 ===== -->
+<article class="qa" id="qb14-2-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>Define Coupling and Cohesion. Why does good software design aim for "Loosely Coupled and Strongly Cohesive" modules?</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১টি আধুনিক হাসপাতাল! <strong>Cohesion (নিজের ভেতরের একতা)</strong> = কার্ডিওলজি বিভাগে শুধু হার্টের ডাক্তার-যন্ত্রপাতিই আছে (হাই ফোকাস — <strong>Strong/High Cohesion!</strong>)। <strong>Coupling (অন্যের ওপর নির্ভরতা)</strong> = ডেন্টাল বিভাগ বন্ধ থাকলেও হার্ট বিভাগ নির্বিঘ্নে চলে (কম নির্ভরতা — <strong>Loose/Low Coupling!</strong>)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Golden Design = LOW Coupling (Between Modules) + HIGH Cohesion (Inside One Module)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Coupling (Inter-Module Dependency)</span>
+      <span class="kw">Cohesion (Intra-Module Focus)</span>
+      <span class="kw">Best: Data Coupling &amp; Functional Cohesion</span>
+      <span class="kw">Worst: Content Coupling &amp; Coincidental Cohesion</span>
+      <span class="kw">Maintainability, Reusability &amp; Fault Isolation</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Coupling ও Cohesion-এর স্তরবিন্যাস + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. Coupling (মডিউলগুলোর পারস্পরিক নির্ভরতা — যত কম তত ভালো!):</strong>
+        <ul>
+          <li>একটি মডিউল অন্য মডিউলের ভেতরের কোড/ডেটার ওপর কতটা নির্ভরশীল তার পরিমাপ।</li>
+          <li><strong>ভালো থেকে খারাপ ক্রম (MCQ সুপার হট!):</strong> <strong>Data Coupling (সেরা — শুধু প্রয়োজনীয় ডেটা প্যারামিটার আদান-প্রদান)</strong> → Stamp → Control → External → Common (Global Data শেয়ার) → <strong>Content Coupling (সবচেয়ে খারাপ — এক মডিউল অন্য মডিউলের ভেতরের কোড/ভেরিয়েবলে হাত দেয়!)</strong>।</li>
+        </ul>
+      </li>
+      <li><strong>২. Cohesion (একটি মডিউলের ভেতরের কাজগুলোর একতা — যত বেশি তত ভালো!):</strong>
+        <ul>
+          <li>একটি মডিউলের ভেতরের সব ফাংশন একটি নির্দিষ্ট লক্ষ্যে কতটা একতাবদ্ধ তার পরিমাপ।</li>
+          <li><strong>সেরা থেকে খারাপ ক্রম (MCQ সুপার হট!):</strong> <strong>Functional Cohesion (সেরা — পুরো মডিউল একটাই সুনির্দিষ্ট কাজ করে, যেমন <code>OTPService</code>)</strong> → Sequential → Communicational → Procedural → Temporal → Logical → <strong>Coincidental Cohesion (সবচেয়ে খারাপ — সম্পর্কহীন এলোমেলো ফাংশন একজায়গায়!)</strong>।</li>
+        </ul>
+      </li>
+      <li><strong>৩. কেন "Loosely Coupled + Strongly Cohesive" সেরা?</strong> ① <strong>সহজ মেইনটেন্যান্স:</strong> এক মডিউল বদলালে অন্য ১০ মডিউল ভেঙে পড়ে না (No Ripple Effect); ② <strong>উচ্চ Reusability:</strong> স্বাধীন মডিউল সহজে অন্য প্রজেক্টে ব্যবহার করা যায়; ③ <strong>সহজ Unit Testing ও Parallel Team Work:</strong> আলাদা ডেভেলপার আলাদা মডিউল একসাথে বানাতে ও টেস্ট করতে পারেন!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① সবচেয়ে ভালো Coupling = <strong>Data Coupling</strong>; সবচেয়ে খারাপ = <strong>Content Coupling</strong>! ② সবচেয়ে ভালো Cohesion = <strong>Functional Cohesion</strong>; সবচেয়ে খারাপ = <strong>Coincidental Cohesion</strong>! ③ ভালো সফটওয়্যার ডিজাইনের লক্ষ্য = <strong>Low (Loose) Coupling &amp; High (Strong) Cohesion</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Definitions &amp; Quality Spectrum</h6>
+    <ul>
+      <li><strong>Coupling (Inter-Module):</strong> Degree of interdependence between separate modules. <em>Best → Worst:</em> <strong>Data</strong> → Stamp → Control → External → Common → <strong>Content</strong>.</li>
+      <li><strong>Cohesion (Intra-Module):</strong> Degree to which elements inside a single module belong together to perform one focused task. <em>Best → Worst:</em> <strong>Functional</strong> → Sequential → Communicational → Procedural → Temporal → Logical → <strong>Coincidental</strong>.</li>
+    </ul>
+    <h6>2. Why "Loosely Coupled and Strongly Cohesive" Is Ideal</h6>
+    <ol class="steps">
+      <li><strong>Fault Isolation &amp; Maintainability:</strong> Loose coupling prevents ripple effects—modifying internal logic of <code>NotificationService</code> does not break <code>LedgerService</code>.</li>
+      <li><strong>Reusability &amp; Comprehensibility:</strong> Strongly cohesive modules (Single Responsibility Principle) are self-contained, intuitive to read, and reusable across banking applications.</li>
+      <li><strong>Testability &amp; Parallel Development:</strong> Independent modules can be unit-tested in isolation with mocks and developed concurrently by separate teams.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- ===== Q14.2-2 ===== -->
+<article class="qa" id="qb14-2-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Under what specific condition (such as high-speed real-time processing) might a strongly coupled system be used, and what are its maintenance risks? <em>[2023 BB AP context]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ফর্মুলা-১ রেসিং কারের ইঞ্জিন! সাধারণ গাড়িতে সব পার্টস আলাদা (Loose Coupling) যাতে মেরামত সহজ হয়; কিন্তু <strong>মাইক্রোসেকেন্ডের Real-Time স্পিড (যেমন High-Frequency Trading, Avionics, Shared-Memory Multiprocessor)</strong> পেতে গেলে পার্টসগুলোকে একদম চেপে জুড়ে (<strong>Strongly Coupled</strong>) মেসেজ/সিরিয়ালাইজেশন ওভারহেড শূন্য করা হয়—কিন্তু ১টা পার্টস নষ্ট হলে পুরো ইঞ্জিন খুলতে হয়!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Tight Coupling Use = Ultra-Low Latency Real-Time / Shared Memory IPC</code> | <code>Risks = Ripple Effect · Hard Testing · Poor Scalability!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Ultra-Low-Latency Real-Time Processing</span>
+      <span class="kw">High Inter-Process Interaction / Shared Memory</span>
+      <span class="kw">Zero Serialization &amp; Network Overhead</span>
+      <span class="kw">Ripple Effect &amp; Fragile Maintenance</span>
+      <span class="kw">Tightly Coupled vs Loosely Coupled Hardware</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ২০২৩ BB AP কনটেক্সট + ঝুঁকি + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. কোন বিশেষ পরিস্থিতিতে Strongly (Tightly) Coupled সিস্টেম ব্যবহৃত হয়?</strong>
+        <ul>
+          <li><strong>অতি-দ্রুত Real-Time প্রসেসিং ও ভারী Process Interaction:</strong> যেখানে প্রতিটি মাইক্রোসেকেন্ড বা ন্যানোসেকেন্ড জরুরি—যেমন <strong>High-Frequency Stock Trading</strong>, <strong>Avionics/Flight Control</strong>, <strong>Embedded Firmware</strong>, এবং <strong>Tightly Coupled Shared-Memory Multiprocessor (SMP)</strong>!</li>
+          <li><strong>কেন?</strong> Loosely coupled সিস্টেমে REST API / JSON Serialization / Message Queue / Network Hop-এ মিলিসেকেন্ড সময় নষ্ট হয়; কিন্তু Tightly coupled সিস্টেমে মডিউলগুলো সরাসরি <strong>Shared RAM / Direct Memory Access</strong> শেয়ার করে সবচেয়ে দ্রুতগতিতে ডেটা আদান-প্রদান করে!</li>
+          <li><em>(নোট: ২০২৩ BB AP-তে ঠিক এই "high degree of interaction + high-speed real-time processing" প্রসঙ্গটাই এসেছিল!)</em></li>
+        </ul>
+      </li>
+      <li><strong>২. এর ভয়াবহ Maintenance ঝুঁকিগুলো কী?</strong>
+        <ul>
+          <li><strong>Ripple Effect (চেইন ব্রেকডাউন):</strong> একটি মডিউলের ডেটা স্ট্রাকচার বদলালে তার সাথে জুড়ে থাকা সব মডিউল ভেঙে পড়ে।</li>
+          <li><strong>কঠিন Testing ও Zero Reusability:</strong> মডিউলগুলো আলাদা করে Unit Test বা অন্য প্রজেক্টে ব্যবহার করা যায় না।</li>
+          <li><strong>Single Point of Failure ও Scaling সীমা:</strong> পুরো সিস্টেম একসাথে ডাউন হয় এবং আলাদাভাবে স্কেল করা যায় না।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① সাধারণ এন্টারপ্রাইজ সফটওয়্যার ডিজাইনে লক্ষ্য সবসময় <strong>Loosely Coupled + Strongly Cohesive</strong>! ② হার্ডওয়্যার/অপারেটিং সিস্টেমে <strong>Tightly Coupled Multiprocessor</strong> = সব CPU একই <strong>Shared RAM ও Clock</strong> শেয়ার করে (দ্রুত IPC); <strong>Loosely Coupled Distributed System</strong> = প্রতিটি নোডের আলাদা RAM (নেটওয়ার্ক মেসেজ পাসিং)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. When Strong (Tight) Coupling Is Justified</h6>
+    <p>A <strong>strongly coupled architecture</strong> is intentionally chosen only when <strong>extreme speed, deterministic real-time latency, and intensive inter-process communication</strong> outweigh modularity—such as:</p>
+    <ul>
+      <li><strong>Hard Real-Time &amp; Embedded Systems:</strong> Flight control, automotive ABS, medical pacemakers, telecom switching.</li>
+      <li><strong>High-Frequency Trading (HFT) &amp; Core Matching Engines:</strong> Eliminates network hops, JSON/XML serialization, and IPC queue overhead by operating directly over shared memory.</li>
+      <li><strong>Tightly Coupled Multiprocessors (SMP):</strong> Multiple CPUs sharing common main memory and clock for ultra-fast parallel computation.</li>
+    </ul>
+    <h6>2. Severe Maintenance &amp; Operational Risks</h6>
+    <p>Strong coupling introduces <strong>cascading ripple effects</strong> (tiny schema changes break dependent modules), <strong>difficult isolated unit testing</strong>, <strong>near-zero reusability</strong>, <strong>monolithic blast radius</strong> (one crash brings down everything), and slow onboarding for large engineering teams.</p>
+  </div>
+</article>
+
+<!-- ===== Q14.2-3 ===== -->
+<article class="qa" id="qb14-2-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Differentiate Structure Chart, Data Flow Diagram (DFD — Level 0 and Level 1), and Entity-Relationship Diagram (ERD). <em>[2023 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ৩টি ডায়াগ্রাম = ৩টি আলাদা ক্যামেরা! <strong>Structure Chart</strong> = অফিসের <strong>অর্গানোগ্রাম (Hierarchical Tree)</strong>—কোন মেইন ফাংশন কোন সাব-ফাংশনকে কল করে! <strong>DFD</strong> = <strong>পানির পাইপলাইন (Data Flow)</strong>—ডেটা কোথা থেকে ঢুকে কোন প্রসেস হয়ে কোন ডেটা-স্টোরে যায়! আর <strong>ERD</strong> = <strong>ডেটাবেস নকশা (Tables &amp; Relationships)</strong>—কী কী টেবিল ও প্রাইমারি/ফরেন কী থাকবে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Structure Chart = Hierarchical Control/Modules | DFD = Process &amp; Data Movement | ERD = Static Data Schema!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Structure Chart (Hierarchical Design Pattern)</span>
+      <span class="kw">DFD Level 0 (Context) &amp; Level 1</span>
+      <span class="kw">External Entity / Process / Data Store / Flow</span>
+      <span class="kw">ERD (Entities, Attributes, Cardinality)</span>
+      <span class="kw">Control Flow vs Data Flow vs Data Modeling</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৩টি ডায়াগ্রামের পার্থক্য + DFD Level 0/1 + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. Structure Chart (২০২৩ BB AP MCQ: "Design pattern for hierarchical structure is → Structure chart"!):</strong>
+        <ul>
+          <li>একটি প্রোগ্রামের <strong>উপর থেকে নিচে (Top-Down Hierarchical) মডিউল বিভাজন</strong> ও ফাংশন কলিং দেখায় (যেমন <code>BankingSystem → AuthModule + TransferModule + ReportModule</code>)। তীরের পাশে ছোট খালি বৃত্ত (<code>○</code>) = Data Couple, ভরা বৃত্ত (<code>●</code>) = Control Flag!</li>
+        </ul>
+      </li>
+      <li><strong>২. Data Flow Diagram (DFD — ডেটা কীভাবে প্রবাহিত হয়):</strong>
+        <ul>
+          <li>৪টি সিম্বল: <strong>External Entity</strong> (বর্গ/আয়ত — যেমন Customer), <strong>Process</strong> (বৃত্ত/গোল আয়ত — যেমন Verify PIN), <strong>Data Store</strong> (দু'পাশ খোলা বক্স — যেমন Account DB), <strong>Data Flow</strong> (তীর)।</li>
+          <li><strong>Level 0 DFD (Context Diagram):</strong> পুরো সিস্টেমকে মাত্র <strong>১টি মাত্র বড় প্রসেস বাবল (<code>0</code>)</strong> হিসেবে দেখিয়ে বাইরের Entity-গুলোর সাথে ইনপুট/আউটপুট দেখায়! (এতে সাধারণত কোনো Data Store থাকে না!)</li>
+          <li><strong>Level 1 DFD:</strong> সেই ১টি বাবলকে ভেঙে ৫–৭টি মূল সাব-প্রসেস (<code>1.0 Login</code>, <code>2.0 Withdraw</code>, <code>3.0 Print Receipt</code>) এবং ভেতরের Data Store-গুলো দেখায়!</li>
+        </ul>
+      </li>
+      <li><strong>৩. Entity-Relationship Diagram (ERD):</strong> ডেটা কীভাবে <em>চলে</em> তা নয়, বরং ডেটাবেসে ডেটা কীভাবে <strong>সংরক্ষিত থাকবে</strong> (Entity, Attribute, PK/FK, 1:1 / 1:N / M:N Cardinality) তা দেখায়!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Hierarchical module structure দেখায় → <strong>Structure Chart</strong> (2023 BB AP MCQ!)। ② <strong>DFD Level 0</strong>-এর অপর নাম = <strong>Context Diagram</strong> (মাত্র <strong>১টি প্রসেস</strong> থাকে!)। ③ DFD-তে কি <code>if-else</code> বা <code>for</code> লুপ (Control Flow) দেখানো হয়? → <strong>না!</strong> DFD শুধু <strong>Data Flow</strong> দেখায় (Control Flow দেখায় Flowchart / Structure Chart!)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Comparison: Structure Chart vs. DFD vs. ERD</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Structure Chart</th><th>Data Flow Diagram (DFD)</th><th>Entity-Relationship Diagram (ERD)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Primary Focus</strong></td><td><strong>Hierarchical module decomposition</strong> &amp; invocation control.</td><td><strong>Movement &amp; transformation of data</strong> across processes.</td><td><strong>Static database structure</strong> (entities, attributes, relationships).</td></tr>
+          <tr><td><strong>SDLC Phase</strong></td><td>System / Modular Design.</td><td>Requirements Analysis &amp; Structured Analysis.</td><td>Database Conceptual Design.</td></tr>
+          <tr><td><strong>Core Symbols</strong></td><td>Rectangles (modules), arrows (calls), Data Couple (<code>○</code>), Control Flag (<code>●</code>).</td><td>External Entity, Process (bubble), Data Store, Data Flow arrow.</td><td>Rectangle (Entity), Oval (Attribute), Diamond (Relationship), Crow's Foot / Cardinality.</td></tr>
+          <tr><td><strong>Levels / Detail</strong></td><td>Top-down tree from root controller to leaf subroutines.</td><td><strong>Level 0 (Context):</strong> single process bubble.<br><strong>Level 1:</strong> decomposes into major sub-processes + Data Stores.</td><td>Conceptual → Logical (PK/FK) → Physical SQL Schema.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q14.2-4 ===== -->
+<article class="qa" id="qb14-2-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>Explain Software Design Patterns. Briefly describe Singleton, Factory, and Observer patterns with banking use cases.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ডিজাইন প্যাটার্ন = অভিজ্ঞ ইঞ্জিনিয়ারদের <strong>রেডিমেড সমস্যার প্রমাণিত সমাধান (২৩টি GoF Pattern)</strong>! ① <strong>Singleton (Creational)</strong> = পুরো দেশে ১ জনই <strong>কেন্দ্রীয় ব্যাংক গভর্নর</strong> (পুরো অ্যাপে মাত্র ১টি DB Connection Pool / Logger অবজেক্ট!)। ② <strong>Factory (Creational)</strong> = <strong>অর্ডার কাউন্টার</strong>—বললে <code>"SAVINGS"</code> বা <code>"LOAN"</code>, ফ্যাক্টরি নিজে সঠিক অবজেক্ট বানিয়ে দেবে! ③ <strong>Observer (Behavioral)</strong> = <strong>YouTube সাবস্ক্রাইব ঘণ্টা</strong>—টাকা কাটলেই (Event) একসাথে SMS, Email ও Fraud Monitor সবাই অটো নোটিফিকেশন পায়!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>3 GoF Groups = Creational (Singleton, Factory) · Structural (Adapter, Decorator) · Behavioral (Observer, Strategy)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Gang of Four (Creational / Structural / Behavioral)</span>
+      <span class="kw">Singleton (Private Constructor + Single Instance)</span>
+      <span class="kw">Factory Method (Decoupled Object Creation)</span>
+      <span class="kw">Observer (One-to-Many Pub-Sub Event)</span>
+      <span class="kw">Banking DB Pool, Account Factory, SMS/Fraud Alerts</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৩টি প্যাটার্ন + ব্যাংকিং ব্যবহার + MCQ)</span>
+    <p><strong>Design Pattern কী?</strong> সফটওয়্যার ডিজাইনে বারবার আসা সমস্যার জন্য পরীক্ষিত ও পুনর্ব্যবহারযোগ্য স্থাপত্য টেমপ্লেট (কোনো রেডিমেড লাইব্রেরি নয়—বরং ডিজাইনের নকশা!)। Gang of Four (GoF) এগুলোকে ৩ ভাগে ভাগ করেছেন: <strong>Creational</strong> (অবজেক্ট তৈরি), <strong>Structural</strong> (ক্লাস জোড়া), এবং <strong>Behavioral</strong> (অবজেক্টদের যোগাযোগ)।</p>
+    <ol class="steps">
+      <li><strong>১. Singleton Pattern (Creational — পুরো অ্যাপে মাত্র ১টি অবজেক্ট!):</strong>
+        <ul>
+          <li>নিশ্চিত করে একটি ক্লাসের <strong>সর্বোচ্চ একটিমাত্র Instance</strong> থাকবে এবং তার জন্য একটি গ্লোবাল অ্যাক্সেস পয়েন্ট (<code>getInstance()</code>) দেবে। কীভাবে বানানো হয়? <strong><code>private</code> Constructor</strong> + <code>private static</code> instance!</li>
+          <li><strong>ব্যাংকিং উদাহরণ:</strong> <code>DatabaseConnectionPool</code>, <code>CentralAuditLogger</code>, বা <code>BankConfigManager</code> (একাধিক কপি হলে মেমোরি ও লক নষ্ট হবে!)।</li>
+        </ul>
+      </li>
+      <li><strong>২. Factory Pattern (Creational — অবজেক্ট বানানোর কারখানা):</strong>
+        <ul>
+          <li>ক্লায়েন্ট কোড সরাসরি <code>new SavingsAccount()</code> না লিখে <code>AccountFactory.create("SAVINGS")</code> কল করে—ভেতরে কোন সাবক্লাস তৈরি হবে তা Factory ঠিক করে (<strong>Loose Coupling!</strong>)।</li>
+          <li><strong>ব্যাংকিং উদাহরণ:</strong> পেমেন্ট গেটওয়ে (<code>PaymentFactory.get("VISA" / "BKASH" / "RTGS")</code>) বা অ্যাকাউন্ট ওপেনিং মডিউল!</li>
+        </ul>
+      </li>
+      <li><strong>৩. Observer Pattern (Behavioral — ১-থেকে-বহু ইভেন্ট নোটিফিকেশন):</strong>
+        <ul>
+          <li>একটি <strong>Subject (Publisher)</strong>-এর স্টেট বদলালে তার সাথে নিবন্ধিত সব <strong>Observers (Subscribers)</strong> স্বয়ংক্রিয়ভাবে আপডেট পায়!</li>
+          <li><strong>ব্যাংকিং উদাহরণ:</strong> গ্রাহকের অ্যাকাউন্ট থেকে টাকা ডেবিট হলেই (<code>TransactionEvent</code>) একসাথে ৪ জন Observer ট্রিগার হয়: <code>SMSNotifier</code>, <code>EmailReceipt</code>, <code>FraudDetectionEngine</code>, এবং <code>AuditLogWriter</code>!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Singleton</strong> ও <strong>Factory</strong> = <strong>Creational</strong>; <strong>Observer</strong> ও <strong>Strategy</strong> = <strong>Behavioral</strong>; <strong>Adapter, Facade, Decorator, Proxy</strong> = <strong>Structural</strong>! ② Singleton ক্লাসের Constructor-এর Access Modifier কী হয়? → <strong><code>private</code></strong>! ③ Multithreaded Java-তে থ্রেড-সেফ Singleton বানানোর আধুনিক উপায়: <strong>Double-Checked Locking (<code>volatile</code> + <code>synchronized</code>)</strong> অথবা <strong>Java <code>enum</code> Singleton</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Overview &amp; Three Core GoF Design Patterns</h6>
+    <p><strong>Software Design Patterns</strong> are proven, reusable architectural templates for recurring object-oriented design problems, grouped by the Gang of Four (GoF) into <em>Creational</em>, <em>Structural</em>, and <em>Behavioral</em> families.</p>
+    <ol class="steps">
+      <li><strong>Singleton (Creational):</strong> Guarantees a class has <em>only one instance</em> throughout the application (enforced via a <code>private</code> constructor and static <code>getInstance()</code>). <em>Banking Use Case:</em> Centralized <strong>Database Connection Pool</strong>, Audit Logger, or Configuration Manager.</li>
+      <li><strong>Factory Method (Creational):</strong> Encapsulates object instantiation behind a factory interface so clients request abstractions without coupling to concrete subclasses. <em>Banking Use Case:</em> <code>PaymentFactory.create(type)</code> instantiating <code>CardPayment</code>, <code>RTGSPayment</code>, or <code>MFSPayment</code> dynamically.</li>
+      <li><strong>Observer (Behavioral):</strong> Defines a one-to-many publish–subscribe dependency so state changes in a <em>Subject</em> automatically notify all registered <em>Observers</em>. <em>Banking Use Case:</em> A debit transaction triggers <code>SMSAlert</code>, <code>EmailNotifier</code>, <code>FraudEngine</code>, and <code>AuditLogger</code> independently.</li>
+    </ol>
+    <pre><code>// Concise Thread-Safe Singleton (Java)
+public class AuditLogger {
+    private static volatile AuditLogger instance;
+    private AuditLogger() {} // Private constructor blocks external `new`
+    public static AuditLogger getInstance() {
+        if (instance == null) {
+            synchronized (AuditLogger.class) {
+                if (instance == null) instance = new AuditLogger();
+            }
+        }
+        return instance;
+    }
+}</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q14.2-5 ===== -->
+<article class="qa" id="qb14-2-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>Discuss the necessity of using an application framework (such as Spring Boot, ASP.NET, Django, Laravel, or Angular) in modern web application development. <em>[2019 BB BUET AME]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> বাড়ি বানাতে গিয়ে কেউ কি নিজে মাটি পুড়িয়ে ইট ও সিমেন্ট বানায়? না—রেডিমেড <strong>স্টিল ফ্রেম (Framework)</strong> ব্যবহার করে শুধু ফ্লোর সাজায়! <strong>Spring Boot / Django / Laravel / ASP.NET</strong> আপনাকে রেডিমেড <strong>সিকিউরিটি (CSRF/SQLi/Auth), MVC কাঠামো, ORM, Routing ও Scalability</strong> দিয়ে দেয়—যাতে শূন্য থেকে চাকা নতুন করে না বানিয়ে (DRY) দ্রুত ও নিরাপদ ব্যাংক অ্যাপ তৈরি করা যায়!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Framework 6 Benefits = S-A-R-S-T-E (Security · Architecture/MVC · Rapid Dev · Scalability · Testing · Ecosystem)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Inversion of Control (IoC) &amp; MVC</span>
+      <span class="kw">Built-In Security (CSRF/XSS/SQLi/RBAC)</span>
+      <span class="kw">Rapid Development &amp; DRY Principle</span>
+      <span class="kw">ORM &amp; Standardized Maintainability</span>
+      <span class="kw">Community Ecosystem &amp; Enterprise Support</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ফ্রেমওয়ার্কের ৬টি প্রয়োজনীয়তা + Library vs Framework + MCQ)</span>
+    <p>২০১৯ বাংলাদেশ ব্যাংক (BUET) AME পরীক্ষায় সরাসরি এসেছিল! স্ক্র্যাচ থেকে Raw PHP/Java Servlet না লিখে <strong>Spring Boot, ASP.NET, Django, Laravel বা Angular</strong> কেন ব্যবহার করা অপরিহার্য:</p>
+    <ol class="steps">
+      <li><strong>১. বিল্ট-ইন এন্টারপ্রাইজ সিকিউরিটি:</strong> Raw কোডে নিজে সিকিউরিটি লিখতে গেলে সহজেই ভুল হয়। ফ্রেমওয়ার্কগুলো বাই-ডিফল্ট <strong>SQL Injection (Parameterized ORM), CSRF Token, XSS Auto-Escaping, Password Hashing (BCrypt) এবং Role-Based Auth (Spring Security)</strong> দিয়ে দেয়!</li>
+      <li><strong>২. দ্রুত ডেভেলপমেন্ট (Rapid Development &amp; DRY):</strong> Routing, Session, Logging, Validation, API Serialization—এসব কমন কাজ আগে থেকেই তৈরি থাকে; ডেভেলপার শুধু আসল ব্যাংকিং বিজনেস লজিকে ফোকাস করেন!</li>
+      <li><strong>৩. সুশৃঙ্খল আর্কিটেকচার (MVC / Clean Structure):</strong> সবাই একই ফোল্ডার স্ট্রাকচার ও <strong>MVC (Model-View-Controller)</strong> নিয়ম মানায় নতুন ডেভেলপার টিমে যোগ দিলেই দ্রুত কোড বুঝতে ও মেইনটেইন করতে পারেন।</li>
+      <li><strong>৪. ডেটাবেস অ্যাবস্ট্রাকশন (ORM):</strong> Hibernate/JPA, Django ORM, Eloquent-এর মাধ্যমে ডেটাবেস বদলালেও (MySQL → Oracle/PostgreSQL) পুরো কোড নতুন করে লিখতে হয় না।</li>
+      <li><strong>৫. অটোমেটেড টেস্টিং ও স্কেলেবিলিটি:</strong> বিল্ট-ইন Dependency Injection (DI), Caching, Async/Connection Pooling ও Unit/Integration Testing সাপোর্ট থাকে।</li>
+      <li><strong>৬. বিশাল কমিউনিটি ও দীর্ঘমেয়াদি সিকিউরিটি প্যাচ:</strong> হাজারো বিশেষজ্ঞের পরীক্ষিত কোড এবং দ্রুত CVE সিকিউরিটি আপডেট পাওয়া যায়।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Library বনাম Framework-এর মূল পার্থক্য কী?</strong> → <strong>Inversion of Control (IoC — "Hollywood Principle: Don't call us, we'll call you")!</strong> Library-কে আপনার কোড কল করে; কিন্তু Framework-ই আপনার কোডকে কল করে চালায়! ② <strong>Spring Boot</strong> = Java, <strong>ASP.NET</strong> = C#/.NET, <strong>Django</strong> = Python (MVT), <strong>Laravel/CodeIgniter</strong> = PHP, <strong>Angular</strong> = TypeScript Frontend!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Six Core Reasons Application Frameworks Are Essential</h6>
+    <ol class="steps">
+      <li><strong>Built-In Enterprise Security:</strong> Ships battle-tested defenses against OWASP Top 10 threats—parameterized ORMs (anti-SQLi), automatic CSRF tokens, template output escaping (anti-XSS), and mature authentication/RBAC modules (e.g., Spring Security, ASP.NET Identity).</li>
+      <li><strong>Rapid Development &amp; DRY Principle:</strong> Eliminates boilerplate (HTTP routing, session management, JSON serialization, input validation), dramatically reducing time-to-market.</li>
+      <li><strong>Standardized Architecture (MVC / IoC / DI):</strong> Enforces clean separation of concerns (Model–View–Controller) and Dependency Injection, making large multi-team banking codebases readable and maintainable.</li>
+      <li><strong>Database Abstraction (ORM) &amp; Portability:</strong> Tools like JPA/Hibernate, Entity Framework, and Django ORM decouple business logic from vendor-specific SQL dialects and manage transactions safely.</li>
+      <li><strong>Built-In Testability &amp; Scalability:</strong> Provides native unit/mock testing harnesses, caching layers, connection pooling, and horizontal scaling hooks.</li>
+      <li><strong>Mature Ecosystem &amp; LTS Maintenance:</strong> Backed by global communities and timely CVE security patches critical for regulatory compliance.</li>
+    </ol>
+    <p><em>(Key Distinction: Unlike a <strong>Library</strong> which your code calls, a <strong>Framework</strong> dictates application control flow via <strong>Inversion of Control [IoC]</strong>.)</em></p>
+  </div>
+</article>
+
+<!-- ===== Q14.2-6 ===== -->
+<article class="qa" id="qb14-2-q6">
+  <div class="qa-head">
+    <span class="qn-badge">৬</span>
+    <h5>Compare Monolithic Architecture and Microservices Architecture for a Core Banking System (CBS).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Monolith</strong> = একটাই বিশাল <strong>জাহাজ</strong> (সব বিভাগ একসাথে, ভেতরে ACID ডেটাবেস ট্রান্সাকশন পানির মতো সহজ—কিন্তু ছোট্ট একটা ফুটা হলেই পুরো জাহাজ ডুবতে পারে!)। <strong>Microservices</strong> = অনেকগুলো স্বাধীন <strong>স্পিডবোটের বহর</strong> (Auth, Cards, Loans, MFS আলাদা আলাদা স্কেল হয়, ১টা নষ্ট হলেও বাকিগুলো চলে—কিন্তু সবার মধ্যে সমন্বয় ও Distributed Transaction জটিল!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Monolith = Single Deploy + Single ACID DB (Simple!)</code> vs <code>Microservices = Independent Scale + Fault Isolation + API Gateway + Saga!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Single Deployable Unit vs Independent Services</span>
+      <span class="kw">Shared ACID DB vs Database-per-Service</span>
+      <span class="kw">Independent Scaling &amp; Fault Isolation</span>
+      <span class="kw">Distributed Transactions (Saga / 2PC)</span>
+      <span class="kw">Hybrid CBS Strategy (Modular Core + Edge Microservices)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Monolith বনাম Microservices + CBS-এ সেরা সিদ্ধান্ত + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. Monolithic Architecture (একক অখণ্ড অ্যাপ):</strong> UI, Auth, Ledger, Loan, Card—সব মডিউল একটাই কোডবেসে ও একটিমাত্র শেয়ার্ড RDBMS ডেটাবেসে চলে। সুবিধা: শুরু করা সহজ, <strong>কঠোর ACID ব্যাংকিং ট্রান্সাকশন (<code>BEGIN ... COMMIT</code>)</strong> ১ সেকেন্ডে নিশ্চিত হয়, নেটওয়ার্ক ল্যাটেন্সি নেই! অসুবিধা: ঈদের সময় শুধু Fund Transfer-এ চাপ বাড়লেও পুরো বিশাল অ্যাপ কপি করে স্কেল করতে হয় এবং ছোট্ট ১টা মেমোরি লিকে পুরো ব্যাংক ডাউন!</li>
+      <li><strong>২. Microservices Architecture (ক্ষুদ্র স্বাধীন সার্ভিস):</strong> প্রতিটি বিজনেস ডোমেইন (<code>Auth-Service</code>, <code>Payment-Service</code>, <code>Card-Service</code>, <code>Notification-Service</code>) নিজস্ব ডেটাবেস ও নিজস্ব টেকনোলজি নিয়ে আলাদা Docker/Kubernetes কনটেইনারে চলে এবং REST/gRPC/Kafka দিয়ে কথা বলে! সুবিধা: শুধু Payment সার্ভিস ১০× স্কেল করা যায়, Notification ডাউন হলেও Fund Transfer চলে (<strong>Fault Isolation</strong>)! অসুবিধা: Distributed Transaction কঠিন (<strong>Saga Pattern / Eventual Consistency</strong> লাগে) এবং DevOps/Monitoring খরচ অনেক বেশি!</li>
+      <li><strong>৩. বাস্তব Core Banking System (CBS)-এ আধুনিক স্মার্ট সিদ্ধান্ত:</strong> আজকের বড় ব্যাংকগুলো <strong>Hybrid Approach</strong> নেয় — মূল <strong>Core Ledger (হিসাব-নিকাশ)</strong> থাকে অত্যন্ত নির্ভরযোগ্য <strong>Modular Monolith / Strict ACID RDBMS</strong>-এ, আর চারপাশের হাই-ট্রাফিক চ্যানেলগুলো (Mobile App, e-KYC, Payment Gateway, Card, Alerts, Open Banking API) চলে <strong>Microservices + API Gateway</strong>-তে!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Microservices-এ প্রতিটি সার্ভিসের নিজস্ব ডেটাবেস থাকার প্যাটার্নকে বলে <strong>Database-per-Service</strong>। ② Microservices-এ Distributed Transaction সামলানোর জনপ্রিয় প্যাটার্ন = <strong>Saga Pattern</strong> (Compensating Transactions); আর ১টি সার্ভিস ডাউন হলে ক্যাসকেডিং ফেইলিওর ঠেকানোর প্যাটার্ন = <strong>Circuit Breaker</strong>! ③ সব ক্লায়েন্টের রিকোয়েস্টের একমাত্র সদর দরজা = <strong>API Gateway</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Monolithic vs. Microservices Architecture for Core Banking (CBS)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Monolithic Architecture</th><th>Microservices Architecture</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Structure &amp; Deploy</strong></td><td>Single tightly integrated codebase &amp; deployable artifact.</td><td>Independently deployable domain services (Auth, Transfer, Cards, Loans).</td></tr>
+          <tr><td><strong>Database &amp; ACID</strong></td><td>Single shared RDBMS → <strong>strong local ACID transactions</strong> natively.</td><td>Database-per-service → requires <strong>Saga / 2PC</strong> for cross-service consistency.</td></tr>
+          <tr><td><strong>Scaling</strong></td><td>Must scale entire application monolith together.</td><td><strong>Fine-grained independent scaling</strong> (e.g., scale Payment 10× during Eid peak).</td></tr>
+          <tr><td><strong>Fault Isolation</strong></td><td>One unhandled crash/memory leak can take down the entire bank app.</td><td><strong>High resilience:</strong> SMS/Analytics outage does not halt core transfers (Circuit Breaker).</td></tr>
+          <tr><td><strong>Tech Stack &amp; Ops</strong></td><td>Single stack; simple DevOps &amp; debugging.</td><td>Polyglot tech stack; requires Kubernetes, API Gateway, Distributed Tracing, mature DevOps.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>CBS Recommendation:</strong> Adopt a <strong>Hybrid Architecture</strong>—keep the mission-critical <em>General Ledger &amp; Core Accounting</em> in a strongly consistent ACID core (Modular Monolith) while deploying customer-facing high-concurrency channels (Mobile Banking, e-KYC, Cards, Open Banking APIs, Notifications) as elastic <strong>Microservices</strong> fronted by an API Gateway and Kafka event bus.</p>
+  </div>
+</article>
+
+
+<div class="concept-box">
+  <div class="cb-title">📘 কনসেপ্ট ফাউন্ডেশন ২ — UML ডায়াগ্রামের তীর (Arrows) ও Testing চিট-শিট (মুখস্থ করলেই ১০/১০!)</div>
+  <p>UML ডায়াগ্রাম আঁকার সময় সবচেয়ে বেশি নম্বর কাটা যায় <strong>তীরের মাথা (Arrowhead)</strong> ভুল করলে! মাত্র ৪টি চিহ্ন মনে রাখুন:</p>
+  <ol class="steps">
+    <li><strong>Class Box-এর ৩টি ঘর (উপর→নিচ):</strong> ① Class Name, ② Attributes (<code>-</code> = private, <code>+</code> = public, <code>#</code> = protected), ③ Methods।</li>
+    <li><strong>Class Diagram-এর ৪টি তীর:</strong>
+      <ul>
+        <li><code>───▷</code> (ফাঁপা ত্রিভুজ): <strong>Inheritance / Generalization ("IS-A")</strong> — তীর যাবে Child থেকে Parent-এর দিকে!</li>
+        <li><code>◆───</code> (ভরাট হীরক): <strong>Composition (শক্তিশালী "HAS-A")</strong> — প্যারেন্ট মরলে চাইল্ডও মরে (যেমন <code>LAN ◆── Node</code> বা <code>Book ◆── Chapter</code>)!</li>
+        <li><code>◇───</code> (ফাঁপা হীরক): <strong>Aggregation (দুর্বল "HAS-A")</strong> — প্যারেন্ট ছাড়াও চাইল্ড বাঁচে (যেমন <code>Department ◇── Teacher</code>)!</li>
+        <li><code>───</code> (সরল রেখা): <strong>Association</strong> (সংখ্যা/Multiplicity সহ: <code>1</code>, <code>0..*</code>, <code>1..*</code>)।</li>
+      </ul>
+    </li>
+    <li><strong>Use Case-এর ২টি তীরের দিক (সবচেয়ে বড় ট্র্যাপ!):</strong> <code>&lt;&lt;include&gt;&gt;</code> (আবশ্যিক ধাপ) → তীর যায় <strong>Base থেকে Included-এর দিকে</strong> (<code>Withdraw ---&gt; Authenticate</code>)। <code>&lt;&lt;extend&gt;&gt;</code> (ঐচ্ছিক/শর্তসাপেক্ষ) → তীর যায় <strong>Extension থেকে Base-এর দিকে</strong> (<code>PrintReceipt ---&gt; Withdraw</code>)!</li>
+    <li><strong>Testing-এর ২ মূল মন্ত্র:</strong> <strong>Verification</strong> = "Are we building the product <em>right</em>?" (স্ট্যাটিক রিভিউ/কোড না চালিয়ে); <strong>Validation</strong> = "Are we building the <em>right</em> product?" (ডাইনামিক কোড চালিয়ে)! আর Top-Down-এ লাগে <strong>Stub</strong>, Bottom-Up-এ লাগে <strong>Driver</strong>!</li>
+  </ol>
+</div>
 
         <h4 class="sub" id="qb14-3">১৪.৩ UML (Unified Modeling Language) ডায়াগ্রাম</h4>
-        <div class="q"><b>1.</b> Draw a UML Class Diagram for a banking system showing Account as a superclass and SavingsAccount, CurrentAccount and OverdraftAccount as subclasses, including attributes, methods and associations with Customer.</div>
-        <div class="q"><b>2.</b> Draw a UML Class Diagram for a token-ring based local area network (LAN) where nodes (Workstations, Servers, Printers) send packets containing originator, destination and content around a circular configuration.</div>
-        <div class="q"><b>3.</b> Draw a Use Case Diagram for an ATM machine showing actors (Customer, Bank Server, Maintenance Technician) and relationships (&lt;&lt;include&gt;&gt; and &lt;&lt;extend&gt;&gt;).</div>
-        <div class="q"><b>4.</b> Draw a Sequence Diagram for an online fund transfer (Login → Request OTP → Verify OTP → Debit/Credit → Send Notification).</div>
+
+<!-- ===== Q14.3-1 ===== -->
+<article class="qa" id="qb14-3-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>Draw a UML Class Diagram for a banking system showing <code>Account</code> as a superclass and <code>SavingsAccount</code>, <code>CurrentAccount</code>, and <code>OverdraftAccount</code> as subclasses, including attributes, methods, visibility, and associations with <code>Customer</code>.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> উপরে বামে <code>Customer</code> (১ জন কাস্টমারের <code>1..*</code> অ্যাকাউন্ট থাকতে পারে!) → ডানে <code>Account</code> (Abstract Superclass, <code>-balance</code>, <code>+deposit()</code>, <code>+withdraw()</code>) → নিচে ৩টি তীর <strong><code>▲ (Generalization)</code></strong> দিয়ে ৩ সন্তান: <code>SavingsAccount</code> (<code>interestRate</code>), <code>CurrentAccount</code> (<code>minBalance</code>), <code>OverdraftAccount</code> (<code>loanLimit</code>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Visibility: + public · - private · # protected</code> | <code>Customer (1..1) ── owns ── (1..*) Account ◁── 3 Subclasses!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Generalization / Inheritance Arrow (──▷)</span>
+      <span class="kw">Visibility Modifiers (+, -, #)</span>
+      <span class="kw">Multiplicity (1 to 1..*)</span>
+      <span class="kw">Abstract Superclass Account</span>
+      <span class="kw">Polymorphic Subclasses</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ক্লাস ডায়াগ্রাম আঁকার ধাপ + মার্কস টিপস)</span>
+    <ol class="steps">
+      <li><strong>১. ৫টি ক্লাস বক্স আঁকুন:</strong> প্রতিটির ৩টি কম্পার্টমেন্ট (নাম | অ্যাট্রিবিউট | মেথড) রাখুন এবং প্রতিটি অ্যাট্রিবিউটের সামনে <code>-</code> (<code>private</code>) বা <code>#</code> (<code>protected</code>) ও মেথডের সামনে <code>+</code> (<code>public</code>) দিন!</li>
+      <li><strong>২. সম্পর্ক ও Multiplicity দেখান:</strong>
+        <ul>
+          <li><code>Customer</code> থেকে <code>Account</code>-এ একটি সরল রেখা (<strong>Association</strong>) — লেবেল <em>"owns"</em>, Multiplicity: <code>1</code> Customer ↔ <code>1..*</code> Account (একজন গ্রাহকের ১ বা একাধিক অ্যাকাউন্ট থাকতে পারে; জয়েন্ট অ্যাকাউন্ট ধরলে <code>1..*</code> ↔ <code>1..*</code>)।</li>
+          <li>৩টি সাবক্লাস (<code>SavingsAccount</code>, <code>CurrentAccount</code>, <code>OverdraftAccount</code>) থেকে উপরের <code>Account</code>-এর দিকে <strong>ফাঁপা ত্রিভুজ তীর (<code>──▷</code> Generalization)</strong> আঁকুন!</li>
+        </ul>
+      </li>
+      <li><strong>৩. প্রতি সাবক্লাসের নিজস্ব বৈশিষ্ট্য যোগ করুন:</strong> <code>SavingsAccount</code>-এ <code>-interestRate</code> ও <code>+calcInterest()</code>; <code>CurrentAccount</code>-এ <code>-monthlyFee</code> ও <code>+issueChequeBook()</code>; <code>OverdraftAccount</code>-এ <code>-loanLimit</code> ও ওভাররাইডেড <code>+withdraw()</code>!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① UML Class Diagram হলো একটি <strong>Structural (Static) Diagram</strong>। ② ক্লাস ডায়াগ্রামে <code>#</code> চিহ্ন কী বোঝায়? → <strong><code>protected</code></strong>! (<code>+</code> = public, <code>-</code> = private, <code>~</code> = package)। ③ <em>Italics</em> বা <code>&lt;&lt;abstract&gt;&gt;</code> দিয়ে Abstract ক্লাস/মেথড বোঝানো হয়; <u>Underline</u> দিয়ে <strong><code>static</code></strong> মেম্বার বোঝানো হয়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>UML Class Diagram — Banking Account Hierarchy</h6>
+    <pre class="diagram">  +----------------------------+    1    owns    1..*   +----------------------------------+
+  |         Customer           |-----------------------&gt;|       &lt;&lt;abstract&gt;&gt; Account       |
+  +----------------------------+                        +----------------------------------+
+  | - customerId : String      |                        | # accountNo : String             |
+  | - name : String            |                        | # balance : double               |
+  | - nid : String             |                        | # openDate : Date                |
+  | - phone : String           |                        +----------------------------------+
+  +----------------------------+                        | + deposit(amt: double) : void    |
+  | + getProfile() : String    |                        | + withdraw(amt: double) : bool   |
+  | + updateContact() : void   |                        | + getBalance() : double          |
+  +----------------------------+                        | + calcInterest()* : double       |
+                                                        +----------------------------------+
+                                                                         ^
+                                                                        /_\  (Generalization / IS-A)
+                                                                         |
+                     +---------------------------------------------------+-----------------------------------+
+                     |                                                   |                                   |
+    +-----------------------------------+         +-----------------------------------+       +-----------------------------------+
+    |          SavingsAccount           |         |          CurrentAccount           |       |         OverdraftAccount          |
+    +-----------------------------------+         +-----------------------------------+       +-----------------------------------+
+    | - interestRate : double           |         | - minBalance : double             |       | - loanLimit : double              |
+    | - maxMonthlyWithdrawals : int     |         | - chequeBookNo : String           |       | - overdrawnAmt : double           |
+    +-----------------------------------+         +-----------------------------------+       +-----------------------------------+
+    | + calcInterest() : double         |         | + calcInterest() : double         |       | + withdraw(amt: double) : bool    |
+    | + applyInterest() : void          |         | + issueChequeBook() : void        |       | + getAvailableLimit() : double    |
+    +-----------------------------------+         +-----------------------------------+       +-----------------------------------+</pre>
+    <p><strong>Notation Legend:</strong> <code>+</code> public, <code>-</code> private, <code>#</code> protected, <code>*</code> abstract/polymorphic method, <code>──▷</code> Inheritance (Generalization), <code>1..*</code> multiplicity (one-to-many).</p>
+  </div>
+</article>
+
+<!-- ===== Q14.3-2 ===== -->
+<article class="qa" id="qb14-3-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Draw a UML Class Diagram for a Token-Ring LAN: a circular configuration of <code>Node</code>s (each has a unique <code>name</code> and refers to its <code>nextNode</code>), where <code>Workstation</code> originates messages, <code>Server</code> and <code>Printer</code> receive messages, and <code>Packet</code> contains <code>originator</code>, <code>destination</code>, and <code>content</code>. <em>[2023 BB AP (BIBM)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ২০২৩ BB AP-র বিখ্যাত প্রশ্ন! ৩টি চতুর UML সম্পর্ক আঁকলেই ১০/১০: ① <code>TokenRingLAN ◆── (1..*) Node</code> (<strong>Composition</strong>: LAN নোড নিয়ে গঠিত!), ② <code>Node</code>-এর নিজের ওপর নিজের লুপ (<strong>Self-Association <code>nextNode: 1</code></strong> — বৃত্তাকার রিং!), ③ <code>Node ◁── Workstation / Server / Printer</code> (<strong>Generalization</strong>) + <code>Node ---&gt; Packet</code> (<strong>Dependency/Association</strong>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>LAN ◆── Node (Self-Loop nextNode 1→1) ◁── {Workstation (send), Server (recv), Printer (recv)} + Packet!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Composition (TokenRingLAN ◆── Node)</span>
+      <span class="kw">Self-Association (nextNode : 1 Circular Ring)</span>
+      <span class="kw">Generalization (Workstation, Server, Printer)</span>
+      <span class="kw">Packet Attributes (originator, destination, content)</span>
+      <span class="kw">Dependency / Message Passing (send/accept)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ২০২৩ BB AP প্রশ্নের প্রতিটি শব্দ → UML রূপান্তর!)</span>
+    <p>প্রশ্নের প্রতিটি বাক্য থেকে সরাসরি ক্লাস ও সম্পর্ক বের করার কৌশল দেখুন:</p>
+    <ol class="steps">
+      <li><em>"A LAN is a circular configuration of nodes"</em> → ক্লাস <strong><code>TokenRingLAN</code></strong>-এর সাথে <strong><code>Node</code></strong>-এর <strong>Composition (<code>◆───</code>, <code>1</code> থেকে <code>1..*</code>)</strong>।</li>
+      <li><em>"Every node has a unique name and refers to its next node"</em> → ক্লাস <strong><code>Node</code></strong>-এ অ্যাট্রিবিউট <code>-name : String {unique}</code> এবং <code>Node</code> থেকে নিজের দিকেই একটি <strong>Self-Association (<code>nextNode</code>, Multiplicity <code>1 → 1</code>)</strong> — এটাই সার্কুলার রিং তৈরি করে!</li>
+      <li><em>"Workstations originate messages; Servers and Printers receive messages"</em> → <code>Node</code> থেকে ৩টি সাবক্লাস (<strong>Generalization <code>──▷</code></strong>): <strong><code>Workstation</code></strong> (মেথড: <code>+originate(p: Packet)</code>), <strong><code>Server</code></strong> (মেথড: <code>+receive(p: Packet)</code>), এবং <strong><code>Printer</code></strong> (মেথড: <code>+print(p: Packet)</code>)।</li>
+      <li><em>"Packets contain originator, destination, and content"</em> → ক্লাস <strong><code>Packet</code></strong>-এ ৩টি অ্যাট্রিবিউট <code>-originator: Workstation</code>, <code>-destination: Node</code>, <code>-content: String</code> এবং <code>Node</code> থেকে <code>Packet</code>-এ <code>---&gt;</code> (<strong>handles/forwards</strong>) সম্পর্ক!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① একই ক্লাস নিজের আরেকটি ইনস্ট্যান্সকে পয়েন্ট করলে (যেমন <code>Node.nextNode</code> বা <code>Employee.manager</code>) তাকে UML-এ বলে <strong>Self-Association (Reflexive Association)</strong>! ② <strong>Token Ring</strong> হলো IEEE <strong>802.5</strong> স্ট্যান্ডার্ড (Deterministic, কোনো Collision হয় না!)। ③ Composition-এ ডায়মন্ড (<code>◆</code>) সবসময় <strong>Whole (Parent: LAN)</strong>-এর পাশে বসে, Part (Node)-এর পাশে নয়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>UML Class Diagram — Token-Ring Local Area Network (2023 BB AP)</h6>
+    <pre class="diagram">                                                +-------------------------+
+                                                |      TokenRingLAN       |
+                                                +-------------------------+
+                                                | - lanId : String        |
+                                                +-------------------------+
+                                                | + addNode(n: Node)      |
+                                                | + circulateToken()      |
+                                                +-------------------------+
+                                                            ◆ 1  (Composition)
+                                                            |
+                                                            | 1..*
+  +-------------------------+    handles       +-------------------------+ &lt;---+
+  |         Packet          |&lt; - - - - - - - - |          Node           |     | 1 (nextNode:
+  +-------------------------+   (Dependency)   +-------------------------+     |  Self-Association
+  | - originator : Workst.  |                  | - name : String {unique}|-----+  forming ring)
+  | - destination : Node    |                  | - nextNode : Node       |  1
+  | - content : String      |                  +-------------------------+
+  +-------------------------+                  | + accept(p: Packet)     |
+  | + getDestination():Node |                  | + send(p: Packet)       |
+  +-------------------------+                  +-------------------------+
+                                                            ^
+                                                           /_\  (Generalization)
+                                                            |
+                         +----------------------------------+----------------------------------+
+                         |                                  |                                  |
+             +------------------------+         +------------------------+         +------------------------+
+             |      Workstation       |         |         Server         |         |        Printer         |
+             +------------------------+         +------------------------+         +------------------------+
+             | + originate(p: Packet) |         | + receive(p: Packet)   |         | + receive(p: Packet)   |
+             | + accept(p: Packet)    |         | + process(p: Packet)   |         | + printDoc(p: Packet)  |
+             +------------------------+         +------------------------+         +------------------------+</pre>
+    <p><strong>Design Notes:</strong> (1) <code>TokenRingLAN ◆── Node</code> uses <em>Composition</em> since nodes belong to the LAN topology; (2) <code>Node</code>'s <code>1 → 1</code> <em>Self-Association</em> (<code>nextNode</code>) models the circular ring; (3) <code>Workstation</code>, <code>Server</code>, and <code>Printer</code> inherit base forwarding behavior from <code>Node</code> and specialize origination/reception; (4) <code>Node</code> interacts with <code>Packet</code> via dependency/association.</p>
+  </div>
+</article>
+
+<!-- ===== Q14.3-3 ===== -->
+<article class="qa" id="qb14-3-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Draw a UML Use Case Diagram for an ATM machine showing Actors (Customer, Bank Server, Maintenance Technician) and <code>&lt;&lt;include&gt;&gt;</code> / <code>&lt;&lt;extend&gt;&gt;</code> relationships.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Actor (Stick Figure)</strong> সবসময় <strong>System Boundary বক্সের বাইরে</strong> থাকবে (বামে Primary Actor = Customer; ডানে Secondary Actor = Bank Server, Technician)! ভেতরে ডিম্বাকার (Oval) Use Case! আর গোল্ডেন তীর: <strong><code>&lt;&lt;include&gt;&gt;</code> = বাধ্যতামূলক</strong> (<code>Withdraw ---&gt; Verify PIN</code>); <strong><code>&lt;&lt;extend&gt;&gt;</code> = ঐচ্ছিক/ব্যতিক্রম</strong> (<code>Print Receipt ---&gt; Withdraw</code>, <code>Insufficient Funds Alert ---&gt; Withdraw</code>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>&lt;&lt;include&gt;&gt; = Mandatory (Base ──&gt; Sub)</code> | <code>&lt;&lt;extend&gt;&gt; = Optional/Exception (Ext ──&gt; Base — Reverse Arrow!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">System Boundary Rectangle</span>
+      <span class="kw">Primary vs Secondary Actors</span>
+      <span class="kw">&lt;&lt;include&gt;&gt; Mandatory Behavior</span>
+      <span class="kw">&lt;&lt;extend&gt;&gt; Optional / Exception Flow</span>
+      <span class="kw">Behavioral UML Diagram</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Use Case আঁকার নিয়ম + &lt;&lt;include&gt;&gt; vs &lt;&lt;extend&gt;&gt; + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. System Boundary ও ৩টি Actor:</strong> মাঝখানে বড় আয়তক্ষেত্র (<code>ATM Banking System</code>)। বামে Primary Actor: <strong>Customer</strong> (যে সার্ভিস শুরু করে); ডানে Secondary/Supporting Actors: <strong>Bank Server (CBS)</strong> ও <strong>Maintenance Technician</strong> (ক্যাশ রিফিল ও ডায়াগনস্টিকস)।</li>
+      <li><strong>২. <code>&lt;&lt;include&gt;&gt;</code> বনাম <code>&lt;&lt;extend&gt;&gt;</code> (তীরের দিক উল্টো — সাবধান!):</strong>
+        <ul>
+          <li><strong><code>&lt;&lt;include&gt;&gt;</code> (আবশ্যিক — সবসময়ই ঘটবে!):</strong> <em>Withdraw Cash</em>, <em>Check Balance</em>, বা <em>Transfer Funds</em> করতে গেলে <strong>Authenticate / Verify PIN</strong> অবশ্যই করতে হবে! তীর যাবে ড্যাশ লাইনে <strong>Base → Included</strong> (<code>(Withdraw Cash) - - &lt;&lt;include&gt;&gt; - -&gt; (Authenticate PIN)</code>)।</li>
+          <li><strong><code>&lt;&lt;extend&gt;&gt;</code> (ঐচ্ছিক বা শর্তসাপেক্ষ ব্যতিক্রম!):</strong> <em>Print Receipt</em> (যদি গ্রাহক চান) অথবা <em>Handle Insufficient Funds / Lock Card</em> (যদি ব্যালেন্স কম থাকে বা ৩ বার ভুল PIN হয়)! তীর যাবে উল্টো দিকে — <strong>Extension → Base</strong> (<code>(Print Receipt) - - &lt;&lt;extend&gt;&gt; - -&gt; (Withdraw Cash)</code>)!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Use Case Diagram হলো একটি <strong>Behavioral Diagram</strong> (কী কী ফাংশনালিটি ইউজার পাবে তা দেখায়)। ② <strong><code>&lt;&lt;include&gt;&gt;</code></strong>-এ তীর যায় <strong>Base → Included</strong>; <strong><code>&lt;&lt;extend&gt;&gt;</code></strong>-এ তীর যায় <strong>Extension → Base</strong>! ③ Actor কি সবসময় মানুষ হতে হবে? → <strong>না!</strong> অন্য সিস্টেম (যেমন <code>Bank Server</code>, <code>Payment Gateway</code>, <code>Timer</code>)-ও Actor হতে পারে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>UML Use Case Diagram — ATM Banking System</h6>
+    <pre class="diagram">                         +----------------------------------------------------------+
+                         |                   ATM BANKING SYSTEM                     |
+                         |                                                          |
+                         |      ( Check Balance ) ----------\                       |
+                         |              ^                    \&lt;&lt;include&gt;&gt;           |
+     O                   |              |                     v                     |         O
+    /|\  ------------&gt;   |     ( Withdraw Cash ) - - - - -&gt; ( Authenticate PIN ) &lt;-----      /|\
+    / \  Customer        |       ^          ^   &lt;&lt;include&gt;&gt;       ^                 |   Bank Server
+  (Primary)              |       |          |                     | &lt;&lt;extend&gt;&gt;      |   (Secondary)
+       \                 | &lt;&lt;extend&gt;&gt;  &lt;&lt;extend&gt;&gt;          ( Lock Card / Alert )    |
+        \                |       |          |                                       |
+         \------------&gt;  | ( Print     ( Insufficient                               |         O
+                         |  Receipt )   Funds Error )      ( Refill Cash &amp; Diag ) &lt;-----     /|\
+                         |                                                          |   Maintenance
+                         |      ( Change PIN ) - - &lt;&lt;include&gt;&gt; - -&gt; [Auth PIN]      |    Technician
+                         +----------------------------------------------------------+</pre>
+    <ul>
+      <li><strong><code>&lt;&lt;include&gt;&gt;</code> (Mandatory):</strong> Every customer transaction (<em>Check Balance</em>, <em>Withdraw Cash</em>, <em>Change PIN</em>) unconditionally invokes <em>Authenticate PIN</em> (dashed arrow from Base → Included).</li>
+      <li><strong><code>&lt;&lt;extend&gt;&gt;</code> (Optional / Conditional):</strong> <em>Print Receipt</em> and <em>Insufficient Funds Error</em> conditionally extend <em>Withdraw Cash</em>; <em>Lock Card</em> extends <em>Authenticate PIN</em> upon 3 failed attempts (dashed arrow from Extension → Base).</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q14.3-4 ===== -->
+<article class="qa" id="qb14-3-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>Draw a UML Sequence Diagram for an Online Fund Transfer (<code>Login → Request OTP → Verify OTP → Debit/Credit → Send Notification</code>).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> সিনেমার স্ক্রিপ্ট (<strong>সময় উপর থেকে নিচে বয়ে যায়!</strong>)! উপরে ৫টি অংশগ্রহণকারীর বক্স (<code>Customer | Mobile App | Auth/OTP | CBS Ledger | Notify</code>) থেকে নিচে ঝুলছে ড্যাশ করা <strong>Lifeline (`|`)</strong>! ডানে <strong>ভরাট তীর (`──►`)</strong> = Synchronous Request, বামে <strong>ড্যাশ তীর (`&lt;---`)</strong> = Return Response, আর <strong><code>[alt]</code> বক্সে</strong> দেখানো আছে "OTP সঠিক হলে Debit/Credit, ভুল হলে Reject!"।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Top = Participants | Vertical = Time (Lifeline + Activation Bar) | Solid ──► = Call | Dashed &lt;--- = Reply | [alt] = If/Else!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Lifeline &amp; Activation Bar</span>
+      <span class="kw">Synchronous Call (──►) vs Return (&lt;---)</span>
+      <span class="kw">Asynchronous Notification (--&gt;)</span>
+      <span class="kw">Combined Fragment [alt] (Valid/Invalid OTP)</span>
+      <span class="kw">Atomic ACID Debit/Credit on CBS</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Sequence Diagram-এর উপাদান ও ধাপ + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. Sequence Diagram কী দেখায়?</strong> এটি একটি <strong>Behavioral / Interaction Diagram</strong> যা সময়ের ক্রম অনুসারে (উপর থেকে নিচে) অবজেক্ট বা সার্ভিসগুলোর মধ্যে <strong>মেসেজ আদান-প্রদান</strong> দেখায়।</li>
+      <li><strong>২. অনলাইন ফান্ড ট্রান্সফারের ৫ ধাপের প্রবাহ:</strong>
+        <ul>
+          <li><strong>ধাপ ১ (Login):</strong> <code>Customer → Mobile App → Auth Server</code> (আইডি/পাসওয়ার্ড যাচাই করে JWT Session Token ফেরত দেয়)।</li>
+          <li><strong>ধাপ ২ (Initiate &amp; Request OTP):</strong> গ্রাহক প্রাপকের অ্যাকাউন্ট ও টাকা দিয়ে ট্রান্সফার রিকোয়েস্ট পাঠান → <code>Auth/OTP Server</code> ৬-অঙ্কের OTP জেনারেট করে <code>Notification Service</code>-এর মাধ্যমে গ্রাহকের ফোনে SMS পাঠায়।</li>
+          <li><strong>ধাপ ৩ (Verify OTP — <code>[alt]</code> বক্স!):</strong> গ্রাহক OTP সাবমিট করেন → <code>Auth Server</code> যাচাই করে। <em>ভুল/মেয়াদোত্তীর্ণ হলে</em> সাথে সাথে <code>"Invalid OTP"</code> রিটার্ন করে!</li>
+          <li><strong>ধাপ ৪ (ACID Debit/Credit):</strong> OTP সঠিক হলে <code>Mobile App → Core Banking (CBS)</code>-কে <code>executeTransfer()</code> কল করে—CBS একটি <strong>ACID ট্রান্সাকশনে</strong> ব্যালেন্স চেক করে প্রেরককে Debit ও প্রাপককে Credit করে <code>txId</code> রিটার্ন করে।</li>
+          <li><strong>ধাপ ৫ (Async Notification):</strong> CBS অ্যাসিনক্রোনাসভাবে <code>Notification Service</code>-কে কল করে প্রেরক ও প্রাপক উভয়কে SMS/Email রসিদ পাঠায় এবং অ্যাপ স্ক্রিনে <code>"Transfer Successful"</code> দেখায়!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Sequence Diagram-এ <strong>Vertical Axis (উপর→নিচে)</strong> নির্দেশ করে <strong>Time (সময়)</strong>; <strong>Horizontal Axis</strong> নির্দেশ করে <strong>Objects/Participants</strong>। ② সরু লম্বা আয়তক্ষেত্র (<code>[]</code>) নির্দেশ করে <strong>Activation Bar (Execution Focus)</strong>। ③ <code>[alt]</code> = If/Else কন্ডিশন, <code>[opt]</code> = Optional (শুধু If), <code>[loop]</code> = পুনরাবৃত্তি!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>UML Sequence Diagram — Online Fund Transfer</h6>
+    <pre class="diagram">  :Customer       :MobileApp       :Auth/OTP_Svc       :CBS_Ledger       :Notify_Svc
+      |                |                 |                  |                 |
+      |--1. Login()---&gt;|--verifyCreds()--&gt;|                 |                 |
+      |&lt;--JWT Token----|--200 OK/Token---|                  |                 |
+      |                |                 |                  |                 |
+      |--2. Transfer(to,amt)-&gt;|          |                  |                 |
+      |                |--requestOTP()--&gt;|---sendSMS(OTP)--------------------&gt;|
+      |&lt;========= SMS OTP Delivered ==========================================|
+      |                |                 |                  |                 |
+      |--3. submitOTP-&gt;|--verifyOTP()---&gt;|                  |                 |
+      |  +========================================================================+
+      |  | alt [OTP Valid]                                                        |
+      |  |             |&lt;--OTP Verified--|                  |                 |   |
+      |  |             |--4. debitCredit(from,to,amt)------&gt;| [ACID Txn]      |   |
+      |  |             |                 |                  |--5. sendAlert()-&gt;|  |
+      |  |             |&lt;--Success (txId)-------------------|                 |   |
+      |  |&lt;--Receipt---|                 |                  |                 |   |
+      |  +------------------------------------------------------------------------+
+      |  | else [OTP Invalid / Expired]                                           |
+      |  |             |&lt;--401 Failed----|                  |                 |   |
+      |  |&lt;--Error Msg-|                 |                  |                 |   |
+      |  +========================================================================+
+      |                |                 |                  |                 |</pre>
+    <p><strong>Key UML Elements Shown:</strong> Lifelines (vertical dashed lines), Synchronous Calls (<code>──►</code>), Return Messages (<code>&lt;---</code>), Asynchronous Notification, and the <code>alt</code> Combined Fragment capturing conditional branching.</p>
+  </div>
+</article>
 
         <h4 class="sub" id="qb14-4">১৪.৪ Software Testing ও Quality Assurance (CMMI)</h4>
-        <div class="q"><b>1.</b> Verification and Validation are two process areas at CMMI Level 3. For both areas: (a) provide a definition, and (b) describe how you can fulfill these areas in your software testing activities.</div>
-        <div class="q"><b>2.</b> List the five maturity levels of CMMI.</div>
-        <div class="q"><b>3.</b> Differentiate Unit Testing, Integration Testing, System Testing, Regression Testing and User Acceptance Testing (UAT).</div>
-        <div class="q"><b>4.</b> What does Integration Testing test between two software units or modules (Interface)? Differentiate Big-Bang, Top-Down (using Stubs) and Bottom-Up (using Drivers) integration testing.</div>
-        <div class="q"><b>5.</b> Compare Black-Box testing (Equivalence Partitioning, Boundary Value Analysis) and White-Box testing (Basis Path testing, Cyclomatic Complexity).</div>
-        <div class="q"><b>6.</b> Find the Cyclomatic Complexity V(G) of a program whose control flow graph has 10 edges and 8 nodes.</div>
-        <div class="q"><b>7.</b> How would you test an ATM in a banking system? Write 10 critical test cases covering functional, negative, network-failure and security scenarios.</div>
-        <div class="q"><b>8.</b> Differentiate Alpha testing and Beta testing; Smoke testing and Sanity testing.</div>
+
+<!-- ===== Q14.4-1 ===== -->
+<article class="qa" id="qb14-4-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>Verification and Validation are two process areas at CMMI Level 3. For both areas: (a) provide a definition, and (b) describe how you can fulfill these areas in your software testing activities. <em>[2023 BB AME (BIBM)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Barry Boehm-এর বিশ্বখ্যাত ২টি প্রশ্ন! <strong>Verification</strong> = <em>"Are we building the product <strong>right</strong>?"</em> (ডকুমেন্ট/কোড <strong>না চালিয়েই [Static]</strong> রিভিউ, ইন্সপেকশন, ওয়াকথ্রু দিয়ে স্পেক মিলছে কি না দেখা!)। <strong>Validation</strong> = <em>"Are we building the <strong>right</strong> product?"</em> (সফটওয়্যার <strong>চালিয়ে [Dynamic]</strong> গ্রাহকের আসল চাহিদা পূরণ করছে কি না দেখা!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Verification = Static (No Execution — Reviews/Inspections)</code> | <code>Validation = Dynamic (Execution — System/UAT Testing!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Verification: Building the Product Right</span>
+      <span class="kw">Validation: Building the Right Product</span>
+      <span class="kw">Static Testing (Reviews, Walkthroughs, SAST)</span>
+      <span class="kw">Dynamic Testing (Functional, UAT, Beta)</span>
+      <span class="kw">CMMI Level 3 &amp; Traceability Matrix (RTM)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ২০২৩ BB AME লিখিত প্রশ্নের পূর্ণাঙ্গ উত্তর + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. (a) CMMI Level 3 অনুযায়ী সংজ্ঞা:</strong>
+        <ul>
+          <li><strong>Verification (যাচাইকরণ — "আমরা কি পণ্যটি <u>সঠিক নিয়মে</u> বানাচ্ছি?"):</strong> নিশ্চিত করে যে প্রতিটি ধাপের তৈরি কাজ (SRS, Design, Code) তার আগের ধাপের স্পেসিফিকেশন ও কোডিং স্ট্যান্ডার্ড হুবহু মেনে চলছে কি না! এটি মূলত <strong>Static Testing</strong> (কোড রান না করেই চেক!)।</li>
+          <li><strong>Validation (বৈধতা নিরূপণ — "আমরা কি <u>সঠিক পণ্যটিই</u> বানাচ্ছি?"):</strong> নিশ্চিত করে যে চূড়ান্ত সফটওয়্যারটি আসল বাস্তব পরিবেশে গ্রাহকের প্রকৃত ব্যবসায়িক চাহিদা পূরণ করছে কি না! এটি মূলত <strong>Dynamic Testing</strong> (কোড রান করে চেক!)।</li>
+        </ul>
+      </li>
+      <li><strong>২. (b) সফটওয়্যার টেস্টিং কার্যক্রমে কীভাবে দুটোই পূরণ করবেন?</strong>
+        <ul>
+          <li><strong>Verification পূরণের ৪টি উপায়:</strong> ① <strong>Peer Reviews &amp; Formal Code Inspections</strong> (Fagan Inspection), ② <strong>Design &amp; SRS Walkthroughs</strong>, ③ <strong>Static Code Analysis (SAST — SonarQube)</strong> দিয়ে কোড রান না করেই বাগ/সিকিউরিটি হোল ধরা, এবং ④ <strong>Requirements Traceability Matrix (RTM)</strong> ও Unit Testing চালানো।</li>
+          <li><strong>Validation পূরণের ৪টি উপায়:</strong> ① বাস্তব ব্যাংকিং সিনারিও দিয়ে <strong>System ও End-to-End Functional Testing</strong>, ② আসল ব্যাংক অফিসার ও গ্রাহকদের দিয়ে <strong>UAT (User Acceptance Testing)</strong>, ③ <strong>Alpha/Beta পাইলট রিলিজ</strong> ও Performance/Load Testing (প্রোডাকশনের মতো এনভায়রনমেন্টে!), এবং ④ বাংলাদেশ ব্যাংক কমপ্লায়েন্স ও সিকিউরিটি পেন-টেস্টিং (VAPT)!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Verification</strong> = <strong>Static</strong> (কোড এক্সিকিউট হয় না; QA/Dev টিম করে; আগে হয়!)। ② <strong>Validation</strong> = <strong>Dynamic</strong> (কোড এক্সিকিউট হয়; QA + Customer করে; Verification-এর পরে হয়!)। ③ CMMI-তে Verification ও Validation কোন লেভেলের Process Area? → <strong>CMMI Maturity Level 3 (Defined)</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>(a) Definitions at CMMI Maturity Level 3 (Defined)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Aspect</th><th>Verification (VER)</th><th>Validation (VAL)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Core Question</strong></td><td><em>"Are we building the product <strong>right</strong>?"</em></td><td><em>"Are we building the <strong>right</strong> product?"</em></td></tr>
+          <tr><td><strong>CMMI Objective</strong></td><td>Ensures selected work products conform strictly to their specified requirements and standards.</td><td>Demonstrates that the final product fulfills its intended operational use in the real customer environment.</td></tr>
+          <tr><td><strong>Testing Nature</strong></td><td>Primarily <strong>Static</strong> (no code execution) + low-level structural checks.</td><td>Primarily <strong>Dynamic</strong> (actual software execution).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h6>(b) Fulfilling Both in Software Testing Activities</h6>
+    <ul>
+      <li><strong>Fulfilling Verification:</strong> (1) Conduct formal <strong>Peer Reviews, Walkthroughs, and Code Inspections</strong> against SRS/design docs; (2) Run automated <strong>Static Analysis (SAST / Linters)</strong> to catch logic/security flaws early; (3) Maintain a <strong>Requirements Traceability Matrix (RTM)</strong> ensuring 100% spec coverage; (4) Execute white-box Unit &amp; Integration tests.</li>
+      <li><strong>Fulfilling Validation:</strong> (1) Build a production-like staging/UAT environment; (2) Execute black-box <strong>System, End-to-End, Performance/Stress, and Penetration Testing (DAST/VAPT)</strong>; (3) Perform formal <strong>User Acceptance Testing (UAT)</strong> and Alpha/Beta pilots with real bank officers and customers for formal sign-off.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q14.4-2 ===== -->
+<article class="qa" id="qb14-4-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>List and briefly explain the five maturity levels of CMMI (Capability Maturity Model Integration).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> একটি সফটওয়্যার কোম্পানির বড় হয়ে ওঠার ৫টি সিঁড়ি — <strong>I-M-D-Q-O</strong>: <strong>L1 Initial</strong> (বিশৃঙ্খল/হিরো-নির্ভর) → <strong>L2 Managed</strong> (প্রজেক্ট লেভেলে নিয়ন্ত্রিত) → <strong>L3 Defined</strong> (পুরো কোম্পানির স্ট্যান্ডার্ড প্রসেস!) → <strong>L4 Quantitatively Managed</strong> (সংখ্যা/স্ট্যাটিসটিক্স দিয়ে নিয়ন্ত্রণ) → <strong>L5 Optimizing</strong> (নিরন্তর উন্নতি ও উদ্ভাবন!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>I-M-D-Q-O = 1. Initial · 2. Managed · 3. Defined · 4. Quantitatively Managed · 5. Optimizing!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Level 1: Initial (Ad-hoc / Chaotic)</span>
+      <span class="kw">Level 2: Managed (Project-Level)</span>
+      <span class="kw">Level 3: Defined (Organization-Wide)</span>
+      <span class="kw">Level 4: Quantitatively Managed (Metrics)</span>
+      <span class="kw">Level 5: Optimizing (Continuous Improvement)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় CMMI-র ৫টি ধাপ + MCQ ট্র্যাপ)</span>
+    <p><strong>CMMI</strong> (তৈরি করেছে Carnegie Mellon University-র <strong>SEI — Software Engineering Institute</strong>) একটি প্রতিষ্ঠানের সফটওয়্যার তৈরির প্রক্রিয়া কতটা পরিপক্ক তা ৫টি লেভেলে মাপে:</p>
+    <ol class="steps">
+      <li><strong>Level 1 — Initial (অগোছালো / Ad-hoc):</strong> কোনো নির্দিষ্ট নিয়ম বা ডকুমেন্টেশন নেই—সাফল্য নির্ভর করে দু-একজন ব্যক্তিগত "হিরো" প্রোগ্রামারের ওপর! বাজেট ও সময় প্রায়ই ফেল করে।</li>
+      <li><strong>Level 2 — Managed (প্রজেক্ট-ভিত্তিক নিয়ন্ত্রণ):</strong> প্রতিটি <em>প্রজেক্ট</em> আলাদাভাবে প্ল্যান, ট্র্যাক ও ম্যানেজ করা হয় (আগের CMM-এ এর নাম ছিল <em>Repeatable</em>)।</li>
+      <li><strong>Level 3 — Defined (প্রতিষ্ঠান-ব্যাপী স্ট্যান্ডার্ড):</strong> পুরো প্রতিষ্ঠানের সব প্রজেক্টের জন্য একীভূত স্ট্যান্ডার্ড প্রক্রিয়া ও গাইডলাইন তৈরি থাকে (এখানেই <strong>Verification ও Validation</strong> থাকে!)।</li>
+      <li><strong>Level 4 — Quantitatively Managed (পরিসংখ্যানগত নিয়ন্ত্রণ):</strong> কাজের মান ও সময় সংখ্যাগত মেট্রিক্স ও Statistical Quality Control দিয়ে পরিমাপ ও নিয়ন্ত্রণ করা হয়।</li>
+      <li><strong>Level 5 — Optimizing (নিরন্তর উন্নতি — সর্বোচ্চ স্তর!):</strong> ডেটা বিশ্লেষণ করে ভুল ঘটার আগেই মূল কারণ (Root Cause) দূর করা এবং ক্রমাগত নতুন উদ্ভাবন ও উন্নতি (Continuous Improvement) চালানো!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① CMMI-র ৫টি লেভেল ক্রমানুসারে: <strong>Initial → Managed → Defined → Quantitatively Managed → Optimizing</strong> (আগে পুরোনো CMM-এ Level 2 ছিল <em>Repeatable</em>, CMMI-তে তা <strong>Managed</strong>!)। ② Level 2 হলো <strong>Project-level (Reactive)</strong>; Level 3 হলো <strong>Organization-wide (Proactive)</strong>! ③ CMMI তৈরি করে <strong>SEI (Carnegie Mellon University)</strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Five Maturity Levels of CMMI (Staged Representation)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Level</th><th>Name</th><th>Key Characteristics</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Level 1</strong></td><td><strong>Initial</strong></td><td>Unpredictable, ad-hoc, chaotic processes; success depends on individual heroics.</td></tr>
+          <tr><td><strong>Level 2</strong></td><td><strong>Managed</strong></td><td>Basic project management established at the <em>project level</em> (requirements, planning, tracking — reactive).</td></tr>
+          <tr><td><strong>Level 3</strong></td><td><strong>Defined</strong></td><td>Standardized, documented processes tailored across the <em>entire organization</em> (proactive; includes VER &amp; VAL).</td></tr>
+          <tr><td><strong>Level 4</strong></td><td><strong>Quantitatively Managed</strong></td><td>Process performance and quality are measured and controlled using statistical and quantitative metrics.</td></tr>
+          <tr><td><strong>Level 5</strong></td><td><strong>Optimizing</strong></td><td>Focus on continuous process improvement, causal defect prevention, and technological innovation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q14.4-3 ===== -->
+<article class="qa" id="qb14-4-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Differentiate Unit Testing, Integration Testing, System Testing, Regression Testing, and User Acceptance Testing (UAT). How do they complement one another? <em>[2020 Officer IT, 2026 Sonali Bank ADA]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> গাড়ি বানানোর ৫ ধাপের চেক! ① <strong>Unit</strong> = শুধু ব্রেক বা ইঞ্জিন আলাদাভাবে চেক (Developer); ② <strong>Integration</strong> = ইঞ্জিন+গিয়ারবক্স জোড়া লাগিয়ে কানেকশন চেক; ③ <strong>System</strong> = পুরো গাড়ি রাস্তায় চালিয়ে চেক (QA); ④ <strong>Regression</strong> = হেডলাইট মেরামত করার পর ব্রেক-হর্ন নষ্ট হলো কি না চেক!; ⑤ <strong>UAT</strong> = আসল ক্রেতা (Customer) নিজে চালিয়ে ওকে সাইন দেওয়া!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Testing Pyramid = Unit (Smallest) → Integration (Interfaces) → System (End-to-End) → UAT (Customer Sign-Off) + Regression (Safety Net)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Unit Testing (White-Box / Developer)</span>
+      <span class="kw">Integration Testing (Module Interfaces)</span>
+      <span class="kw">System Testing (Full End-to-End Black-Box)</span>
+      <span class="kw">Regression Testing (No Broken Old Features)</span>
+      <span class="kw">UAT (Customer Business Sign-Off)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৫টি টেস্টিং স্তর + পরস্পরের পরিপূরক ভূমিকা + MCQ)</span>
+    <p>২০২৬ Sonali Bank ADA লিখিত প্রশ্নে ঠিক এটাই এসেছে! নিচ থেকে উপরে ৪টি স্তর + Regression মিলে একটি নিশ্ছিদ্র সিকিউরিটি জাল তৈরি করে:</p>
+    <ol class="steps">
+      <li><strong>১. Unit Testing:</strong> সফটওয়্যারের সবচেয়ে ছোট একক (একটি ফাংশন বা ক্লাস, যেমন <code>calcInterest()</code>) আলাদাভাবে টেস্ট করা। করেন <strong>Developer</strong> নিজে (White-Box; টুলস: JUnit, pytest)।</li>
+      <li><strong>২. Integration Testing:</strong> একাধিক Unit জোড়া লাগিয়ে তাদের মধ্যকার <strong>Interface ও ডেটা আদান-প্রদান</strong> (যেমন <code>TransferService ↔ OTPService ↔ DB</code>) ঠিক আছে কি না টেস্ট করা।</li>
+      <li><strong>৩. System Testing:</strong> পুরো সফটওয়্যারটিকে একসাথে একটি প্রোডাকশন-সদৃশ পরিবেশে চালিয়ে Functional + Non-Functional (Security, Load, Performance) সবকিছু যাচাই করা (করেন <strong>QA Team</strong>, Black-Box)।</li>
+      <li><strong>৪. Regression Testing:</strong> কোনো বাগ ফিক্স বা নতুন ফিচার যোগ করার পর <strong>আগের ভালোভাবে চলা ফিচারগুলো ভুল করে ভেঙে গেল কি না</strong> তা পুনরায় টেস্ট করা (অটোমেটেড CI/CD স্যুট দিয়ে!)।</li>
+      <li><strong>৫. User Acceptance Testing (UAT):</strong> লাইভ রিলিজের ঠিক আগে <strong>আসল গ্রাহক / ব্যাংকের বিজনেস ইউজার</strong> বাস্তব সিনারিও চালিয়ে যাচাই করেন যে সফটওয়্যারটি ব্যবহারের উপযোগী ও গ্রহণযোগ্য (Sign-off)!</li>
+      <li><strong>কীভাবে পরস্পরের পরিপূরক (Complementary)?</strong> Unit লজিক বাগ ধরে, Integration যোগাযোগের বাগ ধরে, System পারফরম্যান্স/সিকিউরিটি ধরে, UAT বিজনেস ফিট নিশ্চিত করে, আর Regression পরিবর্তনের পরেও মান অটুট রাখে—একটি দিয়ে আরেকটির কাজ হয় না!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Unit Testing</strong> = White-Box (Developer); <strong>System &amp; UAT</strong> = Black-Box! ② কোড আপডেটের পর পুরোনো ফিচার ঠিক আছে কি না যাচাই করে → <strong>Regression Testing</strong>! ③ সবচেয়ে কম খরচে বাগ ধরা যায় কোন স্তরে? → <strong>Unit Testing</strong> (আগে ধরলে ফিক্সিং খরচ সবচেয়ে কম!)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Comparison of Software Testing Levels</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Testing Level</th><th>Scope / Target</th><th>Performed By</th><th>Primary Technique</th><th>Key Defect Type Caught</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Unit Testing</strong></td><td>Individual function / class in isolation</td><td>Developers</td><td>White-Box (JUnit, NUnit)</td><td>Logic errors, boundary bugs, wrong formulas.</td></tr>
+          <tr><td><strong>Integration Testing</strong></td><td><strong>Interfaces</strong> &amp; data flow between combined units</td><td>Developers / QA</td><td>Grey-Box (Stubs/Drivers)</td><td>API mismatches, schema/parameter errors.</td></tr>
+          <tr><td><strong>System Testing</strong></td><td>Complete integrated application end-to-end</td><td>Independent QA</td><td>Black-Box + Non-Functional</td><td>Workflow, security, load, and SLA failures.</td></tr>
+          <tr><td><strong>Regression Testing</strong></td><td>Re-testing existing features after code changes</td><td>QA / CI Pipeline</td><td>Automated Test Suite</td><td>Unintended side-effects breaking old features.</td></tr>
+          <tr><td><strong>UAT (Acceptance)</strong></td><td>Real-world business readiness before Go-Live</td><td>End-Users / Client</td><td>Black-Box Business Scenarios</td><td>Misaligned business rules or usability gaps.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Complementary Synergy:</strong> Each level acts as a progressive quality filter—Unit verifies internal building blocks, Integration validates wiring between them, System checks holistic behavior and SLAs, UAT validates true business value, and Regression protects stability across future releases.</p>
+  </div>
+</article>
+
+<!-- ===== Q14.4-4 ===== -->
+<article class="qa" id="qb14-4-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>What does Integration Testing test between two software units or modules? Differentiate Big-Bang, Top-Down (using Stubs), and Bottom-Up (using Drivers) integration testing. <em>[2025 BB AD ICT (DU)]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Integration Testing-এর ১ শব্দের উত্তর (২০২৫ BB AD ICT MCQ!) = <strong>Interface!</strong> আর <strong>Stub vs Driver</strong> কখনো আর গুলিয়ে ফেলবেন না: <strong>Top-Down</strong>-এ উপরের মডিউল রেডি, নিচেরটা বাকি → নিচে ডামি কলড ফাংশন বসাতে হয় তার নাম <strong>STUB (Top-Down → sTub)</strong>! আর <strong>Bottom-Up</strong>-এ নিচেরটা রেডি, উপরের কলার বাকি → উপরে ডামি কলার বসাতে হয় তার নাম <strong>DRIVER (Bottom-Up → Driver)</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Integration Tests = INTERFACE</code> | <code>Top-Down uses STUBS (Dummy Callee)</code> | <code>Bottom-Up uses DRIVERS (Dummy Caller)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Interface Between Modules</span>
+      <span class="kw">Big-Bang Integration (Hard Fault Isolation)</span>
+      <span class="kw">Top-Down Integration &amp; Stubs</span>
+      <span class="kw">Bottom-Up Integration &amp; Drivers</span>
+      <span class="kw">Sandwich / Hybrid Integration</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Interface + Big-Bang / Top-Down / Bottom-Up + MCQ)</span>
+    <p><strong>১ম অংশের সরাসরি উত্তর (২০২৫ BB AD ICT MCQ!):</strong> Integration Testing দুটি সফটওয়্যার ইউনিট বা মডিউলের মধ্যকার <strong>Interface</strong> (ডেটা পাসিং, প্যারামিটার ফরম্যাট, API কন্ট্রাক্ট, প্রোটোকল ও এরর হ্যান্ডলিং) টেস্ট করে!</p>
+    <ol class="steps">
+      <li><strong>১. Big-Bang Integration:</strong> সবগুলো মডিউল একেবারে শেষ হওয়া পর্যন্ত অপেক্ষা করে একসাথে জুড়ে দিয়ে টেস্ট করা! <em>সুবিধা:</em> ছোট সিস্টেমে দ্রুত; <em>অসুবিধা:</em> বাগ পেলে ২০টি মডিউলের ঠিক কোনটায় সমস্যা তা খুঁজে বের করা দুঃস্বপ্ন (Poor Fault Isolation)!</li>
+      <li><strong>২. Top-Down Integration (উপর → নিচে — ব্যবহার করে <u>Stubs</u>):</strong> মেইন/টপ-লেভেল মডিউল থেকে শুরু করে ধাপে ধাপে নিচের সাব-মডিউল জোড়া লাগানো হয়। নিচের মডিউলগুলো তখনো তৈরি না হলে তাদের বদলে নকল রেসপন্স দেওয়া ছোট ডামি ফাংশন বসানো হয়—যাকে বলে <strong>Stub (Called Program)</strong>! <em>সুবিধা:</em> শুরুতেই মূল কন্ট্রোল ও UI প্রোটোটাইপ দেখা যায়।</li>
+      <li><strong>৩. Bottom-Up Integration (নিচ → উপরে — ব্যবহার করে <u>Drivers</u>):</strong> নিচের ইউটিলিটি/ডেটাবেস মডিউল থেকে শুরু করে উপরের দিকে জোড়া লাগানো হয়। উপরের মেইন মডিউল তখনো রেডি না থাকায় নিচের মডিউলকে কল করার জন্য যে ডামি প্রোগ্রাম লেখা হয় তাকে বলে <strong>Driver (Calling Program)</strong>! <em>সুবিধা:</em> বাগ শনাক্ত করা সহজ ও ক্রিটিক্যাল লো-লেভেল লজিক আগে টেস্ট হয়; <em>অসুবিধা:</em> একদম শেষ না হওয়া পর্যন্ত মূল UI/প্রোটোটাইপ দেখা যায় না।</li>
+      <li><strong>৪. Sandwich (Hybrid) Integration:</strong> টপ-ডাউন এবং বটম-আপ দুটোই একসাথে মাঝের লেয়ারের দিকে মিলানো (বড় ব্যাংকিং সিস্টেমে সেরা!)।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <em>"Integration testing tests the ___ between two units"</em> → <strong>Interface!</strong> (2025 BB AD ICT MCQ!) ② <strong>Top-Down</strong> ব্যবহার করে = <strong>Stubs</strong> (নিচের ডামি ফাংশন); <strong>Bottom-Up</strong> ব্যবহার করে = <strong>Drivers</strong> (উপরের ডামি কলার)! ③ <strong>Stub</strong> = Called module; <strong>Driver</strong> = Calling module!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. What Integration Testing Tests</h6>
+    <p>Integration Testing verifies the <strong>Interface</strong> between interacting software units/modules—ensuring accurate parameter passing, data formats, API contracts, exception propagation, and shared state consistency.</p>
+    <h6>2. Comparison: Big-Bang vs. Top-Down vs. Bottom-Up Integration</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Strategy</th><th>Approach</th><th>Test Scaffold Used</th><th>Pros</th><th>Cons</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Big-Bang</strong></td><td>Combine all modules together at once at the end.</td><td>None</td><td>Simple setup for tiny systems.</td><td>Very hard fault localization; delays testing until all code is done.</td></tr>
+          <tr><td><strong>Top-Down</strong></td><td>Integrate from root/UI modules downward.</td><td><strong>Stubs</strong> (dummy lower callees)</td><td>Early architectural &amp; UI validation.</td><td>Critical low-level modules tested late; writing many stubs is tedious.</td></tr>
+          <tr><td><strong>Bottom-Up</strong></td><td>Integrate from lowest utility/DB modules upward.</td><td><strong>Drivers</strong> (dummy upper callers)</td><td>Easy fault isolation; core lower modules verified early.</td><td>No working top-level UI/prototype until the very end.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q14.4-5 ===== -->
+<article class="qa" id="qb14-4-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>Compare Black-Box Testing (Equivalence Partitioning, Boundary Value Analysis) and White-Box Testing (Basis Path Testing, Cyclomatic Complexity). <em>[2025 Officer IT PIN Test Cases]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Black-Box</strong> = বন্ধ কালো বাক্স—ভেতরের কোড দেখা যায় না, শুধু <strong>ইনপুট দিয়ে আউটপুট চেক</strong> (যেমন ৪-ডিজিট PIN: <code>999, 1000, 9999, 10000</code> = <strong>Boundary Value Analysis!</strong>)। আর <strong>White-Box (Glass-Box)</strong> = কাঁচের স্বচ্ছ বাক্স—ভেতরের প্রতিটি <strong><code>if/else</code> কোড লাইন ও পাথ</strong> দেখে টেস্ট করা (<strong>Statement/Branch/Basis Path Coverage!</strong>)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Black-Box = No Code (EP · BVA · Decision Table)</code> vs <code>White-Box = Sees Code (Statement · Branch · Path · Cyclomatic V(G))!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Black-Box (Behavioral / Specification-Based)</span>
+      <span class="kw">Equivalence Partitioning (EP)</span>
+      <span class="kw">Boundary Value Analysis (BVA)</span>
+      <span class="kw">White-Box (Structural / Code-Based)</span>
+      <span class="kw">Basis Path Testing &amp; Cyclomatic Complexity</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Black-Box বনাম White-Box + ব্যাংকিং BVA উদাহরণ + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. Black-Box Testing (কোড না দেখে শুধু ইনপুট-আউটপুট টেস্ট — QA টিম করে):</strong>
+        <ul>
+          <li><strong>Equivalence Partitioning (EP):</strong> ইনপুটগুলোকে সমতুল্য গ্রুপে ভাগ করে প্রতি গ্রুপ থেকে মাত্র ১টি প্রতিনিধি টেস্ট করা! যেমন ATM উত্তোলন সীমা <code>500 – 50,000 টাকা</code> → ৩টি গ্রুপ: Invalid কম (<code>200</code>), Valid (<code>5000</code>), Invalid বেশি (<code>80,000</code>)!</li>
+          <li><strong>Boundary Value Analysis (BVA — সবচেয়ে বেশি বাগ সীমানায় হয়!):</strong> ঠিক সীমানার মানগুলোতে (<code>min−1, min, min+1, max−1, max, max+1</code>) টেস্ট করা! যেমন ৪-ডিজিট PIN (2025 Officer IT!) বা <code>500–50,000</code>-এর জন্য টেস্ট করুন: <strong><code>499, 500, 501, 49999, 50000, 50001</code></strong>!</li>
+        </ul>
+      </li>
+      <li><strong>২. White-Box / Glass-Box Testing (ভেতরের সোর্স কোড দেখে টেস্ট — Developer করে):</strong>
+        <ul>
+          <li>লক্ষ্য: কোডের প্রতিটি লাইন (Statement Coverage), প্রতিটি <code>if/else</code> শাখা (Branch Coverage), এবং প্রতিটি স্বাধীন পথ (<strong>Basis Path Testing</strong>) অন্তত একবার চালানো!</li>
+          <li>কতগুলো স্বাধীন টেস্ট পাথ লাগবে তা বের করা হয় McCabe-এর <strong>Cyclomatic Complexity <code>V(G)</code></strong> দিয়ে!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Equivalence Partitioning (EP)</strong> ও <strong>Boundary Value Analysis (BVA)</strong> কোন টেস্টিং? → <strong>Black-Box Testing!</strong> ② <strong>Basis Path Testing, Branch Coverage, Loop Testing ও Cyclomatic Complexity</strong> কোন টেস্টিং? → <strong>White-Box Testing!</strong> ③ দুটোর মিশ্রণ (আংশিক আর্কিটেকচার/DB জ্ঞান + ইনপুট-আউটপুট) = <strong>Grey-Box Testing</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Comparison: Black-Box Testing vs. White-Box Testing</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Black-Box Testing (Functional / Behavioral)</th><th>White-Box Testing (Structural / Glass-Box)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Code Visibility</strong></td><td>Internal source code is <strong>hidden</strong>; tests against SRS only.</td><td>Full access to internal source code, control flow, and data structures.</td></tr>
+          <tr><td><strong>Performed By</strong></td><td>Independent QA Testers &amp; End-Users.</td><td>Software Developers &amp; White-Box QA Engineers.</td></tr>
+          <tr><td><strong>Typical Levels</strong></td><td>System Testing, UAT, Acceptance Testing.</td><td>Unit Testing, Low-Level Integration Testing.</td></tr>
+          <tr><td><strong>Core Techniques</strong></td><td><strong>Equivalence Partitioning (EP)</strong>, <strong>Boundary Value Analysis (BVA)</strong>, Decision Tables, State Transition.</td><td><strong>Statement/Branch/Condition Coverage</strong>, <strong>Basis Path Testing</strong>, <strong>Cyclomatic Complexity <code>V(G)</code></strong>.</td></tr>
+          <tr><td><strong>Banking Example</strong></td><td>Testing a 4-digit PIN field with 3 digits, 4 digits (<code>0000</code>, <code>9999</code>), 5 digits, letters, and SQLi strings (EP + BVA).</td><td>Verifying every <code>if/else</code> branch of <code>calculateOverdraftInterest()</code> using Basis Path test cases.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q14.4-6 ===== -->
+<article class="qa" id="qb14-4-q6">
+  <div class="qa-head">
+    <span class="qn-badge">৬</span>
+    <h5>Find the Cyclomatic Complexity <code>V(G)</code> of a program whose Control Flow Graph (CFG) has <code>10</code> edges and <code>8</code> nodes. State all three McCabe formulas and what <code>V(G)</code> represents.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> McCabe-এর ৩টি সূত্রই এক উত্তর দেয়: <strong><code>V(G) = E − N + 2P</code></strong> = <code>10 − 8 + 2(1) = <strong>4</strong></code>! এই <code>4</code> মানে কী? প্রোগ্রামটিতে ঠিক <strong>৪টি স্বাধীন পথ (Linearly Independent Paths)</strong> আছে—অর্থাৎ ১০০% Branch Coverage পেতে ন্যূনতম <strong>৪টি টেস্ট কেস</strong> লাগবে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>V(G) = E − N + 2P  =  Decision_Nodes + 1  =  Regions (R)</code> | <code>10 − 8 + 2 = 4!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">McCabe’s Cyclomatic Complexity V(G)</span>
+      <span class="kw">V(G) = E − N + 2P = 10 − 8 + 2 = 4</span>
+      <span class="kw">V(G) = Predicate Nodes (P_d) + 1</span>
+      <span class="kw">V(G) = Number of Regions (R)</span>
+      <span class="kw">Minimum Basis Path Test Cases</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ২ লাইনের অঙ্ক + ৩টি সূত্র + MCQ)</span>
+    <ol class="steps">
+      <li><strong>১. অঙ্কের সমাধান:</strong>
+        <ul>
+          <li>প্রদত্ত: Edges <code>E = 10</code>, Nodes <code>N = 8</code>, Connected Components <code>P = 1</code> (একটি একক প্রোগ্রাম/ফাংশন)।</li>
+          <li>সূত্র: <strong><code>V(G) = E − N + 2P</code></strong></li>
+          <li>মান বসিয়ে: <code>V(G) = 10 − 8 + 2(1) = 2 + 2 = <strong>4</strong></code>!</li>
+        </ul>
+      </li>
+      <li><strong>২. Cyclomatic Complexity <code>V(G) = 4</code>-এর অর্থ কী?</strong> প্রোগ্রামটির Control Flow Graph-এ সর্বোচ্চ <strong>৪টি Linearly Independent Basis Path</strong> আছে—অর্থাৎ কোডের প্রতিটি স্টেটমেন্ট ও ব্রাঞ্চ অন্তত একবার কভার করতে <strong>কমপক্ষে ৪টি টেস্ট কেস</strong> লিখতে হবে! (<code>V(G) ≤ 10</code> মানে সহজ ও নিরাপদ কোড; <code>V(G) &gt; 20</code> মানে জটিল ও বাগ-প্রবণ কোড → Refactor করতে হবে!)</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① McCabe-এর ৩টি সমতুল্য সূত্র: (১) <strong><code>E − N + 2P</code></strong>, (২) <strong><code>D + 1</code></strong> (যেখানে <code>D</code> = Predicate/Decision নোডের সংখ্যা, যেমন <code>if, while, for</code>), (৩) <strong><code>R</code></strong> (Planar গ্রাফের মোট বদ্ধ + ১টি বাইরের অসীম Region সংখ্যা)! ② কোনো <code>if/loop</code> না থাকলে (সরল রেখা) <code>V(G)</code> কত? → <strong><code>1</code></strong>! ③ Cyclomatic Complexity প্রবর্তন করেন <strong>Thomas J. McCabe (1976)</strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Calculation</h6>
+    <pre class="diagram">  Given:  Edges (E) = 10,  Nodes (N) = 8,  Connected Components (P) = 1 (single routine)
+
+  McCabe's Formula:   V(G) = E − N + 2P
+                      V(G) = 10 − 8 + 2(1)
+                      V(G) = 4</pre>
+    <p><strong>Final Answer:</strong> Cyclomatic Complexity <strong><code>V(G) = 4</code></strong>.</p>
+    <h6>2. Equivalent Formulas &amp; Testing Significance</h6>
+    <ul>
+      <li><strong>Three Equivalent Formulas:</strong> (1) <code>V(G) = E − N + 2P</code>, (2) <code>V(G) = D + 1</code> (number of binary decision/predicate nodes + 1), and (3) <code>V(G) = R</code> (total bounded regions + 1 outer unbounded region in a planar CFG).</li>
+      <li><strong>Significance:</strong> Defines the exact upper bound on the number of <em>linearly independent basis paths</em>—meaning at least <strong>4 test cases</strong> are required to guarantee 100% branch coverage. Higher <code>V(G)</code> (&gt; 10–15) signals high defect risk and poor maintainability.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q14.4-7 ===== -->
+<article class="qa" id="qb14-4-q7">
+  <div class="qa-head">
+    <span class="qn-badge">৭</span>
+    <h5>How would you test an ATM in a banking system? Write 10 critical test cases covering Functional, Negative/Boundary, Network-Failure, and Security scenarios. <em>[2019 BB BUET AME]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ATM টেস্ট করার ৪টি বালতি (<strong>F-N-F-S</strong>) মনে রাখলেই ১০টি টেস্ট কেস পানির মতো বের হবে! ① <strong>Functional (৩টি):</strong> বৈধ উত্তোলন, ব্যালেন্স চেক, রসিদ প্রিন্ট; ② <strong>Negative/Boundary (২টি):</strong> ব্যালেন্সের চেয়ে বেশি বা ৫০০-এর অ-গুণিতক (যেমন ৭৫০ টাকা!), ডেইলি লিমিট পার; ③ <strong>Network/Hardware Failure (২টি):</strong> টাকা না বেরিয়েই অ্যাকাউন্ট কাটলে <strong>Auto-Reversal!</strong>, ক্যাশ-ট্রে খালি/পাওয়ার কাট; ④ <strong>Security (৩টি):</strong> ৩ বার ভুল PIN → কার্ড লক, মেয়াদোত্তীর্ণ/ব্লকড কার্ড, সেশন টাইমআউট!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>ATM 4 Buckets = Functional · Negative/Boundary · Network/HW Crash (Auto-Reversal!) · Security (3-PIN Lock)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Functional &amp; Balance Deduction</span>
+      <span class="kw">Boundary &amp; Denomination Validation</span>
+      <span class="kw">Network Drop &amp; ISO-8583 Auto-Reversal</span>
+      <span class="kw">3-Attempt PIN Lockout &amp; Masking</span>
+      <span class="kw">Idle Session Timeout &amp; Hardware Faults</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ১০টি ক্রিটিক্যাল ATM টেস্ট কেস লেখার কৌশল)</span>
+    <p>২০১৯ বাংলাদেশ ব্যাংক (BUET) AME পরীক্ষায় সরাসরি এসেছিল! পরীক্ষায় শুধু গল্প না লিখে নিচের মতো <strong>৪ ক্যাটাগরির ১০টি সুবিন্যস্ত টেস্ট কেস (TC-01 থেকে TC-10) টেবিল আকারে</strong> লিখলেই ১০/১০ পাবেন:</p>
+    <ol class="steps">
+      <li><strong>Functional (TC-01 থেকে TC-03):</strong> (১) বৈধ কার্ড + সঠিক PIN + পর্যাপ্ত ব্যালেন্স → সঠিক নোট বের হবে, অ্যাকাউন্ট ডেবিট হবে ও SMS যাবে; (২) ব্যালেন্স ইনকোয়ারি ও মিনি-স্টেটমেন্ট সঠিক ব্যালেন্স দেখাবে; (৩) ট্রানজ্যাকশন ক্যানসেল করলে কার্ড নিরাপদে বেরিয়ে আসবে ও টাকা কাটবে না।</li>
+      <li><strong>Negative &amp; Boundary (TC-04 থেকে TC-05):</strong> (৪) ব্যালেন্সের চেয়ে বেশি বা ডেইলি লিমিটের (যেমন ৫০,০০০ টাকা) বেশি চাইলে রিজেক্ট করবে; (৫) ০/নেগেটিভ বা ATM-এর নোটের গুণিতক নয় (যেমন ৭৫০ টাকা যখন শুধু ৫০০/১০০০ নোট আছে) দিলে স্পষ্ট এরর মেসেজ দেখাবে।</li>
+      <li><strong>Network &amp; Hardware Edge Failure (TC-06 থেকে TC-07 — BUET-এর সবচেয়ে প্রিয়!):</strong> (৬) <strong>ক্যাশ ডিসপেন্স হওয়ার আগেই নেটওয়ার্ক ড্রপ / পাওয়ার ফেইল / নোট জ্যাম:</strong> গ্রাহক টাকা না পেলে ডেবিট হওয়া টাকা স্বয়ংক্রিয়ভাবে <strong>ISO-8583 Auto-Reversal</strong> হয়ে ফেরত আসতে হবে (Atomicity!); (৭) ATM ক্যাশ-বক্স খালি বা রসিদ পেপার শেষ হলে আগেই ওয়ার্নিং দেখাবে।</li>
+      <li><strong>Security (TC-08 থেকে TC-10):</strong> (৮) পরপর <strong>৩ বার ভুল PIN</strong> দিলে কার্ড সাময়িক লক/ক্যাপচার হবে ও ফ্রড অ্যালার্ট যাবে; (৯) মেয়াদোত্তীর্ণ (Expired) বা চুরি/ব্লকড কার্ড ঢোকালে সাথে সাথে প্রত্যাখ্যান করবে; (১০) স্ক্রিনে PIN সবসময় <code>****</code> মাস্ক থাকবে, ৩০–৬০ সেকেন্ড নিষ্ক্রিয় থাকলে <strong>Auto Session Timeout</strong> হবে এবং একাধিক চ্যানেলে একসাথে উত্তোলনে Race Condition হবে না!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① ATM ও Core Banking Switch-এর মধ্যে লেনদেনের আন্তর্জাতিক মেসেজিং স্ট্যান্ডার্ড কোনটি? → <strong>ISO 8583</strong>! ② ক্যাশ বের না হয়ে টাকা কেটে গেলে অটো ফেরত আসার প্রক্রিয়া = <strong>Auto-Reversal (ACID Atomicity)</strong>! ③ PIN এনক্রিপশন ও যাচাইয়ের জন্য ATM ও ব্যাংকে ব্যবহৃত বিশেষ সিকিউরিটি হার্ডওয়্যার = <strong>HSM (Hardware Security Module)</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>10 Critical ATM Test Cases (Functional, Boundary, Failure &amp; Security)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>ID</th><th>Category</th><th>Test Scenario / Input</th><th>Expected Result</th></tr></thead>
+        <tbody>
+          <tr><td><strong>TC-01</strong></td><td>Functional</td><td>Valid active card + correct PIN + withdrawal within balance &amp; daily limit.</td><td>Exact cash dispensed, account debited accurately, receipt/SMS generated, card ejected.</td></tr>
+          <tr><td><strong>TC-02</strong></td><td>Functional</td><td>Balance inquiry &amp; mini-statement request.</td><td>Displays exact real-time ledger &amp; available balance matching CBS.</td></tr>
+          <tr><td><strong>TC-03</strong></td><td>Functional</td><td>User presses "Cancel" mid-transaction before confirmation.</td><td>Transaction aborted, zero account debit, card ejected safely.</td></tr>
+          <tr><td><strong>TC-04</strong></td><td>Negative / BVA</td><td>Withdrawal exceeding available balance or daily ATM limit (e.g., <code>limit + 500</code>).</td><td>Declined with "Insufficient Funds / Daily Limit Exceeded"; zero debit.</td></tr>
+          <tr><td><strong>TC-05</strong></td><td>Negative / BVA</td><td>Invalid amount: <code>0</code>, negative, or non-multiple of available notes (e.g., BDT 750).</td><td>Rejected with clear denomination prompt; no host debit sent.</td></tr>
+          <tr><td><strong>TC-06</strong></td><td>Network Failure</td><td>Network timeout / power outage / dispenser jam <em>after</em> host debit but before cash exits.</td><td><strong>ISO-8583 Auto-Reversal</strong> automatically restores debited funds (ACID Atomicity) &amp; logs incident.</td></tr>
+          <tr><td><strong>TC-07</strong></td><td>Hardware Edge</td><td>Cash cassette empty or receipt printer out of paper.</td><td>ATM displays "Out of Service" (if no cash) or warns "No receipt paper — Continue?" before debit.</td></tr>
+          <tr><td><strong>TC-08</strong></td><td>Security</td><td>3 consecutive incorrect PIN entries.</td><td>Card temporarily blocked/retained, fraud alert sent to customer &amp; SOC.</td></tr>
+          <tr><td><strong>TC-09</strong></td><td>Security</td><td>Insert expired, hotlisted (stolen), or cloned magnetic-stripe card (EMV chip fallback).</td><td>Immediately rejected; EMV chip/PIN cryptogram enforced; event logged.</td></tr>
+          <tr><td><strong>TC-10</strong></td><td>Security / Concurrency</td><td>Idle inactivity &gt; 45 sec, PIN masking check, and simultaneous ATM + Mobile withdrawal.</td><td>PIN masked as <code>****</code>; auto session timeout &amp; card eject; DB row lock prevents double-spend.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q14.4-8 ===== -->
+<article class="qa" id="qb14-4-q8">
+  <div class="qa-head">
+    <span class="qn-badge">৮</span>
+    <h5>Differentiate Alpha Testing and Beta Testing; differentiate Smoke Testing and Sanity Testing.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ① <strong>Alpha</strong> = সফটওয়্যার বানানো কোম্পানির <strong>ভেতরের ল্যাবে (Internal Team)</strong> টেস্ট; <strong>Beta</strong> = বাইরের <strong>আসল গ্রাহকদের হাতে (Real Environment)</strong> লিমিটেড রিলিজ! ② <strong>Smoke Testing</strong> = নতুন টিভির প্লাগ লাগিয়ে দেখা <strong>"ধোঁয়া বেরোচ্ছে কি না!"</strong> (পুরো সিস্টেমের ওপর দিয়ে ভাসাভাসা কিন্তু চওড়া চেক — <strong>Shallow &amp; Wide</strong>); <strong>Sanity Testing</strong> = নির্দিষ্ট একটা বাগ ফিক্স করার পর শুধু সেই অংশটা <strong>গভীরভাবে চেক</strong> (<strong>Narrow &amp; Deep</strong>)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Alpha = In-House (Dev Site) · Beta = Real Users (Customer Site)</code> | <code>Smoke = Shallow &amp; Wide (Build Health) · Sanity = Narrow &amp; Deep (Bug Fix Check)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Alpha (Internal Lab, White+Black Box)</span>
+      <span class="kw">Beta (External Real Users, Black-Box)</span>
+      <span class="kw">Smoke Testing (Build Verification — Shallow &amp; Wide)</span>
+      <span class="kw">Sanity Testing (Targeted Fix — Narrow &amp; Deep)</span>
+      <span class="kw">Subsets of Acceptance &amp; Regression Testing</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় দুটি জোড়া পার্থক্য + MCQ ট্র্যাপ)</span>
+    <ol class="steps">
+      <li><strong>১. Alpha Testing বনাম Beta Testing (উভয়েই User Acceptance Testing-এর অংশ!):</strong>
+        <ul>
+          <li><strong>Alpha Testing:</strong> সফটওয়্যার রিলিজের আগে <strong>ডেভেলপার কোম্পানির নিজের অফিসে (In-house Lab)</strong> ইন্টারনাল QA/কর্মীদের দিয়ে টেস্ট করা হয় (White-Box + Black-Box দুটোই)। বাগ পেলে সাথে সাথে ফিক্স করা যায়।</li>
+          <li><strong>Beta Testing:</strong> Alpha-র পর সফটওয়্যারের একটি Beta ভার্সন সীমিত সংখ্যক <strong>আসল বাইরের গ্রাহকদের হাতে (Real-World Environment)</strong> দেওয়া হয় (শুধু Black-Box)। এর উদ্দেশ্য বাস্তব ডিভাইস/নেটওয়ার্কে অজানা বাগ ও ইউজার ফিডব্যাক সংগ্রহ করা!</li>
+        </ul>
+      </li>
+      <li><strong>২. Smoke Testing বনাম Sanity Testing:</strong>
+        <ul>
+          <li><strong>Smoke Testing ("Build Verification Testing" — Shallow &amp; Wide):</strong> নতুন একটা Build আসার পর গভীর টেস্টিংয়ে যাওয়ার আগেই পুরো অ্যাপের মূল ফাংশনগুলো (লগইন, হোমপেজ, বেসিক ট্রান্সফার) চালু হচ্ছে কি না দ্রুত ওপর-ওপর চেক করা! Smoke ফেল করলে Build সরাসরি রিজেক্ট! (প্রায়ই Automated হয়।)</li>
+          <li><strong>Sanity Testing ("Surface-Level Targeted Verification" — Narrow &amp; Deep):</strong> স্ট্যাবল বিল্ডে ছোট্ট কোনো বাগ ফিক্স বা কোড চেঞ্জ করার পর পুরো Regression না চালিয়ে শুধু <strong>পরিবর্তিত নির্দিষ্ট মডিউলটা গভীরভাবে চেক</strong> করা যে ফিক্সটা কাজ করছে কি না! (সাধারণত Unscripted/Manual হয়।)</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① আগে কোনটা হয়: Alpha নাকি Beta? → <strong>আগে Alpha, পরে Beta!</strong> ② <strong>Build Verification Testing (BVT)</strong> কোন টেস্টিংয়ের অপর নাম? → <strong>Smoke Testing!</strong> ③ <strong>Shallow &amp; Wide</strong> = <strong>Smoke Testing</strong>; <strong>Narrow &amp; Deep</strong> = <strong>Sanity Testing</strong> (Regression Testing-এর একটি ছোট সাবসেট!)।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Alpha Testing vs. Beta Testing</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Alpha Testing</th><th>Beta Testing</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Environment</strong></td><td>Controlled <strong>developer-site</strong> lab environment.</td><td>Real-world <strong>customer/production-like</strong> environment.</td></tr>
+          <tr><td><strong>Testers</strong></td><td>Internal QA engineers / organization employees.</td><td>External real end-users / pilot customers.</td></tr>
+          <tr><td><strong>Technique</strong></td><td>Both White-Box and Black-Box testing.</td><td>Strictly <strong>Black-Box</strong> testing.</td></tr>
+          <tr><td><strong>Timing &amp; Goal</strong></td><td>Precedes Beta; catches major bugs before external exposure.</td><td>Follows Alpha; validates real-world usability, reliability &amp; feedback.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h6>2. Smoke Testing vs. Sanity Testing</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Smoke Testing (Build Verification Testing)</th><th>Sanity Testing</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Scope</strong></td><td><strong>Shallow &amp; Wide:</strong> checks core critical paths across the whole build.</td><td><strong>Narrow &amp; Deep:</strong> targets specific bug fixes or newly modified features.</td></tr>
+          <tr><td><strong>Goal</strong></td><td>Verify build stability ("Is this build stable enough for full QA?").</td><td>Verify rationality ("Did the targeted fix work without breaking nearby logic?").</td></tr>
+          <tr><td><strong>Execution</strong></td><td>Usually <strong>documented and automated</strong> in CI/CD pipelines.</td><td>Usually <strong>unscripted/manual</strong> subset of Regression Testing.</td></tr>
+          <tr><td><strong>Performed On</strong></td><td>Every new, initial, or unstable build.</td><td>Relatively stable builds after minor patches/fixes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
 
 
-        
-        <h4 class="sub" id="qb14-gap">১৪.৫ Exam-Gap Supplement (Answered): Git Version Control ও Effort Estimation (UFP / COCOMO)</h4>
+        <h4 class="sub" id="qb14-gap">১৪.৫ Exam-Gap Supplement: Git Version Control ও Effort Estimation (UFP / COCOMO)</h4>
 
 <!-- ===== GAP SE Q1 ===== -->
 <article class="qa" id="qb14-gap-q1">
@@ -80404,7 +81776,7 @@ public class CylinderCalculator {
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 · OOP/Algo (+2 Gap)</button></td><td>✅ 25/25</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb12')">qb12 · Quant/Eng/Focus</button></td><td>⏳ 0/74</td><td class="pm-dot-md">🟡 Med (Math/Eng)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb13')">qb13 · Hybrid Math</button></td><td>✅ 17/17</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
-              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SE/UML (+2 Gap)</button></td><td>🟡 2/27</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb14')">qb14 · SE/UML (+2 Gap)</button></td><td>✅ 27/27</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb15')">qb15 · Code Tracing</button></td><td>✅ 22/22</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb16')">qb16 · Adv DSA &amp; Coding</button></td><td>✅ 21/21</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb17')">qb17 · Electronics/Comm</button></td><td>⏳ 0/17</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td><td class="pm-dot-hi">🔴 Must (DU!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td><td class="pm-dot-lo">⚪ Skip</td></tr>
@@ -80459,7 +81831,7 @@ public class CylinderCalculator {
             <div class="pm-tier-title">🔵 Priority 3 — BUET-এর ট্রাম্প-কার্ড (~১৫%): TOC/DFA, SE/UML, Security, Discrete Math</div>
             <div class="pm-chips">
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb19-1')">qb19.1 · DFA / NFA / Compiler / Regex</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SDLC, Coupling, UML, Testing</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb14')">qb14 · SDLC, Coupling, UML, Testing</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb14-gap')">★ Git Commit vs Push &amp; UFP</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb4-2')">qb4.2 &amp; 4.4 · RSA Math, SQLi, XSS</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb8-gap-q3')">★ A* Heuristic vs BFS</button>
@@ -80504,7 +81876,7 @@ public class CylinderCalculator {
               <button class="jump-chip" type="button" onclick="jumpToBank('qb15')">qb15 · C/Java/Python Tracing</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb16')">qb16 · Heap, Hashing, DP, Coding</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb7')">qb7 · ER, SQL, Normalization, ACID</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SDLC/Agile, UML, Testing</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb14')">qb14 · SDLC/Agile, UML, Testing</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb14-gap')">★ Git Commit vs Push</button>
             </div>
           </div>
@@ -80653,7 +82025,7 @@ public class CylinderCalculator {
           <div class="pm-tier t2">
             <div class="pm-tier-title">🟡 Priority 2 — SE, Coding, Web, Banking IT ও Focus Writing (৪০%)</div>
             <div class="pm-chips">
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SQA, Agile vs Waterfall, UML Use-Case/Class</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb14')">qb14 · SQA, Agile vs Waterfall, UML Use-Case/Class</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb14-gap-q2')">★ UFP/COCOMO Effort Math</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb9')">qb9 · REST vs SOAP, HTTP Persistent/Non-Persistent</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 &amp; qb16 · QuickSort, BST, Max Heap, Matrix/Prime</button>
@@ -80704,7 +82076,7 @@ public class CylinderCalculator {
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb2-gap')">★ Active Directory &amp; Workgroup</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb11-gap-q2')">★ ATM PIN Verification Flowchart</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 &amp; qb16 · Hashing, BST, DP Properties, MST, Catalan</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb14-4')">qb14.4 · Unit/Integration/System/UAT Testing</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb14-4')">qb14.4 · Unit/Integration/System/UAT Testing</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb19-1')">qb19.1 · DFA Valid Filename</button>
             </div>
           </div>
