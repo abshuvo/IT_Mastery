@@ -1417,7 +1417,10 @@
         </div>
         <div class="sb-group"><button>ব্যাংক ১১ · Programming</button>
           <a href="#qb11">প্রশ্নব্যাংক ১১ · Programming, OOP ও Algorithm</a>
-          <a href="#qb11-gap">১১.১ ★ Gap: 2-Stack Queue, Flowchart</a>
+          <a href="#qb11-1">১১.১ OOP Core (Q1–Q10)</a>
+          <a href="#qb11-2">১১.২ Sorting, Complexity &amp; DSA (Q11–Q19)</a>
+          <a href="#qb11-3">১১.৩ Recursion, Coding &amp; Pointers (Q20–Q23)</a>
+          <a href="#qb11-gap">১১.৪ ★ Gap: 2-Stack Queue, Flowchart</a>
         </div>
         <div class="sb-group"><button>ব্যাংক ১২ · Quant &amp; English</button>
           <a href="#qb12">প্রশ্নব্যাংক ১২ · Quant, English ও Non-tech</a>
@@ -73264,32 +73267,1877 @@ function reduce(String word, Iterator&lt;Int&gt; values):
 
   <h3 class="sec" id="qb11">প্রশ্নব্যাংক ১১: Programming, OOP ও Algorithm</h3>
 
-        <div class="q"><b>1.</b> Differentiate object-oriented and procedural programming.</div>
-        <div class="q"><b>2.</b> Explain the four pillars of OOP with examples.</div>
-        <div class="q"><b>3.</b> Differentiate method overloading and overriding with code.</div>
-        <div class="q"><b>4.</b> Explain constructors, destructors and their types.</div>
-        <div class="q"><b>5.</b> Differentiate abstract class and interface.</div>
-        <div class="q"><b>6.</b> Differentiate static and dynamic binding; explain virtual functions.</div>
-        <div class="q"><b>7.</b> Explain access specifiers, the this pointer and friend functions.</div>
-        <div class="q"><b>8.</b> Explain inheritance types and the diamond problem.</div>
-        <div class="q"><b>9.</b> Explain exception handling.</div>
-        <div class="q"><b>10.</b> Write a BankAccount class with deposit and withdraw methods, demonstrating encapsulation.</div>
-        <div class="q"><b>11.</b> Write the merge sort function and state its complexity.</div>
-        <div class="q"><b>12.</b> Compare bubble, selection, insertion, merge and quick sort.</div>
-        <div class="q"><b>13.</b> Write binary search and state its complexity.</div>
-        <div class="q"><b>14.</b> Explain Big-O notation and the merge sort recurrence.</div>
-        <div class="q"><b>15.</b> Convert (A+B)*C−D/E to postfix and evaluate a given postfix expression.</div>
-        <div class="q"><b>16.</b> Compare array and linked list; reverse a linked list.</div>
-        <div class="q"><b>17.</b> Insert given keys into a BST and write the inorder, preorder and postorder traversals.</div>
-        <div class="q"><b>18.</b> Explain hash tables and collision handling.</div>
-        <div class="q"><b>19.</b> Explain BFS, DFS and Dijkstra’s algorithm.</div>
-        <div class="q"><b>20.</b> Compare recursion and iteration; write factorial and Fibonacci.</div>
-        <div class="q"><b>21.</b> Write programs to check prime, check palindrome and swap two numbers without a temporary variable.</div>
-        <div class="q"><b>22.</b> Explain call by value versus call by reference; arrays versus pointers.</div>
-        <div class="q"><b>23.</b> Differentiate compiler, interpreter and assembler.</div>
+        <h4 class="sub" id="qb11-1">১১.১ Object-Oriented Programming (OOP) Core (Q1–Q10)</h4>
 
-  
-        <h4 class="sub" id="qb11-gap">১১.১ Exam-Gap Supplement (Answered): Queue using Two Stacks ও Algorithm Flowcharts</h4>
+<div class="concept-box">
+  <div class="cb-title">📘 কনসেপ্ট ফাউন্ডেশন ১ — একদম জিরো থেকে OOP (Object-Oriented Programming) বোঝার সহজ গল্প!</div>
+  <p>প্রোগ্রামিং বা OOP-তে দুর্বল হলে একদম ভয় পাবেন না! মাত্র ৩ মিনিটে নিচের বাস্তব উদাহরণটি পড়লেই Q1 থেকে Q10 পর্যন্ত সব প্রশ্ন আপনার কাছে জলের মতো পরিষ্কার হয়ে যাবে:</p>
+  <ol class="steps">
+    <li><strong>Class বনাম Object (নকশা বনাম আসল জিনিস):</strong> একটি বাড়ির <strong>ব্লু-প্রিন্ট / নকশা</strong> হলো <strong>Class</strong> (এটি নিজে কোনো মেমোরি নেয় না, শুধু বলে দেয় কী কী তথ্য ও কাজ থাকবে)। সেই নকশা দেখে তৈরি আসল বাড়িগুলো (বাড়ি ১, বাড়ি ২) হলো <strong>Object</strong> (এরা RAM-এ আসল মেমোরি নেয়)! যেমন: <code>BankAccount</code> হলো Class; আর <em>রহিমের অ্যাকাউন্ট</em> ও <em>করিমের অ্যাকাউন্ট</em> হলো ২টি আলাদা Object!</li>
+    <li><strong>কেন পুরোনো Procedural (C) ছেড়ে OOP (C++/Java) এলো?</strong> পুরোনো প্রোগ্রামিংয়ে (POP) ডেটা (যেমন <code>balance</code>) খোলা রাস্তায় (Global Variable) পড়ে থাকত—যেকোনো ফাংশন ভুল করে <code>balance = -99999</code> করে দিতে পারত! OOP-তে ডেটা (<code>private balance</code>) আর সেই ডেটা ব্যবহারের ফাংশন (<code>deposit()</code>, <code>withdraw()</code>) একসাথে তালাবদ্ধ ক্যাপসুলে ভরে দেওয়া হয়—এটাই <strong>Encapsulation</strong>!</li>
+    <li><strong>OOP-এর ৪টি পিলার ১ লাইনে:</strong>
+      <ul>
+        <li><strong>Encapsulation (তালাবদ্ধ ক্যাপসুল):</strong> ডেটা (<code>private</code>) লুকিয়ে রাখা + নিরাপদ ফাংশন (<code>public</code>) দিয়ে কন্ট্রোল করা।</li>
+        <li><strong>Abstraction (জরুরি বাটন দেখানো, ভেতরের জটিলতা লুকানো):</strong> ATM মেশিনে শুধু "Withdraw" বাটন দেখা যায়; ভেতরে সার্ভার/SQL কীভাবে চলে তা গ্রাহকের জানার দরকার নেই!</li>
+        <li><strong>Inheritance (উত্তরাধিকার):</strong> বাবা ক্লাসের (<code>Account</code>) গুণগুলো ছেলে ক্লাস (<code>SavingsAccount</code>, <code>LoanAccount</code>) বিনা পরিশ্রমে পেয়ে যায় (কোড রি-ইউজ!)।</li>
+        <li><strong>Polymorphism (এক নাম, বহু রূপ):</strong> একই <code>calculateInterest()</code> বাটন <code>SavingsAccount</code>-এ ৬% আর <code>FDR</code>-এ ১০% হিসাব করে!</li>
+      </ul>
+    </li>
+    <li><strong>Compile-time বনাম Run-time (কখন সিদ্ধান্ত হয়?):</strong> কোড চালানোর <em>আগেই</em> কম্পাইলার ঠিক করে ফেললে = <strong>Compile-time / Static</strong> (যেমন Method Overloading); আর প্রোগ্রাম <em>চলার সময়</em> আসল অবজেক্ট দেখে ঠিক করলে = <strong>Run-time / Dynamic</strong> (যেমন Method Overriding + Virtual Function)!</li>
+  </ol>
+</div>
+
+<!-- ===== Q1 ===== -->
+<article class="qa" id="qb11-q1">
+  <div class="qa-head">
+    <span class="qn-badge">১</span>
+    <h5>Differentiate Object-Oriented Programming (OOP) and Procedural Oriented Programming (POP).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Procedural (POP)</strong> হলো রান্নার <strong>ধাপে ধাপে রেসিপি (Functions first)</strong>—সব মসলা (Global Data) খোলা টেবিলে পড়ে থাকে, যে কেউ হাত দিতে পারে! আর <strong>OOP</strong> হলো আধুনিক <strong>ব্যাংক ব্রাঞ্চ (Objects first)</strong>—প্রতিটি কাউন্টারের (Object) ক্যাশ-বক্স তালাবদ্ধ (<code>private</code>), শুধু নিয়ম মেনে (<code>methods</code>) লেনদেন করা যায়!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>POP = Top-Down · Functions · No Security (C)</code> vs <code>OOP = Bottom-Up · Objects · Data Hiding (C++/Java)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Top-Down vs Bottom-Up Approach</span>
+      <span class="kw">Functions vs Objects</span>
+      <span class="kw">Data Hiding &amp; Access Specifiers</span>
+      <span class="kw">Code Reusability (Inheritance)</span>
+      <span class="kw">Overloading &amp; Polymorphism</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + উদাহরণ + MCQ ফ্যাক্টস)</span>
+    <p>প্রোগ্রাম লেখার দুটি প্রধান দর্শন বা স্টাইল হলো <strong>Procedural (POP)</strong> এবং <strong>Object-Oriented (OOP)</strong>:</p>
+    <ol class="steps">
+      <li><strong>১. Procedural Programming (POP) কী?</strong>
+        <ul>
+          <li>এখানে পুরো সমস্যাটিকে অনেকগুলো ছোট ছোট <strong>ফাংশন বা ধাপে (Procedures)</strong> ভাগ করা হয়—অর্থাৎ মূল গুরুত্ব হলো <strong>"কী কাজ করতে হবে (Algorithm/Functions)"</strong>, ডেটার নিরাপত্তার দিকে নয়!</li>
+          <li><strong>ডিজাইন দিক (Top-Down):</strong> বড় মেইন প্রোগ্রাম থেকে শুরু করে নিচের দিকে ছোট ফাংশনে ভাগ হয় (<code>main() → input() → calc() → print()</code>)।</li>
+          <li><strong>বড় সমস্যা:</strong> ডেটাগুলো বেশিরভাগ সময় Global থাকে, তাই বড় ব্যাংকিং সফটওয়্যারে এক ফাংশনের ভুলে আরেক ফাংশনের ডেটা নষ্ট হয়ে যায়। উদাহরণ: <strong>C, Pascal, Fortran, BASIC</strong>।</li>
+        </ul>
+      </li>
+      <li><strong>২. Object-Oriented Programming (OOP) কী?</strong>
+        <ul>
+          <li>এখানে পুরো সফটওয়্যারটিকে বাস্তব জগতের <strong>অবজেক্টে (Objects)</strong> ভাগ করা হয়—যেমন <code>Customer</code>, <code>Account</code>, <code>ATM</code>। প্রতিটি অবজেক্টের ভেতর তার <strong>নিজের ডেটা + নিজের ফাংশন</strong> একসাথে বাঁধা থাকে!</li>
+          <li><strong>ডিজাইন দিক (Bottom-Up):</strong> প্রথমে ছোট ছোট নির্ভরযোগ্য ক্লাস/অবজেক্ট বানানো হয়, তারপর সেগুলো জুড়ে বিশাল সফটওয়্যার তৈরি হয়।</li>
+          <li><strong>বড় সুবিধা:</strong> <code>private</code> দিয়ে ডেটা লুকানো যায় (<strong>Data Hiding</strong>), <strong>Inheritance</strong> দিয়ে পুরোনো কোড বারবার ব্যবহার করা যায়, এবং বড় টিম মিলে সহজে মেইনটেইন করতে পারে। উদাহরণ: <strong>C++, Java, C#, Python</strong>।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>POP</strong> অনুসরণ করে <strong>Top-Down</strong> approach; <strong>OOP</strong> অনুসরণ করে <strong>Bottom-Up</strong> approach! ② POP-এ মূল ইউনিট = <strong>Function</strong>; OOP-এ মূল ইউনিট = <strong>Object</strong>। ③ <strong>C</strong> হলো Pure Procedural; <strong>C++</strong> হলো Hybrid (POP + OOP দুটোই সাপোর্ট করে); <strong>Java / C#</strong> হলো Object-Oriented (Smalltalk হলো ১০০% Pure OOP যেখানে এমনকি সংখ্যাও অবজেক্ট!)। ④ POP-এ Access Specifier (<code>private/protected</code>) ও Function Overloading নেই।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Comparison: Procedural Oriented Programming (POP) vs. Object-Oriented Programming (OOP)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Procedural Oriented Programming (POP)</th><th>Object-Oriented Programming (OOP)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Core Philosophy</strong></td><td>Divides a program into sequential <strong>functions / procedures</strong>; focuses on <em>how</em> tasks execute.</td><td>Models software around real-world <strong>objects</strong> bundling data and behavior; focuses on <em>data</em>.</td></tr>
+          <tr><td><strong>Design Approach</strong></td><td><strong>Top-Down</strong> approach (decompose main task into sub-functions).</td><td><strong>Bottom-Up</strong> approach (build modular classes first, then compose the system).</td></tr>
+          <tr><td><strong>Data Security</strong></td><td>Low — global data freely moves across functions; no access modifiers.</td><td><strong>High</strong> — <code>private</code>/<code>protected</code> access specifiers enforce <strong>Data Hiding &amp; Encapsulation</strong>.</td></tr>
+          <tr><td><strong>Code Reusability</strong></td><td>Limited to calling utility functions or copy-pasting code.</td><td><strong>Extensive</strong> via <strong>Inheritance</strong>, Composition, and Polymorphism.</td></tr>
+          <tr><td><strong>Overloading</strong></td><td>Not supported (every function must have a unique name).</td><td>Supported (Function/Method Overloading and Operator Overloading in C++).</td></tr>
+          <tr><td><strong>Communication</strong></td><td>Functions call one another passing global/local parameters.</td><td>Objects communicate through <strong>message passing</strong> (method invocations).</td></tr>
+          <tr><td><strong>Scalability</strong></td><td>Hard to maintain in large multi-developer enterprise systems.</td><td>Ideal for large, complex enterprise applications (Core Banking, ERP, Web Apps).</td></tr>
+          <tr><td><strong>Examples</strong></td><td>C, Pascal, Fortran, COBOL, BASIC.</td><td>C++, Java, C#, Python, Ruby, Smalltalk.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q2 ===== -->
+<article class="qa" id="qb11-q2">
+  <div class="qa-head">
+    <span class="qn-badge">২</span>
+    <h5>Explain the four pillars of OOP (Encapsulation, Abstraction, Inheritance, Polymorphism) with real-world banking examples and code.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>A-P-I-E</strong> (একটা আপেল পাই!): <strong>A</strong>bstraction = গাড়ির স্টিয়ারিং দেখানো, ইঞ্জিন লুকানো; <strong>P</strong>olymorphism = একই "Pay" বাটনে কার্ড/বিকাশ/ক্যাশ সব চলে; <strong>I</strong>nheritance = বাবার সম্পত্তি ছেলের পাওয়া; <strong>E</strong>ncapsulation = ওষুধের ক্যাপসুলের ভেতর ডেটা নিরাপদে ঢেকে রাখা!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>A-P-I-E = Abstraction · Polymorphism · Inheritance · Encapsulation</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Encapsulation (Data Hiding + Bundling)</span>
+      <span class="kw">Abstraction (Essential Interface Only)</span>
+      <span class="kw">Inheritance (IS-A &amp; Reusability)</span>
+      <span class="kw">Polymorphism (Compile-Time &amp; Run-Time)</span>
+      <span class="kw">Getters/Setters &amp; Dynamic Dispatch</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৪টি পিলার + পার্থক্য + MCQ ফ্যাক্টস)</span>
+    <p>OOP-এর পুরো ইমারত দাঁড়িয়ে আছে নিচের <strong>৪টি মূল স্তম্ভের (4 Pillars)</strong> ওপর:</p>
+    <ol class="steps">
+      <li><strong>১. Encapsulation (ক্যাপসুলের ভেতর ডেটা ও ফাংশন একত্রে নিরাপদ রাখা):</strong>
+        <ul>
+          <li>একটি ক্লাসের ডেটা (Variables) এবং সেই ডেটা পরিবর্তন করার মেথডগুলোকে একসাথে বেঁধে ফেলা এবং ডেটাগুলোকে <strong><code>private</code></strong> করে বাইরের সরাসরি হাত থেকে রক্ষা করা (<strong>Data Hiding</strong>)।</li>
+          <li><strong>ব্যাংকিং উদাহরণ:</strong> গ্রাহকের <code>balance</code> ভেরিয়েবলটি <code>private</code> থাকবে! কেউ সরাসরি <code>acc.balance = -50000</code> লিখতে পারবে না—টাকা তুলতে হলে অবশ্যই <code>withdraw()</code> মেথড দিয়ে যেতে হবে, যা আগে ব্যালেন্স ও PIN যাচাই করবে!</li>
+        </ul>
+      </li>
+      <li><strong>২. Abstraction (জটিলতা লুকিয়ে শুধু প্রয়োজনীয় অংশ দেখানো):</strong>
+        <ul>
+          <li>"কাজটি <strong>কী করে (What)</strong>" তা দেখানো, কিন্তু "ভেতরে <strong>কীভাবে করে (How)</strong>" তা লুকিয়ে রাখা!</li>
+          <li><strong>ব্যাংকিং উদাহরণ:</strong> ATM স্ক্রিনে আপনি শুধু <code>withdrawCash(5000)</code> বাটনে চাপ দেন। ভেতরে কীভাবে PIN এনক্রিপ্ট হচ্ছে, ISO-8583 মেসেজ কোর ব্যাংকে যাচ্ছে, ডেটাবেস লক হচ্ছে—তা আপনার জানার দরকার নেই! কোডে এটি <strong>Abstract Class</strong> ও <strong>Interface</strong> দিয়ে করা হয়।</li>
+          <li><em>(অনেকেই গুলিয়ে ফেলেন!)</em> <strong>Encapsulation vs Abstraction:</strong> Encapsulation হলো <strong>"নিরাপত্তার জন্য ডেটা লুকানো"</strong> (Implementation level — <code>private</code> + getter/setter); আর Abstraction হলো <strong>"সহজ ব্যবহারের জন্য জটিল ডিজাইন লুকানো"</strong> (Design level — Interface / Abstract Class)!</li>
+        </ul>
+      </li>
+      <li><strong>৩. Inheritance (উত্তরাধিকার — <code>IS-A</code> সম্পর্ক):</strong>
+        <ul>
+          <li>একটি পুরোনো ক্লাস (<strong>Parent / Base / Superclass</strong>) থেকে তার প্রপার্টি ও মেথডগুলো নতুন ক্লাসে (<strong>Child / Derived / Subclass</strong>) নিয়ে আসা, যাতে একই কোড বারবার লিখতে না হয়!</li>
+          <li><strong>ব্যাংকিং উদাহরণ:</strong> <code>Account</code> (Parent ক্লাসে আছে <code>accNo, balance, deposit()</code>) → এখান থেকে <code>SavingsAccount</code> (যোগ করল <code>interestRate</code>) এবং <code>CurrentAccount</code> (যোগ করল <code>overdraftLimit</code>) ইনহেরিট করল!</li>
+        </ul>
+      </li>
+      <li><strong>৪. Polymorphism ("Poly" = বহু, "Morph" = রূপ):</strong>
+        <ul>
+          <li>একই নামের মেথড বা অপারেটর পরিস্থিতি বা অবজেক্ট ভেদে <strong>ভিন্ন ভিন্ন আচরণ</strong> করে!</li>
+          <li><strong>২ প্রকার:</strong> (ক) <strong>Compile-time (Static) Polymorphism:</strong> Method Overloading ও Operator Overloading (যেমন <code>transfer(acc, amt)</code> বনাম <code>transfer(acc, amt, currency)</code>)। (খ) <strong>Run-time (Dynamic) Polymorphism:</strong> Method Overriding (যেমন <code>Account a = new SavingsAccount(); a.calcInterest();</code> চালালে Savings-এর সুদ হিসাব হবে, আর <code>new FDRAccount()</code> হলে FDR-এর সুদ হিসাব হবে!)।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Global variable</strong> ব্যবহার করলে <strong>Encapsulation</strong> অর্জিত হয় না (2025 BB AD ICT MCQ!)। ② <strong>Encapsulation</strong> অর্জন করা হয় <code>private</code> fields + <code>public</code> getters/setters দিয়ে; <strong>Abstraction</strong> অর্জন করা হয় <code>abstract class</code> ও <code>interface</code> দিয়ে। ③ Inheritance-কে বলা হয় <strong>"IS-A"</strong> সম্পর্ক (যেমন <code>SavingsAccount IS-A Account</code>); Composition-কে বলা হয় <strong>"HAS-A"</strong> সম্পর্ক (যেমন <code>Bank HAS-A Branch</code>)! ④ Run-time Polymorphism-এর অপর নাম <strong>Dynamic Method Dispatch / Late Binding</strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>The Four Pillars of OOP</h6>
+    <ol class="steps">
+      <li><strong>Encapsulation:</strong> Wrapping data members and member functions into a single unit (class) and restricting direct external access via <code>private</code> modifiers, exposing controlled access through validated <code>public</code> getters/setters. <em>Benefit:</em> Data hiding, invariant enforcement, and maintainability.</li>
+      <li><strong>Abstraction:</strong> Hiding complex internal implementation details and exposing only essential high-level functionality to the caller (implemented via <code>abstract</code> classes and <code>interface</code>s). <em>Benefit:</em> Reduces complexity and decouples interface from implementation.</li>
+      <li><strong>Inheritance:</strong> Mechanism whereby a child class (subclass) acquires attributes and methods from a parent class (superclass), modeling an <strong>IS-A</strong> hierarchy. <em>Benefit:</em> Code reusability, extensibility, and hierarchical classification.</li>
+      <li><strong>Polymorphism:</strong> Ability of a single interface, method name, or reference to exhibit different behaviors depending on parameter signatures (<strong>Compile-time:</strong> Method/Operator Overloading) or actual runtime object type (<strong>Run-time:</strong> Method Overriding via dynamic dispatch).</li>
+    </ol>
+
+    <h6>Concise Java Example Demonstrating All 4 Pillars Together</h6>
+    <pre><code>// 1. ABSTRACTION: exposes only what every Account must do
+abstract class Account {
+    // 2. ENCAPSULATION: private balance hidden from direct corruption
+    private double balance;
+    public Account(double initial) { this.balance = initial; }
+    public double getBalance() { return balance; }
+    protected void setBalance(double b) { if (b &gt;= 0) this.balance = b; }
+
+    public abstract double calcInterest(); // Abstract contract
+}
+
+// 3. INHERITANCE: SavingsAccount IS-A Account
+class SavingsAccount extends Account {
+    public SavingsAccount(double b) { super(b); }
+    // 4. POLYMORPHISM (Runtime Overriding)
+    @Override
+    public double calcInterest() { return getBalance() * 0.06; } // 6%
+}
+
+class FDRAccount extends Account {
+    public FDRAccount(double b) { super(b); }
+    @Override
+    public double calcInterest() { return getBalance() * 0.10; } // 10%
+}
+
+// Usage: Account a = new SavingsAccount(10000); a.calcInterest(); -&gt; 600.0</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q3 ===== -->
+<article class="qa" id="qb11-q3">
+  <div class="qa-head">
+    <span class="qn-badge">৩</span>
+    <h5>Differentiate Method Overloading and Method Overriding with code examples.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Overloading</strong> = একই রেস্তোরাঁর (একই Class) মেনুতে "Burger" নামে ৩টি অপশন—ছোট, মাঝারি, বড় (নাম এক, <strong>প্যারামিটার আলাদা</strong>)! আর <strong>Overriding</strong> = বাবার পুরোনো রান্নার রেসিপি (Parent Class) ছেলে নিজের দোকানে (Child Class) <strong>হুবহু একই নামে ও একই প্যারামিটারে</strong> নতুন স্বাদে বানানো!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>OverLOAD = Same Class · Different Params · Compile-Time</code> | <code>OverRIDE = Child Class · EXACT Same Signature · Run-Time</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Compile-Time vs Run-Time Polymorphism</span>
+      <span class="kw">Same Class vs Parent–Child Inheritance</span>
+      <span class="kw">Different Parameter List vs Exact Signature</span>
+      <span class="kw">Static vs Dynamic Binding</span>
+      <span class="kw">Return Type Alone Cannot Overload</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + কোড + MCQ ট্র্যাপ)</span>
+    <p>পরীক্ষায় সবচেয়ে বেশি আসা OOP পার্থক্যগুলোর মধ্যে এটি #১! একদম সহজ করে মনে রাখুন:</p>
+    <ol class="steps">
+      <li><strong>১. Method Overloading (একই ক্লাসে, নাম এক, ইনপুট আলাদা):</strong>
+        <ul>
+          <li>একই ক্লাসের ভেতরে একই নামে একাধিক মেথড থাকবে, কিন্তু তাদের <strong>Parameter-এর সংখ্যা (Count), ডেটা টাইপ (Type), অথবা ক্রম (Order)</strong> আলাদা হবে!</li>
+          <li>যেমন: <code>add(int a, int b)</code>, <code>add(int a, int b, int c)</code>, এবং <code>add(double a, double b)</code>।</li>
+          <li><strong>কখন ঠিক হয়?</strong> কোড কম্পাইল করার সময়েই (<strong>Compile-time / Static Binding</strong>) কম্পাইলার ইনপুট দেখে বুঝে যায় কোন <code>add()</code> ডাকতে হবে!</li>
+          <li><strong>⚠️ বিখ্যাত ট্র্যাপ:</strong> শুধু <strong>Return Type</strong> বদলে (যেমন <code>int f(int x)</code> আর <code>double f(int x)</code>) কখনোই Overloading করা যায় না — <strong>Compiler Error</strong> দেবে!</li>
+        </ul>
+      </li>
+      <li><strong>২. Method Overriding (Parent → Child ক্লাসে, নাম ও ইনপুট হুবহু এক):</strong>
+        <ul>
+          <li><strong>Inheritance</strong> থাকতেই হবে! Parent ক্লাসের কোনো মেথডকে Child ক্লাস তার নিজের মতো করে নতুন বডি লিখে প্রতিস্থাপন করে—নাম ও Parameter List <strong>হুবহু একই</strong> থাকে!</li>
+          <li>যেমন: Parent <code>Bank</code>-এর <code>getRate()</code> দেয় <code>5%</code>, কিন্তু Child <code>SonaliBank</code> ওভাররাইড করে দেয় <code>7%</code>।</li>
+          <li><strong>কখন ঠিক হয়?</strong> প্রোগ্রাম রান করার সময় (<strong>Run-time / Dynamic Binding</strong>) আসল অবজেক্ট দেখে ঠিক হয়!</li>
+          <li><strong>⚠️ কোনগুলো Override করা যায় না?</strong> <code>private</code>, <code>static</code>, ও <code>final</code> (C++-এ non-virtual / final) মেথড ওভাররাইড করা যায় না! <em>(যদি Child ক্লাসে একই নামে <code>static</code> মেথড লেখেন, তবে সেটি Overriding নয় — তাকে বলে <strong>Method Hiding</strong>! এটি ২০২৩ BB AP পরীক্ষায় এসেছে!)</em></li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① শুধু Return Type পাল্টে Overloading করা যায়? → <strong>না (Compile Error)!</strong> ② Overriding-এ Child মেথডের Access Modifier কি Parent-এর চেয়ে বেশি Restrictive হতে পারে (যেমন Parent <code>public</code> → Child <code>private</code>)? → <strong>না!</strong> (সমান বা আরও বেশি উন্মুক্ত হতে হবে!) ③ <code>static</code> মেথড Overload করা <strong>যায়</strong>, কিন্তু Override করা <strong>যায় না</strong> (সেটা Method Hiding হয়!)। ④ <code>Constructor</code> Overload করা যায়, কিন্তু Override করা যায় না!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Key Differences: Method Overloading vs. Method Overriding</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Feature</th><th>Method Overloading</th><th>Method Overriding</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Polymorphism Type</strong></td><td><strong>Compile-time</strong> (Static / Early Binding).</td><td><strong>Run-time</strong> (Dynamic / Late Binding).</td></tr>
+          <tr><td><strong>Class Scope</strong></td><td>Occurs within the <strong>same class</strong> (or subclass adding new signatures).</td><td>Requires <strong>Inheritance</strong> (Superclass &amp; Subclass).</td></tr>
+          <tr><td><strong>Method Signature</strong></td><td>Same name, <strong>must differ</strong> in number, type, or order of parameters.</td><td><strong>Identical</strong> name and exact same parameter list.</td></tr>
+          <tr><td><strong>Return Type</strong></td><td>Can be same or different (return type alone cannot overload).</td><td>Must be identical or a <strong>covariant</strong> subtype.</td></tr>
+          <tr><td><strong><code>private / static / final</code></strong></td><td>Can be overloaded freely.</td><td><strong>Cannot</strong> be overridden (redeclaring <code>static</code> causes <em>Method Hiding</em>).</td></tr>
+          <tr><td><strong>Access Visibility</strong></td><td>No restriction between overloaded variants.</td><td>Subclass method cannot reduce visibility (e.g., <code>public</code> → <code>protected</code> is illegal).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. Clean Java Code Example</h6>
+    <pre><code>class PaymentService {
+    // METHOD OVERLOADING (Compile-time: same name, different parameters)
+    void pay(double amount) {
+        System.out.println("Paid BDT " + amount + " via Cash");
+    }
+    void pay(double amount, String cardNo) {
+        System.out.println("Paid BDT " + amount + " via Card " + cardNo);
+    }
+    double getFee() { return 10.0; }
+}
+
+class MobileBankingPayment extends PaymentService {
+    // METHOD OVERRIDING (Run-time: exact same signature in subclass)
+    @Override
+    double getFee() { return 5.0; } // Customized fee for mobile banking
+}
+
+// Runtime Dispatch:
+// PaymentService p = new MobileBankingPayment();
+// p.getFee();  --&gt; returns 5.0 (Dynamic Binding)</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q4 ===== -->
+<article class="qa" id="qb11-q4">
+  <div class="qa-head">
+    <span class="qn-badge">৪</span>
+    <h5>Explain Constructors, Destructors, and their types (Default, Parameterized, Copy — Shallow vs Deep Copy).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> নতুন ফ্ল্যাটে ওঠা ও ছেড়ে দেওয়া! <strong>Constructor</strong> হলো ফ্ল্যাটে ওঠার মুহূর্তে <strong>অটোমেটিক লাইট-ফ্যান-পানি চালু করে দেওয়া</strong> (অবজেক্ট তৈরি হলেই নিজে চলে!)। আর <strong>Destructor (<code>~ClassName</code>)</strong> হলো ফ্ল্যাট ছাড়ার সময় <strong>সব সুইচ অফ করে চাবি জমা দিয়ে মেমোরি খালি করা</strong> (অবজেক্ট ধ্বংস হওয়ার সময় নিজে চলে!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Constructor = Born (Same Name, NO Return Type)</code> | <code>Destructor = Dies (~Name, NO Params, Only 1)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">No Return Type (Not Even void)</span>
+      <span class="kw">Default / Parameterized / Copy Constructor</span>
+      <span class="kw">Shallow Copy vs Deep Copy</span>
+      <span class="kw">Destructor (~ClassName) &amp; RAII</span>
+      <span class="kw">Virtual Destructor &amp; Java GC</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + ধরন + MCQ ট্র্যাপ)</span>
+    <ol class="steps">
+      <li><strong>১. Constructor কী?</strong>
+        <ul>
+          <li>এটি ক্লাসের একটি বিশেষ মেথড, যা <strong>নতুন অবজেক্ট তৈরি হওয়ার সাথে সাথেই স্বয়ংক্রিয়ভাবে (Automatically) কল হয়</strong>—মূল কাজ হলো অবজেক্টের ডেটা মেম্বারগুলোকে প্রাথমিক মান (Initialize) দেওয়া।</li>
+          <li><strong>৩টি কঠোর নিয়ম:</strong> (ক) নাম হুবহু <strong>ক্লাসের নামের সমান</strong> হবে; (খ) এর <strong>কোনো Return Type থাকে না—এমনকি <code>void</code>-ও নয়!</strong> <em>(২০১১ BB AP-তে <code>public int BankAccount()</code>-এ ভুল কী ছিল? উত্তর: Return type!)</em>; (গ) Constructor ওভারলোড করা যায়, কিন্তু <code>virtual</code> বা inherited হয় না।</li>
+        </ul>
+      </li>
+      <li><strong>২. Constructor-এর ৩টি প্রধান ধরন:</strong>
+        <ul>
+          <li><strong>Default Constructor:</strong> কোনো প্যারামিটার নেয় না (<code>Account() { balance = 0; }</code>)। আপনি যদি ক্লাসে কোনো Constructor-ই না লেখেন, কম্পাইলার নিজেই একটি খালি Default Constructor বানিয়ে দেয়! *(সতর্কতা: আপনি যদি Parameterized Constructor লিখে ফেলেন, তবে কম্পাইলার আর ফ্রি Default Constructor বানাবে না!)*</li>
+          <li><strong>Parameterized Constructor:</strong> অবজেক্ট বানানোর সময়ই ভ্যালু নেয় (<code>Account(int id, double b)</code>)।</li>
+          <li><strong>Copy Constructor (C++):</strong> একটি পুরোনো অবজেক্টের হুবহু কপি করে নতুন অবজেক্ট বানায়: <code>Account(const Account &amp;other)</code>!
+            <br>— <strong>Shallow Copy (কম্পাইলারের ডিফল্ট):</strong> শুধু পয়েন্টার অ্যাড্রেস কপি করে → ২টি অবজেক্ট একই Heap মেমোরিকে দেখায় → একটি ডিলিট হলে <strong>Dangling Pointer / Double Free Crash!</strong>
+            <br>— <strong>Deep Copy (নিজে লেখা Copy Constructor):</strong> নতুন আলাদা Heap মেমোরি নিয়ে আসল ডেটা কপি করে → ১০০% নিরাপদ!</li>
+        </ul>
+      </li>
+      <li><strong>৩. Destructor কী? (C++):</strong>
+        <ul>
+          <li>অবজেক্টের কাজ শেষ হয়ে যখন এটি Scope থেকে বের হয় বা <code>delete</code> করা হয়, তখন স্বয়ংক্রিয়ভাবে <strong>Destructor</strong> চলে—নাম ক্লাসের নামের আগে টিল্ডা (<code>~Account()</code>)।</li>
+          <li>এর কোনো Return type নেই, <strong>কোনো Parameter নেই</strong>, তাই একটি ক্লাসে <strong>সর্বোচ্চ ১টিই</strong> Destructor থাকতে পারে (Overload করা যায় না!)। এর কাজ হলো ফাইল, DB কানেকশন ও <code>new</code> দিয়ে নেওয়া মেমোরি খালি করা (<strong>Memory Leak ঠেকানো</strong>)।</li>
+          <li><em>(Java নোট:</em> Java-তে C++-এর মতো Destructor নেই—Java-র <strong>Garbage Collector (GC)</strong> অব্যবহৃত অবজেক্ট নিজেই পরিষ্কার করে, আর ফাইল/DB বন্ধ করতে <code>try-with-resources</code> / <code>AutoCloseable</code> ব্যবহৃত হয়!)</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Constructor-এর কি কোনো Return Type থাকে? → <strong>না, এমনকি <code>void</code>-ও না!</strong> ② Inheritance-এ Constructor কল হওয়ার ক্রম: <strong>Base → Derived (উপর থেকে নিচে)</strong>; আর Destructor কল হওয়ার ক্রম ঠিক উল্টো: <strong>Derived → Base (নিচ থেকে উপরে)!</strong> ③ Destructor কি <code>virtual</code> হতে পারে? → <strong>হ্যাঁ!</strong> Polymorphic Base ক্লাসে <code>virtual ~Base()</code> না লিখলে মেমোরি লিক হয়! ④ Constructor কি <code>virtual</code> হতে পারে? → <strong>না!</strong></div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Constructors &amp; Their Types</h6>
+    <p>A <strong>Constructor</strong> is a special member function sharing the exact class name with <strong>no return type (not even <code>void</code>)</strong>, automatically invoked upon object instantiation to initialize data members and allocate resources.</p>
+    <ul>
+      <li><strong>Default Constructor:</strong> Takes no arguments (or all default arguments); synthesized automatically by the compiler only if no user-defined constructor exists.</li>
+      <li><strong>Parameterized Constructor:</strong> Accepts arguments to initialize each object with distinct values (supports Constructor Overloading).</li>
+      <li><strong>Copy Constructor (<code>ClassName(const ClassName &amp;obj)</code>):</strong> Creates a new object as a copy of an existing object. A compiler-generated copy constructor performs a <strong>Shallow Copy</strong> (bit-wise copy of pointers, risking double-free bugs), whereas a user-defined copy constructor allocates independent heap memory to perform a safe <strong>Deep Copy</strong>.</li>
+    </ul>
+
+    <h6>2. Destructors &amp; Construction/Destruction Order (C++ vs. Java)</h6>
+    <p>A <strong>Destructor (<code>~ClassName()</code>)</strong> is automatically invoked when an object goes out of scope or is explicitly freed via <code>delete</code>, releasing heap memory, file handles, and DB connections (RAII idiom). It accepts <strong>no parameters</strong>, returns nothing, and <strong>cannot be overloaded</strong>. In polymorphic hierarchies, base destructors should be declared <strong><code>virtual</code></strong> so deleting a derived object through a base pointer cleans up derived resources properly. <em>(Java omits explicit destructors in favor of automatic Garbage Collection and <code>try-with-resources</code>.)</em></p>
+    <pre><code>class Buffer {
+    int* data;
+public:
+    Buffer() { data = new int(0); }                    // 1. Default Constructor
+    Buffer(int v) { data = new int(v); }               // 2. Parameterized Constructor
+    Buffer(const Buffer&amp; o) { data = new int(*o.data); } // 3. Deep Copy Constructor
+    virtual ~Buffer() { delete data; }                 // 4. Virtual Destructor (no memory leak)
+};
+// Inheritance order: Constructor = Base -&gt; Derived | Destructor = Derived -&gt; Base</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q5 ===== -->
+<article class="qa" id="qb11-q5">
+  <div class="qa-head">
+    <span class="qn-badge">৫</span>
+    <h5>Differentiate Abstract Class and Interface (with Java &amp; C++ perspectives and banking use cases).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Abstract Class</strong> হলো <strong>আধা-তৈরি গাড়ির চেসিস</strong>—চাকা আর ফ্রেম রেডি আছে (কমন কোড + ভেরিয়েবল), শুধু ইঞ্জিনটা (Abstract method) কোম্পানি ভেদে আলাদা বসবে (<strong>"IS-A"</strong> সম্পর্ক)! আর <strong>Interface</strong> হলো শুধু একটা <strong>চুক্তিপত্র / সার্টিফিকেট (Contract)</strong>—যেমন <code>Printable</code> বা <code>Payable</code>: যা খুশি ক্লাস এটি সাইন করে <strong>একাধিক ক্ষমতা (Multiple Inheritance / "CAN-DO")</strong> নিতে পারে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Abstract Class = Partial (IS-A · Single Extend · Has State &amp; Constructor)</code> vs <code>Interface = Contract (CAN-DO · Multiple Implements · Constants Only)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Partial vs Full Abstraction</span>
+      <span class="kw">Single extends vs Multiple implements</span>
+      <span class="kw">Constructors &amp; Instance State</span>
+      <span class="kw">public static final Constants</span>
+      <span class="kw">Java 8+ default &amp; static Methods</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + কখন কোনটা নেবেন + MCQ ফ্যাক্টস)</span>
+    <p>Abstract Class এবং Interface দুটোই <strong>Abstraction</strong> অর্জনের জন্য ব্যবহৃত হয় এবং <strong>কোনোটিরই সরাসরি অবজেক্ট (<code>new</code>) বানানো যায় না!</strong> কিন্তু এদের ব্যবহারের জায়গা আলাদা:</p>
+    <ol class="steps">
+      <li><strong>১. Abstract Class (আংশিক অ্যাবস্ট্রাকশন — ০% থেকে ১০০%):</strong>
+        <ul>
+          <li>এতে <strong>Abstract Method</strong> (বডি ছাড়া) এবং <strong>Concrete Method</strong> (পূর্ণাঙ্গ কোডসহ) — দুটোই থাকতে পারে!</li>
+          <li>এতে সাধারণ <strong>Instance Variable</strong> (যেমন <code>private double balance</code>), <strong>Constructor</strong>, এবং সব Access Modifier (<code>private, protected, public</code>) থাকতে পারে।</li>
+          <li>একটি ক্লাস মাত্র <strong>১টি</strong> Abstract Class-কে <code>extends</code> করতে পারে (Single Inheritance)।</li>
+          <li><strong>কখন নেবেন?</strong> যখন একই পরিবারের ক্লাসগুলোর মধ্যে প্রচুর <strong>কমন কোড ও স্টেট শেয়ার</strong> করতে হবে (যেমন <code>Account</code> → <code>SavingsAccount</code>, <code>LoanAccount</code>)।</li>
+        </ul>
+      </li>
+      <li><strong>২. Interface (বিশুদ্ধ চুক্তিপত্র — ১০০% অ্যাবস্ট্রাকশন):</strong>
+        <ul>
+          <li>একটি ক্লাস কী কী কাজ করতে সক্ষম হবে তার <strong>Contract (চুক্তি)</strong>। ডিফল্টভাবে এর সব মেথড <code>public abstract</code> এবং সব ভেরিয়েবল <strong><code>public static final</code> (ধ্রুবক/Constant)</strong>!</li>
+          <li>এতে কোনো <strong>Constructor</strong> বা Instance Variable থাকে না।</li>
+          <li>একটি ক্লাস <strong>একাধিক Interface একসাথে <code>implements</code></strong> করতে পারে—এভাবেই Java-তে নিরাপদ <strong>Multiple Inheritance</strong> করা হয়!</li>
+          <li><strong>কখন নেবেন?</strong> যখন সম্পূর্ণ ভিন্ন পরিবারের ক্লাসগুলোকে একই ক্ষমতা দিতে হবে—যেমন <code>CreditCard</code>, <code>bKash</code>, এবং <code>BankAccount</code> তিনটি আলাদা জিনিস, কিন্তু তিনজনই <code>implements Payable, Auditable</code>!</li>
+        </ul>
+      </li>
+      <li><strong>৩. C++ বনাম Java 8+ আপডেট:</strong>
+        <ul>
+          <li><strong>Java 8+:</strong> Interface-এও ব্যাকওয়ার্ড কমপ্যাটিবিলিটির জন্য <code>default</code> ও <code>static</code> (বডিসহ) মেথড এবং Java 9-এ <code>private</code> হেল্পার মেথড যোগ করা হয়েছে।</li>
+          <li><strong>C++:</strong> আলাদা <code>interface</code> কিওয়ার্ড নেই—কোনো ক্লাসের সব মেথডকে <strong>Pure Virtual (<code>virtual void pay() = 0;</code>)</strong> এবং ডেটা-মেম্বারবিহীন বানালেই সেটি Interface হিসেবে কাজ করে!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Abstract Class বা Interface-এর কি সরাসরি Object (<code>new</code>) বানানো যায়? → <strong>না!</strong> ② Abstract Class-এ কি <strong>Constructor</strong> থাকে? → <strong>হ্যাঁ!</strong> (চাইল্ড ক্লাস <code>super()</code> দিয়ে কল করে); Interface-এ কি Constructor থাকে? → <strong>না!</strong> ③ Interface-এর প্রতিটি ভেরিয়েবল বাই-ডিফল্ট <strong><code>public static final</code></strong>। ④ Java-তে Multiple Inheritance সম্ভব শুধু <strong>Interface</strong> দিয়ে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Detailed Comparison: Abstract Class vs. Interface</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Abstract Class</th><th>Interface (Java / C# / C++ Pure Virtual)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Abstraction Level</strong></td><td>Partial (0% to 100%): can mix abstract and concrete methods.</td><td>Full behavioral contract (Java 8+ allows <code>default</code>/<code>static</code> helpers).</td></tr>
+          <tr><td><strong>Inheritance</strong></td><td>A class can <code>extends</code> only <strong>one</strong> abstract class.</td><td>A class can <code>implements</code> <strong>multiple</strong> interfaces simultaneously.</td></tr>
+          <tr><td><strong>Variables / State</strong></td><td>Can have mutable instance fields (<code>private/protected/public</code>, static/non-static).</td><td>Only constants (implicitly <strong><code>public static final</code></strong>); holds no instance state.</td></tr>
+          <tr><td><strong>Constructors</strong></td><td><strong>Yes</strong> — invoked by subclasses via <code>super()</code> to initialize shared state.</td><td><strong>No</strong> constructors allowed.</td></tr>
+          <tr><td><strong>Access Modifiers</strong></td><td>Methods can be <code>public</code>, <code>protected</code>, or package-private.</td><td>Contract methods are implicitly <code>public</code> (Java 9+ permits <code>private</code> helpers).</td></tr>
+          <tr><td><strong>Design Relationship</strong></td><td>Models strong <strong>"IS-A"</strong> hierarchy with shared code (e.g., <code>Account → SavingsAccount</code>).</td><td>Models <strong>"CAN-DO"</strong> capability across unrelated classes (e.g., <code>Payable</code>, <code>Serializable</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. Quick Code Illustration (Java)</h6>
+    <pre><code>interface Auditable { void writeAuditLog(); }          // Capability contract
+interface Refundable { boolean refund(double amt); }
+
+abstract class BankTransaction {                       // Shared state &amp; base code
+    protected String txId;
+    public BankTransaction(String id) { this.txId = id; }
+    public abstract void execute();
+}
+
+class CardPayment extends BankTransaction implements Auditable, Refundable {
+    public CardPayment(String id) { super(id); }
+    public void execute() { /* charge card */ }
+    public void writeAuditLog() { /* log txId */ }
+    public boolean refund(double amt) { return true; }
+}</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q6 ===== -->
+<article class="qa" id="qb11-q6">
+  <div class="qa-head">
+    <span class="qn-badge">৬</span>
+    <h5>Differentiate Static (Early) Binding and Dynamic (Late) Binding; explain Virtual Functions, Pure Virtual Functions, and how <code>vtable</code> / <code>vptr</code> work.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Static Binding</strong> = ট্রেনের <strong>আগেই ফিক্স করা সিট</strong> (কম্পাইল টাইমেই ফিক্স, সুপার ফাস্ট!)। আর <strong>Dynamic Binding (Virtual Function)</strong> = অফিসে <strong>রিসেপশন ডিরেক্টরি (<code>vtable</code>)</strong> দেখে অন-দ্য-স্পট আসল অফিসারকে কল ট্রান্সফার করা—পয়েন্টারটা <code>Account*</code> হলেও আসল অবজেক্ট <code>SavingsAccount</code> হলে <code>vptr → vtable</code> দেখে ঠিক <code>SavingsAccount</code>-এর ফাংশনটাই চালায়!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Static = Compile-Time (Fast, Overload/non-virtual)</code> | <code>Dynamic = Run-Time (virtual → vptr → vtable)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Early (Static) vs Late (Dynamic) Binding</span>
+      <span class="kw">virtual Keyword &amp; Method Overriding</span>
+      <span class="kw">vtable (Per Class) &amp; vptr (Per Object)</span>
+      <span class="kw">Pure Virtual Function (= 0)</span>
+      <span class="kw">Base Pointer to Derived Object</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + vtable ছবি + MCQ ফ্যাক্টস)</span>
+    <p><strong>Binding কী?</strong> প্রোগ্রামে যখন আপনি কোনো ফাংশন কল করেন (যেমন <code>ptr-&gt;show()</code>), তখন কম্পিউটারকে ঠিক করতে হয় RAM-এর <strong>কোন আসল ফাংশন কোডটি</strong> রান হবে—এই "ফাংশন কলের সাথে আসল কোডের সংযোগ" ঘটানোকেই বলে <strong>Binding</strong>!</p>
+    <ol class="steps">
+      <li><strong>১. Static (Early) Binding বনাম Dynamic (Late) Binding:</strong>
+        <ul>
+          <li><strong>Static / Early Binding:</strong> প্রোগ্রাম রান হওয়ার <strong>আগেই (Compile Time-এ)</strong> কম্পাইলার পয়েন্টারের টাইপ দেখে ফাংশন ফিক্স করে ফেলে! খুব দ্রুত কাজ করে (শূন্য রানটাইম ওভারহেড)। উদাহরণ: সাধারণ ফাংশন, <code>static</code>/<code>private</code>/<code>final</code> মেথড, Method Overloading।</li>
+          <li><strong>Dynamic / Late Binding:</strong> প্রোগ্রাম <strong>চলার সময় (Run Time-এ)</strong> পয়েন্টার আসলে কোন চাইল্ড অবজেক্টের দিকে তাকিয়ে আছে তা দেখে ফাংশন বেছে নেয়! উদাহরণ: C++-এ <code>virtual</code> ফাংশন ও Java-তে non-static/non-final overridden মেথড।</li>
+        </ul>
+      </li>
+      <li><strong>২. Virtual Function কেন দরকার হয়? (একদম সহজ উদাহরণ!):</strong>
+        <ul>
+          <li>ধরুন C++-এ <code>Account *ptr = new SavingsAccount(); ptr-&gt;interest();</code> লিখলেন।</li>
+          <li>যদি <code>Account</code> ক্লাসে <code>interest()</code>-এর সামনে <strong><code>virtual</code></strong> না লেখেন, তবে C++ অন্ধের মতো পয়েন্টারের টাইপ (<code>Account*</code>) দেখে <strong>Parent-এর ফাংশন</strong> চালিয়ে দেবে (Static Binding)!</li>
+          <li>কিন্তু সামনে <strong><code>virtual</code></strong> লিখে দিলেই C++ রানটাইমে আসল অবজেক্ট (<code>SavingsAccount</code>) চিনে নিয়ে <strong>Child-এর ওভাররাইডেড ফাংশন</strong> চালাবে (Dynamic Binding)!</li>
+        </ul>
+      </li>
+      <li><strong>৩. পর্দার আড়ালে কীভাবে কাজ করে? (<code>vtable</code> ও <code>vptr</code> — BUET হট টপিক!):</strong>
+        <ul>
+          <li>যেকোনো ক্লাসে অন্তত ১টি <code>virtual</code> ফাংশন থাকলেই কম্পাইলার ওই ক্লাসের জন্য মেমোরিতে একটি <strong><code>vtable</code> (Virtual Function Table — ফাংশন পয়েন্টারের তালিকা)</strong> তৈরি করে (প্রতি ক্লাসে <strong>১টি</strong> <code>vtable</code>)।</li>
+          <li>আর ওই ক্লাসের প্রতিটি অবজেক্টের ভেতরে কম্পাইলার গোপনে একটি পয়েন্টার ঢুকিয়ে দেয়—যাকে বলে <strong><code>vptr</code> (Virtual Pointer)</strong> (প্রতি অবজেক্টে <strong>১টি</strong> <code>vptr</code>), যা তার নিজের ক্লাসের <code>vtable</code>-কে নির্দেশ করে!</li>
+          <li>রানটাইমে <code>ptr-&gt;interest()</code> কল হলে CPU যায়: <code>Object → vptr → ক্লাসের vtable → সঠিক ফাংশনের অ্যাড্রেস</code>!</li>
+        </ul>
+      </li>
+      <li><strong>৪. Pure Virtual Function (<code>= 0</code>):</strong> <code>virtual void interest() = 0;</code> — এর কোনো বডি নেই! যে ক্লাসে অন্তত একটি Pure Virtual ফাংশন থাকে, সেই ক্লাসটি C++-এ <strong>Abstract Class</strong> হয়ে যায় (তার সরাসরি অবজেক্ট বানানো যায় না)।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① C++-এ ডিফল্ট Binding হলো <strong>Static</strong> (ডাইনামিক করতে <code>virtual</code> লিখতে হয়); কিন্তু <strong>Java-তে</strong> সাধারণ instance মেথডের ডিফল্ট Binding হলো <strong>Dynamic (সব non-static, non-private, non-final মেথড বাই-ডিফল্ট virtual!)</strong>। ② <code>vtable</code> থাকে <strong>প্রতি ক্লাসে ১টি</strong>; <code>vptr</code> থাকে <strong>প্রতি অবজেক্টে ১টি</strong> (তাই অবজেক্টের <code>sizeof()</code> একটি পয়েন্টার সাইজ = 4/8 bytes বেড়ে যায়!)। ③ <strong>Static</strong> ফাংশন, <strong>Friend</strong> ফাংশন ও <strong>Constructor</strong> কখনো <code>virtual</code> হতে পারে না; কিন্তু <strong>Destructor</strong> অবশ্যই <code>virtual</code> হতে পারে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Static (Early) vs. Dynamic (Late) Binding</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Feature</th><th>Static (Early) Binding</th><th>Dynamic (Late) Binding</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Resolution Time</strong></td><td>Resolved at <strong>Compile Time</strong>.</td><td>Resolved at <strong>Run Time</strong> based on actual object type.</td></tr>
+          <tr><td><strong>Performance</strong></td><td>Faster (direct jump / inlineable; zero indirection).</td><td>Slightly slower (one pointer lookup via <code>vptr → vtable</code>).</td></tr>
+          <tr><td><strong>Flexibility</strong></td><td>Rigid — fixed to reference/pointer declared type.</td><td>Highly flexible — enables true Runtime Polymorphism &amp; plug-in extensibility.</td></tr>
+          <tr><td><strong>Mechanism</strong></td><td>Overloading, non-virtual functions, <code>static</code>, <code>private</code>, <code>final</code> methods.</td><td>C++ <code>virtual</code> functions; Java overridden instance methods.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. Virtual Functions, Pure Virtual Functions &amp; `vtable`/`vptr` Architecture</h6>
+    <pre class="diagram">  Base* ptr = new Derived();
+  [ Derived Object in Heap ]         [ Derived Class vtable (Static Memory) ]
+  +------------------------+         +----------------------------------------+
+  | vptr ------------------+--------&gt;| [0] &amp;Derived::calcInterest()  &lt;-- CALLED!
+  | base &amp; derived fields  |         | [1] &amp;Derived::~Derived()               |
+  +------------------------+         +----------------------------------------+</pre>
+    <ul>
+      <li><strong>Virtual Function:</strong> A base-class member function declared with the <code>virtual</code> keyword in C++, signaling the compiler to dispatch calls dynamically via the object's runtime type rather than pointer type.</li>
+      <li><strong>Pure Virtual Function:</strong> Declared as <code>virtual double calcInterest() = 0;</code> with no base implementation. Any class with ≥1 pure virtual function becomes an <strong>Abstract Class</strong> (cannot be instantiated; concrete subclasses must override it).</li>
+      <li><strong>Internal Mechanics:</strong> The compiler generates one <strong><code>vtable</code></strong> (array of function pointers) per polymorphic class and embeds a hidden <strong><code>vptr</code></strong> inside every object instance pointing to its class's <code>vtable</code>.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q7 ===== -->
+<article class="qa" id="qb11-q7">
+  <div class="qa-head">
+    <span class="qn-badge">৭</span>
+    <h5>Explain Access Specifiers (<code>public</code>, <code>private</code>, <code>protected</code>), the <code>this</code> pointer, and <code>friend</code> functions in C++.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> বাড়ির ৩টি রুম = Access Specifiers: <strong><code>public</code></strong> = ড্রয়িং রুম (সবাই ঢুকবে), <strong><code>protected</code></strong> = পারিবারিক ঘর (নিজে + সন্তানেরা/Child Class ঢুকবে), <strong><code>private</code></strong> = ব্যক্তিগত লকার (শুধু আমি!)। <strong><code>this</code></strong> = আয়নায় নিজের দিকে আঙুল তুলে বলা "এই অবজেক্টটা আমি নিজে!" আর <strong><code>friend</code></strong> = বিশ্বস্ত বাইরের অডিটর, যাকে মালিক নিজেই লকার দেখার বিশেষ পাস দিয়েছে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>private (Self) · protected (Self + Child) · public (All)</code> | <code>this = Current Object Addr</code> | <code>friend = Special Key (Not Mutual/Not Inherited)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">public / protected / private</span>
+      <span class="kw">this Pointer &amp; Name Shadowing</span>
+      <span class="kw">Method Chaining (return *this)</span>
+      <span class="kw">friend Function (Non-Member)</span>
+      <span class="kw">Not Symmetric / Not Transitive / Not Inherited</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৩টি কনসেপ্ট + কোড + MCQ ট্র্যাপ)</span>
+    <ol class="steps">
+      <li><strong>১. Access Specifiers (কে কোন ডেটা দেখতে পারবে?):</strong>
+        <ul>
+          <li><strong><code>private</code>:</strong> শুধুমাত্র <strong>ওই ক্লাসের নিজস্ব মেথড</strong> (এবং C++-এ <code>friend</code>) অ্যাক্সেস করতে পারবে—বাইরের কেউ বা Child ক্লাসও পারবে না! *(C++-এ <code>class</code>-এর ডিফল্ট হলো <code>private</code>, আর <code>struct</code>-এর ডিফল্ট হলো <code>public</code>!)*</li>
+          <li><strong><code>protected</code>:</strong> ওই ক্লাস নিজে + তার <strong>সব Child (Derived) ক্লাস</strong> অ্যাক্সেস করতে পারবে, কিন্তু বাইরের <code>main()</code> পারবে না।</li>
+          <li><strong><code>public</code>:</strong> প্রোগ্রামের যেকোনো জায়গা থেকে সবাই অ্যাক্সেস করতে পারবে।</li>
+          <li><em>(Java-তে ৪র্থ একটি আছে:</em> <strong>default / package-private</strong> — কোনো কিওয়ার্ড না দিলে শুধু একই প্যাকেজের ক্লাসগুলো অ্যাক্সেস পায়।)</li>
+        </ul>
+      </li>
+      <li><strong>২. <code>this</code> Pointer (C++) / <code>this</code> Reference (Java):</strong>
+        <ul>
+          <li>যখন কোনো অবজেক্টের মেথড কল হয় (যেমন <code>acc1.deposit(500)</code>), কম্পাইলার গোপনে সেই অবজেক্টের ঠিকানা (<code>&amp;acc1</code>) মেথডটির ভেতরে পাঠিয়ে দেয়—তার নামই <strong><code>this</code></strong>!</li>
+          <li><strong>৩টি ব্যবহার:</strong> (ক) <strong>Name Shadowing দূর করা:</strong> প্যারামিটার আর ক্লাস ভেরিয়েবলের নাম এক হলে (<code>this-&gt;balance = balance;</code>); (খ) <strong>Method Chaining:</strong> <code>return *this;</code> করে <code>acc.deposit(100).withdraw(50);</code> চালানো; (গ) নিজের অবজেক্টকে অন্য ফাংশনে পাস করা।</li>
+          <li><strong>⚠️ ট্র্যাপ:</strong> <strong><code>static</code></strong> ফাংশনের ভেতর কখনোই <code>this</code> ব্যবহার করা যায় না—কারণ <code>static</code> ফাংশন কোনো নির্দিষ্ট অবজেক্টের নয়, পুরো ক্লাসের!</li>
+        </ul>
+      </li>
+      <li><strong>৩. <code>friend</code> Function (শুধুমাত্র C++-এ থাকে):</strong>
+        <ul>
+          <li>এটি ক্লাসের <strong>বাইরের সাধারণ ফাংশন (Non-member)</strong>, কিন্তু ক্লাসের ভেতর <code>friend</code> ঘোষণা করায় এটি ওই ক্লাসের <strong><code>private</code> ও <code>protected</code></strong> ডেটা সরাসরি পড়তে পারে!</li>
+          <li><strong>কেন লাগে?</strong> দুটি আলাদা ক্লাসের প্রাইভেট ডেটা একসাথে তুলনা করতে (যেমন <code>audit(Account, TaxRecord)</code>) এবং <code>&lt;&lt;</code> / <code>&gt;&gt;</code> অপারেটর ওভারলোড করতে! *(২০২৫ BB AD ICT MCQ: <code>&lt;&lt;</code> insertion operator গ্লোবাল/friend ফাংশন হিসেবে ওভারলোড করতে হয়!)*</li>
+          <li><strong>৩টি গোল্ডেন রুল (MCQ হট!):</strong> Friendship <strong>(১) পারস্পরিক নয় (Not Mutual/Symmetric)</strong> (A যদি B-কে friend বানায়, B অটো A-এর friend নয়), <strong>(২) উত্তরাধিকার সূত্রে পাওয়া যায় না (Not Inherited)</strong>, এবং <strong>(৩) সংক্রামক নয় (Not Transitive)</strong> (A→B, B→C মানে A→C নয়)!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① C++-এ <code>class</code>-এর default access = <strong><code>private</code></strong>; <code>struct</code>-এর default access = <strong><code>public</code></strong>! ② <code>static</code> মেম্বার ফাংশনে কি <code>this</code> পয়েন্টার থাকে? → <strong>না!</strong> ③ <code>friend</code> ফাংশন কি ক্লাসের মেম্বার? → <strong>না!</strong> তাই এটি কল করতে <code>obj.func()</code> লাগে না, সরাসরি <code>func(obj)</code> কল হয় এবং এতে <code>this</code> পয়েন্টার থাকে না! ④ <code>friend</code> অতিরিক্ত ব্যবহার করলে <strong>Encapsulation দুর্বল</strong> হয়ে যায়।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Access Specifiers Visibility Matrix</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Specifier</th><th>Same Class</th><th>Derived (Child) Class</th><th>Outside / <code>main()</code></th></tr></thead>
+        <tbody>
+          <tr><td><strong><code>private</code></strong></td><td>Yes</td><td>No</td><td>No (C++ <code>friend</code> only)</td></tr>
+          <tr><td><strong><code>protected</code></strong></td><td>Yes</td><td><strong>Yes</strong></td><td>No (Java: same package yes)</td></tr>
+          <tr><td><strong><code>public</code></strong></td><td>Yes</td><td>Yes</td><td><strong>Yes</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. The <code>this</code> Pointer &amp; <code>friend</code> Function in C++</h6>
+    <pre><code>class Account {
+private:
+    double balance;
+public:
+    // `this` pointer resolves parameter shadowing &amp; supports chaining
+    Account(double balance) { this-&gt;balance = balance; }
+    Account&amp; addBonus(double b) { this-&gt;balance += b; return *this; }
+
+    // Declaring an external non-member function as a friend
+    friend void auditBalance(const Account&amp; acc);
+};
+
+// Non-member friend function directly reads private `balance`
+void auditBalance(const Account&amp; acc) {
+    std::cout &lt;&lt; "Audited Balance: " &lt;&lt; acc.balance &lt;&lt; std::endl;
+}</code></pre>
+    <ul>
+      <li><strong><code>this</code> Pointer:</strong> An implicit constant pointer (<code>ClassName* const this</code>) passed to every non-static member function holding the calling object's memory address. Unavailable inside <code>static</code> methods and <code>friend</code> functions.</li>
+      <li><strong><code>friend</code> Function:</strong> A non-member function granted access to a class's <code>private</code>/<code>protected</code> members (vital for overloading <code>&lt;&lt;</code>/<code>&gt;&gt;</code> and cross-class operations). Friendship is <strong>not mutual, not transitive, and not inherited</strong>, and should be used sparingly to preserve encapsulation.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q8 ===== -->
+<article class="qa" id="qb11-q8">
+  <div class="qa-head">
+    <span class="qn-badge">৮</span>
+    <h5>Explain the different types of Inheritance and the Diamond Problem (with diagram and C++/Java solutions).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Diamond Problem</strong> মানে দাদা-বাবা-চাচা-নাতি! দাদার (<code>A</code>) ১টা ফাংশন <code>show()</code> বাবা (<code>B</code>) আর চাচা (<code>C</code>) দুজনেই পেয়েছে। এবার নাতি (<code>D</code>) যদি বাবা ও চাচা দুজনের কাছ থেকেই ইনহেরিট করে, তাহলে <code>D</code>-এর ভেতর দাদার <strong>২টি ডুপ্লিকেট কপি</strong> ঢুকে যাবে—<code>d.show()</code> ডাকলে কম্পাইলার দ্বিধায় পড়ে যাবে (<strong>Ambiguity Error!</strong>)। সমাধান: C++-এ <strong><code>virtual</code></strong> ইনহেরিট্যান্স দিয়ে দাদার ১টাই শেয়ার্ড কপি রাখা!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> 5 Types = <code>S-M-H-M-H (Single · Multilevel · Hierarchical · Multiple · Hybrid)</code> | Fix = <code>virtual public Base (C++)</code> / <code>interface (Java)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Single / Multilevel / Hierarchical</span>
+      <span class="kw">Multiple &amp; Hybrid Inheritance</span>
+      <span class="kw">Diamond Problem (Ambiguity)</span>
+      <span class="kw">Virtual Base Class (C++)</span>
+      <span class="kw">Java Interface Solution</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৫ প্রকার + ডায়মন্ড প্রবলেম সমাধান + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. Inheritance-এর ৫টি ধরন (2020 Officer IT, 2026 BSCS AP!):</strong>
+        <ul>
+          <li><strong>Single Inheritance:</strong> ১ জন Parent → ১ জন Child (<code>A → B</code>)। যেমন: <code>Account → SavingsAccount</code>।</li>
+          <li><strong>Multilevel Inheritance:</strong> দাদা → বাবা → ছেলে চেইন (<code>A → B → C</code>)। যেমন: <code>Person → Employee → BankManager</code>।</li>
+          <li><strong>Hierarchical Inheritance:</strong> ১ জন Parent → একাধিক Child (<code>A → B, A → C, A → D</code>)। যেমন: <code>Account</code> থেকে <code>Savings</code>, <code>Current</code>, <code>Loan</code>।</li>
+          <li><strong>Multiple Inheritance:</strong> একাধিক Parent → ১ জন Child (<code>A, B → C</code>)। C++ সাপোর্ট করে; Java ক্লাসে সাপোর্ট করে না (শুধু Interface-এ করে!)।</li>
+          <li><strong>Hybrid Inheritance:</strong> উপরের ২ বা ততোধিক ধরনের মিশ্রণ (যেমন Hierarchical + Multiple মিলেই তৈরি হয় <strong>Diamond Structure</strong>!)।</li>
+        </ul>
+      </li>
+      <li><strong>২. Diamond Problem কী ও কেন হয়?</strong>
+        <ul>
+          <li>ধরুন ক্লাস <code>A</code>-এর একটি মেথড <code>display()</code> আছে। <code>B</code> এবং <code>C</code> দুজনেই <code>A</code> থেকে ইনহেরিট করল। এবার <code>D</code> ক্লাস <code>B</code> এবং <code>C</code> দুজনের কাছ থেকেই Multiple Inheritance নিল (আকারটা দেখতে ঠিক হীরার / <strong>Diamond ◆</strong> মতো!)।</li>
+          <li><strong>সমস্যা:</strong> <code>D</code>-এর অবজেক্টের ভেতর <code>A</code>-এর <strong>দুটো আলাদা কপি</strong> (একটা B-র পথে, একটা C-র পথে) চলে আসে! ফলে <code>d.display()</code> কল করলে কম্পাইলার বুঝতে পারে না <code>B::display()</code> নাকি <code>C::display()</code> চালাবে → <strong>Ambiguity Compile Error!</strong></li>
+        </ul>
+      </li>
+      <li><strong>৩. দুটি নিখুঁত সমাধান:</strong>
+        <ul>
+          <li><strong>C++ সমাধান (Virtual Inheritance):</strong> <code>B</code> এবং <code>C</code> যখন <code>A</code>-কে ইনহেরিট করবে তখন <code>virtual</code> লিখে দেবে: <code>class B : virtual public A</code> এবং <code>class C : virtual public A</code>। এতে <code>D</code>-এর ভেতর <code>A</code>-এর <strong>মাত্র ১টি শেয়ার্ড কপি</strong> থাকে এবং Ambiguity পুরোপুরি দূর হয়!</li>
+          <li><strong>Java সমাধান:</strong> Java ক্লাসের Multiple Inheritance সরাসরি নিষিদ্ধ করেছে; এর বদলে <strong>Interface</strong> ব্যবহার করা হয় (আর Java 8-এ দুটি Interface-এ একই <code>default</code> মেথড থাকলে ক্লাসকে বাধ্যতামূলক Override করে <code>InterfaceName.super.method()</code> বলে স্পষ্ট করে দিতে হয়!)।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Java-তে কোন ধরনের ক্লাস-ইনহেরিট্যান্স সরাসরি সাপোর্ট করে না? → <strong>Multiple (এবং Hybrid with Multiple) Inheritance</strong> — কারণ <strong>Diamond Problem</strong> এড়ানো! ② C++-এ Diamond Problem-এর সমাধান কী? → <strong>Virtual Base Class (<code>virtual</code> inheritance)</strong>। ③ <strong>Python</strong> কীভাবে Diamond Problem সমাধান করে? → <strong>MRO (Method Resolution Order — C3 Linearization)</strong> দিয়ে! ④ সব Java ক্লাসের সর্বোচ্চ Parent (Root) ক্লাস হলো <strong><code>java.lang.Object</code></strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Five Types of Inheritance</h6>
+    <pre class="diagram">  (1) Single     (2) Multilevel   (3) Hierarchical    (4) Multiple      (5) Hybrid (Diamond)
+        A               A                 A               A     B                A
+        |               |               /   \              \   /               /   \
+        B               B              B     C               C                B     C
+                        |                                                      \   /
+                        C                                                        D</pre>
+    <ul>
+      <li><strong>Single:</strong> One subclass inherits from one superclass (<code>Account → SavingsAccount</code>).</li>
+      <li><strong>Multilevel:</strong> Chain of inheritance across levels (<code>Person → Employee → Manager</code>).</li>
+      <li><strong>Hierarchical:</strong> Multiple subclasses share one common superclass (<code>Account → Savings, Current, FDR</code>).</li>
+      <li><strong>Multiple:</strong> One subclass inherits from two or more base classes (supported directly in C++/Python; via Interfaces in Java).</li>
+      <li><strong>Hybrid:</strong> Combination of two or more inheritance types (e.g., Hierarchical + Multiple forming a Diamond).</li>
+    </ul>
+
+    <h6>2. The Diamond Problem &amp; Solutions</h6>
+    <p>When class <code>D</code> inherits from both <code>B</code> and <code>C</code>, and both <code>B</code> and <code>C</code> inherit from <code>A</code>, an object of <code>D</code> receives <strong>two duplicate sub-objects of <code>A</code></strong>. Calling an inherited member of <code>A</code> via <code>D</code> causes a compile-time <strong>Ambiguity Error</strong>.</p>
+    <pre><code>// C++ Solution: Virtual Inheritance ensures ONLY ONE shared copy of A exists in D
+class A { public: void show() { std::cout &lt;&lt; "Class A"; } };
+class B : virtual public A { };
+class C : virtual public A { };
+class D : public B, public C { };
+
+int main() {
+    D obj;
+    obj.show(); // Unambiguous! Calls single shared A::show()
+}</code></pre>
+    <p><strong>Java Solution:</strong> Java prohibits multiple class inheritance altogether and uses <code>interface</code>s; if two interfaces define colliding Java 8+ <code>default</code> methods, the implementing class must explicitly override the method and disambiguate using <code>InterfaceName.super.method()</code>.</p>
+  </div>
+</article>
+
+<!-- ===== Q9 ===== -->
+<article class="qa" id="qb11-q9">
+  <div class="qa-head">
+    <span class="qn-badge">৯</span>
+    <h5>Explain Exception Handling (<code>try</code>, <code>catch</code>, <code>throw</code>, <code>throws</code>, <code>finally</code>), Checked vs Unchecked Exceptions, and Exception vs Error with an example.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> সার্কাসের দড়ির নিচে <strong>Safety Net!</strong> <strong><code>try</code></strong> = ঝুঁকিপূর্ণ কাজ করা (যেমন ভাগ করা বা ফাইল খোলা); <strong><code>throw</code></strong> = বিপদ ঘটলে সিগন্যাল ছুড়ে মারা; <strong><code>catch</code></strong> = নিচে জাল বিছিয়ে নিরাপদে ধরা (যাতে পুরো অ্যাপ ক্র্যাশ না করে!); আর <strong><code>finally</code></strong> = যাই ঘটুক না কেন (সাফল্য বা এরর) <strong>দরজা-জানালা/DB কানেকশন অবশ্যই বন্ধ করা!</strong></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>try (Risk) → throw (Raise) → catch (Handle) → finally (Always Cleanup!)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">try / catch / throw / throws / finally</span>
+      <span class="kw">Graceful Error Recovery</span>
+      <span class="kw">Checked vs Unchecked Exceptions</span>
+      <span class="kw">Exception vs Error (Throwable)</span>
+      <span class="kw">Custom Banking Exception</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + ৫ কিওয়ার্ড + MCQ ট্র্যাপ)</span>
+    <p><strong>Exception কী?</strong> প্রোগ্রাম চলার সময় (Run-time) ঘটা কোনো অনাকাঙ্ক্ষিত অঘটন—যেমন ০ দিয়ে ভাগ করা (<code>10/0</code>), অ্যারের বাইরে যাওয়া, ফাইল না পাওয়া, বা অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স না থাকা! <strong>Exception Handling</strong> ছাড়া অ্যাপ সাথে সাথে ক্র্যাশ করে বন্ধ হয়ে যাবে; আর হ্যান্ডেলিং থাকলে অ্যাপ সুন্দর মেসেজ দেখিয়ে চালু থাকে (<strong>Graceful Recovery</strong>)।</p>
+    <ol class="steps">
+      <li><strong>১. ৫টি মূল কিওয়ার্ড (Java / C++):</strong>
+        <ul>
+          <li><strong><code>try</code>:</strong> যে কোডে এরর ঘটার সম্ভাবনা আছে তা এই ব্লকে লেখা হয়।</li>
+          <li><strong><code>catch</code>:</strong> <code>try</code>-এ এরর ঘটলে সাথে সাথে এই ব্লক তা ধরে নিরাপদে সামলায় (একাধিক <code>catch</code> থাকতে পারে—ছোট/Specific এক্সেপশন উপরে, বড় <code>Exception</code> নিচে!)।</li>
+          <li><strong><code>throw</code>:</strong> নিজে ইচ্ছে করে কোনো এক্সেপশন ছুড়ে দেওয়া (যেমন <code>throw new InsufficientFundsException("Low balance");</code>)।</li>
+          <li><strong><code>throws</code> (Java):</strong> মেথডের মাথায় আগাম সতর্কবার্তা—"এই মেথডটা এই এক্সেপশন ছুড়তে পারে, যে কল করবে সে যেন হ্যান্ডেল করে!"</li>
+          <li><strong><code>finally</code> (Java/Python):</strong> এক্সেপশন ঘটুক বা না ঘটুক—<strong>সবসময়ই রান হয়!</strong> মূল কাজ: DB Connection / File ক্লোজ করা। *(একমাত্র ব্যতিক্রম: <code>System.exit(0)</code> বা পাওয়ার অফ হয়ে গেলে চলে না!)*</li>
+        </ul>
+      </li>
+      <li><strong>২. Exception বনাম Error (2022 Security Printing Exam!):</strong>
+        <ul>
+          <li>Java-তে দুটোই <code>Throwable</code>-এর সন্তান। <strong>Error</strong> (যেমন <code>OutOfMemoryError</code>, <code>StackOverflowError</code>) হলো সিস্টেম/JVM-এর মারাত্মক সমস্যা, যা অ্যাপ্লিকেশন কোড দিয়ে রিকভার করা যায় না! আর <strong>Exception</strong> (যেমন <code>IOException</code>, <code>NullPointerException</code>) হলো অ্যাপ্লিকেশনের সমস্যা, যা <code>try-catch</code> দিয়ে রিকভার করা যায়!</li>
+        </ul>
+      </li>
+      <li><strong>৩. Checked বনাম Unchecked Exception (Java):</strong>
+        <ul>
+          <li><strong>Checked (Compile-time):</strong> কম্পাইলার বাধ্যতামূলক হ্যান্ডেল করতে বলে (যেমন <code>IOException</code>, <code>SQLException</code>)।</li>
+          <li><strong>Unchecked (RuntimeException):</strong> রানটাইমে প্রোগ্রামিং ভুলে ঘটে (যেমন <code>ArithmeticException</code>, <code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code>)।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① সব Java Exception ও Error-এর রুট সুপারক্লাস হলো <strong><code>java.lang.Throwable</code></strong>। ② <code>final</code> (constant/no-override), <code>finally</code> (cleanup block), ও <code>finalize()</code> (GC-এর আগে কল হওয়া deprecated মেথড) — ৩টির পার্থক্য MCQ-তে খুব আসে! ③ একাধিক <code>catch</code> ব্লকে <strong>Child/Specific exception আগে</strong> এবং <strong>Parent/General <code>Exception</code> শেষে</strong> লিখতে হয়, নইলে Compile Error! ④ C++-এ সব ধরনের এক্সেপশন ধরার সিনট্যাক্স হলো <strong><code>catch(...)</code></strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Core Mechanism &amp; Five Keywords</h6>
+    <p><strong>Exception Handling</strong> separates normal business logic from runtime error recovery, preventing abrupt crashes and resource leaks during abnormal conditions (e.g., division by zero, network drops, insufficient funds).</p>
+    <ul>
+      <li><strong><code>try</code>:</strong> Encloses risky statements monitored for exceptions.</li>
+      <li><strong><code>catch</code>:</strong> Intercepts and handles a matching exception type (specific subclasses must precede general superclasses).</li>
+      <li><strong><code>throw</code>:</strong> Explicitly raises a single exception instance inside a method body.</li>
+      <li><strong><code>throws</code> (Java):</strong> Declares in a method signature which checked exceptions it may propagate to its caller.</li>
+      <li><strong><code>finally</code> (Java/Python):</strong> Cleanup block guaranteed to execute regardless of whether an exception occurred (ideal for closing DB/file handles).</li>
+    </ul>
+
+    <h6>2. Exception vs. Error &amp; Checked vs. Unchecked</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Category</th><th>Checked At</th><th>Recoverable?</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Error</strong></td><td>Runtime (JVM/System)</td><td><strong>No</strong> (Fatal environment failure)</td><td><code>OutOfMemoryError</code>, <code>StackOverflowError</code></td></tr>
+          <tr><td><strong>Checked Exception</strong></td><td><strong>Compile Time</strong> (must catch/declare)</td><td>Yes</td><td><code>IOException</code>, <code>SQLException</code>, <code>FileNotFoundException</code></td></tr>
+          <tr><td><strong>Unchecked Exception</strong></td><td><strong>Run Time</strong> (<code>RuntimeException</code>)</td><td>Yes (fix logic bug)</td><td><code>ArithmeticException</code>, <code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>3. Practical Banking Code Example (Java)</h6>
+    <pre><code>class InsufficientFundsException extends Exception {
+    public InsufficientFundsException(String msg) { super(msg); }
+}
+
+public class ATMService {
+    static void withdraw(double balance, double amt) throws InsufficientFundsException {
+        if (amt &gt; balance) throw new InsufficientFundsException("Insufficient balance!");
+        System.out.println("Dispensed: BDT " + amt);
+    }
+    public static void main(String[] args) {
+        try {
+            withdraw(5000, 8000);
+        } catch (InsufficientFundsException e) {
+            System.out.println("Transaction Failed: " + e.getMessage());
+        } finally {
+            System.out.println("ATM session closed &amp; card ejected."); // Always runs
+        }
+    }
+}</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q10 ===== -->
+<article class="qa" id="qb11-q10">
+  <div class="qa-head">
+    <span class="qn-badge">১০</span>
+    <h5>Write a <code>BankAccount</code> class with <code>deposit</code> and <code>withdraw</code> methods demonstrating Encapsulation (plus Thread-Safe Overdraft bonus). <em>[2019 BB DU AP, 2025 Combined Bank Officer IT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ব্যাংক অ্যাকাউন্ট ক্লাস মানেই ৩ ধাপ: ① ডেটাগুলো <strong><code>private</code></strong> (<code>accountHolder, accountNumber, balance</code>), ② Constructor দিয়ে নিরাপদ শুরু, ③ <strong><code>deposit()</code></strong>-এ চেক <code>amount &gt; 0</code> আর <strong><code>withdraw()</code></strong>-এ চেক <code>amount &gt; 0 &amp;&amp; amount &lt;= balance</code>! ব্যস — ১০/১০ নিশ্চিত!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Private Fields + Validated Public Methods (Deposit/Withdraw/Display) = Full Encapsulation!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">private Data Members (Data Hiding)</span>
+      <span class="kw">Input Validation (amount &gt; 0)</span>
+      <span class="kw">Sufficient Balance Guard</span>
+      <span class="kw">Read-Only Getter (getBalance)</span>
+      <span class="kw">synchronized Thread-Safety (OD Bonus)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কোড বোঝার গাইড + মার্কস তোলার টিপস)</span>
+    <p>ব্যাংক ও Petrobangla AP-এর লিখিত পরীক্ষায় এই কোডটি প্রায় প্রতি বছরই কোনো না কোনো রূপে আসে! মুখস্থ না করে নিচের <strong>৪টি নিয়ম</strong> বুঝে নিন—তাহলে যেকোনো ক্লাস (<code>BankAccount</code>, <code>OverdraftAccount</code>, <code>Circle</code>, <code>Student</code>) নিজেই লিখতে পারবেন:</p>
+    <ol class="steps">
+      <li><strong>১. সব ডেটা <code>private</code> করুন:</strong> <code>accountHolder</code>, <code>accountNumber</code>, <code>balance</code>-এর সামনে অবশ্যই <code>private</code> লিখবেন! (এটাই Encapsulation-এর ৫০% নম্বর!)</li>
+      <li><strong>২. Constructor দিয়ে সেট করুন:</strong> অবজেক্ট বানানোর সময় যদি কেউ নেগেটিভ শুরুর ব্যালেন্স দেয় (<code>initialBalance &lt; 0</code>), তবে তা <code>0</code> সেট করুন।</li>
+      <li><strong>৩. <code>deposit(amount)</code>-এ শর্ত বসান:</strong> শুধু <code>balance += amount</code> লিখলে হবে না! আগে চেক করুন <code>if (amount &gt; 0)</code>—নইলে কেউ <code>deposit(-5000)</code> করে ব্যালেন্স কমিয়ে ফেলবে!</li>
+      <li><strong>৪. <code>withdraw(amount)</code>-এ দুটি শর্ত বসান:</strong> <code>amount &gt; 0</code> হতে হবে এবং <code>amount &lt;= balance</code> হতে হবে! (আর যদি ২০১৯ BB DU-র মতো <strong>Overdraft Account</strong> বলে যার <code>overdraftLimit = 100000</code>, তবে শর্তটি হবে <code>amount &lt;= balance + overdraftLimit</code> এবং Multithreading-এর জন্য মেথডের সামনে <strong><code>synchronized</code></strong> লিখে দিলেই ফুল মার্কস!)</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Encapsulation-এ <code>balance</code>-এর জন্য সাধারণত <code>setBalance()</code> দেওয়া হয় না—শুধু <code>deposit()/withdraw()</code> দেওয়া হয় যাতে <strong>Business Invariant</strong> (অবৈধ ব্যালেন্স না হওয়া) রক্ষা পায়! ② একাধিক থ্রেড একই সাথে <code>withdraw()</code> কল করলে <strong>Race Condition</strong> ঠেকাতে Java-তে <strong><code>synchronized</code></strong> (বা <code>ReentrantLock</code>) ব্যবহার করা হয়। ③ <code>double</code>-এর বদলে আসল প্রোডাকশন ব্যাংকিং জাভা কোডে দশমিকের নিখুঁত হিসাবের জন্য <strong><code>BigDecimal</code></strong> ব্যবহৃত হয়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Encapsulated <code>BankAccount</code> Class (Java — 2025 BIBM Officer IT)</h6>
+    <pre><code>public class BankAccount {
+    // 1. Private fields enforce Data Hiding (Encapsulation)
+    private final String accountNumber;
+    private String holderName;
+    private double balance;
+
+    // 2. Constructor with invariant validation
+    public BankAccount(String accountNumber, String holderName, double initialBalance) {
+        this.accountNumber = accountNumber;
+        this.holderName = holderName;
+        this.balance = (initialBalance &gt;= 0) ? initialBalance : 0.0;
+    }
+
+    // 3. Controlled public read-only getters
+    public String getAccountNumber() { return accountNumber; }
+    public String getHolderName()    { return holderName; }
+    public synchronized double getBalance() { return balance; }
+
+    // 4. Validated deposit (synchronized for thread-safety)
+    public synchronized void deposit(double amount) {
+        if (amount &lt;= 0) {
+            System.out.println("Error: Deposit amount must be positive.");
+            return;
+        }
+        balance += amount;
+        System.out.println("Deposited BDT " + amount + " | New Balance: " + balance);
+    }
+
+    // 5. Validated withdraw ensuring sufficient funds
+    public synchronized boolean withdraw(double amount) {
+        if (amount &lt;= 0) {
+            System.out.println("Error: Withdrawal amount must be positive.");
+            return false;
+        }
+        if (amount &gt; balance) {
+            System.out.println("Error: Insufficient balance! Available: " + balance);
+            return false;
+        }
+        balance -= amount;
+        System.out.println("Withdrawn BDT " + amount + " | Remaining: " + balance);
+        return true;
+    }
+
+    public void display() {
+        System.out.println("A/C: " + accountNumber + " | Holder: " + holderName + " | Balance: BDT " + balance);
+    }
+
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount("SB-1001", "Rahim Uddin", 10000);
+        acc.deposit(5000);    // Balance -&gt; 15000
+        acc.withdraw(20000);  // Rejected: Insufficient balance
+        acc.withdraw(4000);   // Balance -&gt; 11000
+        acc.display();
+    }
+}</code></pre>
+
+    <h6>2. Exam Bonus: Overdraft Account (OD) Multi-Threading Extension (2019 BB DU AP)</h6>
+    <p>To extend this into a thread-safe <strong>Overdraft Account</strong> with an approved loan limit (e.g., <code>private final double loanLimit = 100000;</code>), allow withdrawals whenever <code>amount &lt;= (balance + loanLimit)</code> while keeping <code>deposit()</code> and <code>withdraw()</code> declared <strong><code>synchronized</code></strong> so concurrent ATM/mobile threads never cause race conditions or exceed the overdraft cap.</p>
+  </div>
+</article>
+
+
+        <h4 class="sub" id="qb11-2">১১.২ Sorting, Searching, Complexity ও Data Structures (Q11–Q19)</h4>
+
+<div class="concept-box">
+  <div class="cb-title">📘 কনসেপ্ট ফাউন্ডেশন ২ — একদম গোড়া থেকে DSA, Big-O ও অ্যালগরিদম বোঝার সহজ ম্যাপ!</div>
+  <p>অ্যালগরিদম বা ডেটা স্ট্রাকচার দেখে ভয় পাওয়ার কিচ্ছু নেই! প্রতিটি টপিকের পেছনে খুব সহজ একটি দৈনন্দিন ছবি কাজ করে—নিচের ৫টি নিয়ম মাথায় সেট করে নিলেই Q11 থেকে Q23 অর্ধেক পড়া হয়ে যাবে:</p>
+  <ol class="steps">
+    <li><strong>Big-O (সময় কত দ্রুত বাড়ে?) — গতির সিঁড়ি (সবচেয়ে দ্রুত → সবচেয়ে ধীর):</strong>
+      <br><code>O(1)</code> [অ্যারে ইনডেক্স দেখা — তাৎক্ষণিক] &lt; <code>O(log n)</code> [অর্ধেক করে বাদ দেওয়া — Binary Search] &lt; <code>O(n)</code> [সব একবার দেখা — Linear Search] &lt; <code>O(n log n)</code> [ভাগ করে সাজানো — Merge/Quick/Heap Sort] &lt; <code>O(n²)</code> [দুটো লুপ — Bubble/Selection/Insertion] &lt; <code>O(2<sup>n</sup>)</code> [Naive Recursive Fibonacci — ভয়ংকর ধীর!]।</li>
+    <li><strong>Divide &amp; Conquer (ভাগ করো ও জয় করো):</strong> বড় অ্যারে একবারে সাজাতে কষ্ট হয়? মাঝখান থেকে <strong>অর্ধেক করো → আলাদা সাজাও → জোড়া লাগাও</strong> — এটাই <strong>Merge Sort</strong> ও <strong>Quick Sort</strong> (`O(n log n)`)!</li>
+    <li><strong>Array বনাম Linked List:</strong> <strong>Array</strong> = সিনেমাহলের পাশাপাশি নম্বর দেওয়া সিট (সরাসরি ৫ নং সিটে যাওয়া যায় `O(1)`, কিন্তু মাঝে নতুন সিট ঢোকানো কঠিন `O(n)`)! <strong>Linked List</strong> = ট্রেজার হান্টের চিরকুট (একটার পর একটা পয়েন্টার ধরে যেতে হয় `O(n)`, কিন্তু মাঝে নতুন চিরকুট জুড়ে দেওয়া সুপার ফাস্ট `O(1)`)!</li>
+    <li><strong>Stack (LIFO) বনাম Queue (FIFO):</strong> প্লেটের স্তূপ = <strong>Stack</strong> (Expression Conversion, Function Call Stack, DFS); ব্যাংকের লাইন = <strong>Queue</strong> (BFS, OS Ready Queue)।</li>
+    <li><strong>Tree (BST) ও Graph:</strong> <strong>BST</strong>-তে প্রতি নোডের <strong>বামে ছোট, ডানে বড়</strong> (তাই Inorder ট্রাভার্সাল সবসময় ছোট→বড় সাজানো দেয়!)। আর <strong>Graph</strong>-এ রাস্তার ম্যাপ থাকে: <strong>BFS</strong> = ঢেউয়ের মতো (Queue), <strong>DFS</strong> = গোলকধাঁধার গভীর পর্যন্ত (Stack), <strong>Dijkstra</strong> = সবচেয়ে কম ভাড়ার রাস্তা (Min-Heap)!</li>
+  </ol>
+</div>
+
+<!-- ===== Q11 ===== -->
+<article class="qa" id="qb11-q11">
+  <div class="qa-head">
+    <span class="qn-badge">১১</span>
+    <h5>Write the Merge Sort function (with step-by-step dry-run trace) and state its time and space complexity.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১ তাড়া এলোমেলো খাতা সাজানো! পুরো তাড়া অর্ধেক করে ২ ভাগ করো → আবার অর্ধেক করো → যতক্ষণ না হাতে <strong>মাত্র ১টা করে খাতা</strong> থাকে (১টা খাতা নিজেই সাজানো!)। তারপর দুটি সাজানো স্তূপের উপরের খাতা তুলনা করে <strong>ছোটটা আগে রেখে জোড়া লাগাও (Merge)</strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Divide (mid) → Conquer (2 halves) → Merge (2 pointers)</code> | <code>Time = ALWAYS O(n log n)</code> | <code>Space = O(n)</code> | <code>Stable = YES!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Divide and Conquer</span>
+      <span class="kw">Recursive Splitting (log n Levels)</span>
+      <span class="kw">Linear Two-Pointer Merge O(n)</span>
+      <span class="kw">Guaranteed O(n log n) Worst-Case</span>
+      <span class="kw">Auxiliary Space O(n) &amp; Stable Sort</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ড্রাই-রান ট্রেস + কোড বোঝা + MCQ ফ্যাক্টস)</span>
+    <p><strong>Merge Sort কীভাবে কাজ করে?</strong> এটি <strong>Divide &amp; Conquer</strong> পদ্ধতি ব্যবহার করে মাত্র ২টি ধাপে অ্যারে সাজায়:</p>
+    <ol class="steps">
+      <li><strong>১. হাতে-কলমে ড্রাই-রান (<code>[38, 27, 43, 10]</code> সাজানো):</strong>
+        <pre class="diagram">  [DIVIDE — অর্ধেক করতে থাকো]              [MERGE — ছোটটা আগে নিয়ে জোড়া লাগাও]
+         [38, 27, 43, 10]
+           /          \
+       [38, 27]      [43, 10]
+        /    \        /    \
+      [38]  [27]    [43]  [10]    &lt;-- ১টা করে এলিমেন্ট (বেস কেস: অলরেডি সর্টেড!)
+        \    /        \    /
+       [27, 38]      [10, 43]     &lt;-- 27 &lt; 38 তাই [27,38]; 10 &lt; 43 তাই [10,43]
+           \          /
+         [10, 27, 38, 43]         &lt;-- তুলনা: 10&lt;27 -&gt; 27&lt;43 -&gt; 38&lt;43 -&gt; 43! Done!</pre>
+      </li>
+      <li><strong>২. কোডের ২টি ফাংশন খুব সহজে মনে রাখার উপায়:</strong>
+        <ul>
+          <li><strong><code>mergeSort(arr, low, high)</code>:</strong> যদি <code>low &gt;= high</code> হয় তবে রিটার্ন (১টা এলিমেন্ট)। নইলে <code>mid = low + (high - low)/2</code> বের করে বাম অর্ধেক (<code>low..mid</code>) ও ডান অর্ধেক (<code>mid+1..high</code>)-কে রিকার্সিভ কল করো, শেষে <code>merge(arr, low, mid, high)</code> কল করো!</li>
+          <li><strong><code>merge(arr, low, mid, high)</code>:</strong> দুটি সাজানো অংশ <code>L[]</code> আর <code>R[]</code>-এর প্রথম এলিমেন্ট তুলনা করে ছোটটাকে অস্থায়ী অ্যারেতে রাখো (<code>i++</code> বা <code>j++</code>); শেষে কোনো অংশের বাকি এলিমেন্টগুলো কপি করে দাও!</li>
+        </ul>
+      </li>
+      <li><strong>৩. Complexity কেন সবসময় <code>O(n log n)</code>?</strong>
+        <ul>
+          <li>অ্যারে সবসময় ঠিক মাঝখান থেকে ২ ভাগ হয় → গাছের উচ্চতা সবসময় <strong><code>log<sub>2</sub> n</code></strong> লেভেল। প্রতিটি লেভেলে সব এলিমেন্ট একবার করে Merge করতে সময় লাগে <strong><code>O(n)</code></strong>। তাই মোট সময় = <strong><code>O(n log n)</code></strong> (Best, Average, Worst — তিন ক্ষেত্রেই!)।</li>
+          <li><strong>Space Complexity:</strong> Merge করার সময় বাড়তি টেম্পোরারি অ্যারে লাগে → <strong><code>O(n)</code></strong> (তাই এটি <strong>Not In-Place</strong>!)।</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Merge Sort-এর Best, Average ও Worst Case Time Complexity <strong>তিনটাই <code>O(n log n)</code></strong>! (Quick Sort-এর Worst Case <code>O(n²)</code>!) ② Merge Sort কি <strong>Stable</strong>? → <strong>হ্যাঁ!</strong> (সমান মানের ২টি আইটেমের আগের ক্রম নষ্ট হয় না, যদি <code>L[i] &lt;= R[j]</code> লেখা হয়!) ③ Merge Sort কি <strong>In-Place</strong>? → <strong>না!</strong> এর <strong><code>O(n)</code> Extra Space</strong> লাগে। ④ <strong>Linked List</strong> ও বিশাল ফাইল (<strong>External Sorting</strong>) সাজানোর জন্য Merge Sort হলো সেরা!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Merge Sort Implementation (C++ / C-Style)</h6>
+    <pre><code>void merge(int arr[], int low, int mid, int high) {
+    int n1 = mid - low + 1;
+    int n2 = high - mid;
+    int L[n1], R[n2]; // Temporary auxiliary subarrays
+
+    for (int i = 0; i &lt; n1; i++) L[i] = arr[low + i];
+    for (int j = 0; j &lt; n2; j++) R[j] = arr[mid + 1 + j];
+
+    int i = 0, j = 0, k = low;
+    // Pick smaller element; '&lt;=' preserves Stability
+    while (i &lt; n1 &amp;&amp; j &lt; n2) {
+        if (L[i] &lt;= R[j]) arr[k++] = L[i++];
+        else              arr[k++] = R[j++];
+    }
+    // Copy remaining elements from L[] or R[]
+    while (i &lt; n1) arr[k++] = L[i++];
+    while (j &lt; n2) arr[k++] = R[j++];
+}
+
+void mergeSort(int arr[], int low, int high) {
+    if (low &gt;= high) return;              // Base case: 0 or 1 element
+    int mid = low + (high - low) / 2;     // Overflow-safe midpoint
+    mergeSort(arr, low, mid);             // Sort left half
+    mergeSort(arr, mid + 1, high);        // Sort right half
+    merge(arr, low, mid, high);           // Merge sorted halves
+}</code></pre>
+
+    <h6>2. Complexity &amp; Algorithmic Properties</h6>
+    <ul>
+      <li><strong>Recurrence Relation:</strong> <code>T(n) = 2T(n/2) + Θ(n)</code> → resolves to <strong><code>Θ(n log n)</code></strong>.</li>
+      <li><strong>Time Complexity:</strong> Best = <strong><code>O(n log n)</code></strong>, Average = <strong><code>O(n log n)</code></strong>, Worst = <strong><code>O(n log n)</code></strong> (input-independent).</li>
+      <li><strong>Space Complexity:</strong> <strong><code>O(n)</code></strong> auxiliary array space + <code>O(log n)</code> recursion stack → <code>O(n)</code> total (Not In-Place).</li>
+      <li><strong>Stability:</strong> <strong>Stable</strong> (preserves relative order of equal keys) and optimal for <strong>Linked Lists</strong> and <strong>External Disk Sorting</strong>.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q12 ===== -->
+<article class="qa" id="qb11-q12">
+  <div class="qa-head">
+    <span class="qn-badge">১২</span>
+    <h5>Compare Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, and Quick Sort (complexity, stability, in-place, and when Quick Sort hits worst-case).</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> তাস খেলার ৫ স্টাইল! <strong>Bubble</strong> = পাশের দুটো তাস বারবার অদলবদল করে বড়টা ডানে পাঠানো (সবচেয়ে ধীর!); <strong>Selection</strong> = পুরো হাত খুঁজে সবচেয়ে ছোট তাসটা এনে সামনে বসানো (কম swap!); <strong>Insertion</strong> = এক হাতে তাসগুলো আগে থেকেই সাজানো, নতুন তাসটা সঠিক ফাঁকে ঢোকানো (প্রায় সাজানো অ্যারেতে সুপার ফাস্ট `O(n)`!); <strong>Merge</strong> = অর্ধেক ভাগ + জোড়া (`O(n log n)` গ্যারান্টেড); <strong>Quick</strong> = ১টা Pivot ধরে ছোটগুলো বামে, বড়গুলো ডানে (বাস্তবে সবচেয়ে ফাস্ট, তবে ভুল Pivot-এ `O(n²)`!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Stable 3 = B-I-M (Bubble · Insertion · Merge)</code> | <code>Unstable 2 = S-Q (Selection · Quick)</code> | <code>O(n) Best = B-I (Bubble* · Insertion)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Best / Average / Worst Time</span>
+      <span class="kw">In-Place vs O(n) Auxiliary Space</span>
+      <span class="kw">Stable vs Unstable Sorting</span>
+      <span class="kw">Quick Sort Bad Pivot O(n²)</span>
+      <span class="kw">Insertion Sort Adaptive O(n)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৫টি সর্টের ভেতরের আইডিয়া + MCQ ট্র্যাপ)</span>
+    <p>প্রতিটি সর্টিং অ্যালগরিদমের মূল কৌশল ১ লাইনে বুঝে নিন, তারপর টেবিলটি দেখলে সব আজীবন মনে থাকবে:</p>
+    <ol class="steps">
+      <li><strong>১. Bubble Sort (পাশাপাশি অদলবদল):</strong> প্রতি পাসে পাশাপাশি দুটো সংখ্যা (<code>arr[j] &gt; arr[j+1]</code>) তুলনা করে Swap করে—ফলে প্রতি পাসে সবচেয়ে বড় সংখ্যাটি পানির বুদবুদের মতো ডানে চলে যায়! <em>অপ্টিমাইজড (swapped flag)</em> ভার্সনে অলরেডি সাজানো অ্যারেতে মাত্র ১ পাস = <code>O(n)</code> লাগে, কিন্তু গড় ও সবচেয়ে খারাপ অবস্থায় <strong><code>O(n²)</code></strong> (বড় ডেটায় সবচেয়ে ধীর!)।</li>
+      <li><strong>২. Selection Sort (সবচেয়ে ছোটটা বেছে সামনে বসানো):</strong> বাকি অংশ থেকে সবচেয়ে ছোট সংখ্যাটি খুঁজে এনে বর্তমান জায়গায় বসায়। এর সুবিধা: সর্বোচ্চ মাত্র <strong><code>n−1</code> বার Swap</strong> লাগে (কম মেমোরি রাইট!)। কিন্তু Best-case-এও সবসময় <strong><code>O(n²)</code></strong> এবং এটি <strong>Unstable</strong>!</li>
+      <li><strong>৩. Insertion Sort (তাসের মতো সঠিক জায়গায় ঢোকানো):</strong> বামের অংশ সাজানো ধরে নিয়ে নতুন এলিমেন্টকে পেছনে শিফট করে তার সঠিক জায়গায় বসায়। ছোট অ্যারে বা <strong>প্রায় সাজানো (Nearly Sorted)</strong> অ্যারেতে এটি জাদুর মতো <strong><code>O(n)</code></strong> সময়ে কাজ করে! (Java/Python-এর TimSort ছোট অংশের জন্য এটাই ব্যবহার করে!)</li>
+      <li><strong>৪. Merge Sort (ভাগ করে সাজিয়ে জোড়া লাগানো):</strong> সবসময় গ্যারান্টেড <strong><code>O(n log n)</code></strong> এবং <strong>Stable</strong>, কিন্তু <strong><code>O(n)</code> Extra RAM</strong> লাগে।</li>
+      <li><strong>৫. Quick Sort (Pivot ধরে Partition):</strong> একটি <strong>Pivot</strong> বেছে তার চেয়ে ছোটগুলো বামে ও বড়গুলো ডানে রাখে, তারপর দু'পাশে রিকার্সিভ চালায়। Cache-friendly ও In-Place (<code>O(log n)</code> stack) হওয়ায় বাস্তবে সবচেয়ে দ্রুত (<strong><code>O(n log n)</code> average</strong>)!
+        <br><strong>⚠️ Quick Sort কখন Worst-Case <code>O(n²)</code> হয়? (2024 &amp; 2025 BIBM Written!):</strong> যখন অ্যারে আগে থেকেই <strong>সাজানো (Sorted বা Reverse-Sorted)</strong> থাকে এবং আমরা সবসময় <strong>প্রথম বা শেষ এলিমেন্টকে Pivot</strong> নিই! তখন Partition হয় চরম অসমান (<code>0</code> আর <code>n−1</code>)—ফলে <code>T(n) = T(n−1) + O(n) = O(n²)</code>! <strong>সমাধান:</strong> <strong>Randomized Pivot</strong> বা <strong>Median-of-Three Pivot</strong> বেছে নেওয়া!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① কোন ৩টি <strong>Stable</strong>? → <strong>Bubble, Insertion, Merge</strong> (<strong>Selection, Quick, Heap = Unstable!</strong>)। ② প্রায় সাজানো ডেটার জন্য সেরা কোনটি? → <strong>Insertion Sort (<code>O(n)</code>)</strong>। ③ সবচেয়ে কম <strong>Swap</strong> করে কোনটি? → <strong>Selection Sort (<code>O(n)</code> swaps)</strong>। ④ Comparison-based যেকোনো সর্টিং অ্যালগরিদমের গাণিতিক Lower Bound কত? → <strong><code>Ω(n log n)</code></strong>! (<code>O(n)</code> পেতে হলে Non-comparison Counting/Radix/Bucket Sort লাগে!)</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Master Comparison Table of Five Classical Sorting Algorithms</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Algorithm</th><th>Best Time</th><th>Average Time</th><th>Worst Time</th><th>Aux Space</th><th>In-Place?</th><th>Stable?</th><th>Core Technique</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Bubble Sort</strong></td><td><code>O(n)</code>*</td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>Yes</td><td><strong>Yes</strong></td><td>Adjacent swapping (Exchanging)</td></tr>
+          <tr><td><strong>Selection Sort</strong></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>Yes</td><td>No</td><td>Min-selection (<code>≤ n−1</code> swaps)</td></tr>
+          <tr><td><strong>Insertion Sort</strong></td><td><strong><code>O(n)</code></strong></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>Yes</td><td><strong>Yes</strong></td><td>Insert into sorted prefix (Adaptive)</td></tr>
+          <tr><td><strong>Merge Sort</strong></td><td><strong><code>O(n log n)</code></strong></td><td><strong><code>O(n log n)</code></strong></td><td><strong><code>O(n log n)</code></strong></td><td><code>O(n)</code></td><td><strong>No</strong></td><td><strong>Yes</strong></td><td>Divide &amp; Conquer (Balanced merge)</td></tr>
+          <tr><td><strong>Quick Sort</strong></td><td><code>O(n log n)</code></td><td><strong><code>O(n log n)</code></strong></td><td><strong><code>O(n²)</code></strong></td><td><code>O(log n)</code>**</td><td>Yes</td><td>No</td><td>Divide &amp; Conquer (Pivot Partition)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>(*Bubble Sort achieves <code>O(n)</code> best-case only with an early-exit swapped flag. **Quick Sort recursion stack takes <code>O(log n)</code> average and <code>O(n)</code> worst-case space.)</em></p>
+
+    <h6>2. Quick Sort Worst-Case Behavior &amp; Mitigation</h6>
+    <p><strong>When it happens:</strong> Quick Sort degrades to <strong><code>O(n²)</code> time and <code>O(n)</code> stack space</strong> whenever the chosen pivot is consistently the smallest or largest element—most commonly on already-sorted, reverse-sorted, or all-equal arrays with naive first/last-element pivot selection. Each partition splits the array into sizes <code>0</code> and <code>n−1</code>, giving <code>T(n) = T(n−1) + Θ(n) = Θ(n²)</code>. <strong>Fix:</strong> Use <strong>Randomized Pivot</strong>, <strong>Median-of-Three</strong>, or <strong>3-Way Dutch National Flag Partitioning</strong>.</p>
+  </div>
+</article>
+
+<!-- ===== Q13 ===== -->
+<article class="qa" id="qb11-q13">
+  <div class="qa-head">
+    <span class="qn-badge">১৩</span>
+    <h5>Write the Binary Search algorithm (Iterative &amp; Recursive), trace it step-by-step, explain why it fails on unsorted arrays, and derive its complexity. <em>[2026 BSCS AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ১০০০ পাতার ডিকশনারিতে "M" শব্দ খোঁজা! ১ম পাতা থেকে উল্টালে লাগবে ১০০০ ধাপ (Linear Search `O(n)`)। কিন্তু ঠিক <strong>মাঝখান (<code>mid</code>)</strong> খুলে যদি দেখেন "P", তাহলে P-এর পরের অর্ধেক বই এক কোপে ফেলে দিন! এভাবে প্রতি ধাপে অর্ধেক বাদ দিতে দিতে <strong>১০০০ পাতা মাত্র ১০ ধাপেই (<code>log₂ 1000 ≈ 10</code>)</strong> খুঁজে পাবেন!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Sorted Array + Random Access → mid = low + (high - low)/2 → Halve every step → O(log n)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Prerequisite: Sorted + Direct Access</span>
+      <span class="kw">Overflow-Safe Midpoint Formula</span>
+      <span class="kw">Search Space Halving (n / 2^k = 1)</span>
+      <span class="kw">Time Complexity O(log n)</span>
+      <span class="kw">Iterative O(1) vs Recursive O(log n) Space</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ড্রাই-রান + কেন আনসর্টেড অ্যারেতে ফেল করে + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. হাতে-কলমে ড্রাই-রান:</strong> ধরুন সাজানো অ্যারে <code>arr = [10, 20, 30, 40, 50, 60, 70]</code> (ইনডেক্স `0..6`), আমরা খুঁজছি <strong><code>target = 50</code></strong>:
+        <ul>
+          <li><strong>ধাপ ১:</strong> <code>low = 0, high = 6</code> → <code>mid = 0 + (6−0)/2 = 3</code> → <code>arr[3] = 40</code>। যেহেতু <code>50 &gt; 40</code>, তাই বাম অর্ধেক (`0..3`) পুরো বাদ! নতুন <strong><code>low = mid + 1 = 4</code></strong>।</li>
+          <li><strong>ধাপ ২:</strong> <code>low = 4, high = 6</code> → <code>mid = 4 + (6−4)/2 = 5</code> → <code>arr[5] = 60</code>। যেহেতু <code>50 &lt; 60</code>, তাই ডান অংশ (`5..6`) বাদ! নতুন <strong><code>high = mid − 1 = 4</code></strong>।</li>
+          <li><strong>ধাপ ৩:</strong> <code>low = 4, high = 4</code> → <code>mid = 4</code> → <code>arr[4] = 50 == target</code> → <strong>পাওয়া গেছে ইনডেক্স <code>4</code>-এ!</strong> (৭টা এলিমেন্ট মাত্র ৩ ধাপে!)</li>
+        </ul>
+      </li>
+      <li><strong>২. কেন অ্যারে Unsorted হলে Binary Search ব্যর্থ হয়? (2026 BSCS AP!):</strong>
+        <ul>
+          <li>Binary Search-এর পুরো যুক্তিটাই দাঁড়িয়ে আছে এই ধারণার ওপর যে: <em>"যদি <code>target &gt; arr[mid]</code> হয়, তবে <code>target</code> নিশ্চিতভাবে বাম অর্ধেকে থাকতে পারে না!"</em></li>
+          <li>অ্যারে এলোমেলো (Unsorted) হলে বড় সংখ্যা বামে বা ছোট সংখ্যা ডানে থাকতে পারে—তাই Binary Search ভুল করে আসল টার্গেট থাকা অর্ধেকটাকেই বাদ দিয়ে দেবে এবং উত্তর বলবে "Not Found"!</li>
+        </ul>
+      </li>
+      <li><strong>৩. Complexity প্রমাণ কেন <code>O(log<sub>2</sub> n)</code>?</strong> শুরুতে সাইজ <code>n</code> → ১ ধাপ পর <code>n/2</code> → ২ ধাপ পর <code>n/4</code> → <code>k</code> ধাপ পর <code>n / 2<sup>k</sup> = 1</code> → <code>2<sup>k</sup> = n</code> → <strong><code>k = log<sub>2</sub> n</code></strong>! আর Iterative ভার্সনে বাড়তি কোনো মেমোরি লাগে না বলে Space = <strong><code>O(1)</code></strong> (Recursive হলে Call Stack-এ <code>O(log n)</code>)।</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Binary Search-এর ২টি আবশ্যিক শর্ত (2023 BB AP MCQ!): <strong>(১) লিস্ট Sorted হতে হবে</strong>, এবং <strong>(২) মাঝখানের এলিমেন্টে Direct/Random Access <code>O(1)</code> থাকতে হবে</strong> (তাই সাধারণ Singly Linked List-এ Binary Search <code>O(log n)</code> হয় না—<code>O(n)</code> হয়ে যায়!)। ② <code>(low + high) / 2</code> লিখলে বড় <code>int</code>-এ <strong>Integer Overflow</strong> হতে পারে → প্রো ফর্মুলা হলো <strong><code>low + (high - low) / 2</code></strong>! ③ Binary Search-এর Best Case = <strong><code>O(1)</code></strong> (প্রথম <code>mid</code>-এই মিলে গেলে!), Worst/Avg = <strong><code>O(log n)</code></strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Iterative &amp; Recursive Binary Search (C++ / Java-Compatible)</h6>
+    <pre><code>// (A) Iterative Binary Search — Time: O(log n), Space: O(1) [Preferred]
+int binarySearchIterative(int arr[], int n, int target) {
+    int low = 0, high = n - 1;
+    while (low &lt;= high) {
+        int mid = low + (high - low) / 2;  // Prevents (low + high) overflow
+        if (arr[mid] == target)      return mid;       // Found
+        else if (arr[mid] &lt; target)  low = mid + 1;    // Discard left half
+        else                         high = mid - 1;   // Discard right half
+    }
+    return -1; // Not found
+}
+
+// (B) Recursive Binary Search — Time: O(log n), Space: O(log n) call stack
+int binarySearchRecursive(int arr[], int low, int high, int target) {
+    if (low &gt; high) return -1;
+    int mid = low + (high - low) / 2;
+    if (arr[mid] == target)     return mid;
+    if (arr[mid] &lt; target)      return binarySearchRecursive(arr, mid + 1, high, target);
+    return binarySearchRecursive(arr, low, mid - 1, target);
+}</code></pre>
+
+    <h6>2. Why Unsorted Arrays Break Binary Search &amp; Complexity Derivation</h6>
+    <ul>
+      <li><strong>Failure on Unsorted Arrays:</strong> Binary Search relies on the <em>monotonic order invariant</em>—when <code>target &gt; arr[mid]</code>, it assumes every element at index <code>≤ mid</code> is strictly smaller than <code>target</code> and safely discards the entire left half. On an unsorted array (e.g., <code>[50, 10, 40, 20, 30]</code> searching <code>50</code>), <code>mid=40 &lt; 50</code> erroneously discards the left half containing <code>50</code>, yielding a false negative.</li>
+      <li><strong>Complexity Derivation:</strong> Recurrence <code>T(n) = T(n/2) + O(1)</code>. After <code>k</code> halvings, <code>n / 2<sup>k</sup> = 1 ⇒ k = log<sub>2</sub> n</code>. Thus <strong>Best Case = <code>O(1)</code></strong>, <strong>Average &amp; Worst Case = <code>O(log n)</code></strong>; <strong>Space = <code>O(1)</code> iterative / <code>O(log n)</code> recursive</strong>.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ===== Q14 ===== -->
+<article class="qa" id="qb11-q14">
+  <div class="qa-head">
+    <span class="qn-badge">১৪</span>
+    <h5>Explain Asymptotic Notations (Big-O, Omega, Theta) and solve the Merge Sort recurrence <code>T(n) = 2T(n/2) + cn</code> using both Recursion Tree and Master Theorem.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> অফিসে পৌঁছানোর সময়! <strong>Big-O (`O`)</strong> = সর্বোচ্চ জ্যাম থাকলে সবচেয়ে খারাপ কতক্ষণ লাগবে (<strong>Upper Bound ≤</strong>); <strong>Big-Omega (`Ω`)</strong> = ফাঁকা রাস্তায় কমপক্ষে কতক্ষণ লাগবে (<strong>Lower Bound ≥</strong>); আর <strong>Big-Theta (`Θ`)</strong> = ঠিক এক্স্যাক্ট রেঞ্জ (<strong>Tight Bound =</strong>)! আর Merge Sort-এ প্রতিটি লেভেলে খরচ <code>cn</code> × মোট লেভেল <code>log₂ n</code> = <strong><code>Θ(n log n)</code></strong>!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>O = ≤ (Worst/Upper) · Ω = ≥ (Best/Lower) · Θ = = (Exact/Tight)</code> | <code>Master Theorem Case 2: a=2, b=2, log_b(a)=1 == d=1 → Θ(n log n)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Big-O Upper Bound (≤ c·g(n))</span>
+      <span class="kw">Omega (Ω) &amp; Theta (Θ)</span>
+      <span class="kw">Growth-Rate Hierarchy</span>
+      <span class="kw">Recursion Tree (cn × log₂ n)</span>
+      <span class="kw">Master Theorem (Case 2)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় Big-O + Merge Sort প্রমাণ + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. Big-O (<code>O</code>) কী এবং কেন লাগে?</strong>
+        <ul>
+          <li>একই প্রোগ্রাম সুপারকম্পিউটারে দ্রুত চলে আর পুরোনো ল্যাপটপে ধীর—তাই সেকেন্ডে অ্যালগরিদম মাপা যায় না! <strong>Big-O</strong> মাপে ইনপুট সাইজ <strong><code>n</code></strong> খুব বড় হলে (<code>n → ∞</code>) অ্যালগরিদমের কাজের ধাপ <strong>সর্বোচ্চ কত দ্রুত বাড়বে (Upper Bound)</strong>—ধ্রুবক (Constant) ও ছোট টার্ম বাদ দিয়ে! যেমন <code>5n² + 20n + 100</code>-এর Big-O হলো শুধু <strong><code>O(n²)</code></strong>!</li>
+          <li><strong>গাণিতিক সংজ্ঞা:</strong> <code>f(n) = O(g(n))</code> যদি এমন ধনাত্মক ধ্রুবক <code>c &gt; 0</code> ও <code>n<sub>0</sub> ≥ 1</code> থাকে যাতে সব <code>n ≥ n<sub>0</sub></code>-এর জন্য <strong><code>0 ≤ f(n) ≤ c · g(n)</code></strong> হয়।</li>
+          <li>একইভাবে <strong><code>Ω(g(n))</code></strong> = Lower Bound (<code>≥ c·g(n)</code>) এবং <strong><code>Θ(g(n))</code></strong> = Tight Bound (উপর-নিচ দুই দিক থেকেই আবদ্ধ)!</li>
+        </ul>
+      </li>
+      <li><strong>২. Merge Sort-এর Recurrence সমাধান — পদ্ধতি ১: Recursion Tree (ছবি দেখে ৩ সেকেন্ডে!):</strong>
+        <ul>
+          <li>সমীকরণ: <strong><code>T(n) = 2T(n/2) + cn</code></strong> (২টি অর্ধেক সাব-প্রবলেম + Merge করতে <code>cn</code> কাজ)।</li>
+          <li><strong>লেভেল ০ (রুট):</strong> কাজ = <code>cn</code></li>
+          <li><strong>লেভেল ১:</strong> ২টি ভাগ, প্রতিটির কাজ <code>c(n/2)</code> → মোট = <code>2 × c(n/2) = cn</code></li>
+          <li><strong>লেভেল ২:</strong> ৪টি ভাগ, প্রতিটির কাজ <code>c(n/4)</code> → মোট = <code>4 × c(n/4) = cn</code></li>
+          <li>... এভাবে কতটি লেভেল নামবে যতক্ষণ না সাইজ <code>1</code> হয়? <code>n / 2<sup>k</sup> = 1 ⇒ k = log<sub>2</sub> n</code> (মোট <code>log<sub>2</sub> n + 1</code> লেভেল)!</li>
+          <li><strong>মোট কাজ</strong> = (প্রতি লেভেলের কাজ <code>cn</code>) × (লেভেল সংখ্যা <code>log<sub>2</sub> n + 1</code>) = <code>cn log<sub>2</sub> n + cn</code> = <strong><code>Θ(n log n)</code></strong>!</li>
+        </ul>
+      </li>
+      <li><strong>৩. পদ্ধতি ২: Master Theorem দিয়ে ৩ লাইনে সমাধান (BUET ফেভারিট!):</strong>
+        <ul>
+          <li>সূত্র: <code>T(n) = aT(n/b) + f(n)</code>। এখানে <code>a = 2</code>, <code>b = 2</code>, <code>f(n) = cn = Θ(n<sup>1</sup>)</code>।</li>
+          <li><code>n<sup>log<sub>b</sub> a</sup> = n<sup>log<sub>2</sub> 2</sup> = n<sup>1</sup></code>।</li>
+          <li>যেহেতু <code>f(n) = Θ(n<sup>log<sub>b</sub> a</sup>)</code> (দুটোই <code>n<sup>1</sup></code> সমান!) → এটি <strong>Master Theorem Case 2</strong> → সরাসরি উত্তর: <code>T(n) = Θ(n<sup>log<sub>b</sub> a</sup> · log n)</code> = <strong><code>Θ(n log n)</code></strong>!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① গতির সঠিক ক্রম (ছোট → বড়): <strong><code>O(1) &lt; O(log n) &lt; O(√n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(n³) &lt; O(2<sup>n</sup>) &lt; O(n!)</code></strong>। ② ৩টি Nested লুপ (`0..n` প্রতিটি) = <strong><code>O(n³)</code></strong> (2016 BB AP); ২টি লুপ (`i&lt;n/2`, `j&lt;n`) = <strong><code>O(n²)</code></strong> (2022 SBL/BDBL — ধ্রুবক <code>1/2</code> বাদ যায়!)। ③ Binary Search-এর Recurrence: <code>T(n) = T(n/2) + O(1)</code> → <code>a=1, b=2, n<sup>log2 1</sup>=n<sup>0</sup>=1</code> → Master Case 2 → <strong><code>Θ(log n)</code></strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Asymptotic Notations (Big-O, Big-Omega, Big-Theta)</h6>
+    <ul>
+      <li><strong>Big-O (<code>O</code> — Asymptotic Upper Bound):</strong> <code>f(n) = O(g(n))</code> iff <code>∃ c &gt; 0, n<sub>0</sub> &gt; 0</code> such that <code>0 ≤ f(n) ≤ c·g(n)</code> for all <code>n ≥ n<sub>0</sub></code>. Measures worst-case growth ceiling.</li>
+      <li><strong>Big-Omega (<code>Ω</code> — Asymptotic Lower Bound):</strong> <code>f(n) = Ω(g(n))</code> iff <code>0 ≤ c·g(n) ≤ f(n)</code> for all <code>n ≥ n<sub>0</sub></code>.</li>
+      <li><strong>Big-Theta (<code>Θ</code> — Tight Bound):</strong> <code>f(n) = Θ(g(n))</code> iff <code>c<sub>1</sub>·g(n) ≤ f(n) ≤ c<sub>2</sub>·g(n)</code> (both <code>O</code> and <code>Ω</code> hold simultaneously).</li>
+    </ul>
+
+    <h6>2. Solving the Merge Sort Recurrence: <code>T(n) = 2T(n/2) + cn</code></h6>
+    <pre class="diagram">  METHOD A: Recursion Tree
+  Level 0:              cn                     --&gt; Sum = cn
+                     /      \
+  Level 1:        cn/2      cn/2               --&gt; Sum = cn
+                 /    \    /    \
+  Level 2:    cn/4  cn/4  cn/4  cn/4           --&gt; Sum = cn
+               ...   ...   ...   ...
+  Level log2(n): c + c + ... + c (n leaves)    --&gt; Sum = cn
+
+  Tree Height = log2(n)  =&gt;  Total levels = log2(n) + 1
+  Total Cost T(n) = cn × (log2(n) + 1) = cn·log2(n) + cn = Θ(n log n)
+
+  METHOD B: Master Theorem [T(n) = aT(n/b) + f(n)]
+  Here: a = 2, b = 2, f(n) = cn = Θ(n^1)
+  Critical exponent: n^(log_b a) = n^(log_2 2) = n^1
+  Since f(n) = Θ(n^(log_b a))  ==&gt;  Master Theorem Case 2 applies:
+  T(n) = Θ(n^(log_b a) · log n) = Θ(n log n)   [Q.E.D.]</pre>
+  </div>
+</article>
+
+<!-- ===== Q15 ===== -->
+<article class="qa" id="qb11-q15">
+  <div class="qa-head">
+    <span class="qn-badge">১৫</span>
+    <h5>Convert <code>(A+B)*C−D/E</code> to Postfix (with full Stack trace table) and evaluate a Postfix expression step-by-step. <em>[2016 BB AP, 2024 Officer IT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Infix → Postfix মানে অপারেটরদের ট্রাফিক জংশন (<strong>Stack</strong>)! সংখ্যা/অক্ষর এলে <strong>সরাসরি আউটপুটে</strong> চলে যাবে। অপারেটর এলে স্ট্যাকের মাথায় যদি <strong>সমান বা বড় পাওয়ারের</strong> অপারেটর বসে থাকে, তাকে আগে নামিয়ে (Pop) আউটপুটে দাও, তারপর নিজে স্ট্যাকে ওঠো! <code>(</code> এলে পুশ, <code>)</code> এলে <code>(</code> না পাওয়া পর্যন্ত সব পপ!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> Precedence: <code>^ (Right→Left) &gt; * / (Left→Right) &gt; + − (Left→Right)</code> | Eval: <code>Pop op2 FIRST, op1 SECOND → push(op1 OP op2)!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Infix / Postfix (RPN) / Prefix</span>
+      <span class="kw">Operator Precedence &amp; Associativity</span>
+      <span class="kw">Stack Push/Pop Conversion Trace</span>
+      <span class="kw">Operand Order (op1 OP op2)</span>
+      <span class="kw">Parenthesis-Free O(n) Evaluation</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ধাপে ধাপে কনভার্সন ও ইভ্যালুয়েশন + MCQ ট্র্যাপ)</span>
+    <p><strong>Postfix (Reverse Polish Notation) কেন লাগে?</strong> মানুষের জন্য <code>(A+B)*C</code> পড়া সহজ, কিন্তু কম্পিউটারের জন্য ব্র্যাকেট ও অগ্রাধিকার (BODMAS) সামলানো ঝামেলা। <strong>Postfix</strong>-এ কোনো ব্র্যাকেট লাগে না—একটি Stack দিয়ে মাত্র এক পাসেই (<code>O(n)</code>) উত্তর বের হয়ে যায়!</p>
+    <ol class="steps">
+      <li><strong>১. পার্ট A — <code>(A+B)*C−D/E</code> থেকে Postfix বানানোর সহজ নিয়ম:</strong>
+        <ul>
+          <li>অপারেটরের পাওয়ার (Precedence): <strong><code>^</code> (৩ — ডান→বাম) &gt; <code>* , /</code> (২ — বাম→ডান) &gt; <code>+ , −</code> (১ — বাম→ডান)</strong>।</li>
+          <li><strong>অক্ষর/সংখ্যা (`A, B, C...`) পেলে:</strong> সরাসরি Output-এ লিখে দাও।</li>
+          <li><strong><code>(</code> পেলে:</strong> Stack-এ পুশ করো। <strong><code>)</code> পেলে:</strong> <code>(</code> না পাওয়া পর্যন্ত Stack থেকে পপ করে Output-এ লেখো, তারপর <code>(</code> ফেলে দাও।</li>
+          <li><strong>অপারেটর পেলে:</strong> Stack-এর টপে যদি সমান বা বেশি পাওয়ারের অপারেটর থাকে, তাকে পপ করে Output-এ লেখো, তারপর নতুন অপারেটর পুশ করো।</li>
+          <li><strong>ফাইনাল উত্তর:</strong> <strong><code>AB+C*DE/-</code></strong>! <em>(বোনাস Prefix: <code>-*+ABC/DE</code>!)</em></li>
+        </ul>
+      </li>
+      <li><strong>২. পার্ট B — Postfix Evaluation (ব্যাংক পরীক্ষায় ২০২৪ Officer IT-তে আসা <code>12/(7-3)+2</code> → Postfix <code>12 7 3 - / 2 +</code>!):</strong>
+        <ul>
+          <li>বাম থেকে ডানে পড়ো: <strong>সংখ্যা পেলে Stack-এ Push করো</strong>।</li>
+          <li><strong>অপারেটর পেলে Stack থেকে ২টা সংখ্যা Pop করো:</strong> ⚠️ <strong>সবচেয়ে বড় সতর্কতা!</strong> প্রথমে যেটা পপ হবে সেটা হলো <strong>ডানের সংখ্যা (<code>op2</code>)</strong>, আর দ্বিতীয় যেটা পপ হবে সেটা হলো <strong>বামের সংখ্যা (<code>op1</code>)</strong>! হিসাব হবে <strong><code>op1 OP op2</code></strong> (উল্টালে <code>−</code> এবং <code>/</code> ভুল হয়ে যাবে!)।</li>
+          <li>ট্রেস (<code>12 7 3 - / 2 +</code>): Push `12`, Push `7`, Push `3` → `−` পেলে Pop `op2=3, op1=7` → `7−3=4` Push → Stack `[12, 4]` → `/` পেলে Pop `op2=4, op1=12` → `12/4=3` Push → Stack `[3]` → Push `2` → `+` পেলে `3+2` = <strong><code>5</code></strong>!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Postfix-এর অপর নাম <strong>Reverse Polish Notation (RPN)</strong>; Prefix-এর অপর নাম <strong>Polish Notation</strong>। ② <code>^</code> (Exponentiation) হলো <strong>Right-to-Left Associative</strong> (তাই <code>A^B^C</code>-এর Postfix = <strong><code>ABC^^</code></strong>, <code>AB^C^</code> নয়!! — BUET-এর ক্লাসিক ট্র্যাপ!)। ③ Infix → Postfix এবং Postfix Evaluation উভয়ের Time Complexity = <strong><code>O(n)</code></strong> এবং ডেটা স্ট্রাকচার = <strong>Stack</strong>।</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Part A: Infix <code>(A+B)*C−D/E</code> to Postfix Conversion (Stack Trace)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Step</th><th>Symbol Read</th><th>Action</th><th>Operator Stack (Top → Right)</th><th>Postfix Output</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>(</code></td><td>Push <code>(</code></td><td><code>(</code></td><td></td></tr>
+          <tr><td>2</td><td><code>A</code></td><td>Append operand</td><td><code>(</code></td><td><code>A</code></td></tr>
+          <tr><td>3</td><td><code>+</code></td><td>Push <code>+</code></td><td><code>( +</code></td><td><code>A</code></td></tr>
+          <tr><td>4</td><td><code>B</code></td><td>Append operand</td><td><code>( +</code></td><td><code>AB</code></td></tr>
+          <tr><td>5</td><td><code>)</code></td><td>Pop until <code>(</code>; discard <code>(</code></td><td><em>(empty)</em></td><td><code>AB+</code></td></tr>
+          <tr><td>6</td><td><code>*</code></td><td>Push <code>*</code></td><td><code>*</code></td><td><code>AB+</code></td></tr>
+          <tr><td>7</td><td><code>C</code></td><td>Append operand</td><td><code>*</code></td><td><code>AB+C</code></td></tr>
+          <tr><td>8</td><td><code>−</code></td><td><code>prec(*) &gt; prec(−)</code> → Pop <code>*</code>, Push <code>−</code></td><td><code>−</code></td><td><code>AB+C*</code></td></tr>
+          <tr><td>9</td><td><code>D</code></td><td>Append operand</td><td><code>−</code></td><td><code>AB+C*D</code></td></tr>
+          <tr><td>10</td><td><code>/</code></td><td><code>prec(/) &gt; prec(−)</code> → Push <code>/</code></td><td><code>− /</code></td><td><code>AB+C*D</code></td></tr>
+          <tr><td>11</td><td><code>E</code></td><td>Append operand</td><td><code>− /</code></td><td><code>AB+C*DE</code></td></tr>
+          <tr><td>12</td><td><em>End</em></td><td>Pop all remaining operators</td><td><em>(empty)</em></td><td><strong><code>AB+C*DE/-</code></strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Converted Postfix Expression:</strong> <strong><code>AB+C*DE/-</code></strong> &nbsp;|&nbsp; <em>(Equivalent Prefix: <code>-*+ABC/DE</code>)</em></p>
+
+    <h6>2. Part B: Postfix Evaluation Example (<code>A=5, B=3, C=2, D=8, E=4</code> → <code>5 3 + 2 * 8 4 / -</code>)</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Token</th><th>Action</th><th>Operand Stack (Top → Right)</th></tr></thead>
+        <tbody>
+          <tr><td><code>5, 3</code></td><td>Push operands</td><td><code>[5, 3]</code></td></tr>
+          <tr><td><code>+</code></td><td>Pop <code>op2=3, op1=5</code> → Push <code>5 + 3 = 8</code></td><td><code>[8]</code></td></tr>
+          <tr><td><code>2</code></td><td>Push operand</td><td><code>[8, 2]</code></td></tr>
+          <tr><td><code>*</code></td><td>Pop <code>op2=2, op1=8</code> → Push <code>8 * 2 = 16</code></td><td><code>[16]</code></td></tr>
+          <tr><td><code>8, 4</code></td><td>Push operands</td><td><code>[16, 8, 4]</code></td></tr>
+          <tr><td><code>/</code></td><td>Pop <code>op2=4, op1=8</code> → Push <code>8 / 4 = 2</code></td><td><code>[16, 2]</code></td></tr>
+          <tr><td><code>−</code></td><td>Pop <code>op2=2, op1=16</code> → Push <code>16 − 2 = 14</code></td><td><strong><code>[14]</code> (Final Answer = 14)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>(2024 Officer IT Check: <code>12/(7-3)+2</code> → Postfix <code>12 7 3 - / 2 +</code> → <code>7-3=4</code> → <code>12/4=3</code> → <code>3+2 = 5</code>.)</em></p>
+  </div>
+</article>
+
+<!-- ===== Q16 ===== -->
+<article class="qa" id="qb11-q16">
+  <div class="qa-head">
+    <span class="qn-badge">১৬</span>
+    <h5>Compare Array and Linked List; write and trace the algorithm to reverse a Singly Linked List in-place.</h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> Linked List উল্টানো মানে ট্রেনের বগির তীরগুলো উল্টো দিকে ঘুরিয়ে দেওয়া! মাত্র <strong>৩টি হাত (<code>prev, curr, next</code>)</strong> রাখো: ① পরের বগি হারিয়ে না যায় তাই <code>next = curr-&gt;next</code> ধরে রাখো, ② তীর উল্টাও <code>curr-&gt;next = prev</code>, ③ দুটো হাত এক ধাপ আগাও (<code>prev = curr; curr = next;</code>)! ব্যস, <strong>৪ লাইনের লুপেই <code>O(n)</code> Time ও <code>O(1)</code> Space-এ রিভার্স!</strong></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> Reverse 4 Lines = <code>Save next → Flip link → Move prev → Move curr</code> (শেষ হলে <code>return prev!</code>)</p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Contiguous vs Non-Contiguous Memory</span>
+      <span class="kw">Random Access O(1) vs Sequential O(n)</span>
+      <span class="kw">Cache Locality vs Pointer Overhead</span>
+      <span class="kw">3-Pointer In-Place Reversal (prev/curr/next)</span>
+      <span class="kw">Time O(n), Space O(1)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় তুলনা + বক্স-বাই-বক্স রিভার্স ট্রেস + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. Array বনাম Linked List (কখন কোনটা সেরা?):</strong>
+        <ul>
+          <li><strong>Array:</strong> মেমোরিতে একদম <strong>পাশাপাশি (Contiguous)</strong> বসে। তাই যেকোনো ইনডেক্স <code>arr[500]</code> পেতে সময় লাগে <strong><code>O(1)</code></strong> এবং CPU Cache খুব ফাস্ট কাজ করে! কিন্তু সাইজ ফিক্সড, আর শুরুতে বা মাঝে নতুন আইটেম ঢোকাতে সব সরাতে হয় (<strong><code>O(n)</code></strong>)।</li>
+          <li><strong>Linked List:</strong> প্রতিটি নোড RAM-এর যেখানে ফাঁকা জায়গা পায় সেখানেই বসে এবং <code>next</code> পয়েন্টার দিয়ে পরেরটার ঠিকানা রাখে! সাইজ <strong>ডাইনামিক</strong>, আর শুরুতে (Head-এ) ইনসার্ট/ডিলিট করতে লাগে মাত্র <strong><code>O(1)</code></strong>! কিন্তু <code>i</code>-তম নোড খুঁজতে শুরু থেকে গুনতে হয় (<strong><code>O(n)</code></strong>) এবং প্রতি নোডে পয়েন্টারের বাড়তি মেমোরি লাগে।</li>
+        </ul>
+      </li>
+      <li><strong>২. Singly Linked List রিভার্স করার হাতে-কলমে ছবি (<code>10 → 20 → 30 → NULL</code>):</strong>
+        <pre class="diagram">  শুরু:   prev = NULL,  curr = [10] -&gt; [20] -&gt; [30] -&gt; NULL
+
+  ধাপ ১ (curr=10): next=20 সেভ → 10-&gt;NULL ঘুরাও → prev=10, curr=20
+                   NULL &lt;- [10]   [20] -&gt; [30] -&gt; NULL
+
+  ধাপ ২ (curr=20): next=30 সেভ → 20-&gt;10 ঘুরাও   → prev=20, curr=30
+                   NULL &lt;- [10] &lt;- [20]   [30] -&gt; NULL
+
+  ধাপ ৩ (curr=30): next=NULL সেভ → 30-&gt;20 ঘুরাও → prev=30, curr=NULL (লুপ শেষ!)
+                   NULL &lt;- [10] &lt;- [20] &lt;- [30] (= new head = prev!)</pre>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Linked List-এর Head-এ ইনসার্ট/ডিলিট = <strong><code>O(1)</code></strong>; Array-এর শুরুতে ইনসার্ট/ডিলিট = <strong><code>O(n)</code></strong>। ② Singly Linked List-এ <strong>Binary Search</strong> কত সময় নেয়? → <strong><code>O(n)</code></strong> (কারণ <code>mid</code>-এ পৌঁছাতেই <code>O(n)</code> লাগে!)। ③ Linked List রিভার্স করতে Iterative পদ্ধতিতে লাগে <strong><code>O(n)</code> Time, <code>O(1)</code> Space</strong>; Recursive পদ্ধতিতে লাগে <strong><code>O(n)</code> Time, <code>O(n)</code> Call Stack Space</strong>। ④ Singly বনাম Doubly Linked List: Doubly-তে <code>prev</code> ও <code>next</code> দুটি পয়েন্টার থাকে → দু'দিকেই চলা যায় এবং একটি নোড দেওয়া থাকলে তা <code>O(1)</code>-এ ডিলিট করা যায়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Comparison: Array vs. Linked List</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Feature</th><th>Array</th><th>Linked List</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Memory Layout</strong></td><td><strong>Contiguous</strong> memory block.</td><td><strong>Non-contiguous</strong> heap nodes linked via pointers.</td></tr>
+          <tr><td><strong>Size</strong></td><td>Fixed at allocation (resizing costs <code>O(n)</code>).</td><td><strong>Dynamic</strong> — grows/shrinks seamlessly at runtime.</td></tr>
+          <tr><td><strong>Access by Index</strong></td><td><strong><code>O(1)</code></strong> direct random access (<code>base + i × size</code>).</td><td><code>O(n)</code> sequential traversal from <code>head</code>.</td></tr>
+          <tr><td><strong>Insert / Delete at Front</strong></td><td><code>O(n)</code> (must shift all elements).</td><td><strong><code>O(1)</code></strong> (just update <code>head</code> pointer).</td></tr>
+          <tr><td><strong>Memory Overhead</strong></td><td>None (stores pure data; excellent <strong>CPU cache locality</strong>).</td><td>Extra 4/8 bytes per node for pointer(s); poor cache locality.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. Reversing a Singly Linked List (Iterative In-Place — C++ / Java)</h6>
+    <pre><code>struct Node {
+    int data;
+    Node* next;
+};
+
+// Time Complexity: O(n) | Auxiliary Space Complexity: O(1)
+Node* reverseList(Node* head) {
+    Node* prev = nullptr;
+    Node* curr = head;
+    while (curr != nullptr) {
+        Node* nextNode = curr-&gt;next; // 1. Save remaining list
+        curr-&gt;next = prev;           // 2. Reverse current link
+        prev = curr;                 // 3. Advance prev
+        curr = nextNode;             // 4. Advance curr
+    }
+    return prev; // New head of the reversed list
+}</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q17 ===== -->
+<article class="qa" id="qb11-q17">
+  <div class="qa-head">
+    <span class="qn-badge">১৭</span>
+    <h5>Insert given keys (<code>4, 7, 5, 1, 3, 9, 10, 8, 12</code>) into a Binary Search Tree (BST) step-by-step and write its Inorder, Preorder, and Postorder traversals (with code). <em>[2020 ADA SBL]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> BST-এর ১টাই নিয়ম: <strong>"ছোট হলে বামে যাও, বড় হলে ডানে যাও!"</strong> আর ৩টি ট্রাভার্সালের নামেই লুকিয়ে আছে <strong>Root কখন ছাপবে</strong>: <strong>PRE</strong>order = Root <strong>আগে</strong> (Root-L-R), <strong>IN</strong>order = Root <strong>মাঝে</strong> (L-Root-R → <strong>সবসময় ছোট থেকে বড় সাজানো!</strong>), <strong>POST</strong>order = Root <strong>শেষে</strong> (L-R-Root)!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Pre = Root-L-R</code> | <code>In = L-Root-R (ALWAYS SORTED!)</code> | <code>Post = L-R-Root</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">BST Invariant (Left &lt; Root &lt; Right)</span>
+      <span class="kw">Inorder Yields Sorted Sequence</span>
+      <span class="kw">Preorder &amp; Postorder Traversals</span>
+      <span class="kw">Search/Insert O(h): Avg O(log n), Worst O(n)</span>
+      <span class="kw">Skewed BST vs Balanced AVL/RB Tree</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ধাপে ধাপে BST আঁকা + ট্রাভার্সাল বের করার ট্রিক + MCQ)</span>
+    <p>আমরা ২০২০ সালের ADA SBL পরীক্ষায় আসা আসল সিরিজ <strong><code>4, 7, 5, 1, 3, 9, 10, 8, 12</code></strong> দিয়ে একদম হাতে ধরে BST আঁকছি:</p>
+    <ol class="steps">
+      <li><strong>১. ধাপে ধাপে BST ইনসার্শন (নিয়ম: <code>key &lt; node</code> → বামে, <code>key &gt; node</code> → ডানে):</strong>
+        <ul>
+          <li><code>4</code> → গাছ খালি → <strong><code>4</code> হলো Root</strong>।</li>
+          <li><code>7</code> → <code>7 &gt; 4</code> → <code>4</code>-এর <strong>ডানে</strong>।</li>
+          <li><code>5</code> → <code>5 &gt; 4</code> (ডানে <code>7</code>) → <code>5 &lt; 7</code> → <code>7</code>-এর <strong>বামে</strong>।</li>
+          <li><code>1</code> → <code>1 &lt; 4</code> → <code>4</code>-এর <strong>বামে</strong>।</li>
+          <li><code>3</code> → <code>3 &lt; 4</code> (বামে <code>1</code>) → <code>3 &gt; 1</code> → <code>1</code>-এর <strong>ডানে</strong>।</li>
+          <li><code>9</code> → <code>9 &gt; 4</code> → <code>9 &gt; 7</code> → <code>7</code>-এর <strong>ডানে</strong>।</li>
+          <li><code>10</code> → <code>4 → 7 → 9</code> → <code>10 &gt; 9</code> → <code>9</code>-এর <strong>ডানে</strong>।</li>
+          <li><code>8</code> → <code>4 → 7 → 9</code> → <code>8 &lt; 9</code> → <code>9</code>-এর <strong>বামে</strong>।</li>
+          <li><code>12</code> → <code>4 → 7 → 9 → 10</code> → <code>12 &gt; 10</code> → <code>10</code>-এর <strong>ডানে</strong>।</li>
+        </ul>
+      </li>
+      <li><strong>২. ৩টি ট্রাভার্সাল বের করার জাদু চেক:</strong>
+        <ul>
+          <li><strong>Inorder (Left → Root → Right):</strong> <code>1, 3, 4, 5, 7, 8, 9, 10, 12</code> — দেখুন, একদম <strong>ছোট থেকে বড় সাজানো (Ascending Sorted)!</strong> পরীক্ষায় এটি মিললে বুঝবেন আপনার গাছ ১০০% সঠিক হয়েছে!</li>
+          <li><strong>Preorder (Root → Left → Right):</strong> <code>4, 1, 3, 7, 5, 9, 8, 10, 12</code> (সবার আগে Root <code>4</code>!)।</li>
+          <li><strong>Postorder (Left → Right → Root):</strong> <code>3, 1, 5, 8, 12, 10, 9, 7, 4</code> (সবার শেষে Root <code>4</code>!)।</li>
+        </ul>
+      </li>
+      <li><strong>৩. BST-এর Complexity:</strong> গাছ ব্যালেন্সড হলে Search/Insert/Delete = <strong><code>O(log n)</code></strong>; কিন্তু যদি আগে থেকেই সাজানো সংখ্যা (যেমন <code>1, 2, 3, 4, 5</code>) ঢোকানো হয় তবে গাছটি একদিকে হেলে লম্বা Linked List-এর মতো হয়ে যায় (<strong>Skewed Tree</strong>) → তখন Worst-case = <strong><code>O(n)</code></strong>! (এটি ঠেকাতেই <strong>AVL / Red-Black Tree</strong> ব্যবহার হয়!)</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① BST-এর কোন ট্রাভার্সাল সবসময় <strong>Sorted (Ascending)</strong> আউটপুট দেয়? → <strong>Inorder!</strong> ② একটি Binary Tree ইউনিকভাবে পুনর্গঠন (Reconstruct) করতে <strong>Inorder + Preorder</strong> অথবা <strong>Inorder + Postorder</strong> লাগে (শুধু Preorder + Postorder দিয়ে সাধারণ Binary Tree ইউনিক হয় না, শুধু Full Binary Tree-তে হয়!)। ③ BST থেকে <strong>২টি সন্তানযুক্ত নোড Delete</strong> করলে তার জায়গায় বসে <strong>Inorder Successor</strong> (ডান সাব-ট্রির সবচেয়ে ছোট) অথবা <strong>Inorder Predecessor</strong> (বাম সাব-ট্রির সবচেয়ে বড়)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Resulting Binary Search Tree for Keys <code>[4, 7, 5, 1, 3, 9, 10, 8, 12]</code></h6>
+    <pre class="diagram">                    (4)
+                   /   \
+                 (1)   (7)
+                   \   / \
+                   (3)(5) (9)
+                          / \
+                        (8) (10)
+                               \
+                               (12)</pre>
+    <ul>
+      <li><strong>Inorder (L → Root → R):</strong> <code>1, 3, 4, 5, 7, 8, 9, 10, 12</code> <em>(Strictly sorted ascending!)</em></li>
+      <li><strong>Preorder (Root → L → R):</strong> <code>4, 1, 3, 7, 5, 9, 8, 10, 12</code></li>
+      <li><strong>Postorder (L → R → Root):</strong> <code>3, 1, 5, 8, 12, 10, 9, 7, 4</code></li>
+    </ul>
+
+    <h6>2. BST Insertion &amp; Traversal Implementation (C++)</h6>
+    <pre><code>struct Node { int val; Node *left, *right; Node(int v): val(v), left(NULL), right(NULL){} };
+
+Node* insertBST(Node* root, int key) {
+    if (!root) return new Node(key);
+    if (key &lt; root-&gt;val) root-&gt;left  = insertBST(root-&gt;left, key);
+    else if (key &gt; root-&gt;val) root-&gt;right = insertBST(root-&gt;right, key);
+    return root;
+}
+
+void inorder(Node* r)   { if (!r) return; inorder(r-&gt;left); cout &lt;&lt; r-&gt;val &lt;&lt; " "; inorder(r-&gt;right); }
+void preorder(Node* r)  { if (!r) return; cout &lt;&lt; r-&gt;val &lt;&lt; " "; preorder(r-&gt;left); preorder(r-&gt;right); }
+void postorder(Node* r) { if (!r) return; postorder(r-&gt;left); postorder(r-&gt;right); cout &lt;&lt; r-&gt;val &lt;&lt; " "; }</code></pre>
+    <p><strong>Complexity:</strong> Traversal visits every node once → <strong><code>O(n)</code></strong>. Search/Insert/Delete takes <strong><code>O(h)</code></strong> where height <code>h</code> is <code>O(log n)</code> in balanced BSTs and <code>O(n)</code> in degenerate (skewed) BSTs.</p>
+  </div>
+</article>
+
+
+<!-- ===== Q18 ===== -->
+<article class="qa" id="qb11-q18">
+  <div class="qa-head">
+    <span class="qn-badge">১৮</span>
+    <h5>Explain Hash Tables and Collision Handling techniques (Separate Chaining vs Open Addressing: Linear Probing, Quadratic Probing, Double Hashing) with a worked Linear Probing trace. <em>[2022 ADA, 2023 BB AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> লকার রুম (Hash Table)! রোল নম্বর <code>k</code> দিলে <strong><code>k mod 13</code></strong> বলে দেয় সরাসরি কোন লকারে (<code>O(1)</code>!) জিনিস রাখা আছে! কিন্তু দুজনের রোল নম্বর একই লকার দিলে হয় <strong>Collision (ধাক্কা!)</strong>। ২ সমাধান: ① <strong>Chaining</strong> = একই লকারে চেইন/লিস্ট ঝুলিয়ে দুজনকেই রাখো; ② <strong>Open Addressing (Linear Probing)</strong> = পাশের খালি লকার (<code>+1, +2...</code>) খুঁজে বসো!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>h(k) = k mod m</code> | <code>Chaining (Linked List)</code> vs <code>Open Addressing: Linear (+i) · Quadratic (+i²) · Double Hash (+i·h2)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Hash Function h(k) = k mod m</span>
+      <span class="kw">Collision &amp; Load Factor α = n/m</span>
+      <span class="kw">Separate Chaining (Linked List)</span>
+      <span class="kw">Open Addressing (Linear/Quadratic/Double)</span>
+      <span class="kw">Primary vs Secondary Clustering</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + ২০২৩ BB AP অঙ্ক সমাধান + MCQ ফ্যাক্টস)</span>
+    <p><strong>Hash Table কী?</strong> এমন একটি সুপার-ফাস্ট ডেটা স্ট্রাকচার যা <code>Key → Value</code> জোড়া সংরক্ষণ করে এবং গড়ে মাত্র <strong><code>O(1)</code></strong> সময়ে Search, Insert ও Delete করতে পারে! একটি <strong>Hash Function</strong> (যেমন <code>h(k) = k mod m</code>) কী-টিকে সরাসরি অ্যারের ইনডেক্সে পরিণত করে।</p>
+    <ol class="steps">
+      <li><strong>১. Collision কী ও কেন হয়?</strong> যখন দুটি আলাদা কী একই ইনডেক্সে পড়ে যায়—যেমন <code>m = 13</code> হলে <code>3 % 13 = 3</code> এবং <code>16 % 13 = 3</code> → দুজনেই ৩ নম্বর ঘরে বসতে চায়! এই ধাক্কাকেই বলে <strong>Collision</strong>।</li>
+      <li><strong>২. Collision সমাধানের ২ প্রধান পরিবার:</strong>
+        <ul>
+          <li><strong>(ক) Separate Chaining (Open Hashing):</strong> টেবিলের প্রতিটি ঘরে একটি <strong>Linked List</strong> থাকে। ধাক্কা লাগলে ওই ঘরের লিস্টেই নতুন আইটেম জুড়ে দেওয়া হয়! সুবিধা: কখনো টেবিল "Full" হয় না (<code>α &gt; 1</code> সম্ভব) এবং ডিলিট সহজ; অসুবিধা: পয়েন্টারের বাড়তি মেমোরি।</li>
+          <li><strong>(খ) Open Addressing (Closed Hashing — সব ডেটা অ্যারের ভেতরেই থাকে, <code>α ≤ 1</code>):</strong>
+            <br>— <strong>Linear Probing:</strong> <code>(h(k) + i) mod m</code> — পরের খালি ঘর (`+1, +2, +3...`) খোঁজে। সমস্যা: একজায়গায় জটলা পাকিয়ে <strong>Primary Clustering</strong> হয়!
+            <br>— <strong>Quadratic Probing:</strong> <code>(h(k) + i²) mod m</code> — `1, 4, 9, 16...` লাফিয়ে খোঁজে → Primary Clustering কমে, তবে একই হোম স্লটের কী-গুলো এক পথে ঘোরে (<strong>Secondary Clustering</strong>)।
+            <br>— <strong>Double Hashing:</strong> <code>(h<sub>1</sub>(k) + i · h<sub>2</sub>(k)) mod m</code> — দ্বিতীয় হ্যাশ ফাংশন দিয়ে স্টেপ সাইজ ঠিক করে → Primary ও Secondary <strong>দুটো Clustering-ই দূর হয় (সেরা!)</strong>।</li>
+        </ul>
+      </li>
+      <li><strong>৩. হাতে-কলমে সমাধান — ২০২৩ BB AP প্রশ্ন (<code>m = 13</code>, <code>h(k) = k mod 13</code>, Linear Probing, কী: <code>10, 3, 6, 16, 17, 19</code>):</strong>
+        <ul>
+          <li><code>10 % 13 = 10</code> → ঘর <code>10</code> খালি → <strong>Slot 10 = 10</strong></li>
+          <li><code>3 % 13 = 3</code> → ঘর <code>3</code> খালি → <strong>Slot 3 = 3</strong></li>
+          <li><code>6 % 13 = 6</code> → ঘর <code>6</code> খালি → <strong>Slot 6 = 6</strong></li>
+          <li><code>16 % 13 = 3</code> → ঘর <code>3</code> ভর্তি (Collision!) → পরের ঘর <code>4</code> খালি → <strong>Slot 4 = 16</strong></li>
+          <li><code>17 % 13 = 4</code> → ঘর <code>4</code> ভর্তি (Collision!) → পরের ঘর <code>5</code> খালি → <strong>Slot 5 = 17</strong></li>
+          <li><code>19 % 13 = 6</code> → ঘর <code>6</code> ভর্তি (Collision!) → পরের ঘর <code>7</code> খালি → <strong>Slot 7 = 19</strong></li>
+          <li><em>(খেয়াল করুন: ৩, ৪, ৫, ৬, ৭ — পরপর ৫টি ঘর একসাথে জটলা পাকিয়ে গেছে! এটাই <strong>Primary Clustering</strong>!)</em></li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Hash Table-এর Average Search/Insert/Delete = <strong><code>O(1)</code></strong>; কিন্তু সব কী একই ঘরে ধাক্কা খেলে Worst Case = <strong><code>O(n)</code></strong>! ② <strong>Load Factor <code>α = n / m</code></strong> (আইটেম সংখ্যা ÷ টেবিল সাইজ); Java <code>HashMap</code>-এ <code>α &gt; 0.75</code> হলে টেবিল ডাবল করে <strong>Rehashing</strong> হয়! ③ টেবিল সাইজ <code>m</code> সবসময় একটি <strong>Prime Number (মৌলিক সংখ্যা)</strong> নেওয়া ভালো, যাতে Collision কমে। ④ <strong>Linear Probing</strong> → Primary Clustering; <strong>Quadratic Probing</strong> → Secondary Clustering; <strong>Double Hashing</strong> → নো ক্লাস্টারিং!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Hash Tables &amp; Collision Resolution Strategies</h6>
+    <p>A <strong>Hash Table</strong> maps keys to array indices via a hash function <code>h(k)</code> (commonly <code>h(k) = k mod m</code>, with prime <code>m</code>) to achieve <strong><code>O(1)</code> average-case</strong> search, insertion, and deletion (worst-case <code>O(n)</code> when all keys collide). When <code>h(k<sub>1</sub>) = h(k<sub>2</sub>)</code> for <code>k<sub>1</sub> ≠ k<sub>2</sub></code>, a <strong>Collision</strong> occurs, resolved by:</p>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Method</th><th>Probing / Storage Rule</th><th>Load Factor <code>α = n/m</code></th><th>Key Trade-Off</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Separate Chaining</strong></td><td>Each slot stores a linked list (or balanced tree) of colliding keys.</td><td>Can exceed 1 (<code>α &gt; 1</code>)</td><td>Simple deletion, no clustering; extra pointer memory.</td></tr>
+          <tr><td><strong>Linear Probing</strong></td><td><code>(h(k) + i) mod m</code> for <code>i = 0,1,2...</code></td><td>Must satisfy <code>α ≤ 1</code></td><td>Cache-friendly, but causes <strong>Primary Clustering</strong>.</td></tr>
+          <tr><td><strong>Quadratic Probing</strong></td><td><code>(h(k) + c<sub>1</sub>i + c<sub>2</sub>i²) mod m</code></td><td>Keep <code>α &lt; 0.5</code></td><td>Eliminates primary clustering; suffers <strong>Secondary Clustering</strong>.</td></tr>
+          <tr><td><strong>Double Hashing</strong></td><td><code>(h<sub>1</sub>(k) + i·h<sub>2</sub>(k)) mod m</code></td><td><code>α &lt; 1</code></td><td>Best uniform spread; eliminates both clusterings.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. Worked Trace (2023 BB AP): <code>m = 13</code>, <code>h(k) = k mod 13</code>, Linear Probing on <code>[10, 3, 6, 16, 17, 19]</code></h6>
+    <pre class="diagram">  Key | h(k)=k%13 | Probe Sequence | Final Slot
+  ----+-----------+----------------+-----------
+   10 |    10     | 10             | Slot 10
+    3 |     3     | 3              | Slot 3
+    6 |     6     | 6              | Slot 6
+   16 |     3     | 3(hit) -&gt; 4    | Slot 4
+   17 |     4     | 4(hit) -&gt; 5    | Slot 5
+   19 |     6     | 6(hit) -&gt; 7    | Slot 7
+
+  Final Table (Index 0..12):
+  [0:_] [1:_] [2:_] [3:3] [4:16] [5:17] [6:6] [7:19] [8:_] [9:_] [10:10] [11:_] [12:_]</pre>
+  </div>
+</article>
+
+<!-- ===== Q19 ===== -->
+<article class="qa" id="qb11-q19">
+  <div class="qa-head">
+    <span class="qn-badge">১৯</span>
+    <h5>Explain BFS (Breadth-First Search), DFS (Depth-First Search), and Dijkstra’s Shortest Path Algorithm (with worked Dijkstra trace table and negative-edge limitation). <em>[2022 ANE, 2023 SO IT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ৩টি রোড-ম্যাপ এক্সপ্লোরার! <strong>BFS</strong> = পুকুরে ঢিল মারলে <strong>ঢেউয়ের মতো লেভেল-বাই-লেভেল</strong> ছড়ায় (<strong>Queue</strong> → Unweighted গ্রাফে সবচেয়ে ছোট পথ দেয়!); <strong>DFS</strong> = গোলকধাঁধায় <strong>এক রাস্তা দিয়ে শেষ মাথা পর্যন্ত</strong> ঢুকে আটকালে ব্যাকট্র্যাক করে (<strong>Stack / Recursion</strong>); আর <strong>Dijkstra</strong> = Google Maps-এর <strong>সবচেয়ে কম ভাড়া/দূরত্বের লোভী (Greedy) গাইড</strong> (<strong>Min-Heap</strong> → শুধু <code>weight ≥ 0</code> হলে কাজ করে!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>BFS = Queue · O(V+E)</code> | <code>DFS = Stack · O(V+E)</code> | <code>Dijkstra = Min-Heap · O((V+E) log V) · NO Negative Weights!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">BFS (Queue, Level-Order, Unweighted SP)</span>
+      <span class="kw">DFS (Stack/Recursion, Cycle &amp; Topo Sort)</span>
+      <span class="kw">Dijkstra Greedy Edge Relaxation</span>
+      <span class="kw">Min-Heap Priority Queue O((V+E) log V)</span>
+      <span class="kw">Fails on Negative Edges (Use Bellman-Ford)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৩টি গ্রাফ অ্যালগরিদম + ডাইক্সট্রা ড্রাই-রান + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. BFS (Breadth-First Search — চওড়া হয়ে খোঁজা):</strong>
+        <ul>
+          <li>ব্যবহার করে <strong>Queue (FIFO)</strong>। শুরু নোডের সব সরাসরি প্রতিবেশী (১ ধাপ দূরে) আগে দেখে, তারপর ২ ধাপ দূরের, তারপর ৩ ধাপ দূরের!</li>
+          <li><strong>Time Complexity:</strong> <code>O(V + E)</code> (Adjacency List)।</li>
+          <li><strong>কোথায় লাগে?</strong> Unweighted গ্রাফে <strong>Shortest Path</strong> বের করতে, সোশ্যাল নেটওয়ার্কে "Friends of Friends", নেটওয়ার্ক Broadcast!</li>
+        </ul>
+      </li>
+      <li><strong>২. DFS (Depth-First Search — গভীরে ঢুকে খোঁজা):</strong>
+        <ul>
+          <li>ব্যবহার করে <strong>Stack (LIFO) বা Recursion</strong>। একটি রাস্তা ধরে একদম শেষ প্রান্ত (Dead-end) পর্যন্ত চলে যায়, তারপর পেছনে ফিরে (Backtrack) পরের রাস্তা দেখে!</li>
+          <li><strong>Time Complexity:</strong> <code>O(V + E)</code>।</li>
+          <li><strong>কোথায় লাগে?</strong> <strong>Cycle Detection (লুপ ধরা)</strong>, <strong>Topological Sorting</strong> (কোর্স/টাস্ক ডিপেন্ডেন্সি সাজানো), Maze/Sudoku সমাধান, Connected Components!</li>
+        </ul>
+      </li>
+      <li><strong>৩. Dijkstra's Algorithm (Weighted গ্রাফে Single-Source Shortest Path — নেটওয়ার্কের OSPF এটাই চালায়!):</strong>
+        <ul>
+          <li><strong>কাজের ৩ ধাপ (Greedy + Edge Relaxation):</strong>
+            <br>① সোর্স নোডের দূরত্ব <code>dist[src] = 0</code>, বাকি সবার <code>∞</code> রাখো।
+            <br>② এখনো ফাইনাল (Visited) হয়নি এমন নোডগুলোর মধ্যে <strong>সবচেয়ে কম দূরত্বের নোড <code>u</code></strong> বেছে নাও (Min-Heap থেকে)।
+            <br>③ <code>u</code>-এর প্রতিটি প্রতিবেশী <code>v</code>-এর জন্য চেক করো (<strong>Relaxation</strong>): যদি <code>dist[u] + weight(u,v) &lt; dist[v]</code> হয়, তবে নতুন ছোট দূরত্ব <code>dist[v]</code> আপডেট করো! সব নোড শেষ না হওয়া পর্যন্ত চলো।</li>
+          <li><strong>⚠️ কেন Negative Edge Weight থাকলে Dijkstra ভুল উত্তর দেয়?</strong> কারণ Dijkstra ধরে নেয় "একবার যে নোডটা সবচেয়ে ছোট হয়ে ফাইনাল (Visited) হয়ে গেছে, ভবিষ্যতে অন্য ঘুরে যাওয়া পথে আরও কম খরচ হতে পারে না!" কিন্তু নেগেটিভ ওজন থাকলে দূরের পথে গিয়ে খরচ আরও কমে যেতে পারে! তাই <strong>Negative Edge থাকলে Bellman-Ford (<code>O(VE)</code>)</strong> ব্যবহার করতে হয়!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>BFS</strong> = <strong>Queue</strong>; <strong>DFS</strong> = <strong>Stack / Recursion</strong>; <strong>Dijkstra</strong> = <strong>Priority Queue (Min-Heap)</strong>। ② নেটওয়ার্কিংয়ের <strong>OSPF (Link-State Routing)</strong> ভেতরে কোন অ্যালগরিদম চালায়? → <strong>Dijkstra!</strong> (আর <strong>RIP</strong> চালায় <strong>Bellman-Ford!</strong>) ③ Dijkstra-র Complexity: Min-Heap + Adj List = <strong><code>O((V + E) log V)</code></strong>; সাধারণ Array/Matrix = <code>O(V²)</code>। ④ সব জোড়া নোডের (All-Pairs) Shortest Path বের করে <strong>Floyd-Warshall (<code>O(V³)</code> Dynamic Programming)</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Side-by-Side Comparison: BFS vs. DFS vs. Dijkstra</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Feature</th><th>BFS</th><th>DFS</th><th>Dijkstra’s Algorithm</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Data Structure</strong></td><td><strong>Queue (FIFO)</strong></td><td><strong>Stack (LIFO) / Recursion</strong></td><td><strong>Min-Heap (Priority Queue)</strong></td></tr>
+          <tr><td><strong>Strategy</strong></td><td>Level-by-level expansion</td><td>Deepest branch first + backtrack</td><td><strong>Greedy</strong> minimum-distance selection + Edge Relaxation</td></tr>
+          <tr><td><strong>Time Complexity</strong></td><td><code>O(V + E)</code></td><td><code>O(V + E)</code></td><td><code>O((V + E) log V)</code> with Min-Heap (<code>O(V²)</code> array)</td></tr>
+          <tr><td><strong>Primary Use Cases</strong></td><td>Shortest path in <strong>unweighted</strong> graphs, broadcasting.</td><td>Cycle detection, <strong>Topological Sort</strong>, SCCs, backtracking.</td><td>Single-source shortest path in <strong>non-negative weighted</strong> graphs (<strong>OSPF</strong>, GPS).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. Worked Dijkstra Trace (Source = <code>A</code>)</h6>
+    <p><strong>Directed Weighted Graph Edges:</strong> <code>A→B(4)</code>, <code>A→C(2)</code>, <code>C→B(1)</code>, <code>B→D(5)</code>, <code>C→D(8)</code>, <code>C→E(10)</code>, <code>D→E(2)</code>.</p>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Step</th><th>Popped Min Node <code>u</code></th><th>Edge Relaxations (<code>d[u] + w &lt; d[v]</code>)</th><th><code>d[A]</code></th><th><code>d[B]</code></th><th><code>d[C]</code></th><th><code>d[D]</code></th><th><code>d[E]</code></th></tr></thead>
+        <tbody>
+          <tr><td>Init</td><td>—</td><td>Set <code>d[A]=0</code>, all others <code>∞</code></td><td><strong>0</strong></td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr>
+          <tr><td>1</td><td><strong>A (0)</strong></td><td><code>A→B: 0+4=4</code>; <code>A→C: 0+2=2</code></td><td>0✓</td><td>4</td><td><strong>2</strong></td><td>∞</td><td>∞</td></tr>
+          <tr><td>2</td><td><strong>C (2)</strong></td><td><code>C→B: 2+1=3 &lt; 4</code> (Relax!); <code>C→D: 10</code>; <code>C→E: 12</code></td><td>0✓</td><td><strong>3</strong></td><td>2✓</td><td>10</td><td>12</td></tr>
+          <tr><td>3</td><td><strong>B (3)</strong></td><td><code>B→D: 3+5=8 &lt; 10</code> (Relax!)</td><td>0✓</td><td>3✓</td><td>2✓</td><td><strong>8</strong></td><td>12</td></tr>
+          <tr><td>4</td><td><strong>D (8)</strong></td><td><code>D→E: 8+2=10 &lt; 12</code> (Relax!)</td><td>0✓</td><td>3✓</td><td>2✓</td><td>8✓</td><td><strong>10</strong></td></tr>
+          <tr><td>5</td><td><strong>E (10)</strong></td><td>No outgoing edges — Done!</td><td><strong>0✓</strong></td><td><strong>3✓</strong></td><td><strong>2✓</strong></td><td><strong>8✓</strong></td><td><strong>10✓</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Shortest Paths from A:</strong> <code>A→C = 2</code>, <code>A→C→B = 3</code>, <code>A→C→B→D = 8</code>, <code>A→C→B→D→E = 10</code>. <em>(Limitation: Dijkstra fails with negative edge weights because once a vertex is finalized, it is never re-relaxed; use <strong>Bellman-Ford</strong> <code>O(VE)</code> for graphs with negative edges.)</em></p>
+  </div>
+</article>
+
+        <h4 class="sub" id="qb11-3">১১.৩ Recursion, Core Coding, Pointers ও Language Translators (Q20–Q23)</h4>
+
+<!-- ===== Q20 ===== -->
+<article class="qa" id="qb11-q20">
+  <div class="qa-head">
+    <span class="qn-badge">২০</span>
+    <h5>Compare Recursion and Iteration; write both Recursive and Iterative programs for Factorial and Fibonacci (explaining why naive recursive Fibonacci is <code>O(2<sup>n</sup>)</code>). <em>[2016 AP, 2020 Officer IT, 2023 Officer IT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> <strong>Iteration (Loop)</strong> = একজন লোক সিঁড়ি দিয়ে হেঁটে নিচে নামছে (কম মেমোরি <code>O(1)</code>, দ্রুত!)। আর <strong>Recursion</strong> = একটি রাশিয়ান পুতুলের ভেতর আরেকটা পুতুল—নিজেই নিজেকে কল করে যতক্ষণ না <strong>Base Case (থামার শর্ত)</strong> পায়! Base Case না দিলে কল-স্ট্যাক ভরে গিয়ে <strong>Stack Overflow Crash!</strong></p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Recursion = Base Case + Smaller Subproblem (Call Stack Overhead)</code> | <code>Naive Fib = O(2^n) vs Iter/DP Fib = O(n), O(1) space!</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Base Case &amp; Recursive Step</span>
+      <span class="kw">Call Stack Overhead &amp; Stack Overflow</span>
+      <span class="kw">Factorial O(n) Time</span>
+      <span class="kw">Naive Recursive Fibonacci O(2^n)</span>
+      <span class="kw">Overlapping Subproblems (DP/Iteration O(n))</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় কনসেপ্ট + fib(5) ট্রি + কোড + MCQ ট্র্যাপ)</span>
+    <ol class="steps">
+      <li><strong>১. Recursion বনাম Iteration (কখন কোনটা?):</strong>
+        <ul>
+          <li><strong>Recursion:</strong> যখন কোনো ফাংশন <strong>নিজেই নিজেকে কল করে</strong> ছোট ইনপুট নিয়ে! অবশ্যই একটি <strong>Base Case</strong> (থামার জায়গা, যেমন <code>if (n &lt;= 1) return 1;</code>) থাকতে হবে—নইলে অসীম কল হয়ে <strong>Stack Overflow</strong> হবে। কোড খুব ছোট ও সুন্দর হয় (বিশেষ করে Tree, DFS, Merge/Quick Sort-এ!), কিন্তু প্রতি কলের জন্য RAM-এ <strong>Call Stack Frame</strong> খরচ হয়।</li>
+          <li><strong>Iteration:</strong> <code>for</code> / <code>while</code> লুপ দিয়ে কাজটি পুনরাবৃত্তি করা। কোনো কল-স্ট্যাক ওভারহেড নেই (<code>O(1)</code> space), দ্রুত চলে, Stack Overflow-এর ভয় নেই!</li>
+        </ul>
+      </li>
+      <li><strong>২. Factorial (<code>5! = 5 × 4 × 3 × 2 × 1 = 120</code>):</strong>
+        <ul>
+          <li>Recursive সূত্র: <code>fact(n) = n × fact(n−1)</code>, Base: <code>fact(0) = fact(1) = 1</code>। সময় = <code>O(n)</code>, মেমোরি = <code>O(n)</code> (Stack)।</li>
+          <li>Iterative: ১ থেকে <code>n</code> পর্যন্ত লুপে গুণ → সময় = <code>O(n)</code>, মেমোরি = <strong><code>O(1)</code></strong>!</li>
+        </ul>
+      </li>
+      <li><strong>৩. Fibonacci (<code>0, 1, 1, 2, 3, 5, 8, 13...</code>) — ২০২৩ Officer IT-র হট প্রশ্ন!</strong>
+        <ul>
+          <li><strong>কেন Naive Recursive <code>fib(n) = fib(n-1) + fib(n-2)</code> খুব ধীর?</strong> নিচে <code>fib(5)</code>-এর কল-ট্রি দেখুন—একই <code>fib(3)</code> ২ বার, <code>fib(2)</code> ৩ বার, <code>fib(1)</code> ৫ বার নতুন করে হিসাব করছে (<strong>Overlapping Subproblems!</strong>)। প্রতি ধাপে ২টি করে শাখা বাড়ায় মোট সময় হয় ভয়ংকর <strong><code>O(2<sup>n</sup>)</code></strong>!</li>
+          <li><strong>সমাধান:</strong> Iterative লুপ (মাত্র <code>a, b</code> দুটি ভেরিয়েবল) বা Dynamic Programming (Memoization) করলে সময় নেমে আসে <strong><code>O(n)</code></strong> এবং Iterative-এ মেমোরি মাত্র <strong><code>O(1)</code></strong>!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① Recursion ভেতরে কোন ডেটা স্ট্রাকচার ব্যবহার করে? → <strong>Call Stack (LIFO)</strong>। ② Base Case ভুলে গেলে Recursion-এ কী এরর হয়? → <strong>Stack Overflow Error</strong> (Iteration-এ শর্ত ভুল হলে হয় <em>Infinite Loop</em>, Stack Overflow নয়!)। ③ <code>fib(5)</code> Naive Recursion-এ মোট <strong>১৫টি ফাংশন কল</strong> হয় এবং <code>fib(5) = 5</code> (যদি <code>fib(0)=0, fib(1)=1</code> হয়)। ④ <strong>Tail Recursion</strong> হলো এমন রিকার্শন যেখানে রিকার্সিভ কলটিই ফাংশনের একদম শেষ লাইন—আধুনিক কম্পাইলার এটিকে <code>O(1)</code> লুপে অপ্টিমাইজ করতে পারে!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Comparison: Recursion vs. Iteration</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Recursion</th><th>Iteration (Loop)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Mechanism</strong></td><td>Function calls itself on smaller subproblems.</td><td>Repeatedly executes a block via <code>for</code> / <code>while</code>.</td></tr>
+          <tr><td><strong>Termination</strong></td><td>Stops at a <strong>Base Case</strong> (missing → <strong>Stack Overflow</strong>).</td><td>Stops when loop condition turns false (missing → <strong>Infinite Loop</strong>).</td></tr>
+          <tr><td><strong>Memory &amp; Speed</strong></td><td>Extra <code>O(depth)</code> Call Stack space + function-call overhead.</td><td><strong><code>O(1)</code></strong> extra space; faster execution.</td></tr>
+          <tr><td><strong>Best Fit</strong></td><td>Trees, Graphs (DFS), Divide &amp; Conquer, Backtracking.</td><td>Linear traversals, Factorial, Fibonacci, performance-critical loops.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. Factorial &amp; Fibonacci Code (C / C++) + <code>fib(5)</code> Call Tree</h6>
+    <pre><code>// FACTORIAL: Recursive O(n) time, O(n) space  |  Iterative O(n) time, O(1) space
+long long factRec(int n) {
+    if (n &lt;= 1) return 1;            // Base case
+    return n * factRec(n - 1);
+}
+long long factIter(int n) {
+    long long res = 1;
+    for (int i = 2; i &lt;= n; i++) res *= i;
+    return res;
+}
+
+// FIBONACCI: Naive Recursive O(2^n) time, O(n) stack space
+int fibRec(int n) {
+    if (n &lt;= 1) return n;            // fib(0)=0, fib(1)=1
+    return fibRec(n - 1) + fibRec(n - 2);
+}
+
+// FIBONACCI: Iterative (Optimal) — O(n) time, O(1) space
+void printFibIter(int count) {
+    long long a = 0, b = 1;
+    for (int i = 0; i &lt; count; i++) {
+        printf("%lld ", a);
+        long long next = a + b;
+        a = b; b = next;
+    }
+}</code></pre>
+    <pre class="diagram">  Why Naive fibRec(5) is O(2^n) — Repeated Overlapping Calls:
+                    fib(5) = 5
+                  /            \
+            fib(4)=3           fib(3)=2   &lt;-- fib(3) computed TWICE!
+            /      \           /      \
+        fib(3)    fib(2)   fib(2)    fib(1)  &lt;-- fib(2) computed 3 TIMES!
+        /    \    /    \   /    \
+     fib(2) f(1) f(1) f(0) f(1) f(0)      =&gt; Total = 15 calls for n=5!</pre>
+  </div>
+</article>
+
+<!-- ===== Q21 ===== -->
+<article class="qa" id="qb11-q21">
+  <div class="qa-head">
+    <span class="qn-badge">২১</span>
+    <h5>Write clean programs to: (a) Check if a number is Prime (<code>O(√n)</code>), (b) Check if a Number/String is a Palindrome, and (c) Swap two numbers without a temporary variable (Arithmetic &amp; XOR methods). <em>[2022 SBL/BDBL, 2024 AP/SO IT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ৩টি ক্ল্যাসিক কোডিং ট্রিক ১ নজরে! ① <strong>Prime:</strong> শুধু <strong><code>2 থেকে √n</code></strong> (<code>i*i &lt;= n</code>) পর্যন্ত ভাগ করে দেখো! ② <strong>Palindrome:</strong> সংখ্যা উল্টাতে <code>rev = rev*10 + n%10</code>; স্ট্রিং হলে দু'মাথা থেকে <code>left++ / right--</code> মিলিয়ে দেখো! ③ <strong>Swap without Temp:</strong> যোগ-বিয়োগ (<code>a=a+b; b=a-b; a=a-b</code>) অথবা আরও স্মার্ট <strong>XOR</strong> (<code>a^=b; b^=a; a^=b</code> — কখনো Overflow হয় না!)।</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Prime = i*i &lt;= n (O(√n))</code> | <code>Palindrome = rev*10 + n%10 / 2-Pointer</code> | <code>Swap = (+ − −) OR (^ ^ ^)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Prime Edge Cases (n ≤ 1 Not Prime, 2 Even Prime)</span>
+      <span class="kw">O(√n) Divisor Symmetry</span>
+      <span class="kw">Digit Reversal (rev = rev*10 + rem)</span>
+      <span class="kw">Two-Pointer String Palindrome</span>
+      <span class="kw">Arithmetic Overflow vs Bitwise XOR Swap</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৩টি প্রোগ্রামের লজিক ও ড্রাই-রান + MCQ ফ্যাক্টস)</span>
+    <ol class="steps">
+      <li><strong>১. (a) Prime Number চেক (মৌলিক সংখ্যা — <code>O(√n)</code>):</strong>
+        <ul>
+          <li><strong>অনেকের ভুল:</strong> <code>1</code>-কে Prime মনে করা! মনে রাখুন: <strong><code>n ≤ 1</code> কখনোই Prime নয়!</strong> আর <strong><code>2</code> হলো একমাত্র জোড় (Even) Prime সংখ্যা!</strong></li>
+          <li><strong>কেন শুধু <code>√n</code> (<code>i * i &lt;= n</code>) পর্যন্ত লুপ চালালেই যথেষ্ট?</strong> ধরুন <code>36 = 1×36 = 2×18 = 3×12 = 4×9 = 6×6</code>। খেয়াল করুন, <code>√36 = 6</code>-এর পরের গুণনীয়কগুলো শুধু উল্টো হয়ে রিপিট হয়! তাই <code>2</code> থেকে <code>√n</code>-এর মধ্যে কোনো ভাজক না পেলে সংখ্যাটি নিশ্চিত Prime! সময় = <strong><code>O(√n)</code></strong> (<code>10^9</code>-এর জন্য ১ বিলিয়ন নয়, মাত্র ৩১,৬২২ বার লুপ চলবে!)।</li>
+        </ul>
+      </li>
+      <li><strong>২. (b) Palindrome চেক (উল্টালেও হুবহু এক — যেমন <code>121</code> বা <code>"madam"</code>):</strong>
+        <ul>
+          <li><strong>সংখ্যার জন্য ড্রাই-রান (<code>n = 121</code>):</strong> আগে আসল সংখ্যা <code>orig = 121</code> সেভ রাখুন, <code>rev = 0</code>।
+            <br>— ধাপ ১: শেষ অঙ্ক <code>121 % 10 = 1</code> → <code>rev = 0*10 + 1 = 1</code> → <code>n = 121 / 10 = 12</code>
+            <br>— ধাপ ২: শেষ অঙ্ক <code>12 % 10 = 2</code> → <code>rev = 1*10 + 2 = 12</code> → <code>n = 12 / 10 = 1</code>
+            <br>— ধাপ ৩: শেষ অঙ্ক <code>1 % 10 = 1</code> → <code>rev = 12*10 + 1 = 121</code> → <code>n = 0</code> (লুপ শেষ!)
+            <br>— এখন <code>orig == rev</code> (`121 == 121`) → <strong>Palindrome!</strong></li>
+          <li><strong>স্ট্রিংয়ের জন্য (Two-Pointer):</strong> <code>left = 0</code>, <code>right = len - 1</code>। যতক্ষণ <code>left &lt; right</code>, চেক করুন <code>s[left] != s[right]</code> হলেই <code>false</code>! সব মিললে <code>true</code>! সময় <code>O(n)</code>, স্পেস <code>O(1)</code>!</li>
+        </ul>
+      </li>
+      <li><strong>৩. (c) Temp ভেরিয়েবল ছাড়া দুটি সংখ্যা Swap করা (ধরুন <code>a = 5, b = 9</code>):</strong>
+        <ul>
+          <li><strong>পদ্ধতি ১ (Arithmetic — যোগ-বিয়োগ):</strong> <code>a = a + b</code> (<code>a=14</code>) → <code>b = a - b</code> (<code>b=14-9=5</code>) → <code>a = a - b</code> (<code>a=14-5=9</code>)! *(সতর্কতা: খুব বড় সংখ্যায় <code>a + b</code> <strong>Integer Overflow</strong> হতে পারে!)*</li>
+          <li><strong>পদ্ধতি ২ (Bitwise XOR — Overflow-Free প্রো পদ্ধতি!):</strong> <code>a = a ^ b; b = a ^ b; a = a ^ b;</code> (কারণ যেকোনো সংখ্যাকে নিজের সাথে XOR করলে <code>0</code> হয়: <code>x ^ x = 0</code> এবং <code>x ^ 0 = x</code>!) *(সতর্কতা: <code>a</code> ও <code>b</code> যদি একই মেমোরি লোকেশন <code>&amp;a == &amp;b</code> হয়, তবে XOR তাকে <code>0</code> করে ফেলবে — তাই পয়েন্টারে <code>if (a != b)</code> চেক রাখতে হয়!)*</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① সবচেয়ে ছোট Prime সংখ্যা হলো <strong><code>2</code></strong> (<code>1</code> বা <code>0</code> নয়!)। ② <code>1</code> থেকে <code>n</code> পর্যন্ত <strong>সব Prime</strong> বের করার সবচেয়ে দ্রুত অ্যালগরিদম হলো <strong>Sieve of Eratosthenes</strong> — Complexity = <strong><code>O(n log log n)</code></strong>! ③ XOR Swap-এ <code>a == b</code> (ভ্যালু সমান কিন্তু আলাদা ভেরিয়েবল) হলে সমস্যা হয় না, কিন্তু <strong>একই মেমোরি অ্যাড্রেস (<code>&amp;x == &amp;y</code>)</strong> হলে মান <code>0</code> হয়ে যায়!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>Complete C / C++ Programs for All Three Problems</h6>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdbool.h&gt;
+
+// (a) Prime Check — Time: O(sqrt(n)), Space: O(1)
+bool isPrime(int n) {
+    if (n &lt;= 1) return false;             // 0, 1, negatives are NOT prime
+    for (int i = 2; i * i &lt;= n; i++) {    // Check divisors only up to sqrt(n)
+        if (n % i == 0) return false;
+    }
+    return true;
+}
+
+// (b-1) Number Palindrome Check — Time: O(log10 n), Space: O(1)
+bool isNumPalindrome(int n) {
+    if (n &lt; 0) return false;
+    int orig = n, rev = 0;
+    while (n &gt; 0) {
+        rev = rev * 10 + (n % 10);
+        n /= 10;
+    }
+    return orig == rev;
+}
+
+// (b-2) String Palindrome Check (Two-Pointer) — Time: O(n), Space: O(1)
+bool isStrPalindrome(const char* s) {
+    int l = 0, r = strlen(s) - 1;
+    while (l &lt; r) {
+        if (s[l++] != s[r--]) return false;
+    }
+    return true;
+}
+
+// (c) Swap Two Numbers Without Temporary Variable
+void swapWithoutTemp(int *a, int *b) {
+    if (a == b) return; // Guard against aliasing (same address -&gt; 0 in XOR)
+
+    // Method 1 (Bitwise XOR — no integer overflow risk):
+    *a = *a ^ *b;
+    *b = *a ^ *b;
+    *a = *a ^ *b;
+
+    /* Method 2 (Arithmetic — simple, watch for overflow on large ints):
+       *a = *a + *b;
+       *b = *a - *b;
+       *a = *a - *b; */
+}</code></pre>
+  </div>
+</article>
+
+<!-- ===== Q22 ===== -->
+<article class="qa" id="qb11-q22">
+  <div class="qa-head">
+    <span class="qn-badge">২২</span>
+    <h5>Explain Call by Value versus Call by Reference (and Call by Pointer); differentiate Arrays versus Pointers in C/C++. <em>[2011 BB AP, 2025 BB AD ICT]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> ডকুমেন্ট শেয়ার করা! <strong>Call by Value</strong> = আসল ফাইলটার <strong>ফটোকপি</strong> বন্ধুকে দেওয়া—বন্ধু ফটোকপিতে যতই কাটাকাটি করুক, আপনার আসল ফাইল বদলাবে না! আর <strong>Call by Reference / Pointer</strong> = বন্ধুকে আপনার <strong>Google Doc লিংক (আসল ঠিকানা)</strong> দেওয়া—বন্ধু এডিট করলেই আপনার আসল ফাইল বদলে যাবে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Value = Photocopy (Original Safe)</code> vs <code>Reference/Pointer = Original Address (Modifies Caller!)</code> | <code>arr[i] ≡ *(arr + i)</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">Call by Value (Copy) vs Reference (Alias/Address)</span>
+      <span class="kw">Formal vs Actual Parameters</span>
+      <span class="kw">Pointer Dereferencing (*p) &amp; Address-of (&amp;x)</span>
+      <span class="kw">Array Decay to Base Pointer</span>
+      <span class="kw">sizeof(arr) vs sizeof(ptr)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ছবি + Swap উদাহরণ + Array vs Pointer ট্র্যাপ)</span>
+    <ol class="steps">
+      <li><strong>১. Call by Value বনাম Call by Reference (একদম হাতে-কলমে!):</strong>
+        <ul>
+          <li><strong>Call by Value:</strong> ফাংশনে ভেরিয়েবলের শুধু <strong>মানের একটা কপি (Copy)</strong> যায়। ফাংশনের ভেতরের ভেরিয়েবল আলাদা মেমোরি ঠিকানায় থাকে—তাই ভেতরে বদলালেও <code>main()</code>-এর আসল ভেরিয়েবল <strong>একদমই বদলায় না!</strong> (C এবং Java-র সব প্রিমিটিভ টাইপ Call by Value!)</li>
+          <li><strong>Call by Reference (C++ <code>int &amp;x</code>) / Call by Address (C Pointer <code>int *p</code>):</strong> ফাংশনে আসল ভেরিয়েবলের <strong>মেমোরি ঠিকানা (Address)</strong> বা সরাসরি অ্যালিয়াস যায়! তাই ফাংশনের ভেতরে <code>*p = *p + 10</code> বা <code>swap(a, b)</code> করলে <strong><code>main()</code>-এর আসল ভেরিয়েবলও সাথে সাথে বদলে যায়!</strong> *(২০২৫ BB AD ICT MCQ-তে <code>fun(&amp;x)</code> দিয়ে <code>*p = *p + 10</code> করায় <code>x=5</code> বদলে <code>15</code> হয়েছিল!)*</li>
+        </ul>
+      </li>
+      <li><strong>২. Pointer আসলে কী?</strong> Pointer হলো এমন একটি ভেরিয়েবল যা সাধারণ সংখ্যা না রেখে <strong>অন্য একটি ভেরিয়েবলের RAM ঠিকানা (Memory Address)</strong> জমা রাখে! দুটি চিহ্ন মনে রাখুন: <strong><code>&amp;x</code></strong> = "<code>x</code>-এর ঠিকানা কত?", আর <strong><code>*p</code></strong> = "<code>p</code> যে ঠিকানা ধরে আছে, সেই বাড়ির ভেতরে কী মান রাখা আছে (Dereference)?"</li>
+      <li><strong>৩. Array বনাম Pointer-এর ৪টি বিশাল পার্থক্য (BUET/AP ফেভারিট!):</strong>
+        <ul>
+          <li><strong>সম্পর্ক:</strong> অ্যারের নাম <code>arr</code> নিজেই তার প্রথম এলিমেন্টের ঠিকানা <code>&amp;arr[0]</code> নির্দেশ করে (তাই <code>arr[i]</code> আর <code>*(arr + i)</code> হুবহু সমান!)।</li>
+          <li><strong>পার্থক্য ১ — Reassignment:</strong> Pointer-কে আপনি ইচ্ছেমতো অন্য জায়গায় ঘুরিয়ে দিতে পারেন (<code>p++</code>, <code>p = &amp;y</code> বৈধ); কিন্তু অ্যারের নাম একটি <strong>Constant Address</strong>—<code>arr++</code> লিখলে <strong>Compiler Error!</strong></li>
+          <li><strong>পার্থক্য ২ — <code>sizeof()</code>:</strong> <code>int arr[5];</code> হলে <code>sizeof(arr) = 5 × 4 = <strong>20 bytes</strong></code> (পুরো অ্যারের সাইজ); কিন্তু <code>int *p = arr;</code> হলে <code>sizeof(p) = <strong>4 বা 8 bytes</strong></code> (শুধু পয়েন্টারের সাইজ)!</li>
+          <li><strong>পার্থক্য ৩ — ফাংশনে Array পাস করলে (2011 BB AP MCQ!):</strong> C-তে ফাংশনে Array পাস করলে কখনোই পুরো অ্যারে কপি হয় না—শুধু তার <strong>Base Address (Pointer)</strong> পাস হয় (একে বলে <strong>Array Decay</strong>)!</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① C-তে ফাংশনে Array পাস করলে আসলে কী পাস হয়? → <strong>Base Address of the array</strong> (2011 BB AP!)। ② Pointer Arithmetic: <code>int *p</code> যদি অ্যাড্রেস <code>1000</code>-এ থাকে (4-byte int), তবে <code>p + 1</code> হবে <strong><code>1004</code></strong> (`1001` নয়—ডাটা টাইপের সাইজ অনুযায়ী বাড়ে!)। ③ Java কি Call by Reference? → <strong>না!</strong> Java সবসময় <strong>Strictly Call by Value</strong> (অবজেক্টের ক্ষেত্রে রেফারেন্স ভ্যালুটা কপি হয়ে পাস হয়—তাই অবজেক্টের ভেতরের ফিল্ড বদলানো যায়, কিন্তু কলারের রেফারেন্স নতুন অবজেক্টে রিবাইন্ড করা যায় না!)। ④ Null Pointer = <code>NULL/nullptr</code>; মেমোরি ফ্রি করার পরও পুরোনো ঠিকানা ধরে রাখলে তাকে বলে <strong>Dangling Pointer</strong>!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Call by Value vs. Call by Reference (and Call by Pointer)</h6>
+    <pre class="diagram">  CALL BY VALUE (Photocopy)           CALL BY POINTER / REFERENCE (Original Address)
+  main(): x = 5  [Addr 0x100]         main(): x = 5  [Addr 0x100]
+            | (copies 5)                        | (passes 0x100)
+  fun():  a = 5  [Addr 0x200]         fun():  *p ----&gt; modifies [Addr 0x100] directly!
+          a = 15 (x stays 5!)                 *p = 15  (main's x becomes 15!)</pre>
+    <pre><code>void byValue(int a)      { a = a + 10; }   // Modifies local copy only
+void byPointer(int *p)   { *p = *p + 10; } // C style: modifies caller's variable
+void byReference(int &amp;r) { r = r + 10; }   // C++ style: alias to caller's variable</code></pre>
+
+    <h6>2. Comparison: Arrays vs. Pointers in C/C++</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Array (<code>int arr[5]</code>)</th><th>Pointer (<code>int *p</code>)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Definition</strong></td><td>Fixed-size contiguous block storing <code>N</code> elements of the same type.</td><td>Single variable storing the memory address of another variable/block.</td></tr>
+          <tr><td><strong><code>sizeof()</code> Output</strong></td><td>Total array size: <code>N × sizeof(type)</code> (e.g., <code>5 × 4 = 20 bytes</code>).</td><td>Size of an address only: <code>4 bytes</code> (32-bit) or <code>8 bytes</code> (64-bit).</td></tr>
+          <tr><td><strong>Mutability of Name</strong></td><td><strong>Immutable l-value:</strong> <code>arr++</code> or <code>arr = other</code> is a <strong>Compiler Error</strong>.</td><td><strong>Reassignable:</strong> <code>p++</code>, <code>p = &amp;y</code>, <code>p = NULL</code> are completely legal.</td></tr>
+          <tr><td><strong>Memory Allocation</strong></td><td>Static/stack fixed size (unless heap-allocated via pointer).</td><td>Enables dynamic heap sizing via <code>malloc/calloc/new</code>.</td></tr>
+          <tr><td><strong>Function Passing</strong></td><td>Decays automatically to a pointer to its first element (<code>&amp;arr[0]</code>).</td><td>Passed by value (address copied); allows pointer arithmetic.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<!-- ===== Q23 ===== -->
+<article class="qa" id="qb11-q23">
+  <div class="qa-head">
+    <span class="qn-badge">২৩</span>
+    <h5>Differentiate Compiler, Interpreter, and Assembler (including Hybrid Bytecode / JIT Execution in Java &amp; Python). <em>[2026 BSCS Sonali &amp; Janata Bank AP]</em></h5>
+  </div>
+  <div class="hook">
+    <div class="hook-title">🧠 10-Second Memory Hook <small>(পরীক্ষার হলে ১০ সেকেন্ডে মনে করার সূত্র)</small></div>
+    <p class="hook-row"><strong>Mental Image (মনের ছবি):</strong> বিদেশি বই অনুবাদ করা! <strong>Compiler</strong> = পুরো বইটা আগে একবারে বাংলায় অনুবাদ করে প্রিন্ট করে দেওয়া (<strong>একবারে পুরো কোড → ফাস্ট রান, সব এরর একসাথে দেখায়!</strong>)। <strong>Interpreter</strong> = দোভাষী যে বক্তার সাথে সাথে <strong>এক লাইন করে অনুবাদ করে শোনায়</strong> (<strong>লাইন-বাই-লাইন → ডিবাগিং সহজ, তবে রান একটু ধীর!</strong>)। আর <strong>Assembler</strong> = শর্টহ্যান্ড <strong>Assembly (<code>MOV, ADD</code>) → সরাসরি 0/1 মেশিন কোডে</strong> অনুবাদ করে!</p>
+    <p class="hook-row"><strong>Mnemonic:</strong> <code>Compiler = Whole Program → .exe (Fast Run)</code> | <code>Interpreter = Line-by-Line (Easy Debug)</code> | <code>Assembler = Assembly Mnemonics → Machine Code</code></p>
+    <div class="kw-row"><span class="kw-label">5 Must-Write Keywords:</span>
+      <span class="kw">High-Level vs Assembly Source</span>
+      <span class="kw">Whole-Program vs Line-by-Line Translation</span>
+      <span class="kw">Object / Executable Code Generation</span>
+      <span class="kw">Execution Speed vs Debugging Ease</span>
+      <span class="kw">Hybrid Bytecode &amp; JIT (JVM / Python)</span>
+    </div>
+  </div>
+  <div class="ans-bn">
+    <span class="lang bn">বাংলা সংস্করণ (একদম সহজ ভাষায় ৩টি ট্রান্সলেটর + হাইব্রিড JVM/Python + MCQ ফ্যাক্টস)</span>
+    <p>কম্পিউটারের CPU শুধু <strong>০ এবং ১ (Machine Code)</strong> বোঝে! মানুষের লেখা প্রোগ্রামিং ভাষাকে ০/১-এ রূপান্তর করার ৩টি প্রধান সফটওয়্যার হলো <strong>Compiler, Interpreter ও Assembler</strong>:</p>
+    <ol class="steps">
+      <li><strong>১. Compiler (পুরো প্রোগ্রাম একসাথে অনুবাদ):</strong>
+        <ul>
+          <li>C, C++, Rust, Go-এর মতো High-Level ভাষার <strong>সম্পূর্ণ সোর্স কোড একবারে পড়ে</strong>, সব সিনট্যাক্স এরর একসাথে দেখায় এবং কোনো এরর না থাকলে সরাসরি একটি <strong>Machine Code / Executable (<code>.exe / .out</code>)</strong> ফাইল তৈরি করে!</li>
+          <li><strong>সুবিধা:</strong> একবার কম্পাইল হয়ে গেলে রান করার সময় আর কম্পাইলার লাগে না → <strong>অত্যন্ত দ্রুতগতিতে (Fastest)</strong> চলে!</li>
+          <li><strong>অসুবিধা:</strong> ছোট্ট ১ লাইন বদলালেও পুরো কোড আবার কম্পাইল করতে হয় এবং ডিবাগিং তুলনামূলক কঠিন।</li>
+        </ul>
+      </li>
+      <li><strong>২. Interpreter (এক লাইন করে পড়ে ও চালায়):</strong>
+        <ul>
+          <li>High-Level কোড <strong>লাইন-বাই-লাইন</strong> পড়ে এবং সাথে সাথেই চালিয়ে দেয়; কোনো স্থায়ী <code>.exe</code> মেশিন কোড ফাইল বানায় না!</li>
+          <li><strong>সুবিধা:</strong> কোনো লাইনে ভুল থাকলেই সাথে সাথেই থেমে দেখিয়ে দেয় → <strong>Debugging ও ডেভেলপমেন্ট খুব সহজ</strong> এবং Platform-Independent (যেখানে ইন্টারপ্রেটার আছে সেখানেই চলে!)।</li>
+          <li><strong>অসুবিধা:</strong> প্রতিবার রান করার সময় নতুন করে অনুবাদ করতে হয় (বিশেষ করে লুপের ভেতরের লাইন!) → <strong>কম্পাইলারের চেয়ে ধীরগতি</strong>! উদাহরণ: <strong>Python, JavaScript, PHP, Ruby, Bash</strong>।</li>
+        </ul>
+      </li>
+      <li><strong>৩. Assembler (অ্যাসেম্বলি → মেশিন কোড):</strong>
+        <ul>
+          <li>Low-level <strong>Assembly Language</strong> (যেমন <code>MOV AX, 5</code>, <code>ADD AX, BX</code> — ইংরেজি সংক্ষিপ্ত <strong>Mnemonics</strong>)-কে সরাসরি <strong>Binary Machine Code</strong>-এ অনুবাদ করে! (প্রায় ১-থেকে-১ অনুবাদ → যেমন <code>NASM, MASM, GAS</code>)।</li>
+        </ul>
+      </li>
+      <li><strong>৪. প্রো নোট (Java কীভাবে দুটোরই সুবিধা নেয়?):</strong> <strong>Java</strong> হলো <strong>Hybrid (Compiled + Interpreted)!</strong> প্রথমে <code>javac</code> কম্পাইলার <code>.java</code> কোডকে প্ল্যাটফর্ম-ইনডিপেনডেন্ট <strong>Bytecode (<code>.class</code>)</strong> বানায় → এরপর <strong>JVM</strong> ইন্টারপ্রেটার ও <strong>JIT (Just-In-Time) Compiler</strong> দিয়ে যেকোনো OS-এ দ্রুত চালায় (<em>"Write Once, Run Anywhere"</em>)!</li>
+    </ol>
+    <div class="one-line"><strong>⚡ MCQ Rapid-Fire Traps:</strong> ① <strong>Compiler</strong> সব সিনট্যাক্স এরর <strong>একসাথে শেষে</strong> দেখায়; <strong>Interpreter</strong> <strong>প্রথম এরর পাওয়ামাত্রই</strong> থেমে যায়! ② <strong>Machine code</strong> হলো <strong>Binary (0/1)</strong>, আর <strong>Mnemonic code</strong> হলো <strong>Shorthand English (`MOV, ADD`)</strong> (2011 BB AME!)। ③ <strong>Linker</strong>-এর কাজ কী? → একাধিক Object file (<code>.o</code>) ও Library জোড়া লাগিয়ে ফাইনাল <code>.exe</code> বানানো; আর <strong>Loader</strong> সেই <code>.exe</code>-কে RAM-এ লোড করে! ④ <strong>Java</strong> = Compiler (<code>javac</code>) + Interpreter/JIT (<code>JVM</code>)!</div>
+  </div>
+  <div class="ans-en">
+    <span class="lang en">English Version (Exam-Ready Answer — 10 Marks)</span>
+    <h6>1. Comparison: Compiler vs. Interpreter vs. Assembler</h6>
+    <div class="trace-wrap">
+      <table class="mini">
+        <thead><tr><th>Criteria</th><th>Compiler</th><th>Interpreter</th><th>Assembler</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Input Language</strong></td><td>High-Level Language (C, C++, Go, Rust).</td><td>High-Level / Scripting Language (Python, JS, PHP, Ruby).</td><td>Low-Level <strong>Assembly Language</strong> (Mnemonics: <code>MOV, ADD</code>).</td></tr>
+          <tr><td><strong>Translation Unit</strong></td><td>Scans and translates the <strong>entire program at once</strong>.</td><td>Translates and executes <strong>statement by statement (line-by-line)</strong>.</td><td>Translates assembly instructions roughly <strong>1-to-1</strong> into machine opcodes.</td></tr>
+          <tr><td><strong>Object / Exe Code</strong></td><td>Generates standalone <strong>object/executable file</strong> (<code>.o / .exe</code>).</td><td>No permanent native binary produced (re-translated every run).</td><td>Generates machine-level object code (<code>.obj / .o</code>).</td></tr>
+          <tr><td><strong>Execution Speed</strong></td><td><strong>Very Fast</strong> (runs natively on CPU).</td><td><strong>Slower</strong> (runtime translation overhead, especially in loops).</td><td><strong>Fastest / Direct</strong> (near bare-metal hardware speed).</td></tr>
+          <tr><td><strong>Error Reporting</strong></td><td>Lists <strong>all syntax errors together</strong> after scanning the whole file.</td><td>Stops immediately at the <strong>first error</strong> encountered (easier debugging).</td><td>Reports assembly syntax / invalid opcode / label errors in 1–2 passes.</td></tr>
+          <tr><td><strong>Memory Requirement</strong></td><td>Higher during compilation (builds AST, symbol table, object file).</td><td>Lower (no persistent object code stored on disk).</td><td>Minimal footprint.</td></tr>
+          <tr><td><strong>Portability</strong></td><td>Compiled binary is OS/CPU-specific (re-compile per platform).</td><td><strong>Highly portable</strong> across any platform with an interpreter.</td><td>Strictly <strong>hardware/ISA-specific</strong> (e.g., x86 vs ARM).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h6>2. Translation Pipeline &amp; Modern Hybrid Execution (JVM / JIT)</h6>
+    <pre class="diagram">  [C/C++ Compiled]  Source (.c) -&gt; Preprocessor -&gt; Compiler -&gt; Assembler -&gt; Linker -&gt; Native Binary (.exe)
+  [Java Hybrid]     Source (.java) --(javac Compiler)--&gt; Bytecode (.class) --(JVM Interpreter + JIT)--&gt; CPU</pre>
+    <p>Modern runtimes such as the <strong>Java Virtual Machine (JVM)</strong> and <strong>V8 JavaScript Engine</strong> combine both paradigms via <strong>Just-In-Time (JIT) Compilation</strong>—interpreting cold code immediately for fast startup while compiling frequently executed "hot" loops into native machine code at runtime.</p>
+  </div>
+</article>
+
+        <h4 class="sub" id="qb11-gap">১১.৪ Exam-Gap Supplement: Queue using Two Stacks ও Algorithm Flowcharts</h4>
 
 <!-- ===== GAP DSA Q1 ===== -->
 <article class="qa" id="qb11-gap-q1">
@@ -76116,7 +77964,7 @@ INNER JOIN Branches b ON a.branch_id = b.branch_id;</pre>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb8')">qb8 · Cloud/AI (+3 Gap)</button></td><td>✅ 53/53</td><td class="pm-dot-md">🟡 Med (A*/ML)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must (AI)</td><td class="pm-dot-md">🟡 Med (Cloud)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb9')">qb9 · Web Tech</button></td><td>⏳ 0/56</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-lo">⚪ Light</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb10')">qb10 · Banking IT/Audit</button></td><td>⏳ 0/22</td><td class="pm-dot-lo">⚪ Skip!</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
-              <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb11')">qb11 · OOP/Algo (+2 Gap)</button></td><td>🟡 2/25</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
+              <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 · OOP/Algo (+2 Gap)</button></td><td>✅ 25/25</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must (Core!)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb12')">qb12 · Quant/Eng/Focus</button></td><td>⏳ 0/74</td><td class="pm-dot-md">🟡 Med (Math/Eng)</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip" type="button" onclick="jumpToBank('qb13')">qb13 · Hybrid Math</button></td><td>✅ 17/17</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
               <tr><td><button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SE/UML (+2 Gap)</button></td><td>🟡 2/27</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td><td class="pm-dot-hi">🔴 Must</td><td class="pm-dot-md">🟡 Med</td></tr>
@@ -76147,7 +77995,7 @@ INNER JOIN Branches b ON a.branch_id = b.branch_id;</pre>
           <div class="pm-tier t1">
             <div class="pm-tier-title">🔴 Priority 1 — সর্বাধিক মার্কস (~৫০%): কোডিং, DSA, Output Tracing ও DBMS</div>
             <div class="pm-chips">
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb11')">qb11 · OOP, Sorting, BST, Postfix</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 · OOP, Sorting, BST, Postfix</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb11-gap')">★ 2-Stack Queue &amp; Flowchart</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb15')">qb15 · C/C++/Java Output Tracing</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb16')">qb16 · Heap, Tree Recon, DP/Greedy</button>
@@ -76214,7 +78062,7 @@ INNER JOIN Branches b ON a.branch_id = b.branch_id;</pre>
           <div class="pm-tier t1">
             <div class="pm-tier-title">🔴 Priority 1 — Must Cover (৬০% মার্কস)</div>
             <div class="pm-chips">
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb11')">qb11 · OOP, BankAccount/OD, Algo</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 · OOP, BankAccount/OD, Algo</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb11-gap')">★ 2-Stack Queue &amp; Flowchart</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb15')">qb15 · C/Java/Python Tracing</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb16')">qb16 · Heap, Hashing, DP, Coding</button>
@@ -76371,7 +78219,7 @@ INNER JOIN Branches b ON a.branch_id = b.branch_id;</pre>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb14')">qb14 · SQA, Agile vs Waterfall, UML Use-Case/Class</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb14-gap-q2')">★ UFP/COCOMO Effort Math</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb9')">qb9 · REST vs SOAP, HTTP Persistent/Non-Persistent</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb11')">qb11 &amp; qb16 · QuickSort, BST, Max Heap, Matrix/Prime</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 &amp; qb16 · QuickSort, BST, Max Heap, Matrix/Prime</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb10')">qb10 · Digital Banking, Blockchain, IS Audit</button>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb1')">qb1 · Thrashing, Paging Bits, Deadlock</button>
             </div>
@@ -76418,7 +78266,7 @@ INNER JOIN Branches b ON a.branch_id = b.branch_id;</pre>
               <button class="jump-chip" type="button" onclick="jumpToBank('qb2-2')">qb2.2–2.3 · CIDR Subnetting (`192.168.1.0` ÷ 4), DNS</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb2-gap')">★ Active Directory &amp; Workgroup</button>
               <button class="jump-chip gap" type="button" onclick="jumpToBank('qb11-gap-q2')">★ ATM PIN Verification Flowchart</button>
-              <button class="jump-chip pending" type="button" onclick="jumpToBank('qb11')">qb11 &amp; qb16 · Hashing, BST, DP Properties, MST, Catalan</button>
+              <button class="jump-chip" type="button" onclick="jumpToBank('qb11')">qb11 &amp; qb16 · Hashing, BST, DP Properties, MST, Catalan</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb14-4')">qb14.4 · Unit/Integration/System/UAT Testing</button>
               <button class="jump-chip pending" type="button" onclick="jumpToBank('qb19-1')">qb19.1 · DFA Valid Filename</button>
             </div>
