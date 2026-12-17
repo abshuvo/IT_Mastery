@@ -1419,7 +1419,34 @@
       body.p3-mcq-only .app-header, body.p3-mcq-only .part-tabs, body.p3-mcq-only .study-bar, body.p3-mcq-only .sidebar, body.p3-mcq-only #part4 { display: none !important; }
     }
 
-  </style>
+      /* Day-wise plan */
+    .dp-top { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin:10px 0 14px; }
+    .dp-count { background:var(--navy); color:#fff; border:2px solid var(--gold); border-radius:12px; padding:10px 20px; text-align:center; min-width:150px; }
+    .dp-count span { display:block; font-family:"Source Serif 4",serif; font-size:34px; font-weight:700; color:var(--gold-2); line-height:1.1; }
+    .dp-count small { font-size:12px; opacity:.85; }
+    .dp-progwrap { flex:1; min-width:240px; }
+    .dp-progtext { display:flex; justify-content:space-between; align-items:center; font-weight:600; margin-bottom:6px; color:var(--navy); }
+    .dp-bar { height:12px; background:var(--line); border-radius:99px; overflow:hidden; }
+    .dp-bar-fill { height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--ok)); transition:width .3s; }
+    .dp-ph1 { color:#b91c1c; font-weight:600; } .dp-ph2 { color:#b45309; font-weight:600; }
+    .dp-ph3 { color:#1d4ed8; font-weight:600; } .dp-ph4 { color:#047857; font-weight:600; }
+    .dp-phase { margin:18px 0 8px; padding:8px 14px; border-radius:8px; font-weight:700; color:#fff; background:var(--navy-3); }
+    .dp-phase.p1 { background:#b91c1c; } .dp-phase.p2 { background:#b45309; }
+    .dp-phase.p3 { background:#1d4ed8; } .dp-phase.p4 { background:#047857; }
+    .dp-day { display:flex; gap:12px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-left:5px solid var(--gold); border-radius:10px; padding:10px 14px; margin-bottom:8px; }
+    .dp-day.p1 { border-left-color:#dc2626; } .dp-day.p2 { border-left-color:#d97706; }
+    .dp-day.p3 { border-left-color:#2563eb; } .dp-day.p4 { border-left-color:#059669; }
+    .dp-day.today { box-shadow:0 0 0 3px var(--gold); background:var(--gold-dim); }
+    .dp-day.done { opacity:.6; }
+    .dp-day.done .dp-title { text-decoration:line-through; }
+    .dp-day input[type=checkbox] { width:20px; height:20px; margin-top:4px; accent-color:var(--ok); flex-shrink:0; cursor:pointer; }
+    .dp-date { min-width:96px; font-size:13px; color:var(--muted); line-height:1.35; }
+    .dp-date b { display:block; color:var(--navy); font-size:15px; }
+    .dp-body { flex:1; }
+    .dp-title { font-weight:700; color:var(--navy); }
+    .dp-task { font-size:14.5px; color:var(--ink); margin:2px 0 6px; }
+    .dp-badge { display:inline-block; font-size:11px; background:var(--gold); color:#fff; border-radius:99px; padding:1px 8px; margin-left:6px; }
+</style>
 </head>
 <body>
   <header class="app-header">
@@ -1652,6 +1679,7 @@
       </div>
       <nav class="sb-nav">
         <div class="sb-group"><button>মাস্টার ম্যাট্রিক্স</button>
+          <a href="#p4-dayplan">০. 📅 ডে-ওয়াইজ প্ল্যান (১৭ ডিসে–১৫ জানু)</a>
           <a href="#p4-overview">১. ৬টি পোস্টের সিলেবাস ম্যাট্রিক্স</a>
         </div>
         <div class="sb-group"><button>পোস্ট-ভিত্তিক গাইড</button>
@@ -93726,6 +93754,29 @@ function isValidBDMobile(phone) {
           <button class="pm-reset-btn" type="button" onclick="resetPostChecks()">↺ চেকলিস্ট রিসেট</button>
         </div>
 
+        <!-- ===== 0. DAY-WISE PLAN (17 Dec 2026 → 15 Jan 2027) ===== -->
+        <h3 class="sec" id="p4-dayplan">০. 📅 ডে-ওয়াইজ মাস্টার প্ল্যান — ১৭ ডিসেম্বর ২০২৬ থেকে ১৫ জানুয়ারি ২০২৭ (২৯ দিন + পরীক্ষার দিন)</h3>
+        <div class="dp-top">
+          <div class="dp-count"><span id="dpDaysLeft">—</span><small>দিন বাকি (১৫ জানুয়ারি পর্যন্ত)</small></div>
+          <div class="dp-progwrap">
+            <div class="dp-progtext"><span id="dpProgText">0/29 দিন সম্পন্ন</span><button class="pm-reset-btn" type="button" onclick="resetDayPlan()">↺ রিসেট</button></div>
+            <div class="dp-bar"><div class="dp-bar-fill" id="dpBarFill"></div></div>
+          </div>
+        </div>
+        <div class="infobox">
+          <strong>পুরো প্ল্যানের ডিজাইন (৪ ফেজ):</strong>
+          <span class="dp-ph1">ফেজ ১ · ডে ১–১৩: কোর ইঞ্জিনিয়ারিং (🔴 Priority 1 — ৬৫% মার্কস)</span> →
+          <span class="dp-ph2">ফেজ ২ · ডে ১৪–২১: Priority 2 + সাপোর্ট টপিক (🟡)</span> →
+          <span class="dp-ph3">ফেজ ৩ · ডে ২২–২৫: মক টেস্ট ও দুর্বলতা মেরামত</span> →
+          <span class="dp-ph4">ফেজ ৪ · ডে ২৬–২৯: ফাইনাল রিভিশন, ফর্মুলা ও ট্র্যাপ</span>।<br />
+          <strong>প্রতিদিনের রুটিন (৬–৮ ঘণ্টা):</strong> ① সকাল (২.৫ ঘণ্টা) — নতুন টপিক: কনসেপ্ট বক্স পড়ে প্রশ্নের উত্তর (BN) &nbsp;② দুপুর (২ ঘণ্টা) — একই টপিকের ম্যাথ/ডায়াগ্রাম হাতে সমাধান + Active Recall &nbsp;③ বিকাল (১.৫ ঘণ্টা) — MCQ Mock (ওই টপিকের) &nbsp;④ রাত (১ ঘণ্টা) — গত ২ দিনের টপিকের Quick Revision + ১০ নম্বরের ১টি ইংরেজি উত্তর লিখে অভ্যাস।<br />
+          <strong>নিয়ম:</strong> প্রতি ৭ম দিন ক্যাচ-আপ/বাফার; কোনো দিন মিস হলে পরের দিন Priority 1 টপিক আগে শেষ করুন, 🟡/⚪ বাদ দিন। 🔴 Weak ট্যাগ করা প্রশ্ন ফেজ ৩-এ আবার করবেন।
+        </div>
+        <div id="dayPlanRoot" class="dp-list"></div>
+        <div class="infobox" style="margin-top:12px">
+          <strong>🏁 ১৫ জানুয়ারি (পরীক্ষার দিন/টার্গেট ডেডলাইন):</strong> নতুন কিছু পড়বেন না। শুধু ফর্মুলা-শিট, ট্র্যাপ তালিকা (সেকশন ৫) ও নিজের 🔴 Weak নোট দেখুন। ভালো ঘুম, আগের রাতে অ্যাডমিট/আইডি ও ব্যাগ রেডি।
+        </div>
+
         <!-- ===== 1. MASTER MATRIX ===== -->
         <h3 class="sec" id="p4-overview">১. এক নজরে ৬টি পোস্টের সিলেবাস ম্যাট্রিক্স (১৯টি ব্যাংক × ৬টি পোস্ট)</h3>
         <div class="infobox">
@@ -95718,5 +95769,89 @@ function isValidBDMobile(phone) {
     })();
   </script>
 
+  <script>
+    /* Day-wise study plan: 17 Dec 2026 → 15 Jan 2027 */
+    (function () {
+      const START = new Date(2026, 11, 17), EXAM = new Date(2027, 0, 15);
+      const KEY = "ame_day_plan";
+      const PHASES = {
+        1: "🔴 ফেজ ১ (ডে ১–১৩) · কোর ইঞ্জিনিয়ারিং: DC/Hardware · Network · Security · Architecture",
+        2: "🟡 ফেজ ২ (ডে ১৪–২১) · DLD, OS, Audit, DBMS, Cloud/AI ও সাপোর্ট টপিক",
+        3: "🔵 ফেজ ৩ (ডে ২২–২৫) · মক টেস্ট ও দুর্বলতা মেরামত",
+        4: "🟢 ফেজ ৪ (ডে ২৬–২৯) · ফাইনাল রিভিশন, ফর্মুলা ও ট্র্যাপ"
+      };
+      // [phase, title, task, [[bankId,label],...]]
+      const D = [
+        [1,"Data Center: Design, Power, Cooling","Tier I–IV, PUE, UPS/Generator, Hot/Cold Aisle, Fire suppression, Cabling — কনসেপ্ট পড়ে সব প্রশ্নের উত্তর লিখুন।",[["qb6-1","৬.১ DC Design"],["qb6-2","৬.২ Power"],["qb6-3","৬.৩ Cooling/Fire/Cabling"]]],
+        [1,"Storage, RAID, Backup ও Reliability","RAID 0/1/5/6/10 ক্যাপাসিটি ম্যাথ, Backup (Full/Inc/Diff), RPO/RTO, MTBF/MTTR/Availability হিসাব।",[["qb6-4","৬.৪ Storage/RAID/Backup"],["qb6-5","৬.৫ Reliability"]]],
+        [1,"Maintenance/ITIL, DR, Virtualization, Cloud","ITIL, Preventive vs Corrective, DR site (Hot/Warm/Cold), Hypervisor, Cloud Migration Plan।",[["qb6-6","৬.৬ Maintenance/ITIL"],["qb6-7","৬.৭ DR/Virt/Cloud"]]],
+        [1,"Computer Hardware, Troubleshooting, Electrical","Hardware ফল্ট ডায়াগনোসিস, POST beep, Electrical (3-phase, Power factor) + qb6 পুরো রিক্যাপ।",[["qb6-8","৬.৮ Hardware"],["qb6-9","৬.৯ Troubleshooting"],["qb6-10","৬.১০ Electrical"]]],
+        [1,"Network ১: OSI, IP, IPv6/NAT/DNS","OSI/TCP-IP, IPv4 ক্লাস, CIDR; IPv6, NAT, DNS রেকর্ড টাইপ।",[["qb2-1","২.১ OSI/TCP-IP"],["qb2-2","২.২ IP Addressing"],["qb2-3","২.৩ IPv6/NAT/DNS"]]],
+        [1,"Network ২: Subnetting/VLSM ড্রিল, Switching, Multiplexing","★ আজ কমপক্ষে ১৫টি Subnet/VLSM অঙ্ক হাতে করুন। Delay (Tx/Prop/Queue), TDM/FDM/PCM।",[["qb2-2","২.২ Subnet ড্রিল"],["qb2-4","২.৪ Switching/Delay"],["qb2-5","২.৫ Multiplexing"]]],
+        [1,"Network ৩: Devices/VLAN, Transport, Firewall/VPN","Switch/Router/Hub, VLAN-trunk, TCP vs UDP, 3-way handshake, Firewall/VPN টাইপ।",[["qb2-6","২.৬ Devices/VLAN"],["qb2-7","২.৭ Transport"],["qb2-8","২.৮ Firewall/VPN"]]],
+        [1,"Network ৪: Routing, Troubleshooting, Active Directory","OSPF/RIP/BGP, ping/tracert/nslookup ট্রাবলশুটিং, ★ AD & Domain।",[["qb2-9","২.৯ Routing/Media"],["qb2-10","২.১০ Troubleshooting"],["qb2-gap","★ Active Directory"]]],
+        [1,"Security ১: CIA, Cryptography, Attacks, Auth","Symmetric/Asymmetric, RSA ম্যাথ, Hashing, DoS/SQLi/XSS/MITM, MFA।",[["qb4-1","৪.১ CIA"],["qb4-2","৪.২ Crypto"],["qb4-3","৪.৩ Transit/Rest"],["qb4-4","৪.৪ Attacks"],["qb4-5","৪.৫ Auth"]]],
+        [1,"Security ২: IR, Policy, Banking/Web Sec, Firewall Rules","Incident Response ধাপ, DMZ ডায়াগ্রাম, NGFW, Payment Gateway Audit, ★ Firewall First-Match।",[["qb4-6","৪.৬ IR"],["qb4-7","৪.৭ Policy/Access"],["qb4-8","৪.৮ Network/Banking/Web"],["qb4-gap","★ Firewall Rule-Order"]]],
+        [1,"Architecture ১: Pipeline, Cache, Memory, Instruction","Pipeline speedup/hazard, Cache Tag/Index/Offset, TLB, RISC vs CISC।",[["qb5-1","৫.১ Pipeline"],["qb5-2","৫.২ Memory/Cache"],["qb5-3","৫.৩ Mem Org"],["qb5-4","৫.৪ Instruction"]]],
+        [1,"Architecture ২: Parallel, 8085/8086, PPI, ALU, Disk Pack","8086 addressing ও flags, PPI 8255, ALU/Booth, ★ Disk Pack ক্যাপাসিটি ম্যাথ।",[["qb5-5","৫.৫ Parallel"],["qb5-6","৫.৬ I/O 8086 PPI"],["qb5-7","৫.৭ ALU"],["qb5-gap","★ Disk Pack Math"]]],
+        [1,"Hybrid Math (qb13) + ফেজ ১ চেক-টেস্ট","qb13-এর ১৭টি হাইব্রিড প্রশ্ন। তারপর 📝 MCQ Mock থেকে qb2/qb4/qb5/qb6 টেস্ট দিয়ে স্কোর নোট করুন।",[["qb13","qb13 Hybrid"]]],
+        [2,"Digital Logic ১","Number system, Boolean algebra, K-map (৪ ভ্যারিয়েবল ড্রিল), Gates/Circuits।",[["qb3-1","৩.১ Number"],["qb3-2","৩.২ Boolean"],["qb3-3","৩.৩ K-map"],["qb3-4","৩.৪ Gates"]]],
+        [2,"Digital Logic ২ + Electronics","MUX/Decoder/Adder, Flip-Flop vs Latch, Counter, ADC/DAC; Diode/BJT/JFET/CMOS, Motor Slip।",[["qb3-5","৩.৫ Combinational"],["qb3-6","৩.৬ Sequential"],["qb3-8","৩.৮ Memory/ADC"],["qb17","qb17 Electronics"]]],
+        [2,"Operating System ১","Paging/Segmentation/TLB EAT, Virtual Memory, Page Replacement (FIFO/LRU/Optimal ড্রিল)।",[["qb1-1","১.১ Paging"],["qb1-2","১.২ Virtual Mem"],["qb1-3","১.৩ Page Replacement"],["qb1-4","১.৪ CPU Sched"]]],
+        [2,"Operating System ২ + Banking IT/Audit","Deadlock, Process/Thread, Sync/Disk/FAT-NTFS, Micro vs Monolithic; Policy/Guideline/Procedure ও Audit Risk।",[["qb1-5","১.৫ Deadlock"],["qb1-6","১.৬ Process"],["qb1-7","১.৭ Sync/Disk"],["qb1-gap","★ OS Gap"],["qb10","qb10 Audit"]]],
+        [2,"DBMS ও SQL","ER→Relational, SQL JOIN/GROUP BY, Normalization (1NF–BCNF), Transaction/ACID, Distributed DB, DW/Mining।",[["qb7-1","৭.১ Basics/ER"],["qb7-2","৭.২ SQL"],["qb7-3","৭.৩ Normalization"],["qb7-4","৭.৪ Transactions"],["qb7-5","৭.৫ Index/NoSQL/DW"]]],
+        [2,"Cloud/AI/Big Data + Web Tech","Cloud service models, Hadoop, ML basics, GenAI; HTTP, Cookies/Session, Web Security।",[["qb8","qb8 Cloud/AI"],["qb9","qb9 Web"]]],
+        [2,"Programming/OOP + Quant ও English","OOP 4 pillars, Sorting complexity, Recursion; Quant ও English প্রশ্ন (আজ ১টি English Writing)।",[["qb11","qb11 OOP/Algo"],["qb12","qb12 Quant/English"]]],
+        [2,"SE/UML + হালকা স্কিম (qb14, 15, 18, 19)","Light টপিক: SDLC, UML, CMMI, Testing; Code tracing ও Discrete/TOC শুধু চোখ বুলিয়ে নিন — গভীরে যাবেন না।",[["qb14","qb14 SE/UML"],["qb15","qb15 Code Trace"],["qb18","qb18 Calculus/Discrete"],["qb19","qb19 TOC/2026"]]],
+        [3,"Full MCQ Mock #1 + ভুল বিশ্লেষণ","📝 MCQ Mock থেকে মিক্সড ১০০ প্রশ্ন সময় ধরে দিন; ভুলগুলো 🔴 Weak মার্ক করুন এবং কারণ লিখুন।",[]],
+        [3,"Weak Area মেরামত","শুধু 🔥 'Only Weak' ফিল্টার চালু করে কনসেপ্ট বক্স পুনরায় পড়ুন; দুর্বল চ্যাপ্টারের ম্যাথ আবার হাতে করুন।",[]],
+        [3,"Mock #2 + ম্যাথ ড্রিল","Subnet/VLSM, Disk Pack, Cache, RAID, PUE/UPS ক্যালকুলেশন, K-map, TV bitrate — প্রতিটি ৩টি করে। তারপর MCQ Mock #2।",[["qb2-2","Subnet"],["qb5-gap","Disk Pack"],["qb5-2","Cache"],["qb6-4","RAID"]]],
+        [3,"১০ নম্বরের ইংরেজি উত্তর লেখা (Written)","EN মোড + Active Recall: qb6, qb4, qb2 থেকে ৮টি প্রশ্ন সময় ধরে (৮ মিনিট/প্রশ্ন) লিখুন; ডায়াগ্রাম আঁকুন।",[["qb6","qb6"],["qb4","qb4"],["qb2","qb2"]]],
+        [4,"রিভিশন: DC/Hardware + Network","⚡ Quick Revision মোডে qb6 ও qb2 — মনে রাখার সূত্র, ফর্মুলা, ডায়াগ্রাম।",[["qb6","qb6"],["qb2","qb2"]]],
+        [4,"রিভিশন: Security + Architecture + Hybrid + ট্র্যাপ","qb4, qb5, qb13 রিভিশন; এরপর গাইডবইয়ের ৬টি ভুল Answer Key (সেকশন ৫) ভালোভাবে পড়ুন।",[["qb4","qb4"],["qb5","qb5"],["qb13","qb13"]]],
+        [4,"রিভিশন: DLD, OS, Audit, DBMS, Electronics + Mock #3","qb3, qb1, qb10, qb7, qb17 দ্রুত রিভিশন; বিকালে ফাইনাল Full Mock #3 (স্কোর ২ বারের চেয়ে ভালো কি না দেখুন)।",[["qb3","qb3"],["qb1","qb1"],["qb10","qb10"],["qb7","qb7"],["qb17","qb17"]]],
+        [4,"ফাইনাল লাইট ডে: ফর্মুলা শিট ও Weak লিস্ট","নতুন কিছু নয়! নিজের ফর্মুলা-শিট, 🔴 Weak তালিকা, ট্র্যাপ সেকশন ও ১৯টি Gap প্রশ্ন একবার দেখুন। ৮ ঘণ্টা ঘুম।",[]]
+      ];
+      const root = document.getElementById("dayPlanRoot");
+      if (!root) return;
+      const WD = ["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];
+      const MO = ["জানু","ফেব্রু","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টে","অক্টো","নভে","ডিসে"];
+      const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+      const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (_) { return {}; } };
+      const save = m => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (_) {} };
+      const today = new Date(); today.setHours(0,0,0,0);
+      let lastPhase = 0, html = "";
+      D.forEach((d, i) => {
+        const dt = new Date(START); dt.setDate(START.getDate() + i);
+        if (d[0] !== lastPhase) { html += `<div class="dp-phase p${d[0]}">${PHASES[d[0]]}</div>`; lastPhase = d[0]; }
+        const chips = d[3].map(c => `<button class="jump-chip" type="button" onclick="jumpToBank('${c[0]}')">${c[1]}</button>`).join("");
+        const isToday = dt.getTime() === today.getTime();
+        html += `<div class="dp-day p${d[0]}${isToday ? " today" : ""}" data-i="${i}">
+          <input type="checkbox" id="dp-${i}" aria-label="Day ${i+1} done">
+          <div class="dp-date"><b>ডে ${bn(i+1)}</b>${bn(dt.getDate())} ${MO[dt.getMonth()]} · ${WD[dt.getDay()]}${isToday ? '<span class="dp-badge">আজ</span>' : ""}</div>
+          <div class="dp-body"><div class="dp-title">${d[1]}</div><div class="dp-task">${d[2]}</div>${chips ? `<div class="pm-chips">${chips}</div>` : ""}</div>
+        </div>`;
+      });
+      root.innerHTML = html;
+      function refresh() {
+        const m = load(); let done = 0;
+        D.forEach((_, i) => {
+          const cb = document.getElementById("dp-" + i); cb.checked = !!m[i];
+          cb.closest(".dp-day").classList.toggle("done", cb.checked);
+          if (cb.checked) done++;
+        });
+        document.getElementById("dpProgText").textContent = `${bn(done)}/${bn(D.length)} দিন সম্পন্ন`;
+        document.getElementById("dpBarFill").style.width = (done / D.length * 100) + "%";
+        const left = Math.ceil((EXAM - new Date()) / 86400000);
+        document.getElementById("dpDaysLeft").textContent = left > 0 ? bn(left) : "০";
+      }
+      root.addEventListener("change", e => {
+        if (!e.target.id || !e.target.id.startsWith("dp-")) return;
+        const m = load(); m[e.target.id.slice(3)] = e.target.checked; save(m); refresh();
+      });
+      window.resetDayPlan = function () { try { localStorage.removeItem(KEY); } catch (_) {} refresh(); };
+      refresh();
+    })();
+  </script>
 </body>
 </html>
