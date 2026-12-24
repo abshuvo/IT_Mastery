@@ -1447,6 +1447,7 @@
     .dp-task { font-size:14.5px; color:var(--ink); margin:2px 0 6px; }
     .dp-badge { display:inline-block; font-size:11px; background:var(--gold); color:#fff; border-radius:99px; padding:1px 8px; margin-left:6px; }
 </style>
+  <link rel="stylesheet" href="reader.css">
 </head>
 <body>
   <header class="app-header">
@@ -1458,10 +1459,12 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="hbtn" type="button" onclick="openMcqMock()">📝 MCQ Mock</button>
-      <button class="hbtn" type="button" onclick="openOsLab()">🧠 Recall Lab</button>
+      <button class="hbtn" id="findStudy">খুঁজুন</button>
+      <button class="hbtn desktop" id="savedStudy">☆ Saved</button>
+      <button class="hbtn" type="button" onclick="openMcqMock()">MCQ Mock</button>
+      <button class="hbtn" type="button" onclick="openOsLab()">Recall Lab</button>
       <div class="theme-menu" id="themeMenu">
-        <button class="hbtn" type="button" onclick="document.getElementById('themeDropdown').classList.toggle('open')">🎨 থিম</button>
+        <button class="hbtn" type="button" onclick="document.getElementById('themeDropdown').classList.toggle('open')">থিম</button>
         <div class="theme-dropdown" id="themeDropdown">
           <button class="theme-opt" type="button" onclick="setBgTheme('cream')"><span class="theme-swatch" style="background:#f4efe4"></span> ডিফল্ট (ক্রিম)</button>
           <button class="theme-opt" type="button" onclick="setBgTheme('white')"><span class="theme-swatch" style="background:#ffffff"></span> সাদা (ক্লিন)</button>
@@ -1496,21 +1499,55 @@
       <button class="s-btn" id="gLang-en" type="button" onclick="setGlobalLang('en')">🇬🇧 EN</button>
       <button class="s-btn" id="gLang-both" type="button" onclick="setGlobalLang('both')">🌐 Both</button>
     </div>
-    <button class="s-btn" id="btnRecallMode" type="button" onclick="toggleStudyMode('recall-mode', this)">🙈 Active Recall</button>
-    <button class="s-btn" id="btnBlurMode" type="button" onclick="toggleStudyMode('blur-mode', this)">🕵️‍♂️ Keyword Blur</button>
-    <button class="s-btn" id="btnQuickMode" type="button" onclick="toggleStudyMode('quick-mode', this)">⚡ Quick Revision</button>
-    <button class="s-btn" id="btnWeakFilter" type="button" onclick="toggleStudyMode('filter-weak', this)">🔥 শুধু 🔴 Weak</button>
-    <select class="s-btn" id="part3Filter" onchange="setPart3Mode(this.value)">
-      <option value="all">📄 Part 3: সব দেখুন (Default)</option>
-      <option value="mcq">🎯 Part 3: শুধু MCQ Practice (Prelims)</option>
-      <option value="summary">📝 Part 3: Summary Only</option>
-      <option value="bn">🇧🇩 Part 3: শুধু প্রশ্ন ও বাংলা উত্তর</option>
-      <option value="en">🇬🇧 Part 3: শুধু প্রশ্ন ও ইংরেজি উত্তর (Exam)</option>
-    </select>
+    <button class="s-btn" id="studyOptions">Study mode ▾</button>
+    <dialog id="readerSettings" class="reader-dialog" aria-label="পড়ার সেটিংস">
+      <form method="dialog"><strong>পড়ার সেটিংস</strong><button class="s-btn">বন্ধ ×</button></form>
+      <div class="reader-options">
+        <button class="s-btn" id="btnRecallMode" type="button" onclick="toggleStudyMode('recall-mode', this)">🙈 Active Recall</button>
+        <button class="s-btn" id="btnBlurMode" type="button" onclick="toggleStudyMode('blur-mode', this)">🕵️‍♂️ Keyword Blur</button>
+        <button class="s-btn" id="btnQuickMode" type="button" onclick="toggleStudyMode('quick-mode', this)">⚡ Quick Revision</button>
+        <button class="s-btn" id="btnWeakFilter" type="button" onclick="toggleStudyMode('filter-weak', this)">🔥 শুধু 🔴 Weak</button>
+        <select class="s-btn" id="part3Filter" onchange="setPart3Mode(this.value)">
+          <option value="all">📄 Part 3: সব দেখুন (Default)</option>
+          <option value="mcq">🎯 Part 3: শুধু MCQ Practice (Prelims)</option>
+          <option value="summary">📝 Part 3: Summary Only</option>
+          <option value="bn">🇧🇩 Part 3: শুধু প্রশ্ন ও বাংলা উত্তর</option>
+          <option value="en">🇬🇧 Part 3: শুধু প্রশ্ন ও ইংরেজি উত্তর (Exam)</option>
+        </select>
+        <button class="s-btn" id="focusStudy">Focus mode</button>
+        <button class="s-btn" id="smaller">A−</button>
+        <button class="s-btn" id="larger">A+</button>
+        <button class="s-btn mobile-action" onclick="this.closest('dialog').close(); openOsLab()">Recall Lab</button>
+        <button class="s-btn mobile-action" onclick="this.closest('dialog').close(); window.print()">প্রিন্ট</button>
+      </div>
+    </dialog>
     <button class="s-btn" id="mcqGlobalStats" type="button" onclick="openMcqMock()" style="margin-left:auto">📝 MCQ: 0/0</button>
     <span class="study-stats" id="studyStats" style="margin-left:4px">🔴 0 · 🟡 0 · 🟢 0</span>
   </div>
 
+  <dialog id="noteEditor" class="reader-dialog" aria-label="আমার নোট">
+    <form method="dialog">
+      <strong>আমার নোট</strong>
+      <textarea class="reader-note" rows="6" id="noteBody" aria-label="নোট" autofocus></textarea>
+      <button class="s-btn" value="cancel">বাতিল</button>
+      <button class="s-btn active" value="save">সেভ করুন</button>
+    </form>
+  </dialog>
+  <dialog id="studyLibrary" class="reader-dialog" aria-label="প্রশ্ন ও টপিক">
+    <form method="dialog"><strong>প্রশ্ন ও টপিক</strong><button class="s-btn">বন্ধ ×</button></form>
+    <input type="search" id="studyQuery" placeholder="প্রশ্ন বা টপিক খুঁজুন…" aria-label="অনুসন্ধান" autofocus>
+    <select id="studyFilter" class="s-btn" aria-label="তালিকা">
+      <option value="all">সব</option><option value="saved">Saved</option>
+      <option value="weak">Weak</option><option value="review">Review</option><option value="mastered">Mastered</option>
+    </select>
+    <div id="studyResults"></div>
+  </dialog>
+  <nav id="studyDock" aria-label="দ্রুত নেভিগেশন">
+    <button id="studyHome">হোম</button><button onclick="toggleMobileSidebar()">টপিক</button>
+    <button onclick="openMcqMock()">Mock</button><button id="dockSaved">☆ Saved</button>
+    <button id="dockOptions">Mode</button>
+  </nav>
+  <button id="exitFocus" class="s-btn">Focus বন্ধ ×</button>
   <div class="shell">
     
 
@@ -1703,6 +1740,21 @@
 
       <!-- ===================== PART 3 ===================== -->
       <section class="part active" id="part3">
+        <section id="dashboard" aria-label="আমার প্রস্তুতি">
+          <div class="resume-card">
+            <div><small>IT MASTERY &nbsp; / &nbsp; প্রশ্নব্যাংক</small>
+              <h2 id="resumeTopic"></h2>
+              <button id="resumeStudy"></button>
+            </div>
+            <div class="mastery"><strong id="percent"></strong><span id="totalDone"></span></div>
+          </div>
+          <div id="studyCounts">
+            <button data-list="weak">Weak <b>0</b></button>
+            <button data-list="review">Review <b>0</b></button>
+            <button data-list="mastered">Mastered <b>0</b></button>
+            <button data-list="saved">Saved <b>0</b></button>
+          </div>
+          <details><summary>প্রশ্নব্যাংক ব্যবহারের নির্দেশনা</summary>
         <div class="hero">
           <div class="meta">খণ্ড ০৩ &nbsp;·&nbsp; QUESTION BANK &nbsp;·&nbsp; BANGLA CONCEPT + 10-MARK ENGLISH</div>
           <h2>তৃতীয় খণ্ড: সম্ভাব্য প্রশ্নব্যাংক ও দ্বিভাষিক সমাধান</h2>
@@ -1715,6 +1767,8 @@
           </div>
         </div>
 
+          </details>
+        </section>
         <h3 class="sec" id="qb1">প্রশ্নব্যাংক ১: Operating System</h3>
 
         <h4 class="sub" id="qb1-1">১.১ Paging, Segmentation ও Address</h4>
@@ -9871,6 +9925,7 @@ Bitwise AND Result         : 00100000   (which equals 32 in decimal)</pre>
     </table>
   </div>
 
+</div>
         <h4 class="sub" id="qb2-4">২.৪ Switching ও Delay</h4>
 
 <div class="concept-box">
@@ -10694,6 +10749,7 @@ VIRTUAL-CIRCUIT NETWORK (Single Pre-Established Path):
   </div>
 
 
+</div>
         <h4 class="sub" id="qb2-5">২.৫ Multiplexing</h4>
 
 <div class="concept-box">
@@ -94291,7 +94347,7 @@ function isValidBDMobile(phone) {
       a.addEventListener("click", e => {
         document.querySelectorAll(".sb-nav a").forEach(x => x.classList.remove("active"));
         a.classList.add("active");
-        if (window.innerWidth < 980) a.closest(".sidebar").classList.remove("open");
+        if (window.innerWidth <= 980) a.closest(".sidebar").classList.remove("open");
       });
     });
 
@@ -95850,5 +95906,6 @@ function isValidBDMobile(phone) {
       refresh();
     })();
   </script>
+  <script src="reader.js"></script>
 </body>
 </html>

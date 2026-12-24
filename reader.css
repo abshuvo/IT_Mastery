@@ -1,0 +1,126 @@
+#studyDock, #exitFocus, .mobile-action { display:none }
+@media print {
+  #dashboard, .save-question, .reader-dialog { display:none !important }
+}
+@media screen {
+  :root { --tabs-h:44px; --reading-size:17px; --sidebar-w:278px }
+  .app-header { z-index:110; box-shadow:none }
+  .brand > div, .brand { min-width:0 }
+  .header-actions { flex-shrink:0; white-space:nowrap }
+  .part-tab small, .sb-kicker { display:none }
+  .part-tab { padding:4px }
+  .study-bar { padding:6px 18px }
+  .study-bar .s-btn { min-height:34px }
+  .main { margin-inline:auto; padding-top:22px }
+  .sb-group > button::after { content:'−'; float:right }
+  .sb-group > button[aria-expanded=false]::after { content:'+' }
+  .sb-group > button[aria-expanded=false] ~ a { display:none }
+  .sb-nav a[data-done]::after { content:attr(data-done); float:right; font-size:11px; color:#9fdace }
+  .sidebar { overscroll-behavior:contain }
+  .resume-card {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:24px 30px; border-radius:18px; color:white;
+    background:radial-gradient(circle at 88% 50%,#ffffff09 0 17%,transparent 17% 21%,#ffffff08 21% 28%,transparent 28%),
+      linear-gradient(115deg,#0c2039,#194969);
+  }
+  .resume-card small { color:#f1d28e; letter-spacing:1.4px; font-weight:600 }
+  .resume-card h2 { margin:5px 0 14px; font-size:clamp(19px,2vw,26px); line-height:1.4 }
+  #resumeStudy { background:#efcc84; color:#10243c; border:0; padding:8px 18px; border-radius:9px; font-size:15px; font-family:inherit; font-weight:600 }
+  .mastery {
+    flex:none; width:106px; aspect-ratio:1; border-radius:50%; display:grid; place-content:center;
+    text-align:center; font-size:12px; background:radial-gradient(closest-side,#163857 87%,transparent 89%),
+    conic-gradient(#62dbc1 var(--done,0%),#ffffff38 0);
+  }
+  .mastery strong { font-size:25px; line-height:1.2 }
+  #studyCounts { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:12px 0 }
+  #studyCounts button, #studyResults button {
+    background:var(--card); color:var(--ink); border:1px solid var(--line);
+    border-radius:12px; font:inherit; font-size:14px; padding:12px 14px; text-align:left;
+  }
+  #studyCounts button { display:flex; align-items:center; gap:7px }
+  #studyCounts b { margin-left:auto; font-size:19px }
+  #studyCounts button::before { content:''; width:8px; height:8px; background:#df6865; border-radius:50% }
+  #studyCounts button:nth-child(2)::before { background:#dfa12d }
+  #studyCounts button:nth-child(3)::before { background:#219879 }
+  #studyCounts button:nth-child(4)::before { background:#6192d4 }
+  #dashboard summary { font-size:14px; color:var(--muted); cursor:pointer }
+  #dashboard button, #studyDock button, .save-question, #studyResults button { cursor:pointer }
+  #studyCounts button:hover, #studyResults button:hover { border-color:var(--gold) }
+  .reader-dialog {
+    margin:auto; padding:20px; background:var(--paper); color:var(--ink); width:min(94vw,550px);
+    max-height:80dvh; border:1px solid var(--line); border-radius:16px; overscroll-behavior:contain;
+  }
+  .reader-dialog::backdrop { background:#05142bbb }
+  .reader-dialog form, .reader-options { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+  .reader-dialog form { justify-content:space-between; margin-bottom:16px }
+  .reader-dialog .s-btn { max-width:100%; min-height:40px }
+  #part3Filter { width:100% }
+  #studyQuery { width:100%; margin-bottom:10px; padding:10px; font:inherit; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:8px }
+  #studyResults { display:grid; gap:6px; margin-top:12px; overflow-wrap:anywhere }
+  .qa { scroll-margin-top:calc(var(--header-h) + var(--tabs-h) + var(--studybar-h) + 14px) }
+  .qa-head h5 { font-size:18px; line-height:1.6 }
+  .save-question { padding:4px 10px; border:1px solid #ffffff60; color:white; background:transparent; border-radius:7px; font-size:14px; min-height:34px }
+  .save-question[aria-pressed=true] { background:#efcc84; color:var(--navy) }
+  :is(.concept-box,.ans-bn,.ans-en) :is(p,li) { font-size:var(--reading-size); line-height:1.85; overflow-wrap:anywhere }
+  .qa, .concept-box { background:var(--card); box-shadow:0 4px 18px #14294a09 }
+  .qa table, .concept-box table { display:block; overflow-x:auto; max-width:100% }
+  pre.diagram { cursor:zoom-in }
+  pre.diagram:fullscreen { padding:5vw; font-size:clamp(16px,2vw,28px); overflow:auto; cursor:zoom-out }
+  body.reading :is(.app-header,.part-tabs,.sidebar,.study-bar,#studyDock) { display:none !important }
+  body.reading #exitFocus { display:block; position:fixed; right:14px; bottom:18px; z-index:120; padding:10px }
+  body.reading .main { max-width:860px }
+  body.reading { --header-h:0px; --tabs-h:0px }
+  @media (min-width:981px) {
+    .header-actions [onclick="toggleMobileSidebar()"] { display:none }
+  }
+  @media (max-width:980px) {
+    :root { --header-h:54px }
+    .app-header { padding:0 14px }
+    .brand p, .header-actions .desktop, .header-actions [onclick="window.print()"], .header-actions [onclick="openOsLab()"] { display:none }
+    .mobile-action { display:inline-flex }
+    .sidebar { z-index:100; max-width:90vw; padding-bottom:72px; box-shadow:12px 10px 28px #03142730 }
+    #studyDock {
+      display:flex; position:fixed; inset:auto 0 0; background:var(--navy); z-index:105;
+      border-top:1px solid var(--gold); padding-bottom:env(safe-area-inset-bottom);
+    }
+    #studyDock button { flex:1; min-height:50px; color:white; background:none; font:inherit; font-size:14px; border:none }
+    #studyDock button:nth-child(3) { color:#f5d490; font-weight:700 }
+    .main { padding:14px 12px 100px }
+    html { scroll-padding-bottom:65px }
+  }
+  @media (max-width:720px) {
+    .brand .crest, .header-actions [onclick="openMcqMock()"], #studyStats, #mcqGlobalStats { display:none }
+    .header-actions { gap:5px }
+    .header-actions .hbtn { padding:7px 9px }
+    .brand h1 { font-size:14px }
+    .part-tab { font-size:13px; line-height:1.3 }
+    .study-bar { padding:6px 10px; justify-content:space-between; gap:4px }
+    .study-bar > .s-btn, .global-lang .s-btn { padding:6px 8px; font-size:12px }
+    .resume-card { padding:16px; border-radius:13px }
+    .resume-card small { font-size:10px; letter-spacing:1px }
+    .mastery { width:78px; font-size:10px }
+    .mastery strong { font-size:19px }
+    #studyCounts { gap:5px }
+    #studyCounts button { padding:7px 2px; font-size:12px; display:block; text-align:center }
+    #studyCounts button::before { display:inline-block; margin-right:4px }
+    #studyCounts b { display:block; font-size:16px }
+    .concept-box, .qa-head, .ans-bn, .ans-en { padding:12px }
+    .qa-head h5 { font-size:16px }
+    .theme-dropdown { position:fixed; top:var(--header-h); right:8px }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .part.active { animation:none }
+  }
+}
+@media screen {
+  .reader-note { width:100%; padding:12px; font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:8px }
+  @media (max-width:360px) {
+    .brand h1 { font-size:0 }
+    .brand h1::before { content:"IT Mastery"; font-size:17px }
+  }
+}
+@media screen {
+  html { scroll-behavior:auto }
+  /* Skip layout of distant answers in the long question bank. */
+  #part3 > .qa { content-visibility:auto; contain-intrinsic-block-size:auto 1500px }
+}
