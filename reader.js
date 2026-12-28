@@ -115,6 +115,76 @@
     localStorage.setItem('ame_resume', entry.node.id);
     resumeLabel();
   }
+  // Study order is independent of a learner's self-assessment and bookmarks.
+  // Stable question IDs, including the shared qb11 and qb13 numbering.
+  // P1 covers reusable concepts, calculations and recurring written tasks.
+  const essentials = {
+    '1-1':[1,2,3,6,9], '1-2':[1,2,3,4], '1-3':[1,2,4], '1-4':[1,2,3,4,6],
+    '1-5':[1,2,3,4,7], '1-6':[1,2,3,4,5,6,7,10], '1-7':[1,2,3,4,9,11,12,14], '1-gap':[2,4],
+    '2-1':[1,2,3,4,5,7], '2-2':[1,2,3,4,5,7,9,10,11,12], '2-3':[1,2,4,5,6,7,8],
+    '2-4':[1,3], '2-5':[1], '2-6':[1,2,3,4,5,6], '2-7':[1,2,3,4,5],
+    '2-8':[1,3,4,5,6], '2-9':[1,2,6,8,9,11], '2-10':[1,2,3], '2-gap':[1],
+    '3-1':[1,2,3,4,5], '3-2':[1,2,4], '3-3':[1,8], '3-4':[1,2], '3-5':[1,3,4], '3-6':[1,2,4],
+    '4-1':[1,3,4,5,6], '4-2':[1,2,5,6,7,8], '4-3':[1,2],
+    '4-4':[2,3,4,5,6,7,8,9,11,13,14], '4-5':[1,2,6,8], '4-6':[1,2,5],
+    '4-7':[3,4,7], '4-8':[1,2,4,6,8,9,10,15],
+    '5-1':[2,3,4], '5-2':[1,2,4,6,7], '5-3':[1,2,3,7], '5-4':[1,2,4,5], '5-6':[2],
+    '6-1':[2,3,9], '6-2':[1,2], '6-4':[1,3,5,7,10], '6-5':[5], '6-6':[1,3],
+    '6-7':[1,2,4,5,6,12,13,15,16,20], '6-8':[1,3,5,6,7,8,10], '6-9':[1,4,6],
+    '7-1':[1,3,6,8,10,11], '7-2':[1,2,3,4,5,6,7,8,9,10,12,14,15],
+    '7-3':[1,2,3,4,5], '7-4':[1,2,3,5,9], '7-5':[1,2,6,7],
+    '8-1':[1,2,3], '8-2':[3,4,13], '8-3':[1,6], '8-4':[1,2,3,4,8], '8-5':[2,3,7],
+    '8-gap':[1,2,4], '8-ai':[1,2,3,4,5,6,7,8,9,10],
+    '9-1':[2,4,5,8,10,11], '9-2':[1,2,3,5], '9-3':[1,6,10,14,15], '9-4':[1,2,3,10,11],
+    '10':[1,3,5,6,7,8,13,15,19], '11':[1,2,3,4,5,11,12,13,14,15,16,17,18,19,20,22,23],
+    '12-1':[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],
+    '12-2-1':[1,3], '12-2-2':[1,3], '12-2-3':[1,2,3,4], '12-2-4':[4,7],
+    '12-2-5':[2,3], '12-2-6':[2,3], '12-3':[1,2,3,4,5,6],
+    '13':[1,3,5,10,12,16,17], '14-1':[1,2,3,4,5,6,7], '14-2':[1,4],
+    '14-3':[1,3], '14-4':[1,3,5,8], '14-gap':[1],
+    '15-1':[1,2,3,4,7,9], '15-2':[3,4], '15-3':[1],
+    '16-1':[1], '16-2':[1,3,4,6], '16-3':[1,2,3,4,5,7], '16-4':[1,2],
+    '18-2':[2,5], '18-3':[1,3], '18-4':[3,4,5,6,9,10],
+    '19-1':[1,5], '19-2':[3,4], '19-3':[1,2,3]
+  };
+  const focus = {
+    all: [],
+    so: ['1-6','4-5','6-8','6-9','7-1','9-1','10','12-2-1','12-2-2'],
+    ap: ['7','9-3','11','14','15','16','19-1'],
+    ane: ['2','4','6-5','6-7','9-1','9-4'],
+    ame: ['3-5','3-6','5-2','5-3','6','17']
+  };
+  const later = new Set(['2-5','3-7','3-8','5-5','5-6','5-7','6-2','6-3','6-10','8-2',
+    '12-2-4','17-1','17-2','17-3','18-1','19-2']);
+  const post = byId('studyPost');
+  post.value = localStorage.getItem('ame_post') || 'all';
+  if (!post.value) post.value = 'all';
+  const names = {P1:'আগে পড়ি', P2:'এরপর', P3:'সময় থাকলে'};
+  function markPriorities() {
+    let first = 0;
+    const areas = focus[post.value];
+    for (const {node} of questions) {
+      const [subject, number] = node.id.slice(2).split('-q');
+      const specialized = areas.some(key => subject === key || subject.startsWith(key + '-'));
+      const basic = essentials[subject]?.includes(Number(number)) || node.querySelector('.exam-tag');
+      const level = (specialized || basic) ? 'P1' : later.has(subject) ? 'P3' : 'P2';
+      if (level === 'P1') first++;
+      node.dataset.priority = level;
+      let badge = node.querySelector('.study-priority');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'study-priority';
+        (node.querySelector('.meta-row') || node.querySelector('.qa-head')).prepend(badge);
+      }
+      badge.textContent = level + ' · ' + names[level];
+    }
+    byId('priorityStart').textContent = 'P1 · আগে পড়ি (' + first + ')';
+  }
+  post.onchange = () => {
+    localStorage.setItem('ame_post', post.value);
+    markPriorities();
+  };
+  markPriorities();
   const entryByNode = new Map(entries.map(entry => [entry.node, entry]));
   const visible = new IntersectionObserver(changes => {
     for (const change of changes) {
@@ -148,9 +218,12 @@
 
   function renderResults() {
     const term = query.value.trim().toLowerCase();
+    const priority = Object.hasOwn(names, filter.value);
+    byId('priorityHint').hidden = !priority;
     const matches = entries.filter(({node, title, isQuestion}) => {
       if (filter.value === 'saved' && (!isQuestion || !saved.has(node.id))) return false;
-      if (!['saved','all'].includes(filter.value) && node.dataset.conf !== filter.value) return false;
+      if (priority && node.dataset.priority !== filter.value) return false;
+      if (!priority && !['saved','all'].includes(filter.value) && node.dataset.conf !== filter.value) return false;
       return title.toLowerCase().includes(term);
     });
     results.replaceChildren();
@@ -159,7 +232,7 @@
     function more() {
       for (const entry of matches.slice(offset, offset + 40)) {
         const button = document.createElement('button');
-        button.textContent = (entry.isQuestion ? '' : 'টপিক · ') + entry.title;
+        button.textContent = (entry.isQuestion ? entry.node.dataset.priority + ' · ' : 'টপিক · ') + entry.title;
         button.onclick = () => jump(entry);
         results.append(button);
       }
@@ -182,6 +255,8 @@
     query.focus();
   }
   query.oninput = filter.onchange = renderResults;
+  byId('priorityStart').onclick = () => openList('P1');
+  byId('aiStart').onclick = () => jump(entryByNode.get(byId('qb8-ai')));
   byId('findStudy').onclick = () => openList('all');
   byId('savedStudy').onclick = byId('dockSaved').onclick = () => openList('saved');
   document.querySelectorAll('#studyCounts button').forEach(button => {
