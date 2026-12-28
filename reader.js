@@ -12,7 +12,7 @@
   let topic;
 
   // Walk in document order so irregular question IDs still belong to their heading.
-  for (const node of document.querySelectorAll('#part3 h4.sub[id], #part3 article.qa')) {
+  for (const node of document.querySelectorAll('#part3 h4.sub[id], #qb10, #qb13, #part3 article.qa')) {
     const isQuestion = node.matches('article');
     const title = (isQuestion ? node.querySelector('h5') : node)?.textContent.trim();
     if (!title) continue;
@@ -231,4 +231,96 @@
     diagram.onclick = () => document.fullscreenElement ? document.exitFullscreen() : diagram.requestFullscreen?.();
     diagram.onkeydown = e => { if (e.key === 'Enter') diagram.click(); };
   });
+
+  // Stories share the same in-page navigation and filters as question search.
+  function initStories(chapters) {
+    const dialog = byId('storyBook');
+    const page = dialog.querySelector('.story-page');
+    const select = byId('storySelect');
+    const scenes = byId('storyScenes');
+    const number = n => n.toLocaleString('bn-BD');
+    const back = document.createElement('button');
+    back.className = 'story-back s-btn';
+    back.textContent = '← গল্পে ফিরুন';
+    const key = 'ame_story_chapter';
+    const savedIndex = Number(localStorage.getItem(key));
+    let index = chapters[savedIndex] ? savedIndex : 0;
+
+    function label() {
+      byId('storyResume').textContent = 'পর্ব ' + number(index + 1) + ' · ' + chapters[index].title;
+    }
+    function openChapter(i) {
+      back.remove();
+      index = i;
+      const chapter = chapters[i];
+      select.value = i;
+      byId('storyNumber').textContent = 'নীলার বৃত্তি  ·  পর্ব ' + number(i + 1) + ' / ' + number(chapters.length);
+      byId('storyTitle').textContent = chapter.title;
+      byId('storyIntro').textContent = chapter.intro;
+      scenes.replaceChildren();
+      for (const scene of chapter.scenes) {
+        const entry = entryByNode.get(byId(scene.target));
+        const section = document.createElement('section');
+        const heading = document.createElement('h3');
+        heading.textContent = scene.heading;
+        section.append(heading);
+        for (const text of scene.text) {
+          const paragraph = document.createElement('p');
+          paragraph.textContent = text;
+          section.append(paragraph);
+        }
+        const link = document.createElement('button');
+        link.className = 'story-topic';
+        const topicTitle = entry.isQuestion
+          ? 'প্রশ্ন ' + number(Number(scene.target.split('-q')[1])) + ' দেখুন'
+          : entry.title.replace('Exam-Gap Supplement: ', '');
+        link.textContent = topicTitle + ' →';
+        link.onclick = () => {
+          const offset = page.scrollTop;
+          dialog.close();
+          if (entry.isQuestion) entry.node.querySelector('.qa-head').append(back);
+          else entry.node.after(back);
+          back.onclick = () => {
+            dialog.showModal();
+            page.scrollTop = offset;
+            link.focus({preventScroll:true});
+          };
+          jump(entry);
+        };
+        section.append(link);
+        scenes.append(section);
+      }
+      byId('storyQuestion').textContent = chapter.question;
+      byId('storyAnswer').textContent = chapter.answer;
+      byId('storyReveal').open = false;
+      byId('storyPrev').disabled = !i;
+      byId('storyNext').textContent = i + 1 === chapters.length ? 'গল্প শেষ ✓' : 'পরের পর্ব →';
+      if (!dialog.open) dialog.showModal();
+      page.scrollTop = 0;
+      page.focus({preventScroll:true});
+      localStorage.setItem(key, i);
+      label();
+    }
+
+    chapters.forEach((chapter, i) => {
+      select.add(new Option(number(i + 1) + ' · ' + chapter.subject, i));
+      const button = document.createElement('button');
+      button.className = 'story-entry';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.innerHTML = '<span>গল্পে শিখি</span><strong></strong><span aria-hidden="true">→</span>';
+      button.querySelector('strong').textContent = chapter.title;
+      button.onclick = () => openChapter(i);
+      byId('qb' + (i + 1)).after(button);
+    });
+    select.onchange = () => openChapter(Number(select.value));
+    byId('storyStart').onclick = () => openChapter(index);
+    byId('storyClose').onclick = () => dialog.close();
+    byId('storyPrev').onclick = () => openChapter(index - 1);
+    byId('storyNext').onclick = () => {
+      if (index + 1 < chapters.length) openChapter(index + 1);
+      else dialog.close();
+    };
+    label();
+  }
+  initStories(studyStories);
 })();

@@ -1754,6 +1754,9 @@
             <button data-list="mastered">Mastered <b>0</b></button>
             <button data-list="saved">Saved <b>0</b></button>
           </div>
+          <button id="storyStart" class="story-entry" type="button" aria-haspopup="dialog">
+            <span>গল্পে শিখি</span><strong id="storyResume">নীলার বৃত্তি · ১৯ পর্ব</strong><span aria-hidden="true">→</span>
+          </button>
           <details><summary>প্রশ্নব্যাংক ব্যবহারের নির্দেশনা</summary>
         <div class="hero">
           <div class="meta">খণ্ড ০৩ &nbsp;·&nbsp; QUESTION BANK &nbsp;·&nbsp; BANGLA CONCEPT + 10-MARK ENGLISH</div>
@@ -93799,6 +93802,17 @@ function isValidBDMobile(phone) {
           <p>কোন পোস্টের পরীক্ষার আগে ঠিক কোন ব্যাংক ও টপিকগুলো আগে পড়বেন (Petrobangla AP [BUET], Bank AP, BB AD ICT, AME/AE/ANE, SO/Officer IT, ADA/ASA) — প্রতিটি বাটনে ১ ক্লিকেই সরাসরি Part 3-এর সেই অধ্যায়ে চলে যান!</p>
         </div>
 
+        <details class="story-epilogue">
+          <summary>গল্পে শিখি · একই ঘটনা, ছয় পদের ছয় দৃষ্টিভঙ্গি</summary>
+          <p>কলেজের চাকরি মেলায় নীলা বোর্ডে লিখল, “একই বৃত্তির তালিকা দুবার এলে কী করবে?” ছয় টেবিলে ছয় রকম উত্তর। এগুলো প্রস্তুতির উদাহরণ।</p>
+          <p><b>Petrobangla AP</b> প্রার্থী বলল, “আমার ক্ষেত্রে ধরো একই মিটারের রিডিং দুবার এসেছে। মিটার আর সময় মিলিয়ে একটি পরিচয় বানিয়ে সেটে খুঁজব।” সে খাতায় অ্যালগরিদম লিখে সময় ও মেমোরির খরচ হিসাব করল।</p>
+          <p><b>Bank AP</b> বলল, “দ্বিতীয়বার একই আবেদন এলে আগের ফলই দেখাব।” একই অনুরোধ বারবার এলেও আর্থিক ফল একবারই হওয়াকে বলে idempotency। সে API আর ডেটাবেস দুটো মিলিয়ে পরীক্ষার উদাহরণ দিল।</p>
+          <p><b>BB AD (ICT)</b> জানতে চাইল, “দ্বিতীয় অনুরোধটি কে পাঠাল? কার অনুমতি ছিল? কোন নথিতে তার প্রমাণ আছে?” পরিচয়, ঝুঁকি, নিয়ন্ত্রণ আর অডিটের সূত্র একসঙ্গে সাজাল সে।</p>
+          <p><b>AME / AE / ANE / AHE</b> টেবিলে আঁকা হলো শাখা থেকে ডেটা সেন্টারের পথ। জবাব আসার আগে বিদ্যুৎ বা সংযোগ বিচ্ছিন্ন হয়েছিল কি না জানতে একই সময়ের UPS, নেটওয়ার্ক ও সার্ভারের লগ মিলিয়ে দেখবে তারা।</p>
+          <p><b>SO / Officer (IT)</b> প্রথমে রেফারেন্স নিল, নতুন করে টাকা পাঠানো থামাল, গ্রাহককে অবস্থা জানিয়ে সঠিক দলের কাছে নথিসহ সমস্যা পাঠাল।</p>
+          <p><b>ADA / ASA</b> টেবিলে একজন ডেটাবেসের unique constraint আর commit-এর রেকর্ড দেখল। অন্যজন দেখল সার্ভারের কাজ কেন আবার চালু হয়েছিল। নীলা এবার বুঝল, একই ঘটনা নিয়ে প্রস্তুতি নিলেও পদের সঙ্গে উত্তরের গুরুত্ব বদলায়।</p>
+        </details>
+
         <div class="pm-filter-bar" id="pmFilterBar">
           <button class="pm-pill active" type="button" onclick="filterPostRoadmap('all', this)">📋 সব পোস্ট (৬টি)</button>
           <button class="pm-pill" type="button" onclick="filterPostRoadmap('petro', this)">⛽ Petrobangla AP (BUET)</button>
@@ -95906,6 +95920,33 @@ function isValidBDMobile(phone) {
       refresh();
     })();
   </script>
+  <dialog id="storyBook" aria-labelledby="storyTitle">
+    <div class="story-tools">
+      <select id="storySelect" aria-label="গল্পের পর্ব বেছে নিন"></select>
+      <button id="storyClose" type="button">বন্ধ ×</button>
+    </div>
+    <div class="story-page" tabindex="0">
+      <header>
+        <small id="storyNumber"></small>
+        <h2 id="storyTitle"></h2>
+        <p id="storyIntro"></p>
+      </header>
+      <div id="storyScenes"></div>
+      <section class="story-check">
+        <strong>নিজে ভেবে দেখো</strong>
+        <p id="storyQuestion"></p>
+        <details id="storyReveal">
+          <summary>উত্তর মেলাও</summary>
+          <p id="storyAnswer"></p>
+        </details>
+      </section>
+      <nav aria-label="গল্পের পর্ব">
+        <button id="storyPrev">← আগের পর্ব</button>
+        <button id="storyNext">পরের পর্ব →</button>
+      </nav>
+    </div>
+  </dialog>
+  <script src="stories.js"></script>
   <script src="reader.js"></script>
 </body>
 </html>
