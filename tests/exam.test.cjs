@@ -67,3 +67,64 @@ test('every bank role mock draws the requested size, without repeats, with gener
   }
   assert.equal(drawMock(pool.slice(0, 7), 'wrong', 20).length, 7);
 });
+
+const {studyPlan, drawStudyQuiz} = runInNewContext(
+  readFileSync(require.resolve('../study-plan.js'), 'utf8') + '\n;({studyPlan, drawStudyQuiz})'
+);
+
+test('the 60-day technical plan links 168 distinct P1 notes to working topic quizzes', () => {
+  const topic = new Map();
+  let current;
+  for (const [,sub,bank,article] of html.matchAll(/<h4 class="sub" id="(qb[^"]+)"|<h3 class="sec" id="(qb10|qb13)"|<article class="qa" id="(qb[^"]+)"/g)) {
+    if (article) topic.set(article, current);
+    else current = sub || bank;
+  }
+  const pool = Object.entries(modules).flatMap(([modId, items]) =>
+    items.map((item, origIdx) => ({modId, origIdx, item})));
+  assert.equal(studyPlan.length, 60);
+  const visited = new Set();
+  let attempts = 0;
+  for (const [i, day] of studyPlan.entries()) {
+    const label = 'day ' + (i+1);
+    assert.ok(day.title.trim() && day.task.trim() && day.check.trim(), label);
+    assert.equal(Boolean(day.notes), i < 49 && (i+1) % 7 !== 0, label);
+    const revision = 120 - day.quizMinutes - day.writingMinutes;
+    assert.ok(revision >= 15 && day.quizMinutes >= day.count * 0.75, label);
+    if (day.notes) assert.equal(revision, 15 + 50);
+    let notes;
+    if (day.notes) {
+      notes = day.notes;
+      assert.equal(notes.length, 4);
+      for (const id of notes) {
+        assert.ok(!visited.has(id), id);
+        visited.add(id);
+      }
+    } else if (day.from === 'all') {
+      assert.equal(visited.size, 168);
+      notes = [...visited];
+    } else {
+      assert.ok(day.from.every(n => n > 0 && n <= i && studyPlan[n-1].notes), label);
+      notes = day.from.flatMap(n => studyPlan[n-1].notes);
+    }
+    const ids = new Set(notes.map(id => {
+      const mod = topic.get(id);
+      assert.ok(modules[mod]?.length, label + ' ' + id);
+      assert.notEqual(meta[mod].qbId, 'qb12');
+      return mod;
+    }));
+    const sample = drawStudyQuiz(pool, ids, day.count, {}, list => list.slice());
+    assert.equal(sample.length, day.count, label);
+    assert.equal(new Set(sample).size, day.count, label);
+    assert.ok(sample.every(q => ids.has(q.modId)), label);
+    attempts += sample.length;
+  }
+  assert.equal(visited.size, 168);
+  assert.equal(attempts, 860);
+});
+
+test('plan quizzes alternate topics, preferring unseen items then mistakes in each topic', () => {
+  const entry = (modId, origIdx) => ({modId,origIdx,item:{a:0}});
+  const pool = [entry('A',0), entry('A',1), entry('A',2), entry('B',0), entry('C',0)];
+  const drawn = drawStudyQuiz(pool, ['A','B'], 4, {A:{0:0,1:2}}, list => list.slice());
+  assert.deepEqual(Array.from(drawn), [pool[2],pool[3],pool[1],pool[0]]);
+});

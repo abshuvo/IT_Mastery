@@ -86,10 +86,6 @@
     for (const button of document.querySelectorAll('#studyCounts button')) {
       button.querySelector('b').textContent = counts[button.dataset.list];
     }
-    const percent = Math.round(100 * counts.mastered / questions.length) + '%';
-    byId('percent').textContent = percent;
-    byId('totalDone').textContent = counts.mastered + '/' + questions.length;
-    byId('dashboard').style.setProperty('--done', percent);
     for (const {questions: items, link} of topics.values()) {
       if (!link || !items.length) continue;
       const done = items.filter(item => item.node.dataset.conf === 'mastered').length;
@@ -106,7 +102,7 @@
   let current = entries.find(item => item.node.id === lastId);
   function resumeLabel() {
     byId('resumeTopic').textContent = current?.topic?.title || 'আজকের প্রস্তুতি';
-    byId('resumeStudy').textContent = current ? 'আবার পড়ুন →' : 'পড়া শুরু করুন →';
+    byId('resumeStudy').hidden = !current;
   }
   resumeLabel();
   function remember(entry) {
@@ -117,7 +113,12 @@
   }
   // Study order is independent of a learner's self-assessment and bookmarks.
   // Stable question IDs, including the shared qb11 and qb13 numbering.
-  // P1 covers reusable concepts, calculations and recurring written tasks.
+  // The two-hour plan is common to all roles. Extra recommendations go into P2.
+  const bn = n => n.toLocaleString('bn-BD');
+  const readingOrder = new Map();
+  studyPlan.forEach((day, i) => day.notes?.forEach(id => {
+    readingOrder.set(id, {day: i+1, order:readingOrder.size});
+  }));
   const essentials = {
     '1-1':[1,2,3,6,9], '1-2':[1,2,3,4], '1-3':[1,2,4], '1-4':[1,2,3,4,6],
     '1-5':[1,2,3,4,7], '1-6':[1,2,3,4,5,6,7,10], '1-7':[1,2,3,4,9,11,12,14], '1-gap':[2,4],
@@ -154,12 +155,10 @@
     ane: ['2','4','6-5','6-7','9-1','9-4'],
     ame: ['3-5','3-6','5-2','5-3','6','17']
   };
-  const later = new Set(['2-5','3-7','3-8','5-5','5-6','5-7','6-2','6-3','6-10','8-2',
-    '12-2-4','17-1','17-2','17-3','18-1','19-2']);
   const post = byId('studyPost');
   post.value = localStorage.getItem('ame_post') || 'all';
   if (!post.value) post.value = 'all';
-  const names = {P1:'আগে পড়ি', P2:'এরপর', P3:'সময় থাকলে'};
+  const names = {P1:'আগে পড়ি', P2:'বাড়তি', P3:'পরে'};
   function markPriorities() {
     let first = 0;
     const areas = focus[post.value];
@@ -167,7 +166,8 @@
       const [subject, number] = node.id.slice(2).split('-q');
       const specialized = areas.some(key => subject === key || subject.startsWith(key + '-'));
       const basic = essentials[subject]?.includes(Number(number)) || node.querySelector('.exam-tag');
-      const level = (specialized || basic) ? 'P1' : later.has(subject) ? 'P3' : 'P2';
+      const scheduled = readingOrder.get(node.id);
+      const level = scheduled ? 'P1' : (specialized || basic) ? 'P2' : 'P3';
       if (level === 'P1') first++;
       node.dataset.priority = level;
       let badge = node.querySelector('.study-priority');
@@ -176,9 +176,9 @@
         badge.className = 'study-priority';
         (node.querySelector('.meta-row') || node.querySelector('.qa-head')).prepend(badge);
       }
-      badge.textContent = level + ' · ' + names[level];
+      badge.textContent = scheduled ? 'P1 · দিন ' + bn(scheduled.day) : level + ' · ' + names[level];
     }
-    byId('priorityStart').textContent = 'P1 · আগে পড়ি (' + first + ')';
+    byId('priorityStart').textContent = 'P1 · ' + bn(first) + ' নোট';
   }
   post.onchange = () => {
     localStorage.setItem('ame_post', post.value);
@@ -226,13 +226,17 @@
       if (!priority && !['saved','all'].includes(filter.value) && node.dataset.conf !== filter.value) return false;
       return title.toLowerCase().includes(term);
     });
+    if (filter.value === 'P1') {
+      matches.sort((a,b) => readingOrder.get(a.node.id).order - readingOrder.get(b.node.id).order);
+    }
     results.replaceChildren();
     if (!matches.length) results.textContent = 'এই তালিকায় কিছু পাওয়া যায়নি।';
     let offset = 0;
     function more() {
       for (const entry of matches.slice(offset, offset + 40)) {
         const button = document.createElement('button');
-        button.textContent = (entry.isQuestion ? entry.node.dataset.priority + ' · ' : 'টপিক · ') + entry.title;
+        const label = entry.isQuestion ? entry.node.querySelector('.study-priority').textContent : 'টপিক';
+        button.textContent = label + ' · ' + entry.title;
         button.onclick = () => jump(entry);
         results.append(button);
       }
@@ -306,6 +310,151 @@
     diagram.onclick = () => document.fullscreenElement ? document.exitFullscreen() : diagram.requestFullscreen?.();
     diagram.onkeydown = e => { if (e.key === 'Enter') diagram.click(); };
   });
+
+  function initPlan() {
+    const dialog = byId('lesson');
+    const select = byId('lessonSelect');
+    const done = byId('lessonDone');
+    const advance = byId('continuePlan');
+    const quiz = byId('lessonQuiz');
+    const root = byId('dayPlanRoot');
+    const completed = new Set(JSON.parse(localStorage.getItem('ame_technical_days_v1') || '[]'));
+    const links = [];
+    const entriesById = new Map(questions.map(entry => [entry.node.id, entry]));
+    let index = 0;
+
+    // Day completion is deliberate. Opening a question or missing a date never moves the plan.
+    const firstPending = () => studyPlan.findIndex((_, i) => !completed.has(i));
+    function updateProgress() {
+      const next = firstPending();
+      const n = completed.size;
+      const percent = Math.round(n / studyPlan.length * 100) + '%';
+      byId('percent').textContent = percent;
+      byId('totalDone').textContent = bn(n) + '/৬০ দিন';
+      byId('dashboard').style.setProperty('--done', percent);
+      byId('planHeading').textContent = next < 0 ? '৬০ দিনের পড়া শেষ' : dayTitle(next);
+      byId('openToday').textContent = next < 0 ? 'রিভিশন →' : 'আজকের পড়া →';
+      links.forEach((button, i) => {
+        button.classList.toggle('is-done', completed.has(i));
+        button.classList.toggle('is-next', i === next);
+        button.lastChild.textContent = completed.has(i) ? '✓' : i === next ? 'এখন' : '→';
+        select.options[i].textContent = dayTitle(i) + (completed.has(i) ? ' ✓' : '');
+      });
+      done.checked = completed.has(index);
+      advance.hidden = !done.checked || next < 0;
+    }
+
+    function dayTitle(i) {
+      return 'দিন ' + bn(i + 1) + ' · ' + studyPlan[i].title;
+    }
+    studyPlan.forEach((day, i) => {
+      select.add(new Option('', i));
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.innerHTML = '<small></small><span></span><b></b>';
+      row.firstChild.textContent = bn(i + 1);
+      row.querySelector('span').textContent = day.title;
+      row.onclick = () => openDay(i);
+      root.append(row);
+      links.push(row);
+    });
+
+    const back = document.createElement('button');
+    const backEnd = document.createElement('button');
+    back.className = 'save-question plan-back';
+    backEnd.className = 's-btn plan-back';
+    function read(entry, dayIndex) {
+      dialog.close();
+      for (const button of [back, backEnd]) {
+        button.textContent = '← দিন ' + bn(dayIndex + 1) + ' · রুটিনে ফিরি';
+        button.onclick = () => openDay(dayIndex);
+      }
+      entry.node.querySelector('.qa-head').prepend(back);
+      entry.node.append(backEnd);
+      jump(entry);
+    }
+
+    function openDay(i) {
+      index = i;
+      const day = studyPlan[i];
+      select.value = String(i);
+      byId('previousDay').disabled = i === 0;
+      byId('nextDay').disabled = i === studyPlan.length - 1;
+      byId('lessonTitle').textContent = day.title;
+      byId('checkWriting').open = false;
+      byId('writingTask').textContent = day.task;
+      byId('writingCheck').textContent = day.check;
+      const notes = byId('lessonNotes');
+      notes.replaceChildren();
+      // Review days reuse the lessons in the same week or a named set of earlier days.
+      const sources = day.notes ? [day] : day.from === 'all'
+        ? studyPlan.filter(d => d.notes) : day.from.map(n => studyPlan[n - 1]);
+      const modules = new Set(sources.flatMap(d => d.notes.map(id => entriesById.get(id).topic.node.id)));
+      let recall;
+      if (day.notes) {
+        const revisit = [i - 1, i - 7].filter(n => studyPlan[n]?.notes);
+        recall = '১৫ মিনিট · ' + (revisit.length
+          ? 'দিন ' + revisit.map(n => bn(n+1)).join(' ও ') + ' থেকে মনে করে মূল পয়েন্ট বলো।'
+          : i === 0 ? 'কী কী জানো, না দেখে লেখো।' : 'গত সপ্তাহের ভুল মনে করো।');
+        recall += ' এরপর ৫০ মিনিটে এই চারটি নোটের মূল ধারণা ও উদাহরণ পড়ো।';
+        day.notes.forEach((id, j) => {
+          const entry = entriesById.get(id);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.innerHTML = '<b></b><span></span>';
+          button.firstChild.textContent = bn(j+1);
+          button.lastChild.textContent = entry.title;
+          button.title = entry.title;
+          button.onclick = () => read(entry, i);
+          notes.append(button);
+        });
+      } else {
+        const revision = 120 - day.quizMinutes - day.writingMinutes;
+        recall = bn(revision) + ' মিনিট · ' + (i < 49
+          ? 'গত ছয় দিনের বাকি পড়া ও ভুল আগে দেখো। একটি বিষয় আটকে গেলে Weak চিহ্ন দাও।'
+          : 'শুধু ভুল, সূত্র আর দুর্বল অংশ মিলিয়ে দেখো। আজ নতুন নোট নেই।');
+        if (day.from !== 'all') {
+          for (const n of day.from) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = dayTitle(n-1);
+            button.onclick = () => openDay(n-1);
+            notes.append(button);
+          }
+        }
+      }
+      notes.classList.toggle('review-links', !day.notes);
+      byId('lessonRecall').textContent = recall;
+      byId('writingTime').textContent = bn(day.writingMinutes) + ' মিনিট · ইংরেজিতে লিখে উত্তর মেলাও';
+      quiz.textContent = bn(day.quizMinutes) + ' মিনিট · ' + bn(day.count) + ' MCQ ও ভুল দেখা →';
+      quiz.onclick = () => {
+        dialog.close();
+        window.openStudyQuiz(i + 1, modules, day.count, () => openDay(i));
+      };
+      updateProgress();
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollTop = 0;
+    }
+
+    done.onchange = () => {
+      if (done.checked) completed.add(index);
+      else completed.delete(index);
+      localStorage.setItem('ame_technical_days_v1', JSON.stringify([...completed]));
+      updateProgress();
+    };
+    byId('openToday').onclick = () => openDay(firstPending() < 0 ? 59 : firstPending());
+    byId('allDays').onclick = () => {
+      clearOldAnchor();
+      showPart(4, true);
+      byId('p4-dayplan').scrollIntoView({behavior:'instant'});
+    };
+    select.onchange = () => openDay(Number(select.value));
+    advance.onclick = () => openDay(firstPending());
+    byId('previousDay').onclick = () => openDay(index - 1);
+    byId('nextDay').onclick = () => openDay(index + 1);
+    updateProgress();
+  }
+  initPlan();
 
   // Stories share the same in-page navigation and filters as question search.
   function initStories(chapters) {

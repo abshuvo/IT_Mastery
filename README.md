@@ -2,9 +2,26 @@
 
 ## Run locally
 
-Keep `index.html`, `reader.css`, `stories.js` and `reader.js` together. Run
+Keep `index.html`, `reader.css`, `stories.js`, `study-plan.js` and `reader.js` together. Run
 `python3 -m http.server 8000 --bind 127.0.0.1` from this directory
 and open the root page on port 8000. No build is required.
+
+## 60-day technical plan
+
+Select আজকের পড়া on the dashboard to open the first unfinished day. Mark
+দিনের কাজ শেষ after completing the tasks. The day counter is separate from
+question ratings and stays in this browser's local storage. Select সব ৬০ দিন
+to revisit any lesson. Missing a date does not skip a lesson.
+
+The 42 teaching days each include 15 minutes of recall, 50 minutes on four
+P1 notes, 25 minutes for a topic quiz and checking mistakes, and 30 minutes
+for written practice. Seven weekly reviews and 11 final revision days use
+their own two-hour splits. P1 stays the same across roles. The role selector
+changes supplementary P2 recommendations and the regular mock preset.
+
+Edit `study-plan.js` in study order. Use article IDs without the qb prefix
+and refer to earlier teaching days by number for review quizzes. Run
+`node --test` to check the links, quizzes, question bank and stories.
 
 ## Study tools
 

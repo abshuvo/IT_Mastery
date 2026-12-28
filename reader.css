@@ -25,7 +25,7 @@
   }
   .resume-card small { color:#f1d28e; letter-spacing:1.4px; font-weight:600 }
   .resume-card h2 { margin:5px 0 14px; font-size:clamp(19px,2vw,26px); line-height:1.4 }
-  #resumeStudy { background:#efcc84; color:#10243c; border:0; padding:8px 18px; border-radius:9px; font-size:15px; font-family:inherit; font-weight:600 }
+  #openToday { background:#efcc84; color:#10243c; border:0; padding:8px 18px; border-radius:9px; font-size:15px; font-family:inherit; font-weight:600 }
   .mastery {
     flex:none; width:106px; aspect-ratio:1; border-radius:50%; display:grid; place-content:center;
     text-align:center; font-size:12px; background:radial-gradient(closest-side,#163857 87%,transparent 89%),
@@ -207,3 +207,56 @@
   .study-plan label { width:100% }
   .study-plan .s-btn { flex:1; font-size:14px; padding:8px 4px }
 }
+
+/* Technical study schedule */
+.resume-card > div:first-child { min-width:0 }
+.plan-actions,.lesson-footer,.lesson-nav { display:flex; align-items:center; gap:10px }
+.plan-actions, .lesson-footer { flex-wrap:wrap }
+#allDays,#resumeStudy { background:none; border:0; font:inherit; padding:6px 0; font-size:14px }
+#allDays { color:#f9f5ec; text-decoration:underline; text-underline-offset:4px }
+#resumeStudy { max-width:100%; text-align:left; color:var(--muted); overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+#p4-dayplan { scroll-margin-top:calc(var(--header-h) + var(--tabs-h) + var(--studybar-h) + 12px) }
+#dayPlanRoot { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:8px; margin:16px 0 36px }
+#dayPlanRoot button, #lessonNotes button, .lesson-nav > *, #lessonQuiz {
+  display:flex; align-items:center; gap:10px; background:var(--card); color:var(--ink);
+  text-align:left; padding:9px 10px; cursor:pointer; border:1px solid var(--line);
+  border-radius:10px; font:inherit; font-size:15px; min-height:42px; line-height:1.45;
+}
+#dayPlanRoot button:hover, #lessonNotes button:hover, #dayPlanRoot .is-next { border-color:var(--gold); background:var(--gold-dim) }
+#dayPlanRoot b { margin-left:auto; flex:none }
+#dayPlanRoot .is-done { color:var(--muted) }
+#lessonNotes b, #dayPlanRoot small {
+  border-radius:7px; background:#193854; color:#ffe1a2; font-weight:bold; font-size:14px;
+  min-width:29px; text-align:center; padding:4px;
+}
+#dayPlanRoot .is-done small { background:#14624f; color:white }
+#lesson { width:min(96vw,680px); max-height:92dvh; color:var(--ink); line-height:1.6 }
+#lesson form { margin:0 0 10px; font-size:14px }
+.lesson-nav select { flex:1; width:0; min-width:0 }
+.lesson-nav button { justify-content:center; width:42px }
+.lesson-nav button:disabled { opacity:.4; cursor:default }
+#lesson h2 { color:var(--ink); font-size:21px; margin:14px 0 4px }
+#lesson p { margin:5px 0 10px; overflow-wrap:anywhere }
+#lessonNotes { display:grid; gap:6px }
+#lessonNotes span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere }
+#lessonNotes.review-links { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)) }
+#lessonNotes.review-links button { font-size:14px }
+#lessonQuiz { background:#153b5a; color:#fff; width:100%; justify-content:center; margin:14px 0 4px; font-weight:600 }
+#lessonQuiz:hover { background:#205376 }
+#quizNote { font-size:13px; color:var(--muted) }
+.writing { border-radius:11px; padding:12px 15px; background:var(--gold-dim) }
+.writing summary { font-weight:600; cursor:pointer }
+.lesson-footer { justify-content:space-between; padding-top:12px }
+.lesson-footer label { cursor:pointer; display:flex; align-items:center; gap:8px; min-height:40px }
+.lesson-footer input { width:20px; height:20px; accent-color:#147463 }
+#continuePlan[hidden] { display:none }
+.plan-back { margin:8px 12px }
+.qa-head .plan-back { margin:0 0 10px }
+@media (max-width:520px) {
+  #lesson { padding:12px; font-size:15px }
+  #openToday { padding:8px 10px; font-size:14px }
+  #allDays { font-size:13px }
+  .plan-actions { gap:8px }
+  #lessonNotes button { font-size:14px }
+}
+@media print { .plan-back { display:none !important } }
