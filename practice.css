@@ -1,0 +1,38 @@
+#daily, #practice {
+  background:var(--card); color:var(--ink); border:1px solid var(--line);
+  border-radius:16px; padding:16px 20px; font:inherit; overflow-wrap:anywhere;
+}
+#daily { margin:14px 0 }
+#practice { width:min(760px,96vw); max-height:88dvh; margin:auto; overscroll-behavior:contain }
+#practice::backdrop { background:#06172cb8 }
+:is(#practice,#daily) .actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:6px 0 }
+:is(#practice,#daily) > .actions:first-child { justify-content:space-between; margin-top:0 }
+:is(#practice,#daily) :is(button,input,textarea,select) {
+  font:inherit; font-size:15px; padding:8px 12px; border-radius:9px;
+  max-width:100%; color:inherit; border:1px solid var(--line); background:var(--paper);
+}
+:is(#practice,#daily) button, #practice summary { cursor:pointer; font-weight:600 }
+:is(#practice,#daily) button:is(:hover,:focus-visible),:is(#practice,#daily) button.primary {
+  color:white; background:#14655e; border-color:#14655e
+}
+#daily .actions:not(:first-child) button { flex:1 1 auto }
+#daily .actions:last-of-type button, #daily .suggest { background:none; border:none; color:var(--info); font-size:14px }
+#daily .actions:last-of-type button:hover, #daily .suggest:hover { text-decoration:underline }
+#practice h2 { font-size:21px }
+#practice :is(h3,p,form,label,textarea,.pane>button) { display:block; margin:12px 0 }
+#practice label :is(input,select) { margin-left:10px }
+#practice textarea { width:100%; min-height:160px }
+#practice small { display:block; color:var(--muted) }
+#practice :is(section,details) { padding:14px 0; border-top:1px solid var(--line) }
+#practice .question { display:block; text-align:left; width:100%; margin:6px 0 }
+#practice :is(.ans-bn,.ans-en) { display:block!important; overflow:auto; padding:12px 0 }
+#practice :is(.ans-bn,.ans-en) p { margin:6px 0 }
+#practice .pane { line-height:1.65 }
+#mcqMockBody button[aria-pressed=true] { background:#f5ce81; color:#132a46 }
+@media(max-width:600px){
+  #daily,#practice { padding:12px }
+  #daily .actions:not(:first-child) { display:grid; grid-template-columns:1fr 1fr }
+  #practice .actions>* { min-width:0 }
+  #daily button,#practice button { min-height:42px; padding:7px }
+}
+@media print { #practice {display:none} }

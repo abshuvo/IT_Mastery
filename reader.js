@@ -150,6 +150,9 @@
   };
   const focus = {
     all: [],
+    ad: ['1','2','4','7','8','10','14','16'],
+    ada: ['1','2','4','5','6','7','14'],
+    petro: ['1','2','3','5','7','11','14','15','16','18','19'],
     so: ['1-6','4-5','6-8','6-9','7-1','9-1','10','12-2-1','12-2-2'],
     ap: ['7','9-3','11','14','15','16','19-1'],
     ane: ['2','4','6-5','6-7','9-1','9-4'],
@@ -437,9 +440,10 @@
     }
 
     done.onchange = () => {
-      if (done.checked) completed.add(index);
+      if (done.checked) { completed.add(index); Progress.activity(); }
       else completed.delete(index);
       localStorage.setItem('ame_technical_days_v1', JSON.stringify([...completed]));
+      window.dispatchEvent(new Event('studychange'));
       updateProgress();
     };
     byId('openToday').onclick = () => openDay(firstPending() < 0 ? 59 : firstPending());
@@ -547,4 +551,5 @@
     label();
   }
   initStories(studyStories);
+  initPractice(questions, jump);
 })();

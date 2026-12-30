@@ -5,7 +5,9 @@ const { runInNewContext } = require('node:vm');
 
 const html = readFileSync(require.resolve('../index.html'), 'utf8');
 const reader = readFileSync(require.resolve('../reader.js'), 'utf8');
-const data = name => JSON.parse(html.split('window.IT_MCQ_' + name + ' = ')[1].split(';\n')[0]);
+const bank = readFileSync(require.resolve('../mcq-data.js'), 'utf8');
+const exam = readFileSync(require.resolve('../exam.js'), 'utf8');
+const data = name => JSON.parse(bank.split('window.IT_MCQ_' + name + ' = ')[1].split(';\n')[0]);
 const modules = data('DATA');
 const meta = data('META');
 const normalize = s => s.normalize().trim().toLowerCase().replace(/\s+/g, ' ');
@@ -51,8 +53,8 @@ test('priority entries point to written questions and the AI section has both la
 });
 
 test('every bank role mock draws the requested size, without repeats, with general questions', () => {
-  const code = html.slice(html.indexOf('const subjects = ['), html.indexOf('const POST_BANKS ='));
-  const shuffle = html.slice(html.indexOf('function shuffleArr(arr)'), html.indexOf('function fmtTime(sec)'));
+  const code = exam.slice(exam.indexOf('const subjects = ['), exam.indexOf('const POST_BANKS ='));
+  const shuffle = exam.slice(exam.indexOf('function shuffleArr(arr)'), exam.indexOf('function fmtTime(sec)'));
   const {drawMock, practiceMix} = runInNewContext(code + shuffle + '\n({drawMock,practiceMix})');
   const pool = Object.entries(modules).flatMap(([id, list]) =>
     list.map(item => ({qbId:meta[id].qbId, item})));
@@ -127,4 +129,23 @@ test('plan quizzes alternate topics, preferring unseen items then mistakes in ea
   const pool = [entry('A',0), entry('A',1), entry('A',2), entry('B',0), entry('C',0)];
   const drawn = drawStudyQuiz(pool, ['A','B'], 4, {A:{0:0,1:2}}, list => list.slice());
   assert.deepEqual(Array.from(drawn), [pool[2],pool[3],pool[1],pool[0]]);
+});
+
+const index = runInNewContext(readFileSync(require.resolve('../exam-index.js'),'utf8')+';examIndex');
+
+test('roadmap references link all 15 rows to existing study questions',()=>{
+  const table=html.split('id="p4-gap-index"')[1].split('id="p4-bodies"')[0];
+  const targets=Array.from(table.matchAll(/jumpToBank\('(qb[^']+)'\)/g),m=>m[1]);
+  assert.equal(targets.length,15);
+  assert.deepEqual(Object.keys(index.refs).sort(),targets.sort());
+  for(const id of targets) assert.ok(html.includes('<article class="qa" id="'+id+'">'),id);
+});
+
+test('year and role filters must match the same reference',()=>{
+  const rows=index.lookup('qb2-gap-q1','');
+  assert.ok(index.match(rows,['2016','AP','all']));
+  assert.ok(!index.match(rows,['2024','AP','all']));
+  assert.ok(index.match(index.lookup('qb1-gap-q1',''),['2026','AP','BSCS']));
+  assert.ok(index.match(index.lookup('other','২০২১-এ অনুরূপ'),['2021','all','all']));
+  assert.ok(!index.match(index.lookup('other',''),['all','all','all']));
 });
